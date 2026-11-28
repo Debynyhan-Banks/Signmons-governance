@@ -1,0 +1,121 @@
+{
+  "section": "APP-013/3A/P08",
+  "status": "SR2_CONSUMED_OPERATOR_HASH_ENCODING_DEFECT_SERVICE_NOT_READ",
+  "result": {
+    "authenticationObserved": false,
+    "cliReservations": 3,
+    "completedAt": "2026-11-28T22:22:07.310595+00:00",
+    "configurationUnchanged": true,
+    "decisionCommit": "41a28d51478325e9176ff50b8966c52c57a245d4",
+    "directCacheReads": 0,
+    "directHttps": 0,
+    "failure": "PROJECT_MISMATCH",
+    "mutations": 0,
+    "onTime": true,
+    "operationId": "407808ab-45a1-49f0-917d-9f11ea0240cf",
+    "ownedChildren": [
+      {
+        "ordinal": 1,
+        "pgid": 18878,
+        "pid": 18878
+      },
+      {
+        "ordinal": 2,
+        "pgid": 18890,
+        "pid": 18890
+      },
+      {
+        "ordinal": 3,
+        "pgid": 18902,
+        "pid": 18902
+      }
+    ],
+    "paymentObserved": false,
+    "rawResponsesRetained": false,
+    "scopeSha256": "e35962927e8a7663ea4c5389c15d2db8911f611e7c89043fcde98ecc7dff16ee",
+    "sourceCommit": "4412f8025de1e105b205ad9de23eb826ef6ab532",
+    "sql": 0,
+    "status": "STOPPED_WITH_UNCONFIRMED_STATE",
+    "steps": [
+      {
+        "id": "owner",
+        "observedAt": "2026-11-28T22:22:06.283340+00:00",
+        "ownerExact": true
+      },
+      {
+        "id": "config",
+        "observedAt": "2026-11-28T22:22:06.503633+00:00",
+        "shape": "AUTH_SECTION_OMITTED"
+      }
+    ],
+    "transportClosed": true,
+    "window": {
+      "closeoutEnd": "2026-11-28T22:26:05.623517+00:00",
+      "readEnd": "2026-11-28T22:25:05.623517+00:00",
+      "start": "2026-11-28T22:22:05.623517+00:00"
+    }
+  },
+  "independentCloseout": {
+    "executorAbsent": true,
+    "children": [
+      {
+        "ordinal": 1,
+        "pidAbsent": true,
+        "groupAbsent": true
+      },
+      {
+        "ordinal": 2,
+        "pidAbsent": true,
+        "groupAbsent": true
+      },
+      {
+        "ordinal": 3,
+        "pidAbsent": true,
+        "groupAbsent": true
+      }
+    ],
+    "receiptFiles": [
+      "child-1.json",
+      "child-2.json",
+      "child-3.json",
+      "entry.json",
+      "observed-config.json",
+      "observed-owner.json",
+      "reserved-config.json",
+      "reserved-owner.json",
+      "reserved-project.json",
+      "result.json",
+      "timing.json"
+    ],
+    "restrictiveModes": true,
+    "resultSha256": "6ebad1669e279f9657c193a22dc1664d1885ee67213241ebb664e1bd4fc27fa1",
+    "verifiedAt": 1795904546.978435,
+    "ownedInvocationRemoved": true
+  },
+  "safeReceiptHashes": {
+    "entry.json": "e670591ab26eb397f369816aa9de4408f2a1c1d18ce7b95551478409cb20a836",
+    "timing.json": "80a1c80af59586ff4965b5eb5cad03a924b7eb8f3663c122a4690fbb865fb567",
+    "observed-owner.json": "9e3a677c1eb93fef7c1c5b0462ba05eaf86b9013f000d94899993f9f5de1d93e",
+    "result.json": "6ebad1669e279f9657c193a22dc1664d1885ee67213241ebb664e1bd4fc27fa1",
+    "child-1.json": "d74d6532ff98f52c277be0557426aa1be070a4e047cb3cda415ab26f4290027c",
+    "independent-closeout.json": "5a687e409120f1e258b07c9cdd24edd9686d87eac4e30fa56abd158ef6ff1850",
+    "reserved-config.json": "ce749907be9961ccb378525f6f0a45d5f48b9ab6ce6bc384e9993024fdd7d07b",
+    "child-3.json": "6e128554df7b8000d4f617a6f010829dc1c823c2e79e3b199100f079b5ec6be1",
+    "reserved-owner.json": "17a7fdf28cba093756e6cd23ab16013903adb8be837f670a6b7d88707643a17a",
+    "observed-config.json": "eec19b11691c8fc2d573879e15e4c1d5da5bf846c63b7cfff17b64747a174933",
+    "child-2.json": "87a1765d535a60d773c20ed0d79f8ed20345ed53846d63c55d37506877b45ae9",
+    "reserved-project.json": "a6caca4ab49207ea4790d8f442cd06cc3f39fcbb2c207cf742ef8b80d17008db"
+  },
+  "operatorDefect": {
+    "actual": "hashlib.sha256(projectNumber.encode()).hexdigest()",
+    "required": "model.digest(projectNumber), as enforced by existing validate_recovery_project",
+    "classification": "INVOCATION_DEVIATED_FROM_EXISTING_SOURCE_CONTRACT",
+    "projectState": "UNKNOWN; no project drift is established by the failed custom predicate",
+    "serviceTraffic": "UNKNOWN; service read never dispatched",
+    "originalEvidenceRewritten": false
+  },
+  "authorityConsumed": true,
+  "retryAuthorized": false,
+  "acceptedWalkthrough": "4/8",
+  "section3A": "OPEN"
+}

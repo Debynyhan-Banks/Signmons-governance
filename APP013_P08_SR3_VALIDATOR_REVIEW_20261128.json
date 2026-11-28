@@ -1,0 +1,22 @@
+{
+  "verifiedAt": "2026-11-28T22:23:04.558517+00:00",
+  "actualValidator": "qualification_launch.validate_recovery_project",
+  "positiveCases": 1,
+  "negativeCases": 5,
+  "result": "PASS",
+  "providerCalls": 0,
+  "credentialReads": 0,
+  "sourceChange": false,
+  "confirmedDefect": "SR2 invocation used SHA256 of raw UTF-8 number; source uses model.digest canonical JSON serialization. The original raw project response was discarded; which fields matched is not reconstructed.",
+  "correctedInvocation": "q.validate_recovery_project(types.SimpleNamespace(e={\"projectNumberSha256\": scope[\"pins\"][\"projectNumberSha256\"]}), value)",
+  "governanceChecks": {
+    "verifiedAt": "2026-11-28T22:24:27.597974+00:00",
+    "frozenBaseline": "PASS",
+    "completeConsistency": "PASS",
+    "governanceTests": "25_PASS",
+    "backendGovernanceWrapper": "PASS",
+    "architecture": "PASS",
+    "bothWhitespace": "PASS",
+    "testLogSha256": "0c284b362202bad03eaa4bad77a4e6ae892e73099b99cab6aef6e2dd6006298e"
+  }
+}
