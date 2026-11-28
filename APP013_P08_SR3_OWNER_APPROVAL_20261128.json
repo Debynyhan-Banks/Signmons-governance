@@ -1,0 +1,25 @@
+{
+  "owner": "Debynyhan Banks",
+  "decision": "APPROVE_SR3_FOUR_READS_SDK_EXCEPTION_AND_LOCAL_CLEANUP",
+  "response": "i Approve SR3\u2019s same four read-only calls and SDK refresh/cache handling, with no overlap and four-minute reachability",
+  "approvalObservedAt": "2026-11-28T22:27:39Z",
+  "launchBefore": "2026-11-28T22:37:00Z",
+  "reviewCommit": "02f34d486cf0675ce4e9480f080638c36e8e7947",
+  "scopePath": "APP013_P08_SR3_TRAFFIC_READ_SCOPE_20261128.json",
+  "scopeSha256": "f96f8480fa4f754788fde858f56c6f8369e7cfad000a823f9260458282c50672",
+  "sourceCommit": "4412f8025de1e105b205ad9de23eb826ef6ab532",
+  "operationId": "99ed7909-d3ba-4e5f-bfa6-3b560d46f6e0",
+  "externalActionAuthorized": true,
+  "limits": {
+    "cli": 4,
+    "https": 0,
+    "sql": 0,
+    "cache": 0
+  },
+  "sdkException": "SDK_EXISTING_OWNER_REFRESH_CACHE_INTERNAL_RETRIES_NO_TOKEN_EXPORT",
+  "noOverlapConfirmed": true,
+  "reachabilityThroughCloseoutConfirmed": true,
+  "mutationAuthorized": false,
+  "automaticRetryAllowed": false,
+  "allowanceUsd": 0
+}
