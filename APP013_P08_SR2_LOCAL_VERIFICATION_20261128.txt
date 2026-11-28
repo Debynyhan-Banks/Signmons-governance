@@ -1,0 +1,62 @@
+import sys,json,os,time,uuid,sqlite3,datetime,hashlib,subprocess
+from pathlib import Path
+from unittest.mock import patch
+B=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+G=Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-connected-packet-20261110'))
+import packet
+q=packet.q
+a=q.current_module('authority'); acl=q.current_module('acl')
+sha=subprocess.check_output(['/usr/bin/git','rev-parse','HEAD'],cwd=B,text=True).strip()
+assert sha=='4412f8025de1e105b205ad9de23eb826ef6ab532'
+packet.renewal_tree_check(sha)
+m=q.model.verify_local_manifest(); q.model.verify_locked_sources(); a.verify_sources()
+q.verify_qualification_sources(sha,m,a.committed)
+sdk={}
+for rows in (json.loads((acl.HERE/'source-manifest.json').read_text())['sdkFiles'],json.loads((acl.HERE/'test-manifest.json').read_text())['sdkReviewFiles'],m['sdkReview']['files']):
+    for name,h in rows.items():
+        assert name not in sdk or sdk[name]==h
+        sdk[name]=h
+for name,h in sdk.items(): assert q.model.digest(Path(name).read_bytes())==h
+assert (sys.platform,sys.version_info[:3],sqlite3.sqlite_version)==acl.LOCAL_RUNTIME
+acl.config_snapshot(acl.CONFIG_ROOT,os.environ)
+env=q.sdk_environment(os.environ)
+ids=('owner','config','project','service')
+ds=[next(d for d in q.current_cli_contract() if d['id']==key) for key in ids]
+operation=str(uuid.uuid4()); captured=[]
+io=q.NativeIO(time.time,operation)
+def inert(argv,child_env,deadline):
+    assert child_env==env and 0<deadline-time.time()<=30
+    captured.append(list(argv)); return b'{}'
+with patch.dict(os.environ,env,clear=True),patch.object(io,'_owned_run',side_effect=inert):
+    for d in ds:
+        assert q.strict_json(io.cli(d,time.time()+60))=={}
+assert io.close(time.time()+3) and not io.children
+assert captured==[list(d['argv']) for d in ds]
+old=json.loads((G/'APP013_P08_CRV1_READ_SCOPE_20261126.json').read_text())
+restore=a.load('p08-restoration-local-20261028/source/restore.py','sr2_restore')
+assert old['pins']['candidate']==q.REVISION and old['pins']['normalRevision']==restore.NORMAL
+assert old['pins']['owner']==q.model.OWNER and old['pins']['project']==q.model.PROJECT
+assert old['pins']['service']==q.SERVICE and old['pins']['region']==q.REGION
+assert old['pins']['projectNumberSha256']==q.PROJECT_NUMBER_SHA256 and restore.TAG=='app013-p07-atomic'
+scope={'section':'APP-013/3A/P08','operationId':operation,'action':'READ_R69_CURRENT_SERVICE_TRAFFIC_ONCE','sourceCommit':sha,
+ 'commands':[{'id':d['id'],'argv':list(d['argv'])} for d in ds],
+ 'limits':{'cli':4,'https':0,'sql':0,'cache':0},
+ 'timing':{'anchor':'S fixed immediately before first CLI call, within 600 seconds of exact owner approval','readEndOffsetSeconds':180,'closeoutEndOffsetSeconds':240,'perCallSeconds':30,'noExtension':True},
+ 'pins':{k:old['pins'][k] for k in ('owner','project','projectNumberSha256','service','region','candidate','normalRevision')},
+ 'tag':'app013-p07-atomic','sdkEnvironment':env,'sourceManifestSha256':q.source_manifest_sha256(),
+ 'sdkFilesSha256':q.model.digest(sdk),'sdkFiles':sdk,
+ 'sdkException':'SDK_EXISTING_OWNER_REFRESH_CACHE_INTERNAL_RETRIES_NO_TOKEN_EXPORT',
+ 'mutationAuthorized':False,'allowanceUsd':0,'hardBillingCap':False,'automaticRetryAllowed':False,'qualificationOnly':True,'executionAuthorized':False}
+out=Path('/private/tmp/p08-sr2-preparation');out.mkdir(exist_ok=True,mode=0o700)
+(out/'APP013_P08_SR2_TRAFFIC_READ_SCOPE_20261128.json').write_text(json.dumps(scope,indent=2)+'\n')
+result={'verifiedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceCommit':sha,
+ 'scopeSha256':q.model.digest((out/'APP013_P08_SR2_TRAFFIC_READ_SCOPE_20261128.json').read_bytes()),
+ 'checks':['current manifest','locked sources','native inherited sources','committed qualification sources','committed renewal tree','SDK hashes','pinned runtime','noncredential configuration snapshot','actual NativeIO.cli four original tuples with process mocked','captured SDK environment','NativeIO.close'],
+ 'sdkFilesVerified':len(sdk),'status':'PASS_LOCAL_QUALIFICATION_ONLY','providerCalls':0,'credentialStoreReads':0,
+ 'currentTraffic':'UNKNOWN','currentTagState':'UNKNOWN','currentUsableCredentials':'UNKNOWN','currentAuthentication':'UNKNOWN',
+ 'historicalEvidence':['APP013_P08_R69_CLOSEOUT_REVIEW_20261128.json','APP013_P08_TC2_LOCAL_COMPLETION_20261128.json'],
+ 'manualControls':['exact owner approval and committed scope compare','one-use exclusive root and per-descriptor reservations','wall-clock and monotonic deadlines','safe response projection','independent owned-process cleanup verification'],
+ 'harnessSha256':q.model.digest(Path(__file__).read_bytes())}
+(out/'APP013_P08_SR2_TRAFFIC_READ_READINESS_20261128.json').write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps({'status':result['status'],'sdkFilesVerified':len(sdk),'providerCalls':0,'outputDirectory':str(out)}))

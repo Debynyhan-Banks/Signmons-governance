@@ -1,0 +1,60 @@
+{
+  "verifiedAt": "2026-11-28T22:17:09.508462+00:00",
+  "sourceCommit": "4412f8025de1e105b205ad9de23eb826ef6ab532",
+  "scopeSha256": "e35962927e8a7663ea4c5389c15d2db8911f611e7c89043fcde98ecc7dff16ee",
+  "checks": [
+    "current manifest",
+    "locked sources",
+    "native inherited sources",
+    "committed qualification sources",
+    "committed renewal tree",
+    "SDK hashes",
+    "pinned runtime",
+    "noncredential configuration snapshot",
+    "actual NativeIO.cli four original tuples with process mocked",
+    "captured SDK environment",
+    "NativeIO.close"
+  ],
+  "sdkFilesVerified": 51,
+  "status": "PASS_LOCAL_QUALIFICATION_ONLY",
+  "providerCalls": 0,
+  "credentialStoreReads": 0,
+  "currentTraffic": "UNKNOWN",
+  "currentTagState": "UNKNOWN",
+  "currentUsableCredentials": "UNKNOWN",
+  "currentAuthentication": "UNKNOWN",
+  "historicalEvidence": [
+    "APP013_P08_R69_CLOSEOUT_REVIEW_20261128.json",
+    "APP013_P08_TC2_LOCAL_COMPLETION_20261128.json"
+  ],
+  "manualControls": [
+    "exact owner approval and committed scope compare",
+    "one-use exclusive root and per-descriptor reservations",
+    "wall-clock and monotonic deadlines",
+    "safe response projection",
+    "independent owned-process cleanup verification"
+  ],
+  "harnessSha256": "04cb7fb4c6b4012cfcc87f4654906c7f3fe602e0ad9553fd9e6b137f8459605c",
+  "existingFocusedTests": {
+    "result": "6_PASS",
+    "module": "test_qualification_launch",
+    "names": [
+      "Tests.test_retired_traffic_accepts_absent_or_explicit_zero_candidate",
+      "Tests.test_retired_traffic_rejects_unsafe_or_ambiguous_routing",
+      "Tests.test_config_output_accepts_only_two_exact_safe_shapes",
+      "Tests.test_config_output_rejects_every_other_shape",
+      "OwnedProcessTests.test_real_child_success_oversize_timeout_and_group_cleanup",
+      "OwnedProcessTests.test_interruption_and_exited_leader_do_not_leave_owned_group"
+    ]
+  },
+  "preparationChecks": {
+    "frozenBaseline": "PASS",
+    "completeConsistency": "PASS",
+    "backendGovernanceWrapper": "PASS",
+    "backendArchitecture": "PASS",
+    "backendWhitespace": "PASS",
+    "governanceSafeguardTests": "25_PASS",
+    "afterSaveChecks": "PASS frozen baseline, complete consistency, backend wrapper, architecture, both whitespace"
+  },
+  "governanceTestLogSha256": "f2bff53a8653c78df8ff780e3f1f8b72b5abb2063bddfdf1fb6899c688c4aa2d"
+}
