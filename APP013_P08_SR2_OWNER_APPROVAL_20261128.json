@@ -1,0 +1,25 @@
+{
+  "owner": "Debynyhan Banks",
+  "decision": "APPROVE_SR2_FOUR_READS_SDK_EXCEPTION_AND_LOCAL_CLEANUP",
+  "response": "i Approve SR2, and confirm no other Signmons operation is running and you\u2019re reachable for those four minutes",
+  "approvalObservedAt": "2026-11-28T22:20:27Z",
+  "launchBefore": "2026-11-28T22:30:00Z",
+  "reviewCommit": "ba7c5c7c5fb01d23e3403983f4e10518dc2f9ff8",
+  "scopePath": "APP013_P08_SR2_TRAFFIC_READ_SCOPE_20261128.json",
+  "scopeSha256": "e35962927e8a7663ea4c5389c15d2db8911f611e7c89043fcde98ecc7dff16ee",
+  "sourceCommit": "4412f8025de1e105b205ad9de23eb826ef6ab532",
+  "operationId": "407808ab-45a1-49f0-917d-9f11ea0240cf",
+  "externalActionAuthorized": true,
+  "limits": {
+    "cli": 4,
+    "https": 0,
+    "sql": 0,
+    "cache": 0
+  },
+  "sdkException": "SDK_EXISTING_OWNER_REFRESH_CACHE_INTERNAL_RETRIES_NO_TOKEN_EXPORT",
+  "noOverlapConfirmed": true,
+  "reachabilityThroughCloseoutConfirmed": true,
+  "mutationAuthorized": false,
+  "automaticRetryAllowed": false,
+  "allowanceUsd": 0
+}
