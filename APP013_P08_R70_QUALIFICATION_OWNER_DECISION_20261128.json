@@ -1,0 +1,12 @@
+{
+  "status": "OWNER_APPROVED_EXACT_QUALIFICATION",
+  "owner": "Debynyhan Banks",
+  "ownerReply": "Approve R70 exact read-only qualification",
+  "recordedAt": "2026-11-28T22:59:28.791138+00:00",
+  "scopeSha256": "2b45b086233a954d679e6907de71297fe85deceb1f44d74c3fe341d06b5ab00d",
+  "sdkRefreshInternalRetryCacheHandlingApproved": true,
+  "qualificationReviewCommit": "252f34d",
+  "timingUnchanged": true,
+  "nativeAuthorized": false,
+  "paymentAuthorized": false
+}
