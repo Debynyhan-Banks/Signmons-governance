@@ -1,0 +1,164 @@
+{
+  "section": "APP-013/3A/P08",
+  "status": "CLOSED_WITH_AUTH_OUTCOME_UNKNOWN",
+  "verifiedAt": "2026-11-28T23:13:38.999019+00:00",
+  "sourceCommit": "331df03632caf45178260ce29fb6955609ca7a3d",
+  "nativeDecisionCommit": "223cd6f",
+  "nativeResult": {
+    "authProofReady": false,
+    "authenticationObserved": false,
+    "childResultSha256": null,
+    "liveAuthorization": true,
+    "operationId": "6183aa7e-0a63-4d54-b396-e8543ea89a59",
+    "paymentObserved": false,
+    "paymentReadyForAcceptance": false,
+    "privateInputsAbsent": true,
+    "residuals": [
+      "AUTH_OUTCOME_UNKNOWN"
+    ],
+    "status": "ENTRY_CONTAINMENT_UNCONFIRMED"
+  },
+  "commandExits": {
+    "closeoutExit": 2,
+    "workExit": 2
+  },
+  "failure": "LOCAL_ADAPTER_OR_SOURCE_STOP",
+  "authClient": {
+    "phase": "CLOSEOUT_FINISHED",
+    "status": "P08_COORDINATOR_AUTH_STOPPED_AND_CLOSED",
+    "authStage": "AUTH_RUNTIME_READ",
+    "authenticated": false,
+    "failureCategory": "TIMEOUT",
+    "failureCode": "AUTHENTICATION_REFUSED",
+    "failureStage": "RUNTIME_AUTH_INTENT",
+    "httpStatus": null,
+    "sessionClosed": true,
+    "residuals": []
+  },
+  "payment": {
+    "outcome": "NOT_OBSERVED",
+    "enableIntent": false,
+    "bridgeClosed": true,
+    "endpointDisabled": true,
+    "residuals": []
+  },
+  "childObservations": [
+    {
+      "childCall": 1,
+      "code": "NONE",
+      "journalMerge": "ACCEPTED",
+      "mode": "--payment-preflight",
+      "processOutcome": "RETURNED",
+      "stage": "RESULT"
+    },
+    {
+      "childCall": 2,
+      "code": "NONE",
+      "journalMerge": "ACCEPTED",
+      "mode": "--run",
+      "processOutcome": "RETURNED",
+      "stage": "RESULT"
+    },
+    {
+      "childCall": 3,
+      "code": "NONE",
+      "journalMerge": "ACCEPTED",
+      "mode": "--closeout",
+      "processOutcome": "RETURNED",
+      "stage": "RESULT"
+    },
+    {
+      "childCall": 4,
+      "code": "NONE",
+      "journalMerge": "ACCEPTED",
+      "mode": "--readback",
+      "processOutcome": "RETURNED",
+      "stage": "RESULT"
+    },
+    {
+      "childCall": 5,
+      "code": "NONE",
+      "journalMerge": "ACCEPTED",
+      "mode": "--closeout",
+      "processOutcome": "RETURNED",
+      "stage": "RESULT"
+    },
+    {
+      "childCall": 6,
+      "code": "NONE",
+      "journalMerge": "ACCEPTED",
+      "mode": "--readback",
+      "processOutcome": "RETURNED",
+      "stage": "RESULT"
+    }
+  ],
+  "identityReadbacks": [
+    {
+      "decodedState": "BOOL_TRUE",
+      "elapsedMs": 541.394,
+      "identity": "MATCH",
+      "ordinal": 1,
+      "phase": "MAIN",
+      "requestedEnabled": true,
+      "result": "RUNTIME_IDENTITY_STATE_MISMATCH"
+    },
+    {
+      "decodedState": "BOOL_TRUE",
+      "elapsedMs": 6000.145,
+      "identity": "MATCH",
+      "ordinal": 2,
+      "phase": "MAIN",
+      "requestedEnabled": true,
+      "result": "RUNTIME_IDENTITY_STATE_MISMATCH"
+    },
+    {
+      "decodedState": "MISSING",
+      "elapsedMs": 16519.467,
+      "identity": "MATCH",
+      "ordinal": 3,
+      "phase": "MAIN",
+      "requestedEnabled": true,
+      "result": "MATCH"
+    },
+    {
+      "decodedState": "BOOL_TRUE",
+      "elapsedMs": 413.76,
+      "identity": "MATCH",
+      "ordinal": 1,
+      "phase": "CLEANUP",
+      "requestedEnabled": false,
+      "result": "MATCH"
+    }
+  ],
+  "transportReservations": {
+    "child": 6,
+    "cli": 193,
+    "https": 18,
+    "sql": 10
+  },
+  "reservationSemantics": "RESERVATIONS_NOT_PROVIDER_REQUEST_COUNTS",
+  "mainOwnedChildren": 148,
+  "independentOwnedChildren": 61,
+  "knownOwnedPidsChecked": 211,
+  "knownOwnedGroupsChecked": 209,
+  "knownOwnedPidsAbsent": true,
+  "knownOwnedGroupsAbsent": true,
+  "exactOperationProcessCensusEmpty": true,
+  "mainClosureVerified": true,
+  "independentCleanupReceiptPresent": true,
+  "resourceCleanupResiduals": [],
+  "privateInputsAbsent": true,
+  "purge": {
+    "completedAt": 1795907551.220032,
+    "onTime": true,
+    "operationId": "bfef29f7-51a8-4b23-9bfb-71de1e413d02",
+    "rawFilesAbsent": true,
+    "residuals": [],
+    "status": "PRIVATE_PURGE_VERIFIED"
+  },
+  "ownedTerminalCommandRemoved": true,
+  "retryAuthorized": false,
+  "authenticationConfirmed": false,
+  "paymentConfirmed": false,
+  "ownerAcceptanceChanged": false
+}
