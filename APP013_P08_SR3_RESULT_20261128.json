@@ -1,0 +1,174 @@
+{
+  "section": "APP-013/3A/P08",
+  "status": "SR3_PASSED_CURRENT_TAG_ABSENT_NORMAL_TRAFFIC_AND_LOCAL_CLOSURE_VERIFIED",
+  "result": {
+    "authenticationObserved": false,
+    "cliReservations": 4,
+    "completedAt": "2026-11-28T22:29:11.068789+00:00",
+    "configurationUnchanged": true,
+    "decisionCommit": "ed029f701e179fb6210b9a491c15ea1f37196bc0",
+    "directCacheReads": 0,
+    "directHttps": 0,
+    "failure": null,
+    "mutations": 0,
+    "onTime": true,
+    "operationId": "99ed7909-d3ba-4e5f-bfa6-3b560d46f6e0",
+    "ownedChildren": [
+      {
+        "ordinal": 1,
+        "pgid": 20314,
+        "pid": 20314
+      },
+      {
+        "ordinal": 2,
+        "pgid": 20326,
+        "pid": 20326
+      },
+      {
+        "ordinal": 3,
+        "pgid": 20338,
+        "pid": 20338
+      },
+      {
+        "ordinal": 4,
+        "pgid": 20350,
+        "pid": 20350
+      }
+    ],
+    "paymentObserved": false,
+    "rawResponsesRetained": false,
+    "scopeSha256": "f96f8480fa4f754788fde858f56c6f8369e7cfad000a823f9260458282c50672",
+    "sourceCommit": "4412f8025de1e105b205ad9de23eb826ef6ab532",
+    "sql": 0,
+    "status": "CURRENT_TRAFFIC_RETIRED",
+    "steps": [
+      {
+        "id": "owner",
+        "observedAt": "2026-11-28T22:29:09.521673+00:00",
+        "ownerExact": true
+      },
+      {
+        "id": "config",
+        "observedAt": "2026-11-28T22:29:09.738452+00:00",
+        "shape": "AUTH_SECTION_OMITTED"
+      },
+      {
+        "id": "project",
+        "observedAt": "2026-11-28T22:29:10.292215+00:00",
+        "projectExact": true
+      },
+      {
+        "id": "service",
+        "normalTrafficMatch": true,
+        "observedAt": "2026-11-28T22:29:11.067916+00:00",
+        "tagCandidateMatch": false,
+        "tagCount": 0,
+        "tagPresent": false,
+        "trafficRetired": true
+      }
+    ],
+    "transportClosed": true,
+    "window": {
+      "closeoutEnd": "2026-11-28T22:33:09.188492+00:00",
+      "readEnd": "2026-11-28T22:32:09.188492+00:00",
+      "start": "2026-11-28T22:29:09.188492+00:00"
+    }
+  },
+  "independentCloseout": {
+    "executorAbsent": true,
+    "children": [
+      {
+        "ordinal": 1,
+        "pidAbsent": true,
+        "groupAbsent": true
+      },
+      {
+        "ordinal": 2,
+        "pidAbsent": true,
+        "groupAbsent": true
+      },
+      {
+        "ordinal": 3,
+        "pidAbsent": true,
+        "groupAbsent": true
+      },
+      {
+        "ordinal": 4,
+        "pidAbsent": true,
+        "groupAbsent": true
+      }
+    ],
+    "receiptFiles": [
+      "child-1.json",
+      "child-2.json",
+      "child-3.json",
+      "child-4.json",
+      "entry.json",
+      "observed-config.json",
+      "observed-owner.json",
+      "observed-project.json",
+      "observed-service.json",
+      "reserved-config.json",
+      "reserved-owner.json",
+      "reserved-project.json",
+      "reserved-service.json",
+      "result.json",
+      "timing.json"
+    ],
+    "restrictiveModes": true,
+    "resultSha256": "84fc0d3685ab015a51e4c93838fe53eabef14a7b8f183e2e6d7823352ac00abf",
+    "verifiedAt": 1795904968.536453,
+    "ownedInvocationRemoved": true
+  },
+  "safeReceiptHashes": {
+    "entry.json": "8de3a98fcb44e9b7b104536e3c2b3119355588f753acd673fbc0e3986dbc1c4d",
+    "observed-project.json": "ca2b710ee068a0d1bb88054d3091bdf41e4f094d478d9f027679d5b51cc05897",
+    "timing.json": "083d33f6e30f0300976f0111dbdd8fae60034e7a4de08e7c11c35606287128ac",
+    "observed-owner.json": "295a0c0beeabb1ef9c5e5cb0730c4244e47c7e4b8f26c30cb841ac6e71dfedac",
+    "result.json": "84fc0d3685ab015a51e4c93838fe53eabef14a7b8f183e2e6d7823352ac00abf",
+    "child-1.json": "b37cadaba0c07814fabd72d34eaa2d0562c24a299e76a49a47b9b36778f16271",
+    "independent-closeout.json": "01d288e0d20431eb7e84d171addf58b63fe81c8a26f2d33154f79f1e02b4c427",
+    "observed-service.json": "67f6d3cb341d262862189673e84c51d9a7f1a388da6e9b709eb2ffc751461bd6",
+    "reserved-config.json": "e866f1bf80da30495b14e835bcd63e7c2a5e46eea83031770b9572a5c6016814",
+    "child-3.json": "7ea76a4906794e2e3c453e5b8884e7c43039955198db90479cebc982df74d1ee",
+    "reserved-service.json": "4c2a8eb012faeff73ddc61d6b8effa29f2c0eb3adbe61ad58d051f42612a95ab",
+    "reserved-owner.json": "8b1fc57f269193b329408d3c4e3b589caf1d27ffe411485e8da4b6b7f6784dfe",
+    "observed-config.json": "6639ac7b6d9213314f81e4feb2edd0c13604523c26fb7f2100a30978aa096782",
+    "child-2.json": "539c82af1a17d2afbbe6732c059fc26a6a7447bd599001b69ca28848302a04e4",
+    "reserved-project.json": "70db9755e952b661130b6455a9ddb27aa13f781fccd5c876f796a37ebc7667b3",
+    "child-4.json": "9dc5ca1c7b5c8065fd41db5d3037fc87308feb4e3b1bc3c4366a87cfcf935043"
+  },
+  "actualInvocationPreflight": {
+    "status": "PASS",
+    "invocationSha256": "74aed8d9450edb6936f65cf0ad457cad5eebd71f80b522be2eb2fad449bae394",
+    "actualProjectValidator": "qualification_launch.validate_recovery_project",
+    "syntheticPositive": 1,
+    "syntheticNegative": 5,
+    "currentCommittedSourcesSdkRuntimeConfig": "PASS",
+    "sdkFiles": 51,
+    "projectValidationCallInspected": true,
+    "originalScopeCompared": true
+  },
+  "authorityConsumed": true,
+  "retryAuthorized": false,
+  "historicalR69ForwardOutcome": "UNKNOWN_UNCHANGED",
+  "historicalSR2Result": "UNCHANGED_INVOCATION_DEFECT",
+  "currentTagAbsent": true,
+  "normalTrafficPercent": 100,
+  "currentApplicationAuthentication": "UNKNOWN",
+  "paymentObserved": false,
+  "otherResourceContainment": "NOT_ASSESSED_BY_SR3",
+  "acceptedWalkthrough": "4/8",
+  "section3A": "OPEN",
+  "newScopeDeviation": false,
+  "documentationChecks": {
+    "verifiedAt": "2026-11-28T22:30:33.706288+00:00",
+    "frozenBaseline": "PASS",
+    "completeConsistency": "PASS",
+    "governanceTests": "25_PASS",
+    "backendGovernanceWrapper": "PASS",
+    "architecture": "PASS",
+    "bothWhitespace": "PASS",
+    "testLogSha256": "8062968fb0a365236208bb5eed16a1d418e758a2e7fdb5d8ff68d09cb98fa7e8"
+  }
+}
