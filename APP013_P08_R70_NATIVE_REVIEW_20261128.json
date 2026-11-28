@@ -1,0 +1,96 @@
+{
+  "status": "PREPARED_AWAITING_SEPARATE_OWNER_NATIVE_APPROVAL",
+  "safePublicReviewSha256": "58b68dce67a9720134122de05557b71eb29500e7e8a37e87e873e432a6a8a735",
+  "review": {
+    "decisionForReview": {
+      "decision": "APPROVE_EXACT_P08_AUTH_QUALIFICATION",
+      "externalActionAuthorized": true,
+      "operationId": "6183aa7e-0a63-4d54-b396-e8543ea89a59",
+      "owner": "Debynyhan Banks",
+      "scopeSha256": "fae470f1fbabc7bca38c556d9a2ff84b912f9175bd71a57f1f99c9c7dd6edd29",
+      "sourceManifestSha256": "606ed87060b440ec15fb13f89e0da0ccb08af661bd731f15de9dbd00a4846101"
+    },
+    "limits": {
+      "child": 6,
+      "childRequests": 200,
+      "cli": 196,
+      "https": 100,
+      "sql": 60
+    },
+    "operationId": "6183aa7e-0a63-4d54-b396-e8543ea89a59",
+    "paymentWorkEnd": "2026-11-28T23:41:00Z",
+    "purpose": "NATIVE_AUTH_QUALIFICATION_ONLY",
+    "qualification": {
+      "checks": {
+        "billing": true,
+        "database": true,
+        "effectiveAccess": true,
+        "firebase": true,
+        "job": true,
+        "owner": true,
+        "privateInventory": true,
+        "retiredRuntime": true,
+        "services": true
+      },
+      "operationId": "6183aa7e-0a63-4d54-b396-e8543ea89a59",
+      "qualifiedUntil": "2026-11-28T23:53:00Z",
+      "roleAclSha256": "649d517af81c235f8045894d73207b7d892b3607ee165418151af6b9975c1560",
+      "runtimeEnvironmentSha256": "e5fb2160ac529c02ef73d8d288bb25b2fe1d64209386478c21d37daf97a4d02d",
+      "scopeSha256": "3b178d3b0867a37beb79c6e2df18ea73115082420605dd18befcbb2d4c808071",
+      "status": "QUALIFIED_FOR_NATIVE_ENTRY"
+    },
+    "sourceCommit": "331df03632caf45178260ce29fb6955609ca7a3d",
+    "stage": "native",
+    "summary": {
+      "actions": [
+        "Retain current qualification and temporary runtime/IAM/key/test-account setup",
+        "Read exact Sandbox secret/disabled webhook preflight",
+        "Verify token and protected same-job authentication",
+        "Mandatory normal and independent cleanup/private purge"
+      ],
+      "browserAuthorized": false,
+      "cost": {
+        "allowanceUsd": 0,
+        "existingLiabilitiesUnchanged": true,
+        "hardBillingCap": false
+      },
+      "limits": {
+        "child": 6,
+        "childRequests": 200,
+        "cli": 196,
+        "https": 100,
+        "sql": 60
+      },
+      "paymentAuthorized": false,
+      "webhookEnableAuthorized": false
+    },
+    "window": {
+      "cleanupEnd": "2026-11-28T23:53:00Z",
+      "cutoff": "2026-11-28T23:41:00Z",
+      "purgeEnd": "2026-11-28T23:55:00Z",
+      "start": "2026-11-28T22:55:00Z",
+      "workEnd": "2026-11-28T23:42:00Z"
+    }
+  },
+  "sdkRefreshInternalRetryCacheHandlingIncluded": true,
+  "dispatchStrictlyBeforeEastern": "2026-11-28 18:11",
+  "mainEndEastern": "2026-11-28 18:42",
+  "independentCleanupEndEastern": "2026-11-28 18:53",
+  "fixedPurgeEastern": "2026-11-28 18:55",
+  "attendanceThroughEastern": "2026-11-28 19:10",
+  "actions": [
+    "Temporarily enable pinned runtime identity, secret versions and IAM/resource bindings",
+    "Activate bounded database role and existing candidate tag with normal traffic percentages unchanged",
+    "Create and delete owned restricted key; enable and close exact test identities",
+    "Read exact Sandbox secret and confirm existing webhook disabled",
+    "Verify token and protected same-job authentication",
+    "Mandatory normal and independent cleanup and private purge"
+  ],
+  "paymentCheckoutWebhookEnableBrowserBookingCustomerMessagesAuthorized": false,
+  "setupEstimateSeconds": 762,
+  "setupBudgetSeconds": 780,
+  "independentWindowSeconds": 660,
+  "independentActiveSeconds": 656,
+  "cleanupTimingLimitation": "Some partial-failure cleanup estimates exceed the active independent window. Completion and restoration are not guaranteed; UNKNOWN is possible.",
+  "retryPolicy": "No caller retry of issued or ambiguous mutations; SDK exception remains bounded by existing controls."
+}
