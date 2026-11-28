@@ -1,0 +1,15 @@
+{
+  "status": "OWNER_APPROVED_EXACT_AUTHENTICATION_ONLY_OPERATION",
+  "owner": "Debynyhan Banks",
+  "ownerReply": "Approve exact R70 authentication-only operation and stated limits",
+  "recordedAt": "2026-11-28T23:01:38.462332+00:00",
+  "scopeSha256": "fae470f1fbabc7bca38c556d9a2ff84b912f9175bd71a57f1f99c9c7dd6edd29",
+  "sdkRefreshInternalRetryCacheHandlingApproved": true,
+  "nativeReviewCommit": "0cb802d",
+  "timingUnchanged": true,
+  "setupAndCleanupTimingRisksAccepted": true,
+  "attendanceThrough": "2026-11-29T00:10:00Z",
+  "paymentAuthorized": false,
+  "webhookEnableAuthorized": false,
+  "browserAuthorized": false
+}
