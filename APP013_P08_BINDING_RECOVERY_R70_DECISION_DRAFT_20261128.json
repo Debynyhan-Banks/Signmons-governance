@@ -1,0 +1,9 @@
+{
+  "status": "APPROVED_BY_R70_OPENING_DECISION",
+  "decisionForReview": {
+    "owner": "Debynyhan Banks",
+    "decision": "APPROVE_EXACT_P08_BINDING_INPUT_RECOVERY",
+    "externalReadAuthorized": true,
+    "scopeSha256": "8fd80b1a3a243dd36121c8ecd14645ce084ac62fb563dedf06b5fc738676bf21"
+  }
+}

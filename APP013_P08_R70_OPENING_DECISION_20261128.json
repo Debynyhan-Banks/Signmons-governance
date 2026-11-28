@@ -1,0 +1,18 @@
+{
+  "owner": "Debynyhan Banks",
+  "decision": "APPROVE_TR43_R70_OPENING_AND_ONE_TIME_BINDING",
+  "reviewCommit": "d2d25663e5c4a30abaf94dcff30728ff54777ec4",
+  "reviewSha256": "735c2981f7d202c16988108d29c5a8e3b377330487d33b62aae2517c925e9cdb",
+  "templateSha256": "1ed3469015a244d3e37e62336306077b9619aaaa67fbfd256479d3d94299cb77",
+  "response": "i Approve R70/TR43 opening, and confirm Chrome/Terminal readiness, hidden inputs available, no overlap, and 75-minute availability? Please reply before 6:03 p.m.",
+  "recordedAt": "2026-11-28T22:51:16.812803+00:00",
+  "anchor": "2026-11-28T22:55:00Z",
+  "attendanceThrough": "2026-11-29T00:10:00Z",
+  "sourceCommit": "331df03632caf45178260ce29fb6955609ca7a3d",
+  "signInAndConditionalRecoveryAuthorized": true,
+  "qualificationAuthorized": false,
+  "nativeAuthenticationAuthorized": false,
+  "paymentAuthorized": false,
+  "terminalDelegationAuthorized": false,
+  "retryAuthorized": false
+}

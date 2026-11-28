@@ -1,0 +1,32 @@
+{
+  "recoveryId": "bfef29f7-51a8-4b23-9bfb-71de1e413d02",
+  "qualificationId": "6ec76875-a59f-4090-90b7-b2c2317fbb51",
+  "prospectiveOperationId": "6183aa7e-0a63-4d54-b396-e8543ea89a59",
+  "sourceCommit": "331df03632caf45178260ce29fb6955609ca7a3d",
+  "manifestSha256": "31f67453f7f4a52538c78812dd979c2ca41f754cd557e3a7c1f2db9b4cb03629",
+  "prospectiveLimits": {
+    "cli": 196,
+    "https": 100,
+    "sql": 60,
+    "child": 6,
+    "childRequests": 200
+  },
+  "paymentRequestId": "92339817-c789-45bd-9e10-f296fecb8b6b",
+  "nativePurpose": "NATIVE_AUTH_QUALIFICATION_ONLY",
+  "window": {
+    "start": "2026-11-28T22:55:00Z",
+    "cutoff": "2026-11-28T23:07:00Z",
+    "readEnd": "2026-11-28T23:12:00Z",
+    "closeoutEnd": "2026-11-28T23:17:00Z",
+    "purgeEnd": "2026-11-28T23:55:00Z"
+  },
+  "prospectiveWindow": {
+    "start": "2026-11-28T22:55:00Z",
+    "cutoff": "2026-11-28T23:41:00Z",
+    "workEnd": "2026-11-28T23:42:00Z",
+    "cleanupEnd": "2026-11-28T23:53:00Z",
+    "purgeEnd": "2026-11-28T23:55:00Z"
+  },
+  "paymentWorkEnd": "2026-11-28T23:41:00Z",
+  "opening": {}
+}
