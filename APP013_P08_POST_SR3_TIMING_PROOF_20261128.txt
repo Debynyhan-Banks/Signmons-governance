@@ -1,0 +1,67 @@
+import sys,json,copy,datetime,uuid,shutil,hashlib
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+B=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-connected-packet-20261110'))
+import packet,test_packet
+q=packet.q
+import test_qualification_launch as recovery_fixture
+S=1900000000; source='331df03632caf45178260ce29fb6955609ca7a3d'
+iso=lambda n:datetime.datetime.fromtimestamp(S+n,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+window=lambda values:{k:iso(v) for k,v in values.items()}
+fixture=test_packet.PacketTests();fixture.setUp();rec=None;native_root=None
+relative={'recoveryWindow':{'start':0,'cutoff':300,'readEnd':540,'closeoutEnd':840,'purgeEnd':3600},'qualificationWindow':{'start':0,'cutoff':720,'readEnd':1020,'closeoutEnd':1320,'purgeEnd':3600},'nativeWindow':{'start':0,'cutoff':2760,'workEnd':2820,'cleanupEnd':3480,'purgeEnd':3600},'paymentWorkEnd':2760,'openingCompleted':30,'actualRecoveryStart':60,'nativeAdmission':720}
+try:
+ rf=recovery_fixture.BindingRecoveryTests();rf.raw=recovery_fixture.database_raw();recover=rf.envelope(S)
+ recover.update(version=2,nativeOperationId=str(uuid.uuid4()),qualificationId=fixture.spec['qualificationId'],paymentAccountSha256=fixture.cap.e['paymentAccountSha256'],sourceCommit=source)
+ recover['window']=window(relative['recoveryWindow']);rf.seal(recover)
+ rec=q.BindingRecoveryCapability(recover,clock=lambda:S+60);rec.root.mkdir(mode=0o700)
+ q.model.reserve(rec.root/'recovery-result.json',{'operationId':recover['operationId'],'sourceCommit':source,'scopeSha256':rec.hash,'startedAt':S+60,'status':'HANDOFF_RETAINED','failure':None,'residuals':[],'liveObserved':False})
+ cap=q.BindingRecoveryCapability(recover,mode='handoff',clock=lambda:S+60)
+ spec=copy.deepcopy(fixture.spec);spec.update(nativePurpose='NATIVE_AUTH_QUALIFICATION_ONLY',recoveryId=recover['operationId'],prospectiveOperationId=recover['nativeOperationId'],sourceCommit=source)
+ spec['window']=window(relative['qualificationWindow']);spec['prospectiveWindow']=window(relative['nativeWindow']);spec['paymentWorkEnd']=iso(2760)
+ result={'sourceCommit':source,'exitCode':0,'cliReserved':1,'cacheReserved':1,'executorRemoved':True,'decisionCommit':'c'*40,'reservation':'owner-signin-20500101-tr99','status':'VALID_THROUGH_CUTOFF','validThrough':iso(3600),'completedAt':S+30,'localResiduals':[],'onTime':True,'leaderReaped':True,'groupAbsent':True,'configurationUnchanged':True}
+ decision={'owner':'Debynyhan Banks','decision':'APPROVE_TR1_CREDENTIAL_RENEWAL_SDK_RETRY_CACHE_AND_CLEANUP','externalActionAuthorized':True,'sourceCommit':source,'reservation':result['reservation'],'validThrough':result['validThrough'],'connectedSession':{'recoveryId':spec['recoveryId'],'qualificationId':spec['qualificationId'],'nativeOperationId':spec['prospectiveOperationId'],'purgeEnd':iso(3600)}}
+ raw=json.dumps(result).encode();spec['opening']={'receipt':{'commit':'d'*40,'path':'APP013_P08_TR99_CLOSEOUT_20500101.json','sha256':q.model.digest(raw)},'decisionPath':'APP013_P08_TR99_DECISION_20500101.json'}
+ original=q.current_module;authority=original('authority')
+ def committed(repo,commit,path):
+  if commit=='d'*40:return raw
+  if commit=='c'*40:return json.dumps(decision).encode()
+  raise AssertionError('No real committed evidence access intended')
+ with patch.object(authority,'committed',side_effect=committed),patch.object(q,'current_module',side_effect=lambda name:authority if name=='authority' else original(name)):
+  qe=packet.construct_values(spec,fixture.values,'we_synthetic',cap)
+  opening=packet.verify_recovered_auth_opening(spec,cap)
+ candidate={**fixture.t.e['qualification'],'operationId':recover['nativeOperationId'],'scopeSha256':q.model.digest(qe['nativeScope']),'qualifiedUntil':iso(3480)}
+ native=packet.native_envelope(qe,candidate,'NATIVE_AUTH_QUALIFICATION_ONLY');native['execution']='PROOF_ONLY'
+ native['decision']={'decision':'APPROVE_LOCAL_AUTH_QUALIFICATION_PROOF','scopeSha256':q.model.digest(native)}
+ native_root=cap.native_root;native_root.mkdir(mode=0o700)
+ test_packet.Capability(native,native_root,clock=lambda:S+720)
+ admitted=packet.auth_timing(native,S+720);boundary=[]
+ for offset in (60,959,960,1020):
+  try:packet.auth_timing(native,S+offset);boundary.append({'atOffset':offset,'status':'ADMITTED'})
+  except Exception as error:boundary.append({'atOffset':offset,'status':str(error)})
+ assert admitted['latestAdmission']==S+960
+ assert boundary[-2:]==[{'atOffset':960,'status':'PACKET_AUTH_ADMISSION'},{'atOffset':1020,'status':'PACKET_AUTH_ADMISSION'}]
+ clock=[S+60];sequence_cap=SimpleNamespace(external=True,mode='handoff',e={'qualificationId':spec['qualificationId']},root=rec.root,input_root=Path('/private/tmp/synthetic-timing-input'),native_root=native_root,clock=lambda:clock[0])
+ def qualify(args):clock[0]=S+1020
+ def read(path):
+  if path.name=='guard-envelope.json':return {}
+  return {'status':'CURRENT_EVIDENCE_OBSERVED','liveObserved':True,'failure':None,'residuals':[],'candidate':candidate}
+ with patch.object(q,'handoff_recovered_bindings'),patch.object(q,'current_main',side_effect=qualify),patch.object(q,'private_json',side_effect=read),patch.object(q,'BindingRecoveryCapability'),patch.object(q,'closeout_binding_recovery',return_value={'rawFilesAbsent':True,'resourceCloseout':{'verified':True}}) as cleanup,patch.object(packet,'run_native_and_close') as dispatch:
+  from unittest.mock import Mock
+  approve=Mock()
+  try:packet.execute_connected(sequence_cap,qe,approve,'NATIVE_AUTH_QUALIFICATION_ONLY')
+  except Exception as error:
+   assert str(error)=='PACKET_AUTH_ADMISSION';assert error.connected_stage=='NATIVE_APPROVAL'
+  else:raise AssertionError('Slow qualification incorrectly advanced')
+  approve.assert_not_called();dispatch.assert_not_called();cleanup.assert_called_once()
+ relative['derivedLatestAdmission']=960
+ files=['evidence/APP-013/p08-connected-packet-20261110/packet.py','evidence/APP-013/p08-connected-packet-20261110/connected_launcher.py','evidence/APP-013/p08-native-entry-local-20261101/source/authority.py','evidence/APP-013/p08-live-binder-local-20261029/source/coordinator.py','evidence/APP-013/p08-https-output-category-local-20261029/source/qualification_launch.py','evidence/APP-013/p08-https-output-category-local-20261029/source/composed_qualification.py','evidence/APP-013/p08-narrow-access-check-local-20261101/source/access_check.py']
+ output={'status':'SYNTHETIC_TIMING_READINESS_PASS','sourceCommit':source,'command':'/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -I -B /private/tmp/post-sr3-timing-readiness.py','methods':['BindingRecoveryCapability(PROOF_ONLY)','packet.construct_values','coordinator.authorize','authority.validate_payment(PROOF_ONLY)','composed_qualification.authorize','packet.verify_recovered_auth_opening','packet.composed_auth_timing','native Capability(PROOF_ONLY)','packet.auth_timing','packet.execute_connected with inert I/O adapters'],'relativeWitnessSeconds':relative,'nativeBoundaryChecks':boundary,'slowQualification':{'finishedAtOffset':1020,'refusal':'PACKET_AUTH_ADMISSION','stage':'NATIVE_APPROVAL','nativeApprovalCallbackCalls':0,'nativeDispatchCalls':0,'recoveryCleanupCalls':1},'allStageStartsEqualS':True,'forcedQualificationWaitSeconds':0,'fixedPurge':True,'openingVerifiedSynthetic':opening['openingVerified'],'restorationGuaranteed':False,'providerCalls':0,'credentialReads':0,'sqlCalls':0,'browserOpens':0,'liveSchedule':False,'sourceSha256':{p:hashlib.sha256((B/p).read_bytes()).hexdigest() for p in files},'limitations':['Synthetic opening/qualification evidence is not current provider evidence or owner authority','Actual cached expiry must be strictly after fixedP; no credentials were read','Full external resource-pin validation and all-latency restoration are not established']}
+ path=Path('/private/tmp/post-sr3-timing-readiness.json');path.write_text(json.dumps(output,indent=2)+'\n');path.chmod(0o600)
+ print(json.dumps({'status':output['status'],'latestAdmission':960,'edges':boundary,'slowQualificationNativeDispatchCalls':0,'forcedQualificationWaitSeconds':0,'record':str(path)}))
+finally:
+ if native_root is not None:shutil.rmtree(native_root,ignore_errors=True)
+ if rec is not None:shutil.rmtree(rec.root,ignore_errors=True)
+ fixture.doCleanups()

@@ -1,0 +1,26 @@
+import sys,json,os,sqlite3,subprocess,datetime,hashlib
+from pathlib import Path
+B=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');G=Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-connected-packet-20261110'))
+import packet
+q=packet.q;a=q.current_module('authority');acl=q.current_module('acl')
+source=subprocess.check_output(['/usr/bin/git','rev-parse','HEAD'],cwd=B,text=True).strip()
+packet.renewal_tree_check(source);m=q.model.verify_local_manifest();q.model.verify_locked_sources();a.verify_sources();q.verify_qualification_sources(source,m,a.committed)
+acl.config_snapshot(acl.CONFIG_ROOT,os.environ);q.sdk_environment(os.environ)
+assert (sys.platform,sys.version_info[:3],sqlite3.sqlite_version)==acl.LOCAL_RUNTIME
+old=json.loads((G/'APP013_P08_R69_LOCAL_READINESS_20261128.json').read_text())
+sdk=dict(old['signinPreflight']['sdkFiles'])
+base='/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/'
+sdk.update({base+'lib/surface/run/services/update_traffic.py':'15a39927e0225c44cb228a27cac314630ba0b87a12243bac1a6935fc973cec33',base+'lib/googlecloudsdk/command_lib/run/op_pollers.py':'f60ee9f0553fcbe813566cdca56e10a9c3c0cadf20f7330bc298cc720a40dd2f',base+'lib/googlecloudsdk/api_lib/util/waiter.py':'3b3aae3276b7ae1fd9a34965273cf73d58a469a1d0eaf6a58363e8bd0289fec6',base+'lib/googlecloudsdk/command_lib/run/flags.py':'6fd29176137f91e862d1d390786c1a09fd4fb1ec330ac6138db605e3d2a553ac'})
+for path,h in sdk.items():assert q.model.digest(Path(path).read_bytes())==h
+paths=['evidence/APP-013/p08-native-entry-local-20261101/source/'+x for x in ('authority.py','entry.py','native_io.py','test_entry.py','test-manifest.json')]+['evidence/APP-013/p08-connected-packet-20261110/'+x for x in ('packet.py','connected_launcher.py','test_packet.py')]
+out={'verifiedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceCommit':source,'checks':'PASS_CURRENT_COMMITTED_SOURCES_RUNTIME_SDK_NONCREDENTIAL_CONFIG','sdkFilesVerified':len(sdk),'sdkFiles':sdk,'sourceHashes':{p:q.model.digest((B/p).read_bytes()) for p in paths},'resourcePins':q.CANDIDATE_CONFIG,'providerCalls':0,'credentialStoreReads':0,'backendChanges':0}
+Path('/private/tmp/post-sr3-source-audit.json').write_text(json.dumps(out,indent=2)+'\n')
+print(json.dumps({'status':out['checks'],'sdkFilesVerified':len(sdk),'providerCalls':0}))
+
+import iq1_identity_boundary as iq,vm2_metadata_read as vm,account_containment_read as cr
+for module,fn in [(iq,iq.source_guard),(vm,vm.source_guard),(cr,cr.guard)]:
+ fn({'sourceCommit':source,'manifestSha256':q.model.digest(module.MANIFEST.read_bytes())})
+out['committedDependencyGuards']='PASS_IQ1_VM2_SQ1_CONTAINMENT_READ_AND_KEY_CORRECTION'
+Path('/private/tmp/post-sr3-source-audit.json').write_text(json.dumps(out,indent=2)+'\n')
+print(out['committedDependencyGuards'])
