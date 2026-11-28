@@ -1,0 +1,175 @@
+{
+  "section": "APP-013/3A/P08",
+  "status": "R70_TR43_OPENING_PREPARED_UNBOUND_NOT_AUTHORIZED",
+  "recordedAt": "2026-11-28T22:48:35.423874+00:00",
+  "sourceCommit": "331df03632caf45178260ce29fb6955609ca7a3d",
+  "governanceBaseline": "0e8758a",
+  "availabilityInput": "Owner said now; exact start/75-minute reachability/readiness/no-overlap to be confirmed in opening decision",
+  "actualOpeningApproval": false,
+  "artifacts": {
+    "APP013_P08_TR43_SOURCE_READINESS_20261128.json": "2f537fca7d9c8fe35682fb51c44b695dde46beef1e733810a63ed2202df7b5f1",
+    "APP013_P08_R70_OPENING_REVIEW_20261128.md": "735c2981f7d202c16988108d29c5a8e3b377330487d33b62aae2517c925e9cdb",
+    "APP013_P08_R70_TIMING_TEMPLATE_20261128.json": "1ed3469015a244d3e37e62336306077b9619aaaa67fbfd256479d3d94299cb77",
+    "APP013_P08_TR43_OWNER_SIGNIN_PROPOSAL_20261128.md": "b84b23058e04c771fdfa042938cd4fa48e521ab24577b0e09706a54e5a503048",
+    "APP013_P08_R70_COMMAND_REVIEW_20261128.json": "7afc063b5c58794f89a9a0884608330c880b98c3d7622757f4538ed1009ec0cc"
+  },
+  "packetPreflight": {
+    "status": "R70_UNBOUND_LOCAL_READINESS_PASS",
+    "sourceCommit": "331df03632caf45178260ce29fb6955609ca7a3d",
+    "actualOpeningAuthorization": false,
+    "liveReady": false,
+    "command": "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -I -B /private/tmp/r70-packet-readiness.py",
+    "anchorChecks": [
+      {
+        "anchor": "2026-11-28T22:55:00Z",
+        "externalRecoveryConstructor": "PASS_SYNTHETIC_DECISION_ONLY",
+        "actualPrepare": "PASS_NONSECRET_CONFIG_METADATA_ONLY",
+        "publicSpec": "PASS",
+        "nativeAdmission720": "PASS",
+        "latestNativeAdmissionOffset": 960,
+        "missingOpeningRefusal": "PACKET_OPENING_REFERENCE",
+        "lateOffsetsRefused": [
+          960,
+          1020
+        ],
+        "fixedPurge": "2026-11-28T23:55:00Z"
+      },
+      {
+        "anchor": "2026-11-28T23:05:00Z",
+        "externalRecoveryConstructor": "PASS_SYNTHETIC_DECISION_ONLY",
+        "actualPrepare": "PASS_NONSECRET_CONFIG_METADATA_ONLY",
+        "publicSpec": "PASS",
+        "nativeAdmission720": "PASS",
+        "latestNativeAdmissionOffset": 960,
+        "missingOpeningRefusal": "PACKET_OPENING_REFERENCE",
+        "lateOffsetsRefused": [
+          960,
+          1020
+        ],
+        "fixedPurge": "2026-11-29T00:05:00Z"
+      }
+    ],
+    "commandInterface": "connected_launcher.py SPEC --recover-first RECOVERY_ENVELOPE",
+    "separateRecoveryDispatch": false,
+    "openingCallbackBeforeRecoveryIO": true,
+    "nativePurpose": "NATIVE_AUTH_QUALIFICATION_ONLY",
+    "nativeFullConstructorProof": {
+      "status": "REUSED_SAME_SOURCE_AND_EXACT_RELATIVE_WINDOWS",
+      "record": "/private/tmp/post-sr3-timing-readiness.json",
+      "syntheticPrivateInputsOnly": true
+    },
+    "prospectivePathsAbsentBeforeAndAfter": {
+      "/private/tmp/p08-binding-request-bfef29f7-51a8-4b23-9bfb-71de1e413d02": true,
+      "/private/tmp/p08-binding-recovery-bfef29f7-51a8-4b23-9bfb-71de1e413d02": true,
+      "/private/tmp/p08-current-input-6ec76875-a59f-4090-90b7-b2c2317fbb51": true,
+      "/private/tmp/p08-current-external-6ec76875-a59f-4090-90b7-b2c2317fbb51": true,
+      "/private/tmp/p08-coordinator-6183aa7e-0a63-4d54-b396-e8543ea89a59": true,
+      "/private/tmp/p08-public-review-bfef29f7-51a8-4b23-9bfb-71de1e413d02": true,
+      "/private/tmp/p08-terminal-launch-bfef29f7-51a8-4b23-9bfb-71de1e413d02.command": true,
+      "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-narrow-access-check-local-20261101/renewals/20261128-tr43": true
+    },
+    "hashes": {
+      "/private/tmp/r70-preparation/APP013_P08_R70_TIMING_TEMPLATE_20261128.json": "1ed3469015a244d3e37e62336306077b9619aaaa67fbfd256479d3d94299cb77",
+      "/private/tmp/r70-preparation/APP013_P08_R70_COMMAND_REVIEW_20261128.json": "7afc063b5c58794f89a9a0884608330c880b98c3d7622757f4538ed1009ec0cc",
+      "/private/tmp/r70-preparation/APP013_P08_TR43_OWNER_SIGNIN_PROPOSAL_20261128.md": "b84b23058e04c771fdfa042938cd4fa48e521ab24577b0e09706a54e5a503048",
+      "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery/APP013_P08_R67_PROPOSED_DISPATCHER_20261127.py": "750700ebcd9797e0fb4fef554b169c9bcc612734b22bd41b6d8aa7f2eb1be04d",
+      "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery/APP013_P08_CHROME_FIRST_SIGNIN_TEMPLATE_20261126.py": "73686cddb7f5f70332155432d82f2d87c325c4a95a4a0bd1c8b717a00866084d"
+    },
+    "actualPrepare": "PASS; existing sdk_environment and active-config metadata only; token read, reservation and recovery I/O guarded against invocation",
+    "providerCalls": 0,
+    "credentialReads": 0,
+    "sqlCalls": 0,
+    "browserOpens": 0,
+    "limitations": [
+      "Fresh owner approval and one-time boundS still required",
+      "Successful verified TR43 closeout reference is deliberately absent; actual opening check refuses",
+      "Qualification and native approvals remain separate",
+      "Slow sign-in or qualification safely misses the next admission; no extension or retry",
+      "No current resource-pin qualification or restoration guarantee"
+    ]
+  },
+  "signinPreflight": {
+    "status": "TR43_ACTUAL_TEMPLATE_PREFLIGHT_PASS_INERT_AUTHORITY_ONLY",
+    "sourceCommit": "331df03632caf45178260ce29fb6955609ca7a3d",
+    "templateSha256": "73686cddb7f5f70332155432d82f2d87c325c4a95a4a0bd1c8b717a00866084d",
+    "proposalSha256": "b84b23058e04c771fdfa042938cd4fa48e521ab24577b0e09706a54e5a503048",
+    "anchorChecks": [
+      {
+        "anchor": "2026-11-28T22:55:00Z",
+        "status": "PREFLIGHT_VERIFIED_NO_OPERATION_RESERVED",
+        "syntheticDecisionOnly": true,
+        "sdkFilesVerified": 51,
+        "sdkAdditionalFiles": 10,
+        "actualTemplatePreflight": true,
+        "executorCreated": false,
+        "operationReserved": false
+      },
+      {
+        "anchor": "2026-11-28T23:05:00Z",
+        "status": "PREFLIGHT_VERIFIED_NO_OPERATION_RESERVED",
+        "syntheticDecisionOnly": true,
+        "sdkFilesVerified": 51,
+        "sdkAdditionalFiles": 10,
+        "actualTemplatePreflight": true,
+        "executorCreated": false,
+        "operationReserved": false
+      }
+    ],
+    "sdkAdditionalFiles": {
+      "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/surface/auth/login.py": "c18aa067c11869f2ecb57427dfe50c4cf7ca27164d4e2d3cd219adc08c0cb999",
+      "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/command_lib/auth/auth_util.py": "f9991b16c3207c4765f3cac9bd4dfbccb743820e793f53b68bc14fe74cbf7418",
+      "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/core/config.py": "fc06f07045d0a8054355f904fa4aac12151a1d1e08c6c366620b405c4ee98f52",
+      "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/api_lib/auth/util.py": "3aabd710e4e5733ddc935ee23746b20b62f0516aaf610c6cb811570abd4cb069",
+      "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/core/credentials/flow.py": "2969c14764c8f0ec8bc1b4862e086f557815f6efbdfb5a4552954ad5b3152de6",
+      "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/core/credentials/google_auth_credentials.py": "10bfbd2989207638461fde3544fb7619d7430980999e8b47e00c37c45441b413",
+      "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/command_lib/util/check_browser.py": "e0fcfe555c74736e1474a33a719eaf52060a8709431acb0ac402c54e4be50b28",
+      "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/third_party/google_auth_oauthlib/flow.py": "cc79b28b1453eeaa59146fc664c70a30b2d2809151d7ff4c86d02e2a1f6abd91",
+      "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/third_party/google_auth_oauthlib/helpers.py": "c89b0455952ffb4893da3828068fa58c0bd6cdeebe9edbe31fdd91e97a75a9b1",
+      "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/webbrowser.py": "006f62a80308c86408c06ac4425a834a0d7d687841be5257ab5db74d4976a016"
+    },
+    "providerCalls": 0,
+    "credentialReads": 0,
+    "browserOpened": false,
+    "executorCreated": false,
+    "liveAuthority": false,
+    "constantsOnly": true
+  },
+  "packetVerificationScript": {
+    "sha256": "9ed8f55c89cac72eb4e4cd86bc87788ab5c2cfe16df8b9a1550ae5c022f46d0b",
+    "source": "import sys,json,copy,datetime,hashlib,os\nfrom pathlib import Path\nfrom unittest.mock import patch\nB=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');G=Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')\nsys.path.insert(0,str(B/'evidence/APP-013/p08-connected-packet-20261110'))\nimport packet\nq=packet.q;a=q.current_module('authority')\ntemplate_path=Path('/private/tmp/r70-preparation')/'APP013_P08_R70_TIMING_TEMPLATE_20261128.json';command_path=Path('/private/tmp/r70-preparation')/'APP013_P08_R70_COMMAND_REVIEW_20261128.json';proposal_path=Path('/private/tmp/r70-preparation')/'APP013_P08_TR43_OWNER_SIGNIN_PROPOSAL_20261128.md'\ntemplate=json.loads(template_path.read_text());command=json.loads(command_path.read_text());source=template['sourceCommit']\nassert source=='331df03632caf45178260ce29fb6955609ca7a3d'\nids=template['recoveryFields'];timing=template['timing']\nroots=[Path('/private/tmp/p08-binding-request-'+ids['operationId']),Path('/private/tmp/p08-binding-recovery-'+ids['operationId']),Path('/private/tmp/p08-current-input-'+ids['qualificationId']),Path('/private/tmp/p08-current-external-'+ids['qualificationId']),Path('/private/tmp/p08-coordinator-'+ids['nativeOperationId']),Path('/private/tmp/p08-public-review-'+ids['operationId']),Path(command['ownedCommandPath']),B/'evidence/APP-013/p08-narrow-access-check-local-20261101/renewals/20261128-tr43']\nassert not any(os.path.lexists(p) for p in roots)\nchecks=[]\nfor anchor in (timing['earliestAnchor'],timing['latestAnchor']):\n S=q.model.timestamp(anchor)\n iso=lambda n:datetime.datetime.fromtimestamp(S+n,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')\n bound=lambda name:{k:iso(v) for k,v in timing[name].items()}\n e=copy.deepcopy(ids);e['window']=bound('recovery')\n review={'owner':'Debynyhan Banks','decision':'APPROVE_EXACT_P08_BINDING_INPUT_RECOVERY','externalReadAuthorized':True,'scopeSha256':q.model.digest(e)}\n raw=json.dumps(review).encode();e['decision']={'commit':'f'*40,'path':'APP013_P08_BINDING_RECOVERY_OPERATION_20261128.json','sha256':q.model.digest(raw)}\n def read_commit(repo,commit,path):\n  if repo==G:\n   assert commit=='f'*40 and path==e['decision']['path'];return raw\n  assert repo==B and commit==source\n  return a.committed(repo,commit,path)\n cap=q.BindingRecoveryCapability(e,clock=lambda:S+60,read_commit=read_commit)\n acl=q.current_module('acl')\n def forbidden(*args,**kwargs):raise AssertionError('FORBIDDEN_READINESS_IO')\n with patch.object(acl,'read_cached_token',side_effect=forbidden),patch.object(q.model,'reserve',side_effect=forbidden),patch.object(q,'BindingRecoveryIO',side_effect=forbidden):\n  cap.prepare()\n assert cap.config is not None and cap.observed is False\n spec=copy.deepcopy(template['connectedSpecFields']);spec.update(window=bound('qualification'),prospectiveWindow=bound('native'),paymentWorkEnd=iso(timing['paymentWorkEndOffset']),opening={})\n packet.validate_public_spec(spec)\n envelope=packet.auth_spec_envelope(spec)\n composed=packet.composed_auth_timing(envelope,cap.times,{k:q.model.timestamp(v) for k,v in spec['window'].items()},now=S+720)\n assert composed['latestAdmission']==S+960 and composed['purgeEnd']==S+3600\n try:packet.verify_auth_opening(spec,cap)\n except Exception as error:\n  assert str(error)=='PACKET_OPENING_REFERENCE';refusal=str(error)\n else:raise AssertionError('Missing opening unexpectedly accepted')\n for delta in (960,1020):\n  try:packet.auth_timing(envelope,S+delta)\n  except Exception as error:assert str(error)=='PACKET_AUTH_ADMISSION'\n  else:raise AssertionError('Late admission unexpectedly accepted')\n checks.append({'anchor':anchor,'externalRecoveryConstructor':'PASS_SYNTHETIC_DECISION_ONLY','actualPrepare':'PASS_NONSECRET_CONFIG_METADATA_ONLY','publicSpec':'PASS','nativeAdmission720':'PASS','latestNativeAdmissionOffset':960,'missingOpeningRefusal':refusal,'lateOffsetsRefused':[960,1020],'fixedPurge':iso(3600)})\nassert command['connectedArgv'][0]==packet.PYTHON and command['connectedArgv'][-2]=='--recover-first'\nassert command['connectedArgv'][-1]==str(roots[0]/'envelope.json')\nassert '--terminal-consent' not in command['connectedArgv'] and command['separateRecoveryDispatch'] is False\nassert command['nativePurpose']=='NATIVE_AUTH_QUALIFICATION_ONLY' and command['nativeExternalDecision']=='APPROVE_EXACT_P08_AUTH_QUALIFICATION'\ndispatcher=G/command['terminalDeliverySource'];assert hashlib.sha256(dispatcher.read_bytes()).hexdigest()==command['terminalDeliverySourceSha256']\nsignin=G/'APP013_P08_CHROME_FIRST_SIGNIN_TEMPLATE_20261126.py';assert hashlib.sha256(signin.read_bytes()).hexdigest()=='73686cddb7f5f70332155432d82f2d87c325c4a95a4a0bd1c8b717a00866084d'\nprior=json.loads(Path('/private/tmp/post-sr3-timing-readiness.json').read_text());assert prior['sourceCommit']==source and prior['status']=='SYNTHETIC_TIMING_READINESS_PASS'\nassert prior['relativeWitnessSeconds']['recoveryWindow']==timing['recovery'] and prior['relativeWitnessSeconds']['qualificationWindow']==timing['qualification'] and prior['relativeWitnessSeconds']['nativeWindow']==timing['native']\nassert not any(os.path.lexists(p) for p in roots)\nresult={'status':'R70_UNBOUND_LOCAL_READINESS_PASS','sourceCommit':source,'actualOpeningAuthorization':False,'liveReady':False,'command':'/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -I -B /private/tmp/r70-packet-readiness.py','anchorChecks':checks,'commandInterface':'connected_launcher.py SPEC --recover-first RECOVERY_ENVELOPE','separateRecoveryDispatch':False,'openingCallbackBeforeRecoveryIO':True,'nativePurpose':'NATIVE_AUTH_QUALIFICATION_ONLY','nativeFullConstructorProof':{'status':'REUSED_SAME_SOURCE_AND_EXACT_RELATIVE_WINDOWS','record':'/private/tmp/post-sr3-timing-readiness.json','syntheticPrivateInputsOnly':True},'prospectivePathsAbsentBeforeAndAfter':{str(p):True for p in roots},'hashes':{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in (template_path,command_path,proposal_path,dispatcher,signin)},'actualPrepare':'PASS; existing sdk_environment and active-config metadata only; token read, reservation and recovery I/O guarded against invocation','providerCalls':0,'credentialReads':0,'sqlCalls':0,'browserOpens':0,'limitations':['Fresh owner approval and one-time boundS still required','Successful verified TR43 closeout reference is deliberately absent; actual opening check refuses','Qualification and native approvals remain separate','Slow sign-in or qualification safely misses the next admission; no extension or retry','No current resource-pin qualification or restoration guarantee']}\npath=Path('/private/tmp/r70-packet-readiness.json');path.write_text(json.dumps(result,indent=2)+'\\n');path.chmod(0o600);print(json.dumps({'status':result['status'],'record':str(path),'prospectivePathsAbsent':len(roots),'anchorChecks':len(checks)}))\n"
+  },
+  "signinVerificationScript": {
+    "sha256": "a78a9c186779ac72fb9021a02690466891a75db265da19bcdd38ea65ea7ad163",
+    "source": "import sys,json,datetime,hashlib,os\nfrom pathlib import Path\nfrom unittest.mock import patch\nB=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');G=Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery');O=Path('/private/tmp/r70-preparation')\nsys.path.insert(0,str(B/'evidence/APP-013/p08-connected-packet-20261110'))\nimport packet\nq=packet.q\nt=json.loads((O/'APP013_P08_R70_TIMING_TEMPLATE_20261128.json').read_text());source=t['sourceCommit'];ids=t['recoveryFields']\ntemplate=(G/'APP013_P08_CHROME_FIRST_SIGNIN_TEMPLATE_20261126.py').read_text()\nassert hashlib.sha256(template.encode()).hexdigest()=='73686cddb7f5f70332155432d82f2d87c325c4a95a4a0bd1c8b717a00866084d'\nproposal=(O/'APP013_P08_TR43_OWNER_SIGNIN_PROPOSAL_20261128.md').read_bytes();ph=q.model.digest(proposal)\nsdk=json.loads((G/'APP013_P08_TR42_SOURCE_READINESS_20261128.json').read_text())['sdkAdditionalFiles']\nchecks=[]\nfor anchor in (t['timing']['earliestAnchor'],t['timing']['latestAnchor']):\n S=q.model.timestamp(anchor);iso=lambda n:datetime.datetime.fromtimestamp(S+n,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')\n d={'owner':'Debynyhan Banks','decision':'APPROVE_TR1_CREDENTIAL_RENEWAL_SDK_RETRY_CACHE_AND_CLEANUP','proposalSha256':ph,'sourceCommit':source,'reservation':'owner-signin-20261128-tr43','cutoff':iso(180),'closeoutEnd':iso(600),'validThrough':iso(3600),'externalActionAuthorized':True,'connectedSession':{'recoveryId':ids['operationId'],'qualificationId':ids['qualificationId'],'nativeOperationId':ids['nativeOperationId'],'purgeEnd':iso(3600)}}\n documents={'APP013_P08_TR43_DECISION_20261128.json':d,'APP013_P08_TR43_DECISION_DRAFT_20261128.json':{'decisionForReview':d},'APP013_P08_TR43_OWNER_ATTENDANCE_20261128.json':{'attendanceThrough':iso(4500),'proposalSha256':ph},'APP013_P08_TR43_SOURCE_READINESS_20261128.json':{'sdkAdditionalFiles':sdk}}\n text=template.replace('TR34','TR43').replace('tr34','tr43').replace('20261126','20261128').replace('b72ecb89f1907a25c988bbe3f33388bfdab77976',source).replace('PENDING_EXACT_TR43_APPROVAL','f'*40).replace('2026-11-26T16:55:00Z',iso(4500))\n ns={'__name__':'inert_signin_preflight'};exec(compile(text,'<constants-only-TR43-template>','exec'),ns)\n actual=ns['a'].committed\n def reader(repo,commit,path):\n  if repo==G:\n   assert commit=='f'*40\n   if path=='APP013_P08_TR43_OWNER_SIGNIN_PROPOSAL_20261128.md':return proposal\n   return json.dumps(documents[path]).encode()\n  assert repo==B and commit==source;return actual(repo,commit,path)\n original=packet.renewal_preflight\n def local_preflight(*args,**kwargs):return original(*args,**kwargs,clock=lambda:S-30,read_commit=reader)\n def forbidden(*args,**kwargs):raise AssertionError('NO_READINESS_CREDENTIAL_OR_RESERVATION')\n with patch.object(ns['a'],'committed',side_effect=reader),patch.object(packet,'renewal_preflight',side_effect=local_preflight),patch.object(ns['acl'],'read_cached_token',side_effect=forbidden),patch.object(q.model,'reserve',side_effect=forbidden):\n  decision,result,env,config=ns['preflight']()\n assert env['BROWSER']=='chrome' and result['providerCalls']==0 and not result['credentialStoresRead'] and config\n checks.append({'anchor':anchor,'status':result['status'],'syntheticDecisionOnly':True,'sdkFilesVerified':result['sdkFilesVerified'],'sdkAdditionalFiles':len(sdk),'actualTemplatePreflight':True,'executorCreated':False,'operationReserved':False})\nout={'status':'TR43_ACTUAL_TEMPLATE_PREFLIGHT_PASS_INERT_AUTHORITY_ONLY','sourceCommit':source,'templateSha256':hashlib.sha256(template.encode()).hexdigest(),'proposalSha256':ph,'anchorChecks':checks,'sdkAdditionalFiles':sdk,'providerCalls':0,'credentialReads':0,'browserOpened':False,'executorCreated':False,'liveAuthority':False,'constantsOnly':True}\n(O/'APP013_P08_TR43_SOURCE_READINESS_20261128.json').write_text(json.dumps(out,indent=2)+'\\n')\nprint(json.dumps({'status':out['status'],'anchorChecks':len(checks),'providerCalls':0}))\n"
+  },
+  "priorReadiness": {
+    "path": "APP013_P08_POST_SR3_READINESS_20261128.json",
+    "sha256": "653cff9fde102f99681db5a7ea2ef5d72427f91155965f96ce87f358ddf010fe",
+    "sameSourceTimingAndNativeConstructorReused": true,
+    "affectedTests": 21,
+    "testsRerunHere": false
+  },
+  "backendChanged": false,
+  "privateInputRootOrExecutorCreated": false,
+  "providerCalls": 0,
+  "credentialReads": 0,
+  "realSqlQueries": 0,
+  "browserOpened": false,
+  "qualificationApproved": false,
+  "nativeApproved": false,
+  "paymentApproved": false,
+  "cleanupRestorationGuaranteed": false,
+  "documentationChecks": {
+    "verifiedAt": "2026-11-28T22:48:53.877811+00:00",
+    "frozenBaseline": "PASS",
+    "completeConsistency": "PASS",
+    "governanceTests": "25_PASS",
+    "backendGovernanceWrapper": "PASS",
+    "architecture": "PASS",
+    "bothWhitespace": "PASS",
+    "testLogSha256": "ea9d8d0d8c9c3c4a4cc454601176b1fadde1065881e1a3a5fa2fba9f83e75456"
+  },
+  "acceptedMilestones": "4/8",
+  "section3A": "OPEN",
+  "scopeDeviation": "No new scope deviation; SR2 historical disclosure retained"
+}

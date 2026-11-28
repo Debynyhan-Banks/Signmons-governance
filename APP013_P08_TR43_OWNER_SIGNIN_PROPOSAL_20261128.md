@@ -1,0 +1,13 @@
+# TR43 — company sign-in opening prerequisite for R70
+
+**Prepared, unbound, not approved.** Source331df03632caf45178260ce29fb6955609ca7a3d. Reuse the unchanged Chrome-first template APP013_P08_CHROME_FIRST_SIGNIN_TEMPLATE_20261126.py (SHA25673686cddb7f5f70332155432d82f2d87c325c4a95a4a0bd1c8b717a00866084d), changing only TR43/date/source/attendance/decision-reference constants after exact opening approval. No executor is installed now.
+
+One command: `/opt/homebrew/bin/gcloud auth login debynyhan@signmons.com --force --no-activate --brief --quiet --verbosity=none`. Owner completes Google sign-in personally in Chrome. Existing seven scopes: openid; https://www.googleapis.com/auth/userinfo.email; https://www.googleapis.com/auth/cloud-platform; https://www.googleapis.com/auth/appengine.admin; https://www.googleapis.com/auth/sqlservice.login; https://www.googleapis.com/auth/compute; https://www.googleapis.com/auth/accounts.reauth. Child environment uses BROWSER=chrome.
+
+After exact approval, bind S once between November28 5:55 and6:05p.m.Eastern, at least120seconds after the binding clock and rounded up to a whole minute. Approval must arrive before6:03p.m. Launch at/afterS and strictly beforeS+3minutes; one sign-in process capped300seconds; independent local cleanup byS+10minutes. Owner confirms continuous availability for75minutes fromS (through7:10–7:20p.m., depending onS), Chrome/standalone Terminal readiness and no overlapping Signmons operation.
+
+Explicit SDK exception: existing-owner refresh, internal authentication retries and persistent cache maintenance; internal request count UNKNOWN. Discard process output with OS_DEVNULL, export no token. Only after successful exit0, owned-group absence and unchanged configuration, perform one conditional8second cache-validity read requiring actual expiry strictly afterS+60minutes. Discard token immediately and retain only finite status. Persistent SDK cache remains; local cleanup does not sign the owner out.
+
+Independent cleanup reaps only the owned process/group and removes the exact hash-checked executor. Current source/runtime/SDK/configuration/decision gates remain unchanged. The decision's connectedSession binds fresh recovery/qualification/native IDs and fixed purge; independently verified successful closeout is committed and bound under the fresh public spec before recovery.
+
+This opening permits only conditional recovery described in R70. Later qualification/native decisions are separate. No payment, booking, messages, resource mutation, Terminal-delegated approval or automatic retry. USD0 additional allowance is not a hard billing cap. No new scope deviation; no external action during preparation.

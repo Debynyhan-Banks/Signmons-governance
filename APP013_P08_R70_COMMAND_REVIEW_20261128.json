@@ -1,0 +1,29 @@
+{
+  "status": "COMMAND_REVIEW_NOT_EXECUTABLE_AUTHORITY",
+  "sourceCommit": "331df03632caf45178260ce29fb6955609ca7a3d",
+  "connectedArgv": [
+    "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+    "-I",
+    "-B",
+    "-c",
+    "import sys,runpy;sys.path.insert(0,sys.argv.pop(1));sys.argv=sys.argv[1:];runpy.run_path(sys.argv[0],run_name=\"__main__\")",
+    "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110",
+    "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/connected_launcher.py",
+    "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery/APP013_P08_CONNECTED_SPEC_R70_20261128.json",
+    "--recover-first",
+    "/private/tmp/p08-binding-request-bfef29f7-51a8-4b23-9bfb-71de1e413d02/envelope.json"
+  ],
+  "separateRecoveryDispatch": false,
+  "terminalDeliverySource": "APP013_P08_R67_PROPOSED_DISPATCHER_20261127.py",
+  "terminalDeliverySourceSha256": "750700ebcd9797e0fb4fef554b169c9bcc612734b22bd41b6d8aa7f2eb1be04d",
+  "terminalDeliveryFunction": "deliver_to_terminal ONLY; do not execute historical top-level code",
+  "ownedCommandPath": "/private/tmp/p08-terminal-launch-bfef29f7-51a8-4b23-9bfb-71de1e413d02.command",
+  "nativeModes": [
+    "--run",
+    "--closeout"
+  ],
+  "nativePurpose": "NATIVE_AUTH_QUALIFICATION_ONLY",
+  "nativeExternalDecision": "APPROVE_EXACT_P08_AUTH_QUALIFICATION",
+  "terminalConsentArgument": null,
+  "paymentOrCheckoutCommand": null
+}
