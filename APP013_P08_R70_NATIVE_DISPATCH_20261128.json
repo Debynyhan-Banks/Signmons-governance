@@ -1,0 +1,15 @@
+{
+  "status": "EXACT_APPROVED_NATIVE_AUTH_OPERATION_RUNNING",
+  "sourceCommit": "331df03632caf45178260ce29fb6955609ca7a3d",
+  "decisionCommit": "223cd6f",
+  "operationId": "6183aa7e-0a63-4d54-b396-e8543ea89a59",
+  "parent": {
+    "pid": 37156,
+    "startedAt": 1795906899.4023738
+  },
+  "envelopeSha256": "07d9ee86817b5f7c593a983be9d8a92dca6418f6698ddf946c192e67c664e560",
+  "observedAt": "2026-11-28T23:03:33.872536+00:00",
+  "authenticationObserved": false,
+  "paymentAuthorized": false,
+  "independentCleanupRequired": true
+}
