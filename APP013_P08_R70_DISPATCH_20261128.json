@@ -1,0 +1,9 @@
+{
+  "status": "R70_RECOVERY_DISPATCHED_TO_STANDALONE_TERMINAL",
+  "terminal": "tab 1 of window id 488",
+  "sourceCommit": "331df03632caf45178260ce29fb6955609ca7a3d",
+  "decisionCommit": "49bf7003e8aa690bf3eff5194f47940c189cfb57",
+  "ownedCommandPath": "/private/tmp/p08-terminal-launch-bfef29f7-51a8-4b23-9bfb-71de1e413d02.command",
+  "ownedCommandSha256": "858864ea9fdb0cc4835eafef474bae08c368ed084afe099f3d1d359fc9500760",
+  "dispatchedAt": 1795906550.6966112
+}

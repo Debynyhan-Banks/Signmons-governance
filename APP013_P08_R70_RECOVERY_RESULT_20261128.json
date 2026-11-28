@@ -1,0 +1,26 @@
+{
+  "status": "RECOVERY_PASSED_PRIVATE_HANDOFF_RETAINED_UNTIL_FIXED_PURGE",
+  "result": {
+    "candidate": null,
+    "execution": "EXTERNAL_READ_ONLY",
+    "executionReady": false,
+    "failure": null,
+    "liveObserved": true,
+    "operationId": "bfef29f7-51a8-4b23-9bfb-71de1e413d02",
+    "purgeEnd": "2026-11-28T23:55:00Z",
+    "residuals": [],
+    "scopeSha256": "4b78171cc39c21b9fbcf0e469d9d026bf792d6991ce7938611052dbdf08ecc26",
+    "sourceCommit": "331df03632caf45178260ce29fb6955609ca7a3d",
+    "startedAt": 1795906551.415892,
+    "status": "HANDOFF_RETAINED"
+  },
+  "resourceCloseout": {
+    "residuals": [],
+    "verified": true
+  },
+  "receiptSha256": "5a28ad19f5d30371233677837051fedaaebff2a24607194abebb884797a402cd",
+  "credentialValuesCopied": false,
+  "qualificationAuthorized": false,
+  "nativeAuthorized": false,
+  "paymentAuthorized": false
+}
