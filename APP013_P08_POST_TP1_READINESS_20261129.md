@@ -1,0 +1,28 @@
+# Post-TP1 readiness review
+
+APP-013/3A/P08. **Local review complete; qualification-only, not execution-ready.** Backend `371fa859cd0d022732e6aa491b6810e66b74ddc0`; owner “proceed” covers this review. R70/TR43 remain consumed. No new live authority or calendar window is created.
+
+The unchanged acceptance criterion is the admitted job's Sandbox payment with an authentic matching event, cleared gate, failure recovery and owner acceptance. TP1 supports the prerequisite authentication diagnosis; it does not fix or prove the deployed timeout cause.
+
+Fresh verification passed: current and committed qualification/native/renewal/IQ1/SQ1/VM2/containment/key source guards; pinned Python/SQLite; actual environment and noncredential configuration validators; all63 reviewed SDK/runtime/support hashes; existing derived resource-pin interface. Candidate binding remains corrected with Stripe secret version2. No credential cache was read. The companion JSON contains exact scripts, timestamps, source hashes and results.
+
+The existing timing witness was rerun through actual recovery, opening, qualification, native-capability and connected-sequence interfaces using inert proof adapters. It admits S+959 seconds, refuses S+960, and rejects qualification finishing S+1020 before either native approval or dispatch while invoking recovery cleanup. Synthetic observations are not current live evidence. S is hypothetical: recovery admission before+5min; qualification approval before+12; native admission strictly before+16; authentication forward end+46; main end+47; independent end+58; fixed purge+60. A fresh opening requires75-minute availability. Credential coverage must extend strictly beyond purge. No deadline resets or forced inter-stage wait were introduced.
+
+Timing and cleanup source bytes are unchanged from the pre-R70 baseline. Retained estimates remain: setup762/780seconds (18seconds margin),420seconds settling,600seconds post-settle reserve; independent active interval656seconds. Completed-main cleanup estimates522/554seconds plus up to120seconds fresh hidden input yield642/674seconds before other local work. Partial-main pending-key cleanup can reach937seconds before input. These are component estimates, not latency guarantees; restoration may remain UNKNOWN. No timing, count, retry or cleanup amendment is made.
+
+R70 historically reserved193/196CLI,18/100HTTPS,10/60SQL and6/6children. That leaves3CLI and zero child slots on that observed branch; it is not proof of spare capacity for every failure branch. Budgets are shared across main and independent cleanup, and issued or ambiguous mutations remain non-retryable.
+
+TP1's139Node,23Python handoff and7unique native/provenance test results were reused with all saved artifact hashes freshly verified, not presented as new runs. They cover success, finite phase validation, primary-error preservation, forged/getter/malformed inputs, actual child/parent normal and independent cleanup, and lost output. The optional retained phase is restricted to REQUEST/RESPONSE_READ/RESPONSE_DISPOSE for valid identity/runtime TIMEOUT/TRANSPORT failures; private custody/purge and legacy records remain unchanged. Fresh25governance tests and baseline/consistency/architecture/whitespace checks accompany this documentation review. No application build, live database or browser test applies.
+
+| Remaining prerequisite | Evidence needed | Responsible owner |
+| --- | --- | --- |
+| Fresh attendance and exact opening | Source/command-bound opening package, Chrome/Terminal/hidden-input readiness and no overlap | Implementer prepares; owner confirms window and exact scope |
+| Current credentials and resource/access baselines | Fresh separately authorized opening/recovery and read-only qualification | Owner authorizes; implementer verifies |
+| Protected same-job authentication | Separate exact authentication-only stage after prerequisite evidence passes | Owner authorizes; implementer supervises and records cleanup |
+| Same-job Sandbox payment | Separate payment readiness, authority, authentic event and app evidence | Implementer prepares; owner performs/accepts |
+
+Next reuse: Chrome-first sign-in template and `connected_launcher.py <fresh reviewed spec> --recover-first <fresh recovery envelope>`, with actual validators, new source-bound IDs and reviewed exact bytes. Opening covers sign-in/SDK/cache and conditional2CLI/3read-onlySQL recovery plus closure. Current qualification remains a separate27CLI/20HTTPS/4SQL/1cache maximum. Native authentication-only setup remains a separate196CLI/100HTTPS/60SQL/6children/200child-request maximum shared with cleanup. Those bounds grant no authority. Preserve $0 additional allowance disclosure without claiming a hard billing cap. No payment, Checkout, webhook enabling, booking or customer messaging is included.
+
+Completed checklist: contracts and immutable receipts reconciled; source/configuration/SDK/pins verified; actual admission/refusal interfaces exercised; retained diagnostic tests verified; timing, budget and cleanup limits recorded; current unknowns and owners identified; canonical card/handoff updated. No backend edit, provider request, credential-store read, real SQL, browser action, new executor or live reservation occurred. Implementer owns the next review-ready opening package once fresh availability is known. Next observable result is current qualification or a bounded refusal with cleanup, never inferred authentication.
+
+Accepted milestones remain **4/8; 3A OPEN; R1 newly closed0/27**. **No new scope deviation**; historical SR2 disclosure remains preserved.
