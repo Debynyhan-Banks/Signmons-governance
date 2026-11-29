@@ -1,0 +1,169 @@
+{
+  "section": "APP-013/3A/P08",
+  "status": "SA1_LOCAL_IMPLEMENTATION_AND_VALIDATION_COMPLETE",
+  "sourceCommit": "a33d0bedcc3b1386f5c0cbed438daa6bccadc716",
+  "implementationCommit": "920c391b1ca255ca44090ba46a7cb25ed17adc98",
+  "approvalReviewCommit": "d0685f4",
+  "ownerDecision": "APP013_P08_SA1_L1_OWNER_DECISION_20261129.md",
+  "exactPatchSha256": "e046c79bb2c66cb0a069f2fdc6d3eff75348ae3a1ef8b2482b287d043ce360c7",
+  "changedFiles": {
+    "evidence/APP-013/p08-restoration-local-20261028/source/auth/reuse/backend-lock.json": "28f5e9ecb42c864a671c20cbc4217da1b5b3ef022441dc5ded06d8b0e7100880",
+    "evidence/APP-013/p08-restoration-local-20261028/source/auth/source-lock.json": "7b401aeef33c36ae63fa0d1a07b1a47faa339db8f15373f1d3d2ca2d3367ad37",
+    "evidence/APP-013/p08-restoration-local-20261028/source/source-manifest.json": "6e4d4fdf8cbc39aaccf64f533b2e6a861de59fc37f2568d1be629d19ca48db47"
+  },
+  "checks": {
+    "node": {
+      "total": 139,
+      "passed": 139,
+      "failed": 0
+    },
+    "pythonBound": {
+      "total": 23,
+      "passed": 23
+    },
+    "pythonEntry": {
+      "totalMethods": 161,
+      "initialCommandExitCode": 1,
+      "initialFailedAssertionsOrSubtests": 7,
+      "initialFailedMethods": [
+        "test_entry.ConnectedEntryTests.test_late_child_return_preserves_payment_intent_for_cleanup",
+        "test_entry.ConnectedEntryTests.test_payment_parent_retains_then_independently_purges",
+        "test_entry.ConnectedIdentityReconciliationTests.test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads",
+        "test_entry.JournalContractIntegrationTests.test_ec1_documented_response_and_optional_identity_reach_authenticated_payment"
+      ],
+      "rerunMethods": [
+        "test_entry.ConnectedEntryTests.test_late_child_return_preserves_payment_intent_for_cleanup",
+        "test_entry.ConnectedEntryTests.test_payment_parent_retains_then_independently_purges",
+        "test_entry.ConnectedIdentityReconciliationTests.test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads",
+        "test_entry.JournalContractIntegrationTests.test_ec1_documented_response_and_optional_identity_reach_authenticated_payment"
+      ],
+      "rerunExitCodes": [
+        0,
+        0
+      ],
+      "effectivePassedMethods": 161,
+      "unresolvedFailures": 0,
+      "environmentCorrection": "Existing localhost fixture server permitted for the four failed methods; no browser, provider or SQL transport; no source/assertion edits"
+    },
+    "governanceSafeguards": 25,
+    "currentNativeSourceGuard": "PASS",
+    "coordinatorExactExtraction": "PASS",
+    "committedSourceEquality": 82,
+    "compiledInstalledArtifactPins": "PASS",
+    "frozenBaseline": "PASS",
+    "crossRepositoryConsistency": "PASS",
+    "backendGovernanceWrapper": "PASS",
+    "architecture": "PASS",
+    "whitespace": "PASS"
+  },
+  "carriedForwardVerifiedEvidence": {
+    "source": "APP013_P08_SA1_LOCAL_RESULT_20261129.json",
+    "applicationConfigJestPassed": 104,
+    "eslint": "PASS_PREVIOUS_TURN",
+    "localBuild": "PASS_PREVIOUS_TURN",
+    "repeatedThisTurn": false,
+    "sourceAndCompiledArtifactsUnchanged": true
+  },
+  "logs": {
+    "NODE": {
+      "path": "APP013_P08_SA1_L1_NODE_20261129.log",
+      "rawSha256": "9f68a700002763c9b0b6b90431c955b5ad8812fdea339dd2709564b6be0d68ba",
+      "sha256": "9f68a700002763c9b0b6b90431c955b5ad8812fdea339dd2709564b6be0d68ba",
+      "normalization": "Trailing line whitespace/final blank lines only"
+    },
+    "PYTHON_BOUND": {
+      "path": "APP013_P08_SA1_L1_PYTHON_BOUND_20261129.log",
+      "rawSha256": "9fcb25efd23b6c16a9e363e7f4ee4f96195f213246dca39578d171410656e949",
+      "sha256": "9fcb25efd23b6c16a9e363e7f4ee4f96195f213246dca39578d171410656e949",
+      "normalization": "Trailing line whitespace/final blank lines only"
+    },
+    "PYTHON_ENTRY_INITIAL": {
+      "path": "APP013_P08_SA1_L1_PYTHON_ENTRY_INITIAL_20261129.log",
+      "rawSha256": "702b861e5cdca3b67b590b548512ae47fd64ed425feed899aabe46f75e0d3941",
+      "sha256": "f397946dc74ed7b2894ccea51e8e4d23c413dae82d199de3f489306319ab2b87",
+      "normalization": "Trailing line whitespace/final blank lines only"
+    },
+    "PYTHON_LOOPBACK": {
+      "path": "APP013_P08_SA1_L1_PYTHON_LOOPBACK_20261129.log",
+      "rawSha256": "cd56aa7be2a5de5c251bf776b9d3522aa97ab1df151036988da2879b0b977da4",
+      "sha256": "cd56aa7be2a5de5c251bf776b9d3522aa97ab1df151036988da2879b0b977da4",
+      "normalization": "Trailing line whitespace/final blank lines only"
+    },
+    "PYTHON_LOOPBACK_EC1": {
+      "path": "APP013_P08_SA1_L1_PYTHON_LOOPBACK_EC1_20261129.log",
+      "rawSha256": "b6cea949167c61cb6a38537b7cef85b843e1ff4e73ba5483727e1d40bfc7f651",
+      "sha256": "b6cea949167c61cb6a38537b7cef85b843e1ff4e73ba5483727e1d40bfc7f651",
+      "normalization": "Trailing line whitespace/final blank lines only"
+    },
+    "GOVERNANCE": {
+      "path": "APP013_P08_SA1_L1_GOVERNANCE_20261129.log",
+      "rawSha256": "793d9f5f0b9574dcf5a87a3d99ae8bf23d5c078c381cf44229fc4f01d72a280b",
+      "sha256": "793d9f5f0b9574dcf5a87a3d99ae8bf23d5c078c381cf44229fc4f01d72a280b",
+      "normalization": "Trailing line whitespace/final blank lines only",
+      "stage": "After final handoff updates"
+    },
+    "SOURCE_CHECK": {
+      "path": "APP013_P08_SA1_L1_SOURCE_CHECK_20261129.log",
+      "rawSha256": "6bb235349e76034c1573cd0ea0cf20faf8a741e6c4ce2a1977c2b6dbec9ad740",
+      "sha256": "6bb235349e76034c1573cd0ea0cf20faf8a741e6c4ce2a1977c2b6dbec9ad740",
+      "normalization": "Trailing line whitespace/final blank lines only"
+    }
+  },
+  "historicalReceipts": {
+    "APP013_P08_R72_FINAL_CLOSEOUT_20261129.json": {
+      "commit": "314839d",
+      "sha256": "d9140d3b39d8fe51f39f4bf7fbf1edf7b5aa6176cbbe17c4d58e4faf454b6d68"
+    },
+    "APP013_P08_RL1_FINAL_CLOSEOUT_20261129.json": {
+      "commit": "4206875",
+      "sha256": "979d10019978b0afbe8e4e0c39ec50024439af7c23ee264921c9004bad5bf502"
+    },
+    "APP013_P08_RL2_FINAL_CLOSEOUT_20261129.json": {
+      "commit": "a4e2d49",
+      "sha256": "f3fa67fcbd259793ffc3c2debcb12eb9a597587f052631cb80d3df286cb9a9fd"
+    },
+    "APP013_P08_RL3_FINAL_CLOSEOUT_20261129.json": {
+      "commit": "2bd3a0c",
+      "sha256": "31a1b4fba26bbb614baf9bed77408e5dfadc77b07c570267d66f38e12ef64704"
+    }
+  },
+  "unrelatedChangesPreserved": true,
+  "externalProviderCalls": 0,
+  "credentialReads": 0,
+  "realSqlCalls": 0,
+  "browserLaunches": 0,
+  "deployed": false,
+  "liveReady": false,
+  "historicalAuthOutcome": "AUTH_OUTCOME_UNKNOWN",
+  "acceptedMilestones": "4/8",
+  "section3A": "OPEN",
+  "r1NewlyClosed": "0/27",
+  "scopeDeviation": "NONE",
+  "next": "Separate new-image/provenance and staging deployment readiness review; exact external authority required before execution",
+  "commands": {
+    "node": "node --test evidence/APP-013/p08-coordinator-auth-local-20261031/source/test_client.mjs evidence/APP-013/p08-real-client-binding-local-20261031/source/test_bound.mjs evidence/APP-013/p08-native-entry-local-20261101/source/test_transports.mjs",
+    "pythonExecutable": "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+    "pythonFlags": [
+      "-I",
+      "-B"
+    ],
+    "pythonBound": "sys.path.insert(0, backend/evidence/APP-013/p08-real-client-binding-local-20261031/source); import test_bound; unittest.defaultTestLoader.loadTestsFromModule(test_bound)",
+    "pythonEntry": "sys.path.insert(0, backend/evidence/APP-013/p08-native-entry-local-20261101/source); import test_entry; unittest.defaultTestLoader.loadTestsFromModule(test_entry)",
+    "pythonReruns": [
+      "test_entry.ConnectedEntryTests.test_late_child_return_preserves_payment_intent_for_cleanup",
+      "test_entry.ConnectedEntryTests.test_payment_parent_retains_then_independently_purges",
+      "test_entry.ConnectedIdentityReconciliationTests.test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads",
+      "test_entry.JournalContractIntegrationTests.test_ec1_documented_response_and_optional_identity_reach_authenticated_payment"
+    ],
+    "governance": [
+      "node scripts/frozen-baseline-check.mjs",
+      "SIGNMONS_BACKEND_REPO=<focused backend> node scripts/docs-consistency-check.mjs",
+      "node --test scripts/frozen-baseline-check.test.mjs scripts/execution-placement.test.mjs scripts/intelligence-alignment-check.test.mjs"
+    ],
+    "backend": [
+      "SIGNMONS_GOVERNANCE_REPO=<focused governance> node scripts/check-governance-baseline.mjs",
+      "node scripts/architecture-check.mjs",
+      "git diff --check"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "sourceCommit": "a33d0bedcc3b1386f5c0cbed438daa6bccadc716",
+  "actualNativeSourceGuard": "PASS",
+  "committedTrackedFileEquality": 82,
+  "compiledAndInstalledArtifactsMatchCommittedBackendLock": [
+    "node_modules/pg/lib/client.js",
+    "node_modules/pg/lib/connection.js",
+    "dist/auth/request-auth.guard.js",
+    "dist/common/guards/tenant.guard.js",
+    "dist/common/context/request-context.js",
+    "dist/jobs/dispatch-access.guard.js",
+    "dist/auth/auth-diagnostic.js",
+    "dist/config/app.config.js",
+    "dist/config/env.validation.js"
+  ],
+  "immutableHistoricalReceipts": 4
+}

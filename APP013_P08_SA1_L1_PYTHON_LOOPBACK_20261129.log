@@ -1,0 +1,8 @@
+test_late_child_return_preserves_payment_intent_for_cleanup (test_entry.ConnectedEntryTests.test_late_child_return_preserves_payment_intent_for_cleanup) ... ok
+test_payment_parent_retains_then_independently_purges (test_entry.ConnectedEntryTests.test_payment_parent_retains_then_independently_purges) ... ok
+test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads (test_entry.ConnectedIdentityReconciliationTests.test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 5.647s
+
+OK

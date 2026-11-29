@@ -1,0 +1,28 @@
+test_child_exit_fails_closed (test_bound.BoundHandoffTests.test_child_exit_fails_closed) ... ok
+test_child_timeout_fails_closed (test_bound.BoundHandoffTests.test_child_timeout_fails_closed) ... ok
+test_duplicate_receipt_and_symlink_refused (test_bound.BoundHandoffTests.test_duplicate_receipt_and_symlink_refused) ... ok
+test_lost_activation_fails_closed (test_bound.BoundHandoffTests.test_lost_activation_fails_closed) ... ok
+test_lost_output_retains_journal_and_unknown_outcome (test_bound.BoundHandoffTests.test_lost_output_retains_journal_and_unknown_outcome) ... ok
+test_native_stays_disabled (test_bound.BoundHandoffTests.test_native_stays_disabled) ... ok
+test_parent_journal_tamper_refused (test_bound.BoundHandoffTests.test_parent_journal_tamper_refused) ... ok
+test_same_journal_success_and_private_purge (test_bound.BoundHandoffTests.test_same_journal_success_and_private_purge) ... ok
+test_session_failure_fails_closed (test_bound.BoundHandoffTests.test_session_failure_fails_closed) ... ok
+test_wrong_approval_and_source_refused (test_bound.BoundHandoffTests.test_wrong_approval_and_source_refused) ... ok
+test_wrong_key_refused_before_receipt_write (test_bound.BoundHandoffTests.test_wrong_key_refused_before_receipt_write) ... ok
+test_absent_diagnostic_group_remains_compatible (test_bound.ChildJournalMergeTests.test_absent_diagnostic_group_remains_compatible) ... ok
+test_ap1_new_phases_merge_without_synthesizing_proof (test_bound.ChildJournalMergeTests.test_ap1_new_phases_merge_without_synthesizing_proof) ... ok
+test_ap2_finite_authentication_diagnostics_survive_only_exact_combinations (test_bound.ChildJournalMergeTests.test_ap2_finite_authentication_diagnostics_survive_only_exact_combinations) ... ok
+test_ap2_partial_forged_mismatched_or_private_diagnostics_do_not_merge (test_bound.ChildJournalMergeTests.test_ap2_partial_forged_mismatched_or_private_diagnostics_do_not_merge) ... ok
+test_complete_diagnostics_survive_merge_and_parent_save (test_bound.ChildJournalMergeTests.test_complete_diagnostics_survive_merge_and_parent_save) ... ok
+test_diagnostics_do_not_bypass_identity_version_parent_or_temp_guards (test_bound.ChildJournalMergeTests.test_diagnostics_do_not_bypass_identity_version_parent_or_temp_guards) ... ok
+test_invalid_diagnostic_enums_types_and_category_status_refused (test_bound.ChildJournalMergeTests.test_invalid_diagnostic_enums_types_and_category_status_refused) ... ok
+test_partial_diagnostics_and_wrong_failure_code_refused (test_bound.ChildJournalMergeTests.test_partial_diagnostics_and_wrong_failure_code_refused) ... ok
+test_response_validation_code_rejects_partial_wrong_or_private_diagnostics (test_bound.ChildJournalMergeTests.test_response_validation_code_rejects_partial_wrong_or_private_diagnostics) ... ok
+test_response_validation_codes_require_their_exact_stage_and_diagnostic_group (test_bound.ChildJournalMergeTests.test_response_validation_codes_require_their_exact_stage_and_diagnostic_group) ... ok
+test_tp1_phase_merges_only_with_exact_failed_transport_diagnostic (test_bound.ChildJournalMergeTests.test_tp1_phase_merges_only_with_exact_failed_transport_diagnostic) ... ok
+test_unknown_fields_and_private_values_never_enter_parent (test_bound.ChildJournalMergeTests.test_unknown_fields_and_private_values_never_enter_parent) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 1.355s
+
+OK
