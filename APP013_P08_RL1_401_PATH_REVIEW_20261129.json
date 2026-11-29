@@ -1,0 +1,63 @@
+{
+  "section": "APP-013/3A/P08",
+  "status": "LOCAL_401_REVIEW_COMPLETE_CAUSE_UNKNOWN",
+  "verifiedAt": "2026-11-29T11:56:21.305493+00:00",
+  "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+  "trackedSourceHashes": {
+    "src/auth/request-auth.guard.ts": "c73758c437dffdf556f08fec9c880a196eb1d50666c0780de12e057fe5f588c9",
+    "src/auth/firebase-admin.service.ts": "c08830abba171d58242aac5f04f2745e2ca58647a6ec3aeefa362867fb714347",
+    "src/common/guards/tenant.guard.ts": "9a934b2ce091961b08e720e57aafaa0da1e58ec7d05d7b1e2762cd0badabe725",
+    "src/common/context/request-context.ts": "033df040ba20342b89e877ed4e89bcbb6245dae8af121e5f42cc6cdc97b20e56",
+    "src/common/filters/sanitized-exception.filter.ts": "21b8020c6b93e00baa20792ef58765d6d145514db435de6d1341186fb0ccc766",
+    "src/logging/logging.service.ts": "40628b0df012edf98eb62fee3da3cb2f039bc0bef1847100fc187ab1ae312af9",
+    "src/main.ts": "e8652b20ac751f43726342a7264dabbb1f6c24dbae9bb4eb219cf6f42b409bc0",
+    "src/jobs/jobs.controller.ts": "bc641324094ddfd96c04c75758e2dfed7d144c9ea81bca76f4fb417c04b763ad",
+    "src/jobs/dispatch-access.guard.ts": "e453f2fd08d9146c59cd1c97cec6eb26e3ce6add1ecf169f8c76f0e3d6c8bbc1",
+    "src/auth/__tests__/request-auth.guard.spec.ts": "8dd10662af0f587046ac8899fff719dae89d07f806eee66b0c5502cafa8470ac",
+    "src/auth/__tests__/authenticated-job-contract.spec.ts": "27873e40080eb930dbd5274a2eba891a71ed37cc87d57f2933bd91357cb6ddd3",
+    "evidence/APP-013/p08-coordinator-auth-local-20261031/source/client.mjs": "33edb5f91ee96e5a1a47c0556ebc19e0e577fd28eefb3183228f64f97499a47d",
+    "evidence/APP-013/p08-real-client-binding-local-20261031/source/recovery-sequence.mjs": "3919b7971929563fde5164d6d1e4ff6083b2bac662c5c501f207534016e2ca70",
+    "evidence/APP-013/p08-authentication-local-20261026/source/reuse/operator-bridge.mjs": "ab76b595592ea1e5a3c73ebe7ce0320faf2e388db40d4354216d9892a8120e71"
+  },
+  "installedLocalSdkHashes": {
+    "node_modules/firebase-admin/lib/auth/base-auth.js": "befa2eef245672f90f87f503a073e1f930424e67d871f1cfafd41957bb63d9a8",
+    "node_modules/firebase-admin/lib/auth/token-verifier.js": "357d6d9ae28ac1bde4b76d6fe02e354a335e7f79a257b14bc3d27908f9040dca",
+    "node_modules/firebase-admin/package.json": "eeea23150ca753f4d3b82e4bd1cfd194b8b4771d6a008be9ff8ae98ff669e490"
+  },
+  "deployedSdkExecutionProven": false,
+  "immutableEvidence": {
+    "APP013_P08_R72_FINAL_CLOSEOUT_20261129.json": {
+      "commit": "314839d",
+      "sha256": "d9140d3b39d8fe51f39f4bf7fbf1edf7b5aa6176cbbe17c4d58e4faf454b6d68",
+      "unchanged": true
+    },
+    "APP013_P08_RL1_FINAL_CLOSEOUT_20261129.json": {
+      "commit": "4206875",
+      "sha256": "979d10019978b0afbe8e4e0c39ec50024439af7c23ee264921c9004bad5bf502",
+      "unchanged": true
+    }
+  },
+  "localTests": {
+    "authentication": 17,
+    "governance": 25
+  },
+  "checks": {
+    "baselineBefore": "PASS",
+    "consistencyBefore": "PASS",
+    "architecture": "PASS",
+    "backendWhitespace": "PASS",
+    "baselineAfter": "PASS",
+    "consistencyAfter": "PASS",
+    "backendGovernanceWrapper": "PASS",
+    "governanceWhitespace": "PASS"
+  },
+  "providerCalls": 0,
+  "credentialStoreReads": 0,
+  "backendSourceChanged": false,
+  "exactR72CorrelationProven": false,
+  "cleanupRaceProven": false,
+  "authenticationProven": false,
+  "acceptedMilestones": "4/8",
+  "section3A": "OPEN",
+  "r1NewlyClosed": "0/27"
+}

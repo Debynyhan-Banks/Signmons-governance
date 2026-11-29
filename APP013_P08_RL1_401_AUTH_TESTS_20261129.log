@@ -1,0 +1,8 @@
+PASS src/auth/__tests__/authenticated-job-contract.spec.ts
+PASS src/auth/__tests__/request-auth.guard.spec.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       17 passed, 17 total
+Snapshots:   0 total
+Time:        0.982 s
+Ran all test suites within paths "src/auth/__tests__/request-auth.guard.spec.ts", "src/auth/__tests__/authenticated-job-contract.spec.ts".
