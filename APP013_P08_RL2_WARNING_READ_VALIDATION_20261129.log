@@ -1,0 +1,16 @@
+test_actual_application_filter_logger_classification (__main__.Boundaries.test_actual_application_filter_logger_classification) ... ok
+test_actual_owned_transport (__main__.Boundaries.test_actual_owned_transport) ... ok
+test_actual_sdk_proto_projection (__main__.Boundaries.test_actual_sdk_proto_projection) ... ok
+test_actual_sdk_run_pagination_and_limit (__main__.Boundaries.test_actual_sdk_run_pagination_and_limit) ... ok
+test_empty_limit_missing_null (__main__.Boundaries.test_empty_limit_missing_null) ... ok
+test_exact_preflight_and_denials_no_reservation (__main__.Boundaries.test_exact_preflight_and_denials_no_reservation) ... ok
+test_main_interruption_and_single_attempt_closeout (__main__.Boundaries.test_main_interruption_and_single_attempt_closeout) ... ok
+test_owned_interruption_cleanup (__main__.Boundaries.test_owned_interruption_cleanup) ... ok
+test_projection_and_transient_unknown_payload_privacy (__main__.Boundaries.test_projection_and_transient_unknown_payload_privacy) ... ok
+test_scope_and_json_refusals (__main__.Boundaries.test_scope_and_json_refusals) ... ok
+test_unknown_malformed_and_wrong_route_messages (__main__.Boundaries.test_unknown_malformed_and_wrong_route_messages) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.731s
+
+OK

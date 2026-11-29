@@ -1,0 +1,50 @@
+{
+  "section": "APP-013/3A/P08",
+  "status": "QUALIFICATION_ONLY_EXACT_OWNER_APPROVAL_PENDING",
+  "verifiedAt": "2026-11-29T12:03:16.910720+00:00",
+  "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+  "operationId": "116cd884-c544-43bb-b2d5-b6d5821e945c",
+  "scopeSha256": "01172ff9dfd59f40fd94e834e3ab86e448691b5270fb71f673087053d91aaa10",
+  "templateSha256": "f1029e009e602d9a56e5b61a601ac24849b49021a4bc640efe7fbe549315c849",
+  "checks": {
+    "sourceAndManifestGuards": "PASS",
+    "sdkFilesVerified": 75,
+    "applicationLoggerFilesVerified": 6,
+    "actualFilterLoggerCases": 14,
+    "inertBoundaryTests": 11,
+    "governanceTests": 25,
+    "baselineBefore": "PASS",
+    "consistencyBefore": "PASS",
+    "architecture": "PASS",
+    "backendWhitespace": "PASS",
+    "historicalR72Rl1ReceiptsUnchanged": true,
+    "baselineAfter": "PASS",
+    "consistencyAfter": "PASS",
+    "backendGovernanceWrapper": "PASS",
+    "governanceWhitespace": "PASS"
+  },
+  "unknown": [
+    "current permission and API availability",
+    "historical warning retention",
+    "deployed serialization",
+    "exact R72 correlation",
+    "underlying SDK cause",
+    "authentication outcome"
+  ],
+  "privateProviderCalls": 0,
+  "actualAttemptReserved": false,
+  "ownerDecisionPresent": false,
+  "acceptedMilestones": "4/8",
+  "section3A": "OPEN",
+  "r1NewlyClosed": "0/27",
+  "artifacts": {
+    "APP013_P08_RL2_WARNING_READ_TEMPLATE_20261129.py": "f1029e009e602d9a56e5b61a601ac24849b49021a4bc640efe7fbe549315c849",
+    "APP013_P08_RL2_WARNING_READ_SCOPE_20261129.json": "01172ff9dfd59f40fd94e834e3ab86e448691b5270fb71f673087053d91aaa10",
+    "APP013_P08_RL2_WARNING_READ_VALIDATION_20261129.py": "f7c0cb363deacc87089ef764d2c498bf2420a4d25433b72a7312b2a70e3c5c0f",
+    "APP013_P08_RL2_WARNING_READ_VALIDATION_20261129.log": "0d395d4a7e7ccfc32eda1793d87b8d89d7a422817e1296508f5cdf39135f8d53",
+    "APP013_P08_RL2_LOGGER_FIXTURE_20261129.cjs": "d66e64ea5b4cc64570e60fe7c066180f36ba9a2cbd88ae33bcf3aae3b7f99e0b",
+    "APP013_P08_RL2_LOGGER_FIXTURE_20261129.json": "f9e0e974edf5edceba03a60fc6f71e493f9e76badb295a5285a796a755768023",
+    "APP013_P08_RL2_GOVERNANCE_TESTS_20261129.log": "f5a3653c35c4d31a437cd3a3b5e4f5546b78404b22bafaa2fd8f4b0b693fda4e",
+    "APP013_P08_RL2_WARNING_READ_PROPOSAL_20261129.md": "3f98603e406bc4e9e7df23715f552c6d71bea7ca6be0e462448a2f20e450c2a1"
+  }
+}

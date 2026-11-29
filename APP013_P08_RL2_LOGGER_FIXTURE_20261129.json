@@ -1,0 +1,75 @@
+{
+  "fictional": true,
+  "rows": [
+    {
+      "colors": false,
+      "expected": "MISSING_BEARER",
+      "output": "[Nest] 12966  - 11/29/2026, 7:00:35 AM    WARN [SanitizedExceptionFilter] HTTP exception diagnostic (GET /jobs/dispatch-board/9180bef4-561d-47a0-869f-925e6a3dfd96): {\"message\":\"Missing bearer token.\",\"error\":\"Unauthorized\",\"statusCode\":401}\n"
+    },
+    {
+      "colors": false,
+      "expected": "INVALID_BEARER",
+      "output": "[Nest] 12966  - 11/29/2026, 7:00:35 AM    WARN [SanitizedExceptionFilter] HTTP exception diagnostic (GET /jobs/dispatch-board/9180bef4-561d-47a0-869f-925e6a3dfd96): {\"message\":\"Invalid bearer token.\",\"error\":\"Unauthorized\",\"statusCode\":401}\n"
+    },
+    {
+      "colors": false,
+      "expected": "MISSING_TENANT_IDENTITY",
+      "output": "[Nest] 12966  - 11/29/2026, 7:00:35 AM    WARN [SanitizedExceptionFilter] HTTP exception diagnostic (GET /jobs/dispatch-board/9180bef4-561d-47a0-869f-925e6a3dfd96): {\"message\":\"Missing tenant identity.\",\"error\":\"Unauthorized\",\"statusCode\":401}\n"
+    },
+    {
+      "colors": false,
+      "expected": "MISSING_ROLE",
+      "output": "[Nest] 12966  - 11/29/2026, 7:00:35 AM    WARN [SanitizedExceptionFilter] HTTP exception diagnostic (GET /jobs/dispatch-board/9180bef4-561d-47a0-869f-925e6a3dfd96): {\"message\":\"Missing role claim.\",\"error\":\"Unauthorized\",\"statusCode\":401}\n"
+    },
+    {
+      "colors": false,
+      "expected": "MISSING_TENANT_CONTEXT",
+      "output": "[Nest] 12966  - 11/29/2026, 7:00:35 AM    WARN [SanitizedExceptionFilter] HTTP exception diagnostic (GET /jobs/dispatch-board/9180bef4-561d-47a0-869f-925e6a3dfd96): {\"message\":\"Tenant context is missing.\",\"error\":\"Unauthorized\",\"statusCode\":401}\n"
+    },
+    {
+      "colors": false,
+      "expected": "MISSING_OPERATOR_CONTEXT",
+      "output": "[Nest] 12966  - 11/29/2026, 7:00:35 AM    WARN [SanitizedExceptionFilter] HTTP exception diagnostic (GET /jobs/dispatch-board/9180bef4-561d-47a0-869f-925e6a3dfd96): {\"message\":\"Operator context is missing.\",\"error\":\"Unauthorized\",\"statusCode\":401}\n"
+    },
+    {
+      "colors": false,
+      "expected": "UNCLASSIFIED_WARNING",
+      "output": "[Nest] 12966  - 11/29/2026, 7:00:35 AM    WARN [SanitizedExceptionFilter] HTTP exception diagnostic (GET /jobs/dispatch-board/9180bef4-561d-47a0-869f-925e6a3dfd96): {\"message\":\"PRIVATE_SENTINEL\",\"error\":\"Unauthorized\",\"statusCode\":401}\n"
+    },
+    {
+      "colors": true,
+      "expected": "MISSING_BEARER",
+      "output": "[Nest] 12966  - 11/29/2026, 7:00:35 AM    WARN [SanitizedExceptionFilter] HTTP exception diagnostic (GET /jobs/dispatch-board/9180bef4-561d-47a0-869f-925e6a3dfd96): {\"message\":\"Missing bearer token.\",\"error\":\"Unauthorized\",\"statusCode\":401}\n"
+    },
+    {
+      "colors": true,
+      "expected": "INVALID_BEARER",
+      "output": "[Nest] 12966  - 11/29/2026, 7:00:35 AM    WARN [SanitizedExceptionFilter] HTTP exception diagnostic (GET /jobs/dispatch-board/9180bef4-561d-47a0-869f-925e6a3dfd96): {\"message\":\"Invalid bearer token.\",\"error\":\"Unauthorized\",\"statusCode\":401}\n"
+    },
+    {
+      "colors": true,
+      "expected": "MISSING_TENANT_IDENTITY",
+      "output": "[Nest] 12966  - 11/29/2026, 7:00:35 AM    WARN [SanitizedExceptionFilter] HTTP exception diagnostic (GET /jobs/dispatch-board/9180bef4-561d-47a0-869f-925e6a3dfd96): {\"message\":\"Missing tenant identity.\",\"error\":\"Unauthorized\",\"statusCode\":401}\n"
+    },
+    {
+      "colors": true,
+      "expected": "MISSING_ROLE",
+      "output": "[Nest] 12966  - 11/29/2026, 7:00:35 AM    WARN [SanitizedExceptionFilter] HTTP exception diagnostic (GET /jobs/dispatch-board/9180bef4-561d-47a0-869f-925e6a3dfd96): {\"message\":\"Missing role claim.\",\"error\":\"Unauthorized\",\"statusCode\":401}\n"
+    },
+    {
+      "colors": true,
+      "expected": "MISSING_TENANT_CONTEXT",
+      "output": "[Nest] 12966  - 11/29/2026, 7:00:35 AM    WARN [SanitizedExceptionFilter] HTTP exception diagnostic (GET /jobs/dispatch-board/9180bef4-561d-47a0-869f-925e6a3dfd96): {\"message\":\"Tenant context is missing.\",\"error\":\"Unauthorized\",\"statusCode\":401}\n"
+    },
+    {
+      "colors": true,
+      "expected": "MISSING_OPERATOR_CONTEXT",
+      "output": "[Nest] 12966  - 11/29/2026, 7:00:35 AM    WARN [SanitizedExceptionFilter] HTTP exception diagnostic (GET /jobs/dispatch-board/9180bef4-561d-47a0-869f-925e6a3dfd96): {\"message\":\"Operator context is missing.\",\"error\":\"Unauthorized\",\"statusCode\":401}\n"
+    },
+    {
+      "colors": true,
+      "expected": "UNCLASSIFIED_WARNING",
+      "output": "[Nest] 12966  - 11/29/2026, 7:00:35 AM    WARN [SanitizedExceptionFilter] HTTP exception diagnostic (GET /jobs/dispatch-board/9180bef4-561d-47a0-869f-925e6a3dfd96): {\"message\":\"PRIVATE_SENTINEL\",\"error\":\"Unauthorized\",\"statusCode\":401}\n"
+    }
+  ]
+}
