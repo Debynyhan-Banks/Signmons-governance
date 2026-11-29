@@ -1,0 +1,10 @@
+{
+  "approvedRequest": "CV9 exact diagnostic, review ec47766, scope553c3913; no overlap and four-minute reachability from launch",
+  "fourMinuteReachabilityConfirmed": true,
+  "noOverlapConfirmed": true,
+  "operationId": "3ba4b8bc-b4e3-4481-bf7a-23ca453e51ca",
+  "ownerAnswer": "i approve",
+  "recordedAt": "2026-11-29T23:37:36Z",
+  "scopeSha256": "553c3913273d5432ad6ba159fcc9c31a8557cbb351b050f4696124cbd1e6d0a6",
+  "sourceCommit": "8b40ad6d6049bc4487ec167b7b366aac948cc5ef"
+}
