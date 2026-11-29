@@ -1,0 +1,33 @@
+✔ current pointer and handoff have properly placed status and ordered steps (1.902792ms)
+✔ prior swapped-row/step failure is rejected without touching repository files (2.339166ms)
+✔ missing or duplicated backend rows fail (3.157875ms)
+✔ missing or nonsequential next actions fail (3.386875ms)
+✔ current checkout passes pinned baseline (29.76125ms)
+✔ automatic-admission amendment changes exactly two frozen sections and leaves ticket intact (1.840625ms)
+✔ old operator requirement cannot replace adopted automatic admission (0.890292ms)
+✔ core-release amendment changes exactly the approved two frozen sections (6.962875ms)
+✔ core-release proposal refuses malformed data and missing or duplicated targets (3.567416ms)
+✔ core-release amendment retains consent, delivery, privacy, audit and downstream safeguards (6.987083ms)
+✔ amendment does not permit weakening service or downstream authority (2.290792ms)
+✔ malformed amendment and missing or duplicate targets fail closed (0.12575ms)
+✔ changing acceptance text is rejected without editing repositories (0.823291ms)
+✔ changing section dependency is rejected (0.812875ms)
+✔ new section cannot silently increase denominator (0.778667ms)
+✔ reordering or renaming section is rejected (0.685292ms)
+✔ missing and duplicate protected section refuse (1.240292ms)
+✔ ticket criterion mutation is rejected, checkbox evidence change permitted (1.689292ms)
+✔ status/evidence outside frozen requirements can be updated (0.722542ms)
+✔ missing pinned history fails closed (0.073583ms)
+✔ missing immutable core-release proposal fails closed even when older pins are available (42.295709ms)
+✔ current synchronized dependency order passes (1.255208ms)
+✔ blank Next and stale backend fail (0.119583ms)
+✔ out-of-order queue and pointer fail (0.060125ms)
+✔ full acceptance promotion can advance to the remaining suffix (0.057625ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 197.49625
