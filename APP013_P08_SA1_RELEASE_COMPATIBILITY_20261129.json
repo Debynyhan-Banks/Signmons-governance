@@ -1,0 +1,11 @@
+{
+  "status": "CURRENT_GATES_CORRECTLY_REFUSE_PROPOSED_DIAGNOSTIC_REVISION",
+  "existingEnvironmentRows": 19,
+  "existingEnvironmentAccepted": true,
+  "withDiagnosticScopeRows": 20,
+  "scopeRefusal": "ENVIRONMENT_SHAPE",
+  "newRevisionRefusal": "CORRECTED_PIN_DRIFT",
+  "fixtureTransportCalls": 0,
+  "nativeRunInvoked": false,
+  "privateProviderCalls": 0
+}

@@ -1,0 +1,143 @@
+{
+  "section": "APP-013/3A/P08",
+  "status": "LOCAL_RELEASE_READINESS_REVIEW_COMPLETE_EXECUTION_BLOCKED",
+  "sourceCommit": "a33d0bedcc3b1386f5c0cbed438daa6bccadc716",
+  "reviewDate": "2026-11-29",
+  "applicationDifferencesFromRecordedImageSource": [
+    "src/auth/__tests__/auth-diagnostic.spec.ts",
+    "src/auth/__tests__/authenticated-job-contract.spec.ts",
+    "src/auth/__tests__/request-auth.guard.spec.ts",
+    "src/auth/auth-diagnostic.ts",
+    "src/auth/request-auth.guard.ts",
+    "src/config/app.config.spec.ts",
+    "src/config/app.config.ts",
+    "src/config/env.validation.spec.ts",
+    "src/config/env.validation.ts",
+    "tsconfig.json"
+  ],
+  "sourceManifest": "APP013_P08_SA1_RELEASE_SOURCE_MANIFEST_20261129.json",
+  "archive": {
+    "archivePath": "/private/tmp/sa1-image-review-20261129-lauk5qja/source-review.tar.gz",
+    "archiveSha256": "b98b4f0f77d44e4f258b29dd140a6111627e4767bc1c9b2fdd624bf1cb58a6bf",
+    "archiveBytes": 610516,
+    "fileCount": 416,
+    "reproducibility": "Byte-identical second in-memory archive; every entry read back and matched committed/current source"
+  },
+  "sourcePins": {
+    "Dockerfile": "110f26a1eb9f9cd5f95276096df7e94fd5f095837967939f9c2969afcb3a476c",
+    "cloudbuild.deploy.yaml": "7a0fb42b31a1ab26a419ed4f109f36464e881d0c6bfaa42d014366dcb48ba5c5",
+    ".dockerignore": "7453a733a8791d04d6fe5ca17bb5fc26d0599ac0f453ef8093fd1ba5e17e6141",
+    "package.json": "807572cd5fa0499f2303ba398a92ff60fb87a766aa1d78630f21ea784cc52933",
+    "package-lock.json": "6939b58c7b223071182239fa006dc7b44f5a585a02ec73965d31ccf5af0e3af3",
+    "tsconfig.json": "8522eec861ca86aa375ad779118fe51c07f4b92ce6d501804eb2f6a47ca6a3fa",
+    "tsconfig.build.json": "962d430fd16dc54dcfc428b41b59e39571daf4fa5621d901c8e1d8b708660ab3",
+    "prisma.config.ts": "f8010770e0efb6561c05110100a063533a60c76c20da1eec7291fd2101d14fa9",
+    "src/auth/auth-diagnostic.ts": "47970c5924e3c56ee46d55dad8ac8c3c3309abb29207e953298cd4af4216947c",
+    "src/auth/request-auth.guard.ts": "5d0ad30681e36c69bd9c4cd1dd191670fc148cd0297e88450b9afc69aff5db37",
+    "src/config/app.config.ts": "a6e8852cb221c2caa30b86c41954dd5ecb14f91c29c14e718933a971fd166164",
+    "src/config/env.validation.ts": "152252c12106a590cedd665ff8af69b1a7bd8eae1be7d4001542b7cc414c931c",
+    "evidence/APP-013/p08-key-correction-20261110/binding.py": "02c8ba41a789fc92090dcf04130360dd7a35ca77a407117e7852ae3a47209cbb",
+    "evidence/APP-013/p08-key-correction-20261110/candidate.json": "d384d310122470abe16b4dd034b91e8faa47e5f5db89b2d512534784f474e112",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/authority.py": "07405d9de848fe8f620cff798cbc61944b5b30257cae58229a49fcc3f409cf9b",
+    "evidence/APP-013/p08-restoration-local-20261028/source/restore.py": "a0bf4bc90cca0bd52935915d710ccb44e065dd3deed841a12ab49cb3ac4a1cb9",
+    "evidence/APP-013/p08-restoration-local-20261028/source/auth/reuse/controller.py": "3adb1804c8ce57017835efae51b79bd23b204062ad04ff87bfffcf1ee73347ca",
+    "evidence/APP-013/p08-https-output-category-local-20261029/source/qualification_launch.py": "79204c1705a16ea8861b8f3d674706889f4a9db3a89933786cd041dd804d6ce4",
+    "evidence/APP-013/p08-connected-packet-20261110/packet.py": "7d6fb757e0db1c718a717a007fd96cf093b0c95edbe228f0aad83ec1a5d484ec"
+  },
+  "missingRecordedPrivateArtifacts": [
+    "/private/tmp/p07-repaired-build-review-20261020-z4_gul98/controller.py",
+    "/private/tmp/p07-repaired-build-review-20261020-z4_gul98/controller_tests.py",
+    "/private/tmp/p07-repaired-runtime-readiness-20261020-prep1/controller.py",
+    "/private/tmp/p07-backend-source-review-20261020-atomic-465e12c-9gmmrsyq/backend-source.tar.gz"
+  ],
+  "compatibility": {
+    "status": "CURRENT_GATES_CORRECTLY_REFUSE_PROPOSED_DIAGNOSTIC_REVISION",
+    "existingEnvironmentRows": 19,
+    "existingEnvironmentAccepted": true,
+    "withDiagnosticScopeRows": 20,
+    "scopeRefusal": "ENVIRONMENT_SHAPE",
+    "newRevisionRefusal": "CORRECTED_PIN_DRIFT",
+    "fixtureTransportCalls": 0,
+    "nativeRunInvoked": false,
+    "privateProviderCalls": 0
+  },
+  "localBlockers": [
+    "Reviewed build/deployment controller source and build tests absent at recorded private locations; no matching tracked corrected build controller recovered during local evidence review",
+    "Current candidate adapter pins old revision/image and cannot admit a new diagnostic image/revision",
+    "Qualification and legacy environment classifiers accept only the existing 19 variables, rejecting the diagnostic scope"
+  ],
+  "externalUnknowns": [
+    "Current owner/credential horizon/build APIs/effective build IAM",
+    "Current build bucket/repository and scanning/retention settings, source object and tag availability",
+    "Current service traffic/revision/resource state and identity/secret/database readiness",
+    "New image digest and resolved base/builder digests; actual Node22 container build",
+    "Build/runtime cost total, allowance, time window, retention and cleanup evidence"
+  ],
+  "publicCostReferences": [
+    {
+      "url": "https://cloud.google.com/build/pricing",
+      "observation": "e2-standard-2 listed at USD0.006/build-minute; a hypothetical20-minute build computes toUSD0.12 compute-only before other charges; machine selection and approval unset"
+    },
+    {
+      "url": "https://cloud.google.com/artifact-registry/pricing",
+      "observation": "Storage/data-transfer/scanning can incur charges; USD0.000136986/GiB-hour above free tier; account allowance unknown"
+    },
+    {
+      "url": "https://cloud.google.com/run/pricing",
+      "observation": "Region, billing configuration and actual resource usage determine price; no runtime estimate or free-tier availability asserted"
+    }
+  ],
+  "cloudAccountReads": 0,
+  "credentialReads": 0,
+  "realSqlCalls": 0,
+  "buildSubmissions": 0,
+  "imagePushes": 0,
+  "deployments": 0,
+  "newRuntimeBindings": 0,
+  "externalActionAuthorized": false,
+  "attendanceScheduled": false,
+  "newApplicationTestsRun": false,
+  "historicalReceipts": {
+    "APP013_P08_R72_FINAL_CLOSEOUT_20261129.json": {
+      "commit": "314839d",
+      "sha256": "d9140d3b39d8fe51f39f4bf7fbf1edf7b5aa6176cbbe17c4d58e4faf454b6d68"
+    },
+    "APP013_P08_RL1_FINAL_CLOSEOUT_20261129.json": {
+      "commit": "4206875",
+      "sha256": "979d10019978b0afbe8e4e0c39ec50024439af7c23ee264921c9004bad5bf502"
+    },
+    "APP013_P08_RL2_FINAL_CLOSEOUT_20261129.json": {
+      "commit": "a4e2d49",
+      "sha256": "f3fa67fcbd259793ffc3c2debcb12eb9a597587f052631cb80d3df286cb9a9fd"
+    },
+    "APP013_P08_RL3_FINAL_CLOSEOUT_20261129.json": {
+      "commit": "2bd3a0c",
+      "sha256": "31a1b4fba26bbb614baf9bed77408e5dfadc77b07c570267d66f38e12ef64704"
+    }
+  },
+  "acceptedMilestones": "4/8",
+  "section3A": "OPEN",
+  "r1NewlyClosed": "0/27",
+  "historicalAuthOutcome": "AUTH_OUTCOME_UNKNOWN",
+  "scopeDeviation": "NONE_IN_REVIEW",
+  "nextObservableResult": "One complete local release-tool and binding correction card, including transitive source closure and retention/cleanup strategy, before requesting implementation or any external approval",
+  "checks": {
+    "sourceArchiveReproducibilityAndReadback": "PASS_416_FILES",
+    "currentImplementationAndCompiledBindingUnchanged": "PASS",
+    "fourHistoricalReceiptsUnchanged": "PASS",
+    "actualQualificationFixtureCompatibility": "EXPECTED_REFUSALS_CONFIRMED",
+    "fixtureScratchRemoved": "PASS",
+    "frozenBaseline": "PASS",
+    "documentationConsistency": "PASS",
+    "governanceTests": 25,
+    "backendGovernanceWrapper": "PASS",
+    "architecture": "PASS",
+    "whitespace": "PASS",
+    "backendChangedFiles": "Only pre-existing unrelated AGENTS.md",
+    "runtimeTests": "No old results presented as new"
+  },
+  "governanceLog": {
+    "path": "APP013_P08_SA1_RELEASE_GOVERNANCE_20261129.log",
+    "sha256": "aa15679ea6749a82aa58bdb3adc8f7a5ce1a92afe05b2b521e7ec96538d62982"
+  }
+}
