@@ -1,0 +1,102 @@
+{
+  "status": "PROPOSED_UNBOUND_NO_LIVE_AUTHORITY",
+  "section": "APP-013/3A/P08",
+  "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+  "recoveryFields": {
+    "version": 2,
+    "execution": "EXTERNAL_READ_ONLY",
+    "operationId": "94e25bc4-eb9b-4db0-95e2-d587d9162930",
+    "qualificationId": "6278277d-7eff-4694-8b21-08f643efdb2e",
+    "project": "signmons",
+    "owner": "debynyhan@signmons.com",
+    "database": {
+      "host": "ep-jolly-flower-ayc6w9hv.c-5.us-east-2.aws.neon.tech",
+      "port": 5432,
+      "database": "neondb",
+      "user": "neondb_owner"
+    },
+    "projectNumberSha256": "37d4aa0f46ca5b8f0b81b1148bda235a0f4a9a424b6b4638ec993d889563be54",
+    "targetSha256": "23d7b71141e7cdba27558c97333e6821fc76ec872a84cdc2f2f19a980bee029c",
+    "limits": {
+      "cli": 2,
+      "sql": 3,
+      "https": 0,
+      "cache": 0
+    },
+    "sdkException": "SDK_EXISTING_OWNER_REFRESH_CACHE_INTERNAL_RETRIES_NO_TOKEN_EXPORT",
+    "sdkFilesSha256": "ecd62311871d8d39cd2fc94a14b38a16b01a12032d7da04853226feacd6c71b2",
+    "manifestSha256": "31f67453f7f4a52538c78812dd979c2ca41f754cd557e3a7c1f2db9b4cb03629",
+    "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+    "nativeOperationId": "d9f224f0-1c59-4020-b6cf-92270faaa888",
+    "paymentAccountSha256": "a008b806d6ea2cbe47eda0e27bfc855f1d8a376752c434c5efc36c571ece0248"
+  },
+  "connectedSpecFields": {
+    "recoveryId": "94e25bc4-eb9b-4db0-95e2-d587d9162930",
+    "qualificationId": "6278277d-7eff-4694-8b21-08f643efdb2e",
+    "prospectiveOperationId": "d9f224f0-1c59-4020-b6cf-92270faaa888",
+    "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+    "manifestSha256": "31f67453f7f4a52538c78812dd979c2ca41f754cd557e3a7c1f2db9b4cb03629",
+    "prospectiveLimits": {
+      "cli": 196,
+      "https": 100,
+      "sql": 60,
+      "child": 6,
+      "childRequests": 200
+    },
+    "paymentRequestId": "92c70301-d9d1-45b4-985c-ade621e7c45d",
+    "nativePurpose": "NATIVE_AUTH_QUALIFICATION_ONLY"
+  },
+  "openingBinding": {
+    "requiredBeforeRecovery": true,
+    "decisionPath": "APP013_P08_TR45_DECISION_20261129.json",
+    "receiptPath": "APP013_P08_TR45_CLOSEOUT_20261129.json",
+    "receiptCommitAndSha256": "BIND_ONLY_AFTER_SUCCESSFUL_VERIFIED_SIGNIN_CLOSEOUT",
+    "connectedSession": {
+      "recoveryId": "94e25bc4-eb9b-4db0-95e2-d587d9162930",
+      "qualificationId": "6278277d-7eff-4694-8b21-08f643efdb2e",
+      "nativeOperationId": "d9f224f0-1c59-4020-b6cf-92270faaa888",
+      "purgeEnd": "BIND_ONCE_TO_S_PLUS_3600"
+    }
+  },
+  "timing": {
+    "earliestAnchor": "2026-11-29T11:00:00Z",
+    "latestAnchor": "2026-11-29T11:15:00Z",
+    "anchorRule": "S=max(earliestAnchor,ceil((bindingClockUtc+120)/60)*60); require S<=latestAnchor; bind once after explicit owner opening approval and before any external action",
+    "signInCutoffOffset": 180,
+    "signInCloseoutOffset": 600,
+    "credentialCoverageOffset": 3600,
+    "recovery": {
+      "start": 0,
+      "cutoff": 300,
+      "readEnd": 540,
+      "closeoutEnd": 840,
+      "purgeEnd": 3600
+    },
+    "qualification": {
+      "start": 0,
+      "cutoff": 720,
+      "readEnd": 1020,
+      "closeoutEnd": 1320,
+      "purgeEnd": 3600
+    },
+    "native": {
+      "start": 0,
+      "cutoff": 2760,
+      "workEnd": 2820,
+      "cleanupEnd": 3480,
+      "purgeEnd": 3600
+    },
+    "manualNativeDispatchCutoffOffset": 960,
+    "paymentWorkEndOffset": 2760,
+    "attendanceOffset": 4500,
+    "absoluteLatestPurge": "2026-11-29T12:15:00Z",
+    "absoluteAttendanceThrough": "2026-11-29T12:30:00Z",
+    "approvalBefore": "2026-11-29T11:13:00Z"
+  },
+  "externalActionAuthorized": false,
+  "automaticRetryAuthorized": false,
+  "terminalDelegationAuthorized": false,
+  "paymentAuthorized": false,
+  "browserAtPaymentAuthorized": false,
+  "cleanupRestorationGuaranteed": false
+}
