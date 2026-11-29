@@ -1,0 +1,32 @@
+{
+  "historicalAppCommit": "465e12cf7ecf4874ddbd13a34bee60d85fbb02bd",
+  "currentSourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+  "identicalFiles": {
+    "src/main.ts": "e8652b20ac751f43726342a7264dabbb1f6c24dbae9bb4eb219cf6f42b409bc0",
+    "src/auth/request-auth.guard.ts": "c73758c437dffdf556f08fec9c880a196eb1d50666c0780de12e057fe5f588c9",
+    "src/auth/firebase-admin.service.ts": "c08830abba171d58242aac5f04f2745e2ca58647a6ec3aeefa362867fb714347",
+    "src/common/filters/sanitized-exception.filter.ts": "21b8020c6b93e00baa20792ef58765d6d145514db435de6d1341186fb0ccc766",
+    "src/logging/logging.service.ts": "40628b0df012edf98eb62fee3da3cb2f039bc0bef1847100fc187ab1ae312af9",
+    "package.json": "807572cd5fa0499f2303ba398a92ff60fb87a766aa1d78630f21ea784cc52933",
+    "package-lock.json": "6939b58c7b223071182239fa006dc7b44f5a585a02ec73965d31ccf5af0e3af3",
+    "Dockerfile": "110f26a1eb9f9cd5f95276096df7e94fd5f095837967939f9c2969afcb3a476c",
+    "cloudbuild.deploy.yaml": "7a0fb42b31a1ab26a419ed4f109f36464e881d0c6bfaa42d014366dcb48ba5c5"
+  },
+  "dependencyVersions": {
+    "@nestjs/core": {
+      "locked": "11.2.3",
+      "installed": "11.2.3"
+    },
+    "@nestjs/common": {
+      "locked": "11.2.3",
+      "installed": "11.2.3"
+    },
+    "firebase-admin": {
+      "locked": "13.10.0",
+      "installed": "13.10.0"
+    }
+  },
+  "retainedArchiveAvailable": false,
+  "historicalImageDigest": "sha256:36f887749947c0b01db683482c081ca663534e7ffe597560b24597f3d46be9da",
+  "freshImageOrDeploymentRead": false
+}

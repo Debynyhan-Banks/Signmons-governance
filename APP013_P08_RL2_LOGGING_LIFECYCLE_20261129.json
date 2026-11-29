@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "name": "default",
+      "bufferedBefore": true,
+      "defaultListenFlushObserved": true,
+      "bufferAttachedAfterListen": false,
+      "subsequentWarningImmediate": true,
+      "adapterCallbacks": 1,
+      "localBufferCleanup": true
+    },
+    {
+      "name": "explicit_true",
+      "bufferedBefore": true,
+      "defaultListenFlushObserved": true,
+      "bufferAttachedAfterListen": false,
+      "subsequentWarningImmediate": true,
+      "adapterCallbacks": 1,
+      "localBufferCleanup": true
+    },
+    {
+      "name": "explicit_false_control",
+      "bufferedBefore": true,
+      "defaultListenFlushObserved": false,
+      "bufferAttachedAfterListen": true,
+      "subsequentWarningImmediate": false,
+      "adapterCallbacks": 1,
+      "localBufferCleanup": true
+    }
+  ],
+  "socketCalls": 0,
+  "providerCalls": 0,
+  "applicationConstructed": false,
+  "realSqlCalls": 0,
+  "credentialReads": 0
+}

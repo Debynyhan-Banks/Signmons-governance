@@ -1,0 +1,61 @@
+{
+  "section": "APP-013/3A/P08",
+  "status": "QUALIFICATION_ONLY_EXACT_OWNER_APPROVAL_PENDING",
+  "verifiedAt": "2026-11-29T12:13:46.529608+00:00",
+  "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+  "operationId": "babf5228-5654-45d7-8a19-94f7e8a51f42",
+  "scopeSha256": "20c51ae7649e3113ee52374fb20ca6b08df39fa8f606e008163b202da2459227",
+  "templateSha256": "ce9e48bda27f5e187f86bc76400f07f17cf1f39b4dcc49d3bf95198ae48bd784",
+  "checks": {
+    "sourceAndManifestGuards": "PASS",
+    "sdkFilesVerified": 75,
+    "historicalImageSourceFilesIdentical": 9,
+    "actualNestLifecycleCases": 3,
+    "inertReaderBoundaryTests": 11,
+    "governanceTests": 25,
+    "baselineBefore": "PASS",
+    "consistencyBefore": "PASS",
+    "architecture": "PASS",
+    "backendWhitespace": "PASS",
+    "baselineAfter": "PASS",
+    "consistencyAfter": "PASS",
+    "backendGovernanceWrapper": "PASS",
+    "governanceWhitespace": "PASS"
+  },
+  "localFrameworkFileHashes": {
+    "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/node_modules/@nestjs/core/nest-factory.js": "79a2d69a3816102b76a9fbee99c9d9619189cabfb2eb76da1dfa715935cba593",
+    "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/node_modules/@nestjs/core/nest-application.js": "86968141beeaa93daea62a4ec4e1f36bd31f88eb5f0b3a0d2b2d28aefe5406c2",
+    "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/node_modules/@nestjs/core/nest-application-context.js": "3c99851d1ce809fe03ab7d681aecae8408860f5fdb4e9f163c50052d68efd28b",
+    "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/node_modules/@nestjs/common/services/logger.service.js": "546d1bfed0057d4e84a7b458b8ff294dec5c0908d176d8013a9b0dfe03e14a51"
+  },
+  "immutablePriorEvidence": {
+    "APP013_P08_R72_FINAL_CLOSEOUT_20261129.json": "d9140d3b39d8fe51f39f4bf7fbf1edf7b5aa6176cbbe17c4d58e4faf454b6d68",
+    "APP013_P08_RL1_FINAL_CLOSEOUT_20261129.json": "979d10019978b0afbe8e4e0c39ec50024439af7c23ee264921c9004bad5bf502",
+    "APP013_P08_RL2_FINAL_CLOSEOUT_20261129.json": "f3fa67fcbd259793ffc3c2debcb12eb9a597587f052631cb80d3df286cb9a9fd"
+  },
+  "unknown": [
+    "current read permission/API availability",
+    "diagnostic text existence",
+    "exact R72 correlation",
+    "underlying authentication cause",
+    "live deployed execution"
+  ],
+  "privateProviderCalls": 0,
+  "actualAttemptReserved": false,
+  "ownerDecisionPresent": false,
+  "acceptedMilestones": "4/8",
+  "section3A": "OPEN",
+  "r1NewlyClosed": "0/27",
+  "artifacts": {
+    "APP013_P08_RL2_LOGGING_REVIEW_20261129.md": "943b9158ab1015efbde9b9e03a1e4dd46427bfa0d2b8d68a4f116226e665f0b2",
+    "APP013_P08_RL2_LOGGING_LIFECYCLE_20261129.cjs": "f71f81b6a316b44f35678cba4bd5916af5054ad7155566c0cc0d9cc0b2ca8ec8",
+    "APP013_P08_RL2_LOGGING_LIFECYCLE_20261129.json": "3e25c60764388a4cc8cabf2a637a89a9f04ecc5703fc9ff47e905707facea3f4",
+    "APP013_P08_RL2_LOGGING_PROVENANCE_20261129.json": "2fcb82ca6ca496620a20043e86e3127e1b8c29fcb4720e7b983c70522234859f",
+    "APP013_P08_RL3_REQUEST_DIAGNOSTIC_TEMPLATE_20261129.py": "ce9e48bda27f5e187f86bc76400f07f17cf1f39b4dcc49d3bf95198ae48bd784",
+    "APP013_P08_RL3_REQUEST_DIAGNOSTIC_SCOPE_20261129.json": "20c51ae7649e3113ee52374fb20ca6b08df39fa8f606e008163b202da2459227",
+    "APP013_P08_RL3_REQUEST_DIAGNOSTIC_VALIDATION_20261129.py": "eb99e0e2eb8fca8be2516184187ad052c4c51333ac572bf7dac6e69ce6fdc6f5",
+    "APP013_P08_RL3_REQUEST_DIAGNOSTIC_VALIDATION_20261129.log": "a70cc0ceaca4d25bafce2a7f6ff5aec6fa21fd13a53081c60877d6a8965970fb",
+    "APP013_P08_RL3_GOVERNANCE_TESTS_20261129.log": "29e3a382625fb450d41c1220d71c7b721dca9b6befc1257878c79d61c4f959a0",
+    "APP013_P08_RL3_REQUEST_DIAGNOSTIC_PROPOSAL_20261129.md": "4fe8b78cde048dce57ae81be2d5747bf28634edcccc6bca2c1be34ffad0963a9"
+  }
+}
