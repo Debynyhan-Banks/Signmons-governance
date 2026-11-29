@@ -1,0 +1,13 @@
+test_real_fixed_coordinator_compatible (test_account_containment_read.CT3Composition.test_real_fixed_coordinator_compatible) ... ok
+test_actual_main_and_independent_sql_readonly_tls_and_self_exclusion (test_account_containment_read.CT3DisposableTLS.test_actual_main_and_independent_sql_readonly_tls_and_self_exclusion) ... ok
+test_each_exact_r51_session_blocks_both_descriptors (test_account_containment_read.CT3DisposableTLS.test_each_exact_r51_session_blocks_both_descriptors) ... ok
+test_existing_role_and_qualification_predicates_and_unrelated_exclusion (test_account_containment_read.CT3DisposableTLS.test_existing_role_and_qualification_predicates_and_unrelated_exclusion) ... ok
+test_independent_sql_detects_account_becoming_active (test_account_containment_read.CT3DisposableTLS.test_independent_sql_detects_account_becoming_active) ... ok
+test_untrusted_tls_and_unlisted_sql_refuse_and_reap_owned_processes (test_account_containment_read.CT3DisposableTLS.test_untrusted_tls_and_unlisted_sql_refuse_and_reap_owned_processes) ... ok
+test_real_coordinator_process (test_account_containment_read.Composition.test_real_coordinator_process) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.114s
+
+OK
+{"status": "CT3_TLS_CLEANUP_VERIFIED", "serverReaped": true, "scratchAbsent": true, "providerCalls": 0}

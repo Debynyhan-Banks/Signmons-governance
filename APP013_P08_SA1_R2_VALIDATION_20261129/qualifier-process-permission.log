@@ -1,0 +1,6 @@
+test_guard_survives_actual_parent_sigkill_and_purges (test_qualification_launch.BindingRecoveryTests.test_guard_survives_actual_parent_sigkill_and_purges) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.648s
+
+OK

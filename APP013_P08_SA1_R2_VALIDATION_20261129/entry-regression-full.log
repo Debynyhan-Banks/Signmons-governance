@@ -1,0 +1,243 @@
+test_aq1_contradictory_payment_records_never_become_clean_authentication_proof (test_entry.AQ1AuthorityRecoveryTests.test_aq1_contradictory_payment_records_never_become_clean_authentication_proof) ... ok
+test_aq1_current_qualification_lock_replay_and_drift_checks_remain (test_entry.AQ1AuthorityRecoveryTests.test_aq1_current_qualification_lock_replay_and_drift_checks_remain) ... ok
+test_aq1_expired_work_and_insufficient_cleanup_reserve_refuse (test_entry.AQ1AuthorityRecoveryTests.test_aq1_expired_work_and_insufficient_cleanup_reserve_refuse) ... ok
+test_aq1_external_decision_and_committed_source_are_exact (test_entry.AQ1AuthorityRecoveryTests.test_aq1_external_decision_and_committed_source_are_exact) ... ok
+test_aq1_partial_setup_interruption_still_closes_independently (test_entry.AQ1AuthorityRecoveryTests.test_aq1_partial_setup_interruption_still_closes_independently) ... ok
+test_authenticate_preserves_success_and_only_translates_exact_safe_codes (test_entry.AuthenticationDiagnosticTests.test_authenticate_preserves_success_and_only_translates_exact_safe_codes) ... ok
+test_authenticate_preserves_unknown_exception_identity (test_entry.AuthenticationDiagnosticTests.test_authenticate_preserves_unknown_exception_identity) ... ok
+test_distinct_owned_versions_reach_real_handoff_and_conditional_cleanup (test_entry.AuthenticationDiagnosticTests.test_distinct_owned_versions_reach_real_handoff_and_conditional_cleanup) ... ok
+test_keystring_failure_remains_classified_and_changed_cleanup_version_is_contained (test_entry.AuthenticationDiagnosticTests.test_keystring_failure_remains_classified_and_changed_cleanup_version_is_contained) ... ok
+test_safe_scope_and_rejected_errors_through_actual_entry_and_closeout (test_entry.AuthenticationDiagnosticTests.test_safe_scope_and_rejected_errors_through_actual_entry_and_closeout) ... ok
+test_actual_connected_interruption_closes_without_auth_or_browser (test_entry.CT4TimingTests.test_actual_connected_interruption_closes_without_auth_or_browser) ... ok
+test_actual_invoke_waits_before_prediction_once (test_entry.CT4TimingTests.test_actual_invoke_waits_before_prediction_once) ... ok
+test_actual_payment_deadline_refuses_before_first_mutation (test_entry.CT4TimingTests.test_actual_payment_deadline_refuses_before_first_mutation) ... ok
+test_admission_before_mutation_and_before_wait (test_entry.CT4TimingTests.test_admission_before_mutation_and_before_wait) ... ok
+test_early_wakeup_does_not_shorten_wait (test_entry.CT4TimingTests.test_early_wakeup_does_not_shorten_wait) ... ok
+test_exact_boundary_and_owned_bindings (test_entry.CT4TimingTests.test_exact_boundary_and_owned_bindings) ... ok
+test_freeze_rollback_nonfinite_and_interruption (test_entry.CT4TimingTests.test_freeze_rollback_nonfinite_and_interruption) ... ok
+test_killed_native_worker_during_wait_allows_independent_closeout (test_entry.CT4TimingTests.test_killed_native_worker_during_wait_allows_independent_closeout) ... ok
+test_wall_and_monotonic_horizons_both_enforced (test_entry.CT4TimingTests.test_wall_and_monotonic_horizons_both_enforced) ... ok
+test_actual_node_authority_after_parent_wait_and_delayed_child (test_entry.CT5DeadlineTests.test_actual_node_authority_after_parent_wait_and_delayed_child) ... ok
+test_child_cutoff_refuses_before_mutation_and_cleanup_remains_available (test_entry.CT5DeadlineTests.test_child_cutoff_refuses_before_mutation_and_cleanup_remains_available) ... ok
+test_child_horizon_rechecked_before_and_after_wait (test_entry.CT5DeadlineTests.test_child_horizon_rechecked_before_and_after_wait) ... ok
+test_r54_schedule_refused_before_any_forward_intent (test_entry.CT5DeadlineTests.test_r54_schedule_refused_before_any_forward_intent) ... ok
+test_diagnostic_recording_failure_cannot_replace_primary_or_create_success (test_entry.ChildOutputContractTests.test_diagnostic_recording_failure_cannot_replace_primary_or_create_success) ... ok
+test_python_and_node_literal_failure_contracts_match (test_entry.ChildOutputContractTests.test_python_and_node_literal_failure_contracts_match) ... ok
+test_strict_bounded_process_frame_rejects_private_or_ambiguous_output (test_entry.ChildOutputContractTests.test_strict_bounded_process_frame_rejects_private_or_ambiguous_output) ... ok
+test_failed_tag_before_auth_has_independent_final_receipt (test_entry.ConnectedEntryTests.test_failed_tag_before_auth_has_independent_final_receipt) ... ok
+test_full_parent_failed_readbacks_have_finite_cleanup_budget (test_entry.ConnectedEntryTests.test_full_parent_failed_readbacks_have_finite_cleanup_budget) ... ok
+test_late_child_return_preserves_payment_intent_for_cleanup (test_entry.ConnectedEntryTests.test_late_child_return_preserves_payment_intent_for_cleanup) ... FAIL
+test_payment_external_foreign_endpoint_refuses_before_io (test_entry.ConnectedEntryTests.test_payment_external_foreign_endpoint_refuses_before_io) ... ok
+test_payment_parent_retains_then_independently_purges (test_entry.ConnectedEntryTests.test_payment_parent_retains_then_independently_purges) ... FAIL
+test_payment_requires_matching_current_qualification_receipt (test_entry.ConnectedEntryTests.test_payment_requires_matching_current_qualification_receipt) ... ok
+test_preflight_refusal_never_activates_runtime (test_entry.ConnectedEntryTests.test_preflight_refusal_never_activates_runtime) ... ok
+test_preflight_transport_failure_before_payment_journal_preserves_closeout (test_entry.ConnectedEntryTests.test_preflight_transport_failure_before_payment_journal_preserves_closeout) ... ok
+test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads (test_entry.ConnectedIdentityReconciliationTests.test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads) ...
+  test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads (test_entry.ConnectedIdentityReconciliationTests.test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads) (failures=0) ... FAIL
+  test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads (test_entry.ConnectedIdentityReconciliationTests.test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads) (failures=1) ... FAIL
+  test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads (test_entry.ConnectedIdentityReconciliationTests.test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads) (failures=2) ... FAIL
+test_cleanup_wait_respects_deadline_without_suppressing_disable (test_entry.ConnectedIdentityReconciliationTests.test_cleanup_wait_respects_deadline_without_suppressing_disable) ... ok
+test_direct_legacy_and_final_readbacks_have_no_reconciliation (test_entry.ConnectedIdentityReconciliationTests.test_direct_legacy_and_final_readbacks_have_no_reconciliation) ... ok
+test_exhausted_cleanup_observations_are_not_reset_by_independent_process (test_entry.ConnectedIdentityReconciliationTests.test_exhausted_cleanup_observations_are_not_reset_by_independent_process) ... ok
+test_exhausted_forward_observations_do_not_reach_payment_and_cleanup_still_closes (test_entry.ConnectedIdentityReconciliationTests.test_exhausted_forward_observations_do_not_reach_payment_and_cleanup_still_closes) ... ok
+test_exhaustion_does_not_make_fourth_read_or_repeat_mutation (test_entry.ConnectedIdentityReconciliationTests.test_exhaustion_does_not_make_fourth_read_or_repeat_mutation) ... ok
+test_failed_acknowledgement_and_intervening_call_do_not_grant_allowance (test_entry.ConnectedIdentityReconciliationTests.test_failed_acknowledgement_and_intervening_call_do_not_grant_allowance) ... ok
+test_first_second_and_third_observations_with_one_mutation_each (test_entry.ConnectedIdentityReconciliationTests.test_first_second_and_third_observations_with_one_mutation_each) ... ok
+test_foreign_null_numeric_extra_shape_and_transport_fail_without_extra_read (test_entry.ConnectedIdentityReconciliationTests.test_foreign_null_numeric_extra_shape_and_transport_fail_without_extra_read) ... ok
+test_global_deadline_and_insufficient_main_budget_refuse_before_enable (test_entry.ConnectedIdentityReconciliationTests.test_global_deadline_and_insufficient_main_budget_refuse_before_enable) ... ok
+test_interrupt_wall_or_monotonic_rollback_and_stalled_wait_stop_before_next_read (test_entry.ConnectedIdentityReconciliationTests.test_interrupt_wall_or_monotonic_rollback_and_stalled_wait_stop_before_next_read) ... ok
+test_missing_disabled_reconciles_cleanup_but_preserves_enabled_predicate (test_entry.ConnectedIdentityReconciliationTests.test_missing_disabled_reconciles_cleanup_but_preserves_enabled_predicate) ... ok
+test_old192_budget_refuses_remaining_closeout_without_bypassing_accounting (test_entry.ConnectedIdentityReconciliationTests.test_old192_budget_refuses_remaining_closeout_without_bypassing_accounting) ... ok
+test_optional_observation_failure_does_not_add_writes_or_block_readback (test_entry.ConnectedIdentityReconciliationTests.test_optional_observation_failure_does_not_add_writes_or_block_readback) ... ok
+test_pending_marker_is_consumed_and_cannot_reset_after_second_change (test_entry.ConnectedIdentityReconciliationTests.test_pending_marker_is_consumed_and_cannot_reset_after_second_change) ... ok
+test_phase_bound_reserves_eight_second_child_before_dispatch (test_entry.ConnectedIdentityReconciliationTests.test_phase_bound_reserves_eight_second_child_before_dispatch) ... ok
+test_small_cleanup_budget_preserves_original_disable_and_single_read (test_entry.ConnectedIdentityReconciliationTests.test_small_cleanup_budget_preserves_original_disable_and_single_read) ... ok
+test_actual_lifecycle_mutations_select_json_and_reject_missing_structured_output (test_entry.EntryTests.test_actual_lifecycle_mutations_select_json_and_reject_missing_structured_output) ... ok
+test_actual_native_owner_boundary_refuses_drift_before_token_or_password (test_entry.EntryTests.test_actual_native_owner_boundary_refuses_drift_before_token_or_password) ... ok
+test_actual_native_sql_serializer_uses_pinned_tls_and_safe_errors (test_entry.EntryTests.test_actual_native_sql_serializer_uses_pinned_tls_and_safe_errors) ... ok
+test_approval_and_qualification_and_resource_drift_before_io (test_entry.EntryTests.test_approval_and_qualification_and_resource_drift_before_io) ... ok
+test_assembled_positive_authoritative_readback_and_private_purge (test_entry.EntryTests.test_assembled_positive_authoritative_readback_and_private_purge) ... ok
+test_child_timeout_retains_residual_and_retires_runtime (test_entry.EntryTests.test_child_timeout_retains_residual_and_retires_runtime) ... ok
+test_concurrent_entry_refuses_before_io (test_entry.EntryTests.test_concurrent_entry_refuses_before_io) ... ok
+test_duplicate_attempt_never_replays (test_entry.EntryTests.test_duplicate_attempt_never_replays) ... ok
+test_exact_admin_membership_active_retired_and_independent_readback (test_entry.EntryTests.test_exact_admin_membership_active_retired_and_independent_readback) ... ok
+test_exact_committed_authority_validation_without_native_dispatch (test_entry.EntryTests.test_exact_committed_authority_validation_without_native_dispatch) ... ok
+test_exact_dynamic_iam_mutations_request_json_at_native_cli_boundary (test_entry.EntryTests.test_exact_dynamic_iam_mutations_request_json_at_native_cli_boundary) ... ok
+test_expired_start_refuses_before_io (test_entry.EntryTests.test_expired_start_refuses_before_io) ... ok
+test_final_source_gate_and_separate_test_provenance (test_entry.EntryTests.test_final_source_gate_and_separate_test_provenance) ... ok
+test_foreign_file_and_symlink_refuse (test_entry.EntryTests.test_foreign_file_and_symlink_refuse) ... ok
+test_identity_empty_list_ack_is_exact_and_not_state_proof (test_entry.EntryTests.test_identity_empty_list_ack_is_exact_and_not_state_proof) ... ok
+test_independent_closeout_rechecks_full_acl_after_interruption (test_entry.EntryTests.test_independent_closeout_rechecks_full_acl_after_interruption) ... ok
+test_independent_closeout_recovers_interrupted_parent_after_start_cutoff (test_entry.EntryTests.test_independent_closeout_recovers_interrupted_parent_after_start_cutoff) ... ok
+test_late_cleanup_and_clock_rollback_refuse (test_entry.EntryTests.test_late_cleanup_and_clock_rollback_refuse) ... ok
+test_lifecycle_column_drift_at_each_phase_blocks_success (test_entry.EntryTests.test_lifecycle_column_drift_at_each_phase_blocks_success) ... ok
+test_lifecycle_strict_output_and_phase_predicates (test_entry.EntryTests.test_lifecycle_strict_output_and_phase_predicates) ... ok
+test_local_envelope_never_dispatches_native_ports (test_entry.EntryTests.test_local_envelope_never_dispatches_native_ports) ... ok
+test_lost_child_output_is_not_authentication_success (test_entry.EntryTests.test_lost_child_output_is_not_authentication_success) ... ok
+test_malformed_provider_output_cannot_succeed (test_entry.EntryTests.test_malformed_provider_output_cannot_succeed) ... ok
+test_missing_external_decision_refuses (test_entry.EntryTests.test_missing_external_decision_refuses) ... ok
+test_policy_projection_preserves_serialized_binding_checks (test_entry.EntryTests.test_policy_projection_preserves_serialized_binding_checks) ... ok
+test_preflight_actual_parent_death_retains_unknown_and_independently_purges (test_entry.EntryTests.test_preflight_actual_parent_death_retains_unknown_and_independently_purges) ... ok
+test_preflight_actual_read_vectors_match_firewall_and_effective_budget (test_entry.EntryTests.test_preflight_actual_read_vectors_match_firewall_and_effective_budget) ... ok
+test_preflight_diagnostics_through_actual_run_and_cleanup (test_entry.EntryTests.test_preflight_diagnostics_through_actual_run_and_cleanup) ... ok
+test_preflight_external_decision_source_and_mode_are_exact (test_entry.EntryTests.test_preflight_external_decision_source_and_mode_are_exact) ... ok
+test_preflight_only_cross_mode_authority_rejected_before_io (test_entry.EntryTests.test_preflight_only_cross_mode_authority_rejected_before_io) ... ok
+test_preflight_only_lock_and_deadline_refuse_before_io (test_entry.EntryTests.test_preflight_only_lock_and_deadline_refuse_before_io) ... ok
+test_preflight_only_refusal_interruption_and_uncertain_cleanup (test_entry.EntryTests.test_preflight_only_refusal_interruption_and_uncertain_cleanup) ... ok
+test_preflight_only_success_and_independent_cleanup (test_entry.EntryTests.test_preflight_only_success_and_independent_cleanup) ... ok
+test_preflight_owned_process_output_timeout_and_cleanup (test_entry.EntryTests.test_preflight_owned_process_output_timeout_and_cleanup) ... ok
+test_preflight_policy_projection_firewall_retains_runtime_reads (test_entry.EntryTests.test_preflight_policy_projection_firewall_retains_runtime_reads) ... ok
+test_preflight_transport_firewall_denies_before_credentials_or_reservation (test_entry.EntryTests.test_preflight_transport_firewall_denies_before_credentials_or_reservation) ... ok
+test_session_disagreement_retains_residual (test_entry.EntryTests.test_session_disagreement_retains_residual) ... ok
+test_sql_failure_categories_use_existing_classifier_and_clear_output (test_entry.EntryTests.test_sql_failure_categories_use_existing_classifier_and_clear_output) ... ok
+test_tag_sdk_lists_are_acknowledgements_only_for_exact_mutations (test_entry.EntryTests.test_tag_sdk_lists_are_acknowledgements_only_for_exact_mutations) ... ok
+test_concurrent_connected_entry_never_reaches_readback (test_entry.IdentityReadbackDiagnosticTests.test_concurrent_connected_entry_never_reaches_readback) ... ok
+test_failed_reads_and_private_errors_remain_unconfirmed_without_retries (test_entry.IdentityReadbackDiagnosticTests.test_failed_reads_and_private_errors_remain_unconfirmed_without_retries) ... ok
+test_installed_sdk_projection_passes_through_actual_native_parser (test_entry.IdentityReadbackDiagnosticTests.test_installed_sdk_projection_passes_through_actual_native_parser) ... ok
+test_interruption_and_cleanup_disagreement_preserve_conservative_outcomes (test_entry.IdentityReadbackDiagnosticTests.test_interruption_and_cleanup_disagreement_preserve_conservative_outcomes) ... ok
+test_legacy_generic_failure_reproduced_through_assembled_parent (test_entry.IdentityReadbackDiagnosticTests.test_legacy_generic_failure_reproduced_through_assembled_parent) ... ok
+test_malformed_json_is_safe_and_other_native_failures_are_not_reclassified (test_entry.IdentityReadbackDiagnosticTests.test_malformed_json_is_safe_and_other_native_failures_are_not_reclassified) ... ok
+test_same_native_read_preserves_legacy_predicate_and_classifies_rejections (test_entry.IdentityReadbackDiagnosticTests.test_same_native_read_preserves_legacy_predicate_and_classifies_rejections) ... ok
+test_specific_failures_survive_main_and_independent_closeout (test_entry.IdentityReadbackDiagnosticTests.test_specific_failures_survive_main_and_independent_closeout) ... ok
+test_failed_main_endpoint_readback_is_preserved_in_work_and_final_results (test_entry.IndependentPaymentProofTests.test_failed_main_endpoint_readback_is_preserved_in_work_and_final_results) ... ok
+test_fresh_independent_child_reads_account_after_secret_retirement (test_entry.IndependentPaymentProofTests.test_fresh_independent_child_reads_account_after_secret_retirement) ... ok
+test_malformed_payment_shape_preserves_uncertainty_and_purge (test_entry.IndependentPaymentProofTests.test_malformed_payment_shape_preserves_uncertainty_and_purge) ... ok
+test_missing_main_receipt_refuses_payment_proof_and_still_closes_accounts (test_entry.IndependentPaymentProofTests.test_missing_main_receipt_refuses_payment_proof_and_still_closes_accounts) ... ok
+test_pending_payment_publish_cannot_hide_payment_failure_when_recording_fails (test_entry.IndependentPaymentProofTests.test_pending_payment_publish_cannot_hide_payment_failure_when_recording_fails) ... ok
+test_ad2_diagnostics_survive_real_subprocess_parent_and_independent_cleanup (test_entry.JournalContractIntegrationTests.test_ad2_diagnostics_survive_real_subprocess_parent_and_independent_cleanup) ... ok
+test_ap1_payment_boundary_lost_output_timeout_exit_interruption_merge_fail_closed (test_entry.JournalContractIntegrationTests.test_ap1_payment_boundary_lost_output_timeout_exit_interruption_merge_fail_closed) ... ok
+test_ap1_payment_handoff_refusal_preserves_authentication_but_not_payment (test_entry.JournalContractIntegrationTests.test_ap1_payment_handoff_refusal_preserves_authentication_but_not_payment) ... ok
+test_ap2_actual_transport_client_child_parent_and_cleanup_failure_matrix (test_entry.JournalContractIntegrationTests.test_ap2_actual_transport_client_child_parent_and_cleanup_failure_matrix) ... ok
+test_ap2_runtime_diagnostics_survive_lost_output_but_never_create_proof (test_entry.JournalContractIntegrationTests.test_ap2_runtime_diagnostics_survive_lost_output_but_never_create_proof) ... ok
+test_aq1_actual_authentication_failure_matrix (test_entry.JournalContractIntegrationTests.test_aq1_actual_authentication_failure_matrix) ... ok
+test_aq1_diagnostic_failure_and_lost_output_matrix (test_entry.JournalContractIntegrationTests.test_aq1_diagnostic_failure_and_lost_output_matrix) ... ok
+test_aq1_success_stops_after_authentication_and_closes_independently (test_entry.JournalContractIntegrationTests.test_aq1_success_stops_after_authentication_and_closes_independently) ... ok
+test_aq1_successful_child_lost_output_never_becomes_parent_proof (test_entry.JournalContractIntegrationTests.test_aq1_successful_child_lost_output_never_becomes_parent_proof) ... ok
+test_authority_reservation_and_sequence_refusals_survive_parent (test_entry.JournalContractIntegrationTests.test_authority_reservation_and_sequence_refusals_survive_parent) ... ok
+test_early_refusals_retain_stage_and_cleanup_cannot_replace_primary (test_entry.JournalContractIntegrationTests.test_early_refusals_retain_stage_and_cleanup_cannot_replace_primary) ... ok
+test_ec1_documented_response_and_optional_identity_reach_authenticated_payment (test_entry.JournalContractIntegrationTests.test_ec1_documented_response_and_optional_identity_reach_authenticated_payment) ...
+  test_ec1_documented_response_and_optional_identity_reach_authenticated_payment (test_entry.JournalContractIntegrationTests.test_ec1_documented_response_and_optional_identity_reach_authenticated_payment) (kind='documented') ... FAIL
+  test_ec1_documented_response_and_optional_identity_reach_authenticated_payment (test_entry.JournalContractIntegrationTests.test_ec1_documented_response_and_optional_identity_reach_authenticated_payment) (kind='matching') ... FAIL
+test_ec1_invalid_exchange_fields_stop_before_authentication_and_payment (test_entry.JournalContractIntegrationTests.test_ec1_invalid_exchange_fields_stop_before_authentication_and_payment) ... ok
+test_ec1_token_identity_time_and_runtime_failures_never_reach_payment (test_entry.JournalContractIntegrationTests.test_ec1_token_identity_time_and_runtime_failures_never_reach_payment) ... ok
+test_main_refusal_and_cleanup_failure_keep_distinct_safe_observations (test_entry.JournalContractIntegrationTests.test_main_refusal_and_cleanup_failure_keep_distinct_safe_observations) ... ok
+test_observations_use_actual_approved_child_limit_and_reject_replay (test_entry.JournalContractIntegrationTests.test_observations_use_actual_approved_child_limit_and_reject_replay) ... ok
+test_previous_schema_reproduces_the_observed_evidence_loss (test_entry.JournalContractIntegrationTests.test_previous_schema_reproduces_the_observed_evidence_loss) ... ok
+test_result_serialization_refusal_is_retained_without_runtime_activation (test_entry.JournalContractIntegrationTests.test_result_serialization_refusal_is_retained_without_runtime_activation) ... ok
+test_rv1_actual_client_codes_survive_child_journal_parent_and_cleanup (test_entry.JournalContractIntegrationTests.test_rv1_actual_client_codes_survive_child_journal_parent_and_cleanup) ... ok
+test_rv1_committed_code_survives_untrusted_output_timeout_exit_and_interruption (test_entry.JournalContractIntegrationTests.test_rv1_committed_code_survives_untrusted_output_timeout_exit_and_interruption) ... ok
+test_timeout_and_exit_preserve_committed_child_state_without_retry (test_entry.JournalContractIntegrationTests.test_timeout_and_exit_preserve_committed_child_state_without_retry) ... ok
+test_tp1_transport_phase_survives_lost_child_output_and_cleanup (test_entry.JournalContractIntegrationTests.test_tp1_transport_phase_survives_lost_child_output_and_cleanup) ... ok
+test_tp1_transport_phases_survive_actual_aq1_child_parent_and_cleanup (test_entry.JournalContractIntegrationTests.test_tp1_transport_phases_survive_actual_aq1_child_parent_and_cleanup) ... ok
+test_valid_auth_intent_survives_lost_or_untrusted_process_output (test_entry.JournalContractIntegrationTests.test_valid_auth_intent_survives_lost_or_untrusted_process_output) ... ok
+test_actual_independent_sigterm_closes_owned_node_and_consumes_attempt (test_entry.TC1OwnedJournalTests.test_actual_independent_sigterm_closes_owned_node_and_consumes_attempt) ... ok
+test_actual_owned_node_failure_lost_output_and_timeout_keep_committed_state (test_entry.TC1OwnedJournalTests.test_actual_owned_node_failure_lost_output_and_timeout_keep_committed_state) ... ok
+test_actual_owned_node_success_keeps_auth_payment_and_closed_inventory (test_entry.TC1OwnedJournalTests.test_actual_owned_node_success_keeps_auth_payment_and_closed_inventory) ... ok
+test_native_external_closeout_requires_complete_absent_ownership (test_entry.TC1OwnedJournalTests.test_native_external_closeout_requires_complete_absent_ownership) ... ok
+test_snapshot_refuses_any_unowned_parent_delta (test_entry.TC1OwnedJournalTests.test_snapshot_refuses_any_unowned_parent_delta) ... ok
+test_actual_handoff_selects_caps_without_changing_payment (test_entry.TC1TimingTests.test_actual_handoff_selects_caps_without_changing_payment) ... ok
+test_all_sampled_wall_times_detect_rollback (test_entry.TC1TimingTests.test_all_sampled_wall_times_detect_rollback) ... ok
+test_cleanup_intent_expiry_before_after_persistence_and_after_dispatch (test_entry.TC1TimingTests.test_cleanup_intent_expiry_before_after_persistence_and_after_dispatch) ... ok
+test_cleanup_marker_corruption_never_authorizes_first_dispatch (test_entry.TC1TimingTests.test_cleanup_marker_corruption_never_authorizes_first_dispatch) ... ok
+test_key_private_intent_permits_only_positive_first_independent_dispatch (test_entry.TC1TimingTests.test_key_private_intent_permits_only_positive_first_independent_dispatch) ... ok
+test_phase_transition_cannot_hide_monotonic_rollback (test_entry.TC1TimingTests.test_phase_transition_cannot_hide_monotonic_rollback) ... ok
+test_setup_wall_monotonic_expiry_and_independent_horizon (test_entry.TC1TimingTests.test_setup_wall_monotonic_expiry_and_independent_horizon) ... ok
+test_shared_auth_budget_and_purpose (test_entry.TC1TimingTests.test_shared_auth_budget_and_purpose) ... ok
+test_tc2_tag_cleanup_expiry_preserves_only_undispatched_first_action (test_entry.TC1TimingTests.test_tc2_tag_cleanup_expiry_preserves_only_undispatched_first_action) ... ok
+test_tc2_tag_cleanup_never_reduces_or_widens_other_reservations (test_entry.TC1TimingTests.test_tc2_tag_cleanup_never_reduces_or_widens_other_reservations) ... ok
+test_tc2_tag_cleanup_obeys_shorter_monotonic_phase (test_entry.TC1TimingTests.test_tc2_tag_cleanup_obeys_shorter_monotonic_phase) ... ok
+test_tc2_tag_cleanup_reserves_command_and_readback_before_intent (test_entry.TC1TimingTests.test_tc2_tag_cleanup_reserves_command_and_readback_before_intent) ... ok
+test_all_seven_codes_use_one_exact_native_command_and_safe_literal (test_entry.TagMutationDiagnosticTests.test_all_seven_codes_use_one_exact_native_command_and_safe_literal) ... ok
+test_all_seven_survive_main_and_independent_closeout_without_replay (test_entry.TagMutationDiagnosticTests.test_all_seven_survive_main_and_independent_closeout_without_replay) ... ok
+test_cleanup_and_other_mutations_keep_original_parse_codes (test_entry.TagMutationDiagnosticTests.test_cleanup_and_other_mutations_keep_original_parse_codes) ... ok
+test_cleanup_non_tag_and_foreign_vectors_keep_original_process_codes (test_entry.TagMutationDiagnosticTests.test_cleanup_non_tag_and_foreign_vectors_keep_original_process_codes) ... ok
+test_concurrent_entry_refuses_before_any_tag_dispatch (test_entry.TagMutationDiagnosticTests.test_concurrent_entry_refuses_before_any_tag_dispatch) ... ok
+test_coordinator_promotion_requires_exact_method_owner_tag_flag_and_plan (test_entry.TagMutationDiagnosticTests.test_coordinator_promotion_requires_exact_method_owner_tag_flag_and_plan) ... ok
+test_exact_baseline_collapses_failures_through_assembled_parent (test_entry.TagMutationDiagnosticTests.test_exact_baseline_collapses_failures_through_assembled_parent) ... ok
+test_exact_output_bound_is_unchanged (test_entry.TagMutationDiagnosticTests.test_exact_output_bound_is_unchanged) ... ok
+test_failed_cleanup_keeps_separate_residual_and_forward_code (test_entry.TagMutationDiagnosticTests.test_failed_cleanup_keeps_separate_residual_and_forward_code) ... ok
+test_installed_sdk_and_dictionary_predicates_match_exact_baseline (test_entry.TagMutationDiagnosticTests.test_installed_sdk_and_dictionary_predicates_match_exact_baseline) ... ok
+test_nonzero_output_limit_encoding_and_json_precedence (test_entry.TagMutationDiagnosticTests.test_nonzero_output_limit_encoding_and_json_precedence) ... ok
+test_postprocess_guard_code_is_not_mislabeled_as_command_refusal (test_entry.TagMutationDiagnosticTests.test_postprocess_guard_code_is_not_mislabeled_as_command_refusal) ... ok
+test_postprocess_interrupt_and_deadline_precede_tag_classification (test_entry.TagMutationDiagnosticTests.test_postprocess_interrupt_and_deadline_precede_tag_classification) ... ok
+test_predispatch_guard_refuses_before_reservation_or_process (test_entry.TagMutationDiagnosticTests.test_predispatch_guard_refuses_before_reservation_or_process) ... ok
+test_real_inert_process_results_use_the_existing_run_boundary (test_entry.TagMutationDiagnosticTests.test_real_inert_process_results_use_the_existing_run_boundary) ... ok
+test_success_acknowledgment_never_replaces_authoritative_traffic (test_entry.TagMutationDiagnosticTests.test_success_acknowledgment_never_replaces_authoritative_traffic) ... ok
+test_unknown_and_untrusted_errors_remain_generic_and_private (test_entry.TagMutationDiagnosticTests.test_unknown_and_untrusted_errors_remain_generic_and_private) ... ok
+
+======================================================================
+FAIL: test_late_child_return_preserves_payment_intent_for_cleanup (test_entry.ConnectedEntryTests.test_late_child_return_preserves_payment_intent_for_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-native-entry-local-20261101/source/test_entry.py", line 918, in test_late_child_return_preserves_payment_intent_for_cleanup
+    self.assertEqual(j['payment']['outcome'],'APPLICATION_SETTLED')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NOT_OBSERVED' != 'APPLICATION_SETTLED'
+- NOT_OBSERVED
++ APPLICATION_SETTLED
+
+
+======================================================================
+FAIL: test_payment_parent_retains_then_independently_purges (test_entry.ConnectedEntryTests.test_payment_parent_retains_then_independently_purges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-native-entry-local-20261101/source/test_entry.py", line 930, in test_payment_parent_retains_then_independently_purges
+    self.assertTrue(r['paymentObserved'],read(self.root/'journal.json'))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : {'authAttempted': True, 'authClient': {'activatedVersion': '2026-01-01T00:00:01.000Z', 'activationIntent': True, 'authenticated': True, 'closeoutAttempted': True, 'disabledVersion': '2026-01-01T00:00:02.000Z', 'firebaseEnableIntent': True, 'operationId': 'c5647313-3035-4f9b-b270-43aba4777bc1', 'phase': 'CLOSEOUT_FINISHED', 'residuals': [], 'revocationIntentAt': '2026-11-29T21:51:36.000Z', 'sessionClosed': True, 'status': 'P08_COORDINATOR_AUTHENTICATED_AND_CLOSED', 'tokenIssueIntent': True, 'version': 11}, 'authProofAccepted': True, 'childResultSha256': '89803870ecf40a4ed42fb2e3c39c65517ec080730c7ebd2d89a00cf1728e440b', 'failure': None, 'iamAttempted': ['lookup', 'signing'], 'iamCleanupAttempted': ['signing', 'lookup'], 'iamOwned': ['lookup', 'signing'], 'keyCreateAttempted': True, 'keyDeleteAttempted': True, 'keyUidSha256': '61ffc960ae5fc50bbcea8fbf304294bd01e6435d5b84b860e3cd0d7bb5555503', 'nativeEntry': {'calls': {'child': 4, 'cli': 135, 'https': 15, 'sql': 7}, 'childObservations': [{'childCall': 1, 'code': 'NONE', 'journalMerge': 'ACCEPTED', 'mode': '--payment-preflight', 'processOutcome': 'RETURNED', 'stage': 'RESULT'}, {'childCall': 2, 'code': 'NONE', 'journalMerge': 'ACCEPTED', 'mode': '--run', 'processOutcome': 'RETURNED', 'stage': 'RESULT'}, {'childCall': 3, 'code': 'NONE', 'journalMerge': 'ACCEPTED', 'mode': '--readback', 'processOutcome': 'RETURNED', 'stage': 'RESULT'}, {'childCall': 4, 'code': 'NONE', 'journalMerge': 'ACCEPTED', 'mode': '--readback', 'processOutcome': 'RETURNED', 'stage': 'RESULT'}], 'envelopeSha256': '34805f4816941fa42ea2b5759d1d4c64de5c2d6fdf40995c293a699fd3ed7474', 'identityReadbacks': [{'decodedState': 'BOOL_FALSE', 'elapsedMs': 0.0, 'identity': 'MATCH', 'ordinal': 1, 'phase': 'MAIN', 'requestedEnabled': True, 'result': 'MATCH'}, {'decodedState': 'BOOL_TRUE', 'elapsedMs': 0.0, 'identity': 'MATCH', 'ordinal': 1, 'phase': 'CLEANUP', 'requestedEnabled': False, 'result': 'MATCH'}]}, 'operationId': 'c5647313-3035-4f9b-b270-43aba4777bc1', 'payment': {'bridgeClosed': True, 'enableIntent': True, 'endpointCalls': 8, 'endpointDisabled': True, 'failureCode': 'PAYMENT_ADAPTER_UNKNOWN', 'operationId': 'c5647313-3035-4f9b-b270-43aba4777bc1', 'outcome': 'NOT_OBSERVED', 'phase': 'CLOSED', 'residuals': [], 'revision': 19, 'scopeSha256': '3dd3c125e47d720e964ecb364313d36ccda02cefac0feddcf7baec03d5ac23bf', 'secretReads': 4}, 'phase': 'CLOSED', 'planSha256': 'be6f63a139fbf988104e4199e76b19778f81e8511e77f3092a2f12869afa2a90', 'preflightStage': 'ACCESS_PREFLIGHT', 'residuals': [], 'runtimeAttempted': [['version', 'signmons-staging-stripe-secret-key'], ['identity', 'signmons-calldesk-p07-runtime@signmons.iam.gserviceaccount.com'], ['version', 'signmons-staging-p07-payment-database-url'], ['version', 'signmons-staging-p07-stripe-webhook-secret'], ['version', 'signmons-staging-p07-disabled-openai-key'], ['version', 'signmons-staging-p07-admin-token'], ['version', 'signmons-staging-p07-conversation-key'], ['version', 'signmons-staging-p07-technician-link-key'], ['secretBinding', 'signmons-staging-p07-payment-database-url'], ['secretBinding', 'signmons-staging-p07-stripe-webhook-secret'], ['secretBinding', 'signmons-staging-p07-disabled-openai-key'], ['secretBinding', 'signmons-staging-p07-admin-token'], ['secretBinding', 'signmons-staging-p07-conversation-key'], ['secretBinding', 'signmons-staging-p07-technician-link-key'], ['secretBinding', 'signmons-staging-stripe-secret-key'], ['tag', 'app013-p07-atomic'], ['role', 'p07_payment_runtime']], 'runtimeCleanupAttempted': [['role', 'p07_payment_runtime'], ['tag', 'app013-p07-atomic'], ['secretBinding', 'signmons-staging-stripe-secret-key'], ['secretBinding', 'signmons-staging-p07-technician-link-key'], ['secretBinding', 'signmons-staging-p07-conversation-key'], ['secretBinding', 'signmons-staging-p07-admin-token'], ['secretBinding', 'signmons-staging-p07-disabled-openai-key'], ['secretBinding', 'signmons-staging-p07-stripe-webhook-secret'], ['secretBinding', 'signmons-staging-p07-payment-database-url'], ['version', 'signmons-staging-p07-technician-link-key'], ['version', 'signmons-staging-p07-conversation-key'], ['version', 'signmons-staging-p07-admin-token'], ['version', 'signmons-staging-p07-disabled-openai-key'], ['version', 'signmons-staging-p07-stripe-webhook-secret'], ['version', 'signmons-staging-p07-payment-database-url'], ['identity', 'signmons-calldesk-p07-runtime@signmons.iam.gserviceaccount.com'], ['version', 'signmons-staging-stripe-secret-key']], 'runtimeOwned': [['version', 'signmons-staging-stripe-secret-key'], ['identity', 'signmons-calldesk-p07-runtime@signmons.iam.gserviceaccount.com'], ['version', 'signmons-staging-p07-payment-database-url'], ['version', 'signmons-staging-p07-stripe-webhook-secret'], ['version', 'signmons-staging-p07-disabled-openai-key'], ['version', 'signmons-staging-p07-admin-token'], ['version', 'signmons-staging-p07-conversation-key'], ['version', 'signmons-staging-p07-technician-link-key'], ['secretBinding', 'signmons-staging-p07-payment-database-url'], ['secretBinding', 'signmons-staging-p07-stripe-webhook-secret'], ['secretBinding', 'signmons-staging-p07-disabled-openai-key'], ['secretBinding', 'signmons-staging-p07-admin-token'], ['secretBinding', 'signmons-staging-p07-conversation-key'], ['secretBinding', 'signmons-staging-p07-technician-link-key'], ['secretBinding', 'signmons-staging-stripe-secret-key'], ['tag', 'app013-p07-atomic'], ['role', 'p07_payment_runtime']], 'serviceEnableAttempted': False, 'unknown': []}
+
+======================================================================
+FAIL: test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads (test_entry.ConnectedIdentityReconciliationTests.test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads) (failures=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-native-entry-local-20261101/source/test_entry.py", line 1628, in test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads
+    self.assertTrue(work['paymentObserved'])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads (test_entry.ConnectedIdentityReconciliationTests.test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads) (failures=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-native-entry-local-20261101/source/test_entry.py", line 1628, in test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads
+    self.assertTrue(work['paymentObserved'])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads (test_entry.ConnectedIdentityReconciliationTests.test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads) (failures=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-native-entry-local-20261101/source/test_entry.py", line 1628, in test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads
+    self.assertTrue(work['paymentObserved'])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_ec1_documented_response_and_optional_identity_reach_authenticated_payment (test_entry.JournalContractIntegrationTests.test_ec1_documented_response_and_optional_identity_reach_authenticated_payment) (kind='documented')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-native-entry-local-20261101/source/test_entry.py", line 2593, in test_ec1_documented_response_and_optional_identity_reach_authenticated_payment
+    self.ec1_completed({'kind': kind}, success=True)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-native-entry-local-20261101/source/test_entry.py", line 2464, in ec1_completed
+    self.assertEqual(journal['authProofAccepted'], success)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_ec1_documented_response_and_optional_identity_reach_authenticated_payment (test_entry.JournalContractIntegrationTests.test_ec1_documented_response_and_optional_identity_reach_authenticated_payment) (kind='matching')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-native-entry-local-20261101/source/test_entry.py", line 2593, in test_ec1_documented_response_and_optional_identity_reach_authenticated_payment
+    self.ec1_completed({'kind': kind}, success=True)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-native-entry-local-20261101/source/test_entry.py", line 2464, in ec1_completed
+    self.assertEqual(journal['authProofAccepted'], success)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+----------------------------------------------------------------------
+Ran 161 tests in 247.525s
+
+FAILED (failures=7)

@@ -1,0 +1,63 @@
+[
+  {
+    "cwd": "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery",
+    "argv": [
+      "node",
+      "scripts/frozen-baseline-check.mjs"
+    ],
+    "exitCode": 0
+  },
+  {
+    "cwd": "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery",
+    "argv": [
+      "node",
+      "scripts/docs-consistency-check.mjs"
+    ],
+    "exitCode": 0
+  },
+  {
+    "cwd": "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery",
+    "argv": [
+      "node",
+      "--test",
+      "scripts/frozen-baseline-check.test.mjs",
+      "scripts/execution-placement.test.mjs",
+      "scripts/intelligence-alignment-check.test.mjs"
+    ],
+    "exitCode": 0
+  },
+  {
+    "cwd": "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery",
+    "argv": [
+      "node",
+      "scripts/check-governance-baseline.mjs"
+    ],
+    "exitCode": 0
+  },
+  {
+    "cwd": "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery",
+    "argv": [
+      "node",
+      "scripts/architecture-check.mjs"
+    ],
+    "exitCode": 0
+  },
+  {
+    "cwd": "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery",
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0
+  },
+  {
+    "cwd": "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery",
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0
+  }
+]

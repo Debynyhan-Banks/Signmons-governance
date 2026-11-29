@@ -1,0 +1,10 @@
+test_actual_coordinator_and_cleanup (test_iq1_identity_boundary.ProcessTests.test_actual_coordinator_and_cleanup) ... ok
+test_actual_sandbox_fork_and_spawn_denied (test_iq1_identity_boundary.ProcessTests.test_actual_sandbox_fork_and_spawn_denied) ... ok
+test_actual_support_probe (test_iq1_identity_boundary.ProcessTests.test_actual_support_probe) ... ok
+test_actual_wrapped_transport_with_disposable_script (test_iq1_identity_boundary.ProcessTests.test_actual_wrapped_transport_with_disposable_script) ... ok
+test_main_sigkill_still_runs_independent_cleanup (test_iq1_identity_boundary.ProcessTests.test_main_sigkill_still_runs_independent_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.184s
+
+OK

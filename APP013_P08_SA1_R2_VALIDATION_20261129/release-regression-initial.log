@@ -1,0 +1,595 @@
+test_all_command_failures_contain_and_never_retry (test_release.BuildTests.test_all_command_failures_contain_and_never_retry) ... ERROR
+test_archive_exact_and_repeatable (test_release.BuildTests.test_archive_exact_and_repeatable) ... ok
+test_archive_rejects_link_traversal_or_blob_drift (test_release.BuildTests.test_archive_rejects_link_traversal_or_blob_drift) ... ok
+test_bad_source_registry_status_and_returned_ids (test_release.BuildTests.test_bad_source_registry_status_and_returned_ids) ...
+  test_bad_source_registry_status_and_returned_ids (test_release.BuildTests.test_bad_source_registry_status_and_returned_ids) (name='submit') ... ERROR
+  test_bad_source_registry_status_and_returned_ids (test_release.BuildTests.test_bad_source_registry_status_and_returned_ids) (name='submit') ... ERROR
+  test_bad_source_registry_status_and_returned_ids (test_release.BuildTests.test_bad_source_registry_status_and_returned_ids) (name='source') ... ERROR
+  test_bad_source_registry_status_and_returned_ids (test_release.BuildTests.test_bad_source_registry_status_and_returned_ids) (name='registry') ... ERROR
+  test_bad_source_registry_status_and_returned_ids (test_release.BuildTests.test_bad_source_registry_status_and_returned_ids) (name='poll') ... ERROR
+  test_bad_source_registry_status_and_returned_ids (test_release.BuildTests.test_bad_source_registry_status_and_returned_ids) (name='poll') ... ERROR
+  test_bad_source_registry_status_and_returned_ids (test_release.BuildTests.test_bad_source_registry_status_and_returned_ids) (name='tags') ... ERROR
+test_cleanup_failure_is_unknown_and_call_budget_shared (test_release.BuildTests.test_cleanup_failure_is_unknown_and_call_budget_shared) ... ERROR
+test_concurrent_lock_and_deadline (test_release.BuildTests.test_concurrent_lock_and_deadline) ... ERROR
+test_independent_readback_never_removes_later_membership (test_release.BuildTests.test_independent_readback_never_removes_later_membership) ... ERROR
+test_interruption_and_journal_failure_cleanup (test_release.BuildTests.test_interruption_and_journal_failure_cleanup) ... ERROR
+test_native_operation_cannot_move_attempt_to_another_root (test_release.BuildTests.test_native_operation_cannot_move_attempt_to_another_root) ... ERROR
+test_native_refuses_proof_and_missing_approval_before_process (test_release.BuildTests.test_native_refuses_proof_and_missing_approval_before_process) ... ok
+test_native_rejects_extra_inventory_without_process (test_release.BuildTests.test_native_rejects_extra_inventory_without_process) ... ok
+test_persistence_failure_does_not_skip_cleanup (test_release.BuildTests.test_persistence_failure_does_not_skip_cleanup) ... ERROR
+test_polling_is_finite_and_cleanup_reserved (test_release.BuildTests.test_polling_is_finite_and_cleanup_reserved) ... ERROR
+test_preexisting_and_conditional_grants_preserved (test_release.BuildTests.test_preexisting_and_conditional_grants_preserved) ... ERROR
+test_preflight_deadline_is_not_extended_by_a_late_response (test_release.BuildTests.test_preflight_deadline_is_not_extended_by_a_late_response) ... ERROR
+test_rollback_and_monotonic_stall (test_release.BuildTests.test_rollback_and_monotonic_stall) ... ERROR
+test_sdk_tag_resource_names_and_collision (test_release.BuildTests.test_sdk_tag_resource_names_and_collision) ... ERROR
+test_sigterm_runs_owned_cleanup_and_restores_handler (test_release.BuildTests.test_sigterm_runs_owned_cleanup_and_restores_handler) ... ERROR
+test_success_one_submission_cleanup_and_receipt (test_release.BuildTests.test_success_one_submission_cleanup_and_receipt) ... ERROR
+test_disabled_and_adopted_strict_receipts (test_release.ContractTests.test_disabled_and_adopted_strict_receipts) ... ok
+test_json_duplicates_and_nonfinite (test_release.ContractTests.test_json_duplicates_and_nonfinite) ... ok
+test_manifest_tamper_at_every_new_dependency (test_release.ContractTests.test_manifest_tamper_at_every_new_dependency) ... ok
+test_prepared_deployment_has_no_retirement_circularity (test_release.ContractTests.test_prepared_deployment_has_no_retirement_circularity) ... ok
+test_receipt_false_bool_or_unknown_never_adopts (test_release.ContractTests.test_receipt_false_bool_or_unknown_never_adopts) ... ok
+test_release_cannot_substitute_another_well_formed_source_digest (test_release.ContractTests.test_release_cannot_substitute_another_well_formed_source_digest) ... ok
+test_scope_edges_and_cleanup_no_current_time_dependency (test_release.ContractTests.test_scope_edges_and_cleanup_no_current_time_dependency) ... ok
+test_bounded_local_process_success_and_invalid_output (test_release.ProcessTests.test_bounded_local_process_success_and_invalid_output) ... ok
+
+======================================================================
+ERROR: test_all_command_failures_contain_and_never_retry (test_release.BuildTests.test_all_command_failures_contain_and_never_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 197, in test_all_command_failures_contain_and_never_retry
+    probe=self.driver();probe.run();names={n for n,_ in self.ports.calls}
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_bad_source_registry_status_and_returned_ids (test_release.BuildTests.test_bad_source_registry_status_and_returned_ids) (name='submit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 235, in test_bad_source_registry_status_and_returned_ids
+    r=self.driver(ports).run();self.root=old
+      ~~~~~~~~~~~^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_bad_source_registry_status_and_returned_ids (test_release.BuildTests.test_bad_source_registry_status_and_returned_ids) (name='submit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 235, in test_bad_source_registry_status_and_returned_ids
+    r=self.driver(ports).run();self.root=old
+      ~~~~~~~~~~~^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_bad_source_registry_status_and_returned_ids (test_release.BuildTests.test_bad_source_registry_status_and_returned_ids) (name='source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 235, in test_bad_source_registry_status_and_returned_ids
+    r=self.driver(ports).run();self.root=old
+      ~~~~~~~~~~~^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_bad_source_registry_status_and_returned_ids (test_release.BuildTests.test_bad_source_registry_status_and_returned_ids) (name='registry')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 235, in test_bad_source_registry_status_and_returned_ids
+    r=self.driver(ports).run();self.root=old
+      ~~~~~~~~~~~^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_bad_source_registry_status_and_returned_ids (test_release.BuildTests.test_bad_source_registry_status_and_returned_ids) (name='poll')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 235, in test_bad_source_registry_status_and_returned_ids
+    r=self.driver(ports).run();self.root=old
+      ~~~~~~~~~~~^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_bad_source_registry_status_and_returned_ids (test_release.BuildTests.test_bad_source_registry_status_and_returned_ids) (name='poll')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 235, in test_bad_source_registry_status_and_returned_ids
+    r=self.driver(ports).run();self.root=old
+      ~~~~~~~~~~~^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_bad_source_registry_status_and_returned_ids (test_release.BuildTests.test_bad_source_registry_status_and_returned_ids) (name='tags')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 235, in test_bad_source_registry_status_and_returned_ids
+    r=self.driver(ports).run();self.root=old
+      ~~~~~~~~~~~^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_cleanup_failure_is_unknown_and_call_budget_shared (test_release.BuildTests.test_cleanup_failure_is_unknown_and_call_budget_shared)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 290, in test_cleanup_failure_is_unknown_and_call_budget_shared
+    self.ports.fail=('bucket_remove',True);r=self.driver().run()
+                                             ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_concurrent_lock_and_deadline (test_release.BuildTests.test_concurrent_lock_and_deadline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 238, in test_concurrent_lock_and_deadline
+    d=self.driver();d.lock_entry()
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_independent_readback_never_removes_later_membership (test_release.BuildTests.test_independent_readback_never_removes_later_membership)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 284, in test_independent_readback_never_removes_later_membership
+    self.driver().run();self.ports.members['bucket']=True;self.ports.closed=False
+    ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_interruption_and_journal_failure_cleanup (test_release.BuildTests.test_interruption_and_journal_failure_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 276, in test_interruption_and_journal_failure_cleanup
+    d=self.driver();r=d.run();self.assertEqual(r['failure'],'INTERRUPTED');self.assertFalse(any(self.ports.members.values()))
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_native_operation_cannot_move_attempt_to_another_root (test_release.BuildTests.test_native_operation_cannot_move_attempt_to_another_root)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 265, in test_native_operation_cannot_move_attempt_to_another_root
+    with self.assertRaisesRegex(c.Stop,'BUILD_CANONICAL_ROOT'):b.Build(p,native,self.root)
+                                                               ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_persistence_failure_does_not_skip_cleanup (test_release.BuildTests.test_persistence_failure_does_not_skip_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 278, in test_persistence_failure_does_not_skip_cleanup
+    d=self.driver();original=d.save
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_polling_is_finite_and_cleanup_reserved (test_release.BuildTests.test_polling_is_finite_and_cleanup_reserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 258, in test_polling_is_finite_and_cleanup_reserved
+    r=self.driver().run()
+      ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_preexisting_and_conditional_grants_preserved (test_release.BuildTests.test_preexisting_and_conditional_grants_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 211, in test_preexisting_and_conditional_grants_preserved
+    result=self.driver().run();self.assertNotIn(result['status'],('BUILT','BUILD_AWAITING_INDEPENDENT'));self.assertTrue(self.ports.members['bucket'])
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_preflight_deadline_is_not_extended_by_a_late_response (test_release.BuildTests.test_preflight_deadline_is_not_extended_by_a_late_response)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 271, in test_preflight_deadline_is_not_extended_by_a_late_response
+    r=self.driver().run();self.assertEqual(r['status'],'BUILD_UNCONFIRMED')
+      ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_rollback_and_monotonic_stall (test_release.BuildTests.test_rollback_and_monotonic_stall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 246, in test_rollback_and_monotonic_stall
+    d=self.driver();self.now-=1
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_sdk_tag_resource_names_and_collision (test_release.BuildTests.test_sdk_tag_resource_names_and_collision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 220, in test_sdk_tag_resource_names_and_collision
+    self.assertEqual(self.driver().run()['status'],'BUILD_AWAITING_INDEPENDENT')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_sigterm_runs_owned_cleanup_and_restores_handler (test_release.BuildTests.test_sigterm_runs_owned_cleanup_and_restores_handler)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 253, in test_sigterm_runs_owned_cleanup_and_restores_handler
+    r=self.driver().run()
+      ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_success_one_submission_cleanup_and_receipt (test_release.BuildTests.test_success_one_submission_cleanup_and_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 191, in test_success_one_submission_cleanup_and_receipt
+    d=self.driver();r=d.run();self.assertEqual(r['status'],'BUILD_AWAITING_INDEPENDENT');r=self.driver().closeout();self.assertEqual(r['status'],'BUILT');self.assertTrue(r['grantsAbsent'])
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 177, in driver
+    return b.Build(self.p,ports or self.ports,self.root,clock=lambda:self.now,
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   monotonic=lambda:self.elapsed,pause=self.pause)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/build.py", line 64, in __init__
+    super().__init__(*args,**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 23, in __init__
+    self.disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_storage')
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 44, in load
+    spec.loader.exec_module(m);return m
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+----------------------------------------------------------------------
+Ran 27 tests in 179.566s
+
+FAILED (errors=21)

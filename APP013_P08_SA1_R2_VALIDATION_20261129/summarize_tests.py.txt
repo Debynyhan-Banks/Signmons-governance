@@ -1,0 +1,22 @@
+import ast,json,re,subprocess,sys
+from pathlib import Path
+T=Path('/private/tmp/sa1-r2-implementation');B=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+tree=ast.parse((T/'run_modules.py').read_text());modules=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='modules' for t in n.targets))
+checks={}
+for key,(folder,module) in modules.items():
+ tag='closing' if key in ('release','integration','qualification','lifecycle') else 'committed' if key=='vm2' else 'full'
+ path=T/'logs'/(key+'-regression-'+tag+'.log');raw=path.read_text()
+ code='import sys,unittest;sys.path.insert(0,'+repr(str(B/'evidence/APP-013'/folder))+');import '+module+';s=unittest.defaultTestLoader.loadTestsFromModule('+module+');print(s.countTestCases())'
+ count=int(subprocess.check_output([sys.executable,'-I','-B','-c',code],cwd=B,text=True).strip())
+ assert not re.search(r'\.\.\. (skipped|expected failure|unexpected success)',raw),key
+ failures=sorted(set(re.findall(r'^(?:FAIL|ERROR): \S+ \(([^)]+)\)',raw,re.M)))
+ reruns=[]
+ if failures:
+  rerun=T/'logs'/('qualifier-process-permission.log' if key=='qualifier' else key+'-fixture-permission.log')
+  text=rerun.read_text();assert '\n\nOK\n' in text and '\nFAILED ' not in text,key
+  for name in failures:assert name in text,name
+  reruns=[rerun.name]
+ else:assert '\n\nOK\n' in raw,key
+ checks[key]={'module':module,'methods':count,'passed':count,'failed':0,'primaryLog':path.name,'resolvedInitialFailures':failures,'resolutionLogs':reruns}
+(T/'test-summary.json').write_text(json.dumps(checks,indent=2,sort_keys=True)+'\n')
+print(json.dumps({'suites':len(checks),'methods':sum(v['methods'] for v in checks.values()),'counts':{k:v['methods'] for k,v in checks.items()}},indent=2))

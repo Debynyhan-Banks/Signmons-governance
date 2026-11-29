@@ -1,0 +1,14 @@
+test_credential_isolation_and_no_stage_chaining (test_qualification.CollectorTests.test_credential_isolation_and_no_stage_chaining) ... ok
+test_every_collection_failure_is_unknown (test_qualification.CollectorTests.test_every_collection_failure_is_unknown) ... ok
+test_missing_null_wrong_principal_and_retention (test_qualification.CollectorTests.test_missing_null_wrong_principal_and_retention) ... ok
+test_prerequisites_only_and_receipt_binding (test_qualification.CollectorTests.test_prerequisites_only_and_receipt_binding) ... ok
+test_raw_json_bounds (test_qualification.CollectorTests.test_raw_json_bounds) ... ok
+test_retention_metadata_is_typed_and_unreviewed_kms_dependency_blocks (test_qualification.CollectorTests.test_retention_metadata_is_typed_and_unreviewed_kms_dependency_blocks) ... ok
+test_actual_registry_protocol_both_hosts (test_qualification.RegistryTests.test_actual_registry_protocol_both_hosts) ... ok
+test_ambiguous_platform_and_challenge_refused (test_qualification.RegistryTests.test_ambiguous_platform_and_challenge_refused) ... ok
+test_no_arbitrary_exchange_or_redirect (test_qualification.RegistryTests.test_no_arbitrary_exchange_or_redirect) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 7.884s
+
+OK

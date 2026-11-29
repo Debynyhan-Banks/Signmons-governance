@@ -1,0 +1,213 @@
+test_actual_full_lifecycle_and_independent_retirement (test_lifecycle.LifecycleTests.test_actual_full_lifecycle_and_independent_retirement) ... ERROR
+test_deploy_lost_response_and_late_tag_never_adopt (test_lifecycle.LifecycleTests.test_deploy_lost_response_and_late_tag_never_adopt) ... ERROR
+test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) ... ERROR
+test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) ... ERROR
+test_interrupt_and_lock_and_cutoff (test_lifecycle.LifecycleTests.test_interrupt_and_lock_and_cutoff) ... ERROR
+test_later_membership_preserved (test_lifecycle.LifecycleTests.test_later_membership_preserved) ... ERROR
+test_no_generic_native_capability_from_proof (test_lifecycle.LifecycleTests.test_no_generic_native_capability_from_proof) ... ERROR
+test_qualification_actual_retired_projection_and_future_window (test_lifecycle.LifecycleTests.test_qualification_actual_retired_projection_and_future_window) ... ERROR
+
+======================================================================
+ERROR: test_actual_full_lifecycle_and_independent_retirement (test_lifecycle.LifecycleTests.test_actual_full_lifecycle_and_independent_retirement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 83, in setUp
+    self.p=plan('DEPLOY');self.ports=Ports(self.p);self.now=NOW;self.elapsed=0
+           ~~~~^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 75, in plan
+    p['resources']=r;p['inventory']=t.vectors(p);return p
+                                    ~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 81, in vectors
+    v.update(descriptors(p))
+             ~~~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 66, in descriptors
+    args,kw,env,origin=deployment.render_inventory(r['release'],base,r['returnUrl'])
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/deployment.py", line 71, in render_inventory
+    reuse=importlib.util.module_from_spec(spec);spec.loader.exec_module(reuse)
+                                                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_deploy_lost_response_and_late_tag_never_adopt (test_lifecycle.LifecycleTests.test_deploy_lost_response_and_late_tag_never_adopt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 83, in setUp
+    self.p=plan('DEPLOY');self.ports=Ports(self.p);self.now=NOW;self.elapsed=0
+           ~~~~^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 75, in plan
+    p['resources']=r;p['inventory']=t.vectors(p);return p
+                                    ~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 81, in vectors
+    v.update(descriptors(p))
+             ~~~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 66, in descriptors
+    args,kw,env,origin=deployment.render_inventory(r['release'],base,r['returnUrl'])
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/deployment.py", line 71, in render_inventory
+    reuse=importlib.util.module_from_spec(spec);spec.loader.exec_module(reuse)
+                                                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 83, in setUp
+    self.p=plan('DEPLOY');self.ports=Ports(self.p);self.now=NOW;self.elapsed=0
+           ~~~~^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 75, in plan
+    p['resources']=r;p['inventory']=t.vectors(p);return p
+                                    ~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 81, in vectors
+    v.update(descriptors(p))
+             ~~~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 66, in descriptors
+    args,kw,env,origin=deployment.render_inventory(r['release'],base,r['returnUrl'])
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/deployment.py", line 71, in render_inventory
+    reuse=importlib.util.module_from_spec(spec);spec.loader.exec_module(reuse)
+                                                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 83, in setUp
+    self.p=plan('DEPLOY');self.ports=Ports(self.p);self.now=NOW;self.elapsed=0
+           ~~~~^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 75, in plan
+    p['resources']=r;p['inventory']=t.vectors(p);return p
+                                    ~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 81, in vectors
+    v.update(descriptors(p))
+             ~~~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 66, in descriptors
+    args,kw,env,origin=deployment.render_inventory(r['release'],base,r['returnUrl'])
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/deployment.py", line 71, in render_inventory
+    reuse=importlib.util.module_from_spec(spec);spec.loader.exec_module(reuse)
+                                                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_interrupt_and_lock_and_cutoff (test_lifecycle.LifecycleTests.test_interrupt_and_lock_and_cutoff)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 83, in setUp
+    self.p=plan('DEPLOY');self.ports=Ports(self.p);self.now=NOW;self.elapsed=0
+           ~~~~^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 75, in plan
+    p['resources']=r;p['inventory']=t.vectors(p);return p
+                                    ~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 81, in vectors
+    v.update(descriptors(p))
+             ~~~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 66, in descriptors
+    args,kw,env,origin=deployment.render_inventory(r['release'],base,r['returnUrl'])
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/deployment.py", line 71, in render_inventory
+    reuse=importlib.util.module_from_spec(spec);spec.loader.exec_module(reuse)
+                                                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_later_membership_preserved (test_lifecycle.LifecycleTests.test_later_membership_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 83, in setUp
+    self.p=plan('DEPLOY');self.ports=Ports(self.p);self.now=NOW;self.elapsed=0
+           ~~~~^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 75, in plan
+    p['resources']=r;p['inventory']=t.vectors(p);return p
+                                    ~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 81, in vectors
+    v.update(descriptors(p))
+             ~~~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 66, in descriptors
+    args,kw,env,origin=deployment.render_inventory(r['release'],base,r['returnUrl'])
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/deployment.py", line 71, in render_inventory
+    reuse=importlib.util.module_from_spec(spec);spec.loader.exec_module(reuse)
+                                                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_no_generic_native_capability_from_proof (test_lifecycle.LifecycleTests.test_no_generic_native_capability_from_proof)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 83, in setUp
+    self.p=plan('DEPLOY');self.ports=Ports(self.p);self.now=NOW;self.elapsed=0
+           ~~~~^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 75, in plan
+    p['resources']=r;p['inventory']=t.vectors(p);return p
+                                    ~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 81, in vectors
+    v.update(descriptors(p))
+             ~~~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 66, in descriptors
+    args,kw,env,origin=deployment.render_inventory(r['release'],base,r['returnUrl'])
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/deployment.py", line 71, in render_inventory
+    reuse=importlib.util.module_from_spec(spec);spec.loader.exec_module(reuse)
+                                                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+======================================================================
+ERROR: test_qualification_actual_retired_projection_and_future_window (test_lifecycle.LifecycleTests.test_qualification_actual_retired_projection_and_future_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 83, in setUp
+    self.p=plan('DEPLOY');self.ports=Ports(self.p);self.now=NOW;self.elapsed=0
+           ~~~~^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_release.py", line 75, in plan
+    p['resources']=r;p['inventory']=t.vectors(p);return p
+                                    ~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 81, in vectors
+    v.update(descriptors(p))
+             ~~~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 66, in descriptors
+    args,kw,env,origin=deployment.render_inventory(r['release'],base,r['returnUrl'])
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/deployment.py", line 71, in render_inventory
+    reuse=importlib.util.module_from_spec(spec);spec.loader.exec_module(reuse)
+                                                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 8, in <module>
+    import binding
+ModuleNotFoundError: No module named 'binding'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.043s
+
+FAILED (errors=8)

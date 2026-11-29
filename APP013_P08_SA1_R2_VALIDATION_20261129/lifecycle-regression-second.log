@@ -1,0 +1,1523 @@
+test_actual_full_lifecycle_and_independent_retirement (test_lifecycle.LifecycleTests.test_actual_full_lifecycle_and_independent_retirement) ... ERROR
+test_deploy_lost_response_and_late_tag_never_adopt (test_lifecycle.LifecycleTests.test_deploy_lost_response_and_late_tag_never_adopt) ... ERROR
+test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) ...
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r00_enable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r00_disable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r01_enable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r01_disable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r02_enable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r02_disable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r03_enable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r03_disable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r04_enable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r04_disable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r05_enable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r05_disable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r06_enable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r06_disable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r07_enable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r07_disable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r08_enable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r08_disable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r09_enable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r09_disable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r10_enable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r10_disable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r11_enable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r11_disable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r12_enable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r12_disable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r13_enable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r13_disable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r14_enable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r14_disable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r15_disable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r16_enable') ... ERROR
+  test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r16_disable') ... ERROR
+test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) ...
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r00_read') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r01_read') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r02_read') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r03_read') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r04_read') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r05_read') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r06_read') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r07_read') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r08_read') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r09_read') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r10_read') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r11_read') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r12_read') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r13_read') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r14_read') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r15_read') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r16_read') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='revisions') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='deployed_service') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='deployed_revision') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='health_liveness') ... ERROR
+  test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='health_readiness') ... ERROR
+test_interrupt_and_lock_and_cutoff (test_lifecycle.LifecycleTests.test_interrupt_and_lock_and_cutoff) ... ERROR
+test_later_membership_preserved (test_lifecycle.LifecycleTests.test_later_membership_preserved) ... ERROR
+test_no_generic_native_capability_from_proof (test_lifecycle.LifecycleTests.test_no_generic_native_capability_from_proof) ... ERROR
+test_qualification_actual_retired_projection_and_future_window (test_lifecycle.LifecycleTests.test_qualification_actual_retired_projection_and_future_window) ... ERROR
+
+======================================================================
+ERROR: test_actual_full_lifecycle_and_independent_retirement (test_lifecycle.LifecycleTests.test_actual_full_lifecycle_and_independent_retirement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 88, in test_actual_full_lifecycle_and_independent_retirement
+    d=self.driver();result=d.run();self.assertEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT',result)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_deploy_lost_response_and_late_tag_never_adopt (test_lifecycle.LifecycleTests.test_deploy_lost_response_and_late_tag_never_adopt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 115, in test_deploy_lost_response_and_late_tag_never_adopt
+    result=self.driver().run();self.assertIn('LATE_DEPLOYMENT_UNKNOWN',result['residuals'])
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r00_enable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r00_disable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r01_enable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r01_disable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r02_enable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r02_disable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r03_enable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r03_disable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r04_enable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r04_disable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r05_enable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r05_disable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r06_enable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r06_disable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r07_enable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r07_disable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r08_enable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r08_disable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r09_enable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r09_disable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r10_enable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r10_disable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r11_enable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r11_disable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r12_enable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r12_disable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r13_enable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r13_disable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r14_enable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r14_disable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r15_disable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r16_enable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_each_activation_failure_and_cleanup_failure (test_lifecycle.LifecycleTests.test_each_activation_failure_and_cleanup_failure) (key='r16_disable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 103, in test_each_activation_failure_and_cleanup_failure
+    result=self.driver().run();self.assertNotEqual(result['status'],'DEPLOY_AWAITING_INDEPENDENT')
+           ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r00_read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r01_read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r02_read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r03_read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r04_read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r05_read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r06_read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r07_read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r08_read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r09_read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r10_read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r11_read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r12_read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r13_read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r14_read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r15_read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='r16_read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='revisions')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='deployed_service')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='deployed_revision')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='health_liveness')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_every_observation_failure_and_health (test_lifecycle.LifecycleTests.test_every_observation_failure_and_health) (key='health_readiness')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 123, in test_every_observation_failure_and_health
+    self.assertEqual(self.driver().run()['status'],'DEPLOY_UNCONFIRMED')
+                     ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_interrupt_and_lock_and_cutoff (test_lifecycle.LifecycleTests.test_interrupt_and_lock_and_cutoff)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 130, in test_interrupt_and_lock_and_cutoff
+    d=self.driver();d.lock_entry()
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_later_membership_preserved (test_lifecycle.LifecycleTests.test_later_membership_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 125, in test_later_membership_preserved
+    self.driver().run();index=next(i for i,(kind,_) in enumerate(self.ports.resources) if kind=='secretBinding')
+    ~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_no_generic_native_capability_from_proof (test_lifecycle.LifecycleTests.test_no_generic_native_capability_from_proof)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 140, in test_no_generic_native_capability_from_proof
+    d=self.driver()
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 86, in driver
+    return l.DeploymentLifecycle(self.p,self.ports,self.root,clock=lambda:self.now,monotonic=lambda:self.elapsed,pause=self.pause,mode=mode)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 192, in __init__
+    super().__init__(*a,**kw);c.need(self.p['stage']=='DEPLOY','DEPLOY_STAGE');self.co=Composition(self)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+======================================================================
+ERROR: test_qualification_actual_retired_projection_and_future_window (test_lifecycle.LifecycleTests.test_qualification_actual_retired_projection_and_future_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py", line 146, in test_qualification_actual_retired_projection_and_future_window
+    result=q.DeploymentQualification(p,ports,root,clock=lambda:NOW,monotonic=lambda:0,pause=lambda _:None).run()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 24, in __init__
+    self.root=self.disk.private_root(root)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 62, in private_root
+    need(path.resolve()==path and stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.getuid(),'PRIVATE_ROOT')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/correction.py", line 14, in need
+    if not ok:raise Stop(code)
+              ^^^^^^^^^^^^^^^^
+sa1_private_storage.Stop: PRIVATE_ROOT
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.159s
+
+FAILED (errors=61)

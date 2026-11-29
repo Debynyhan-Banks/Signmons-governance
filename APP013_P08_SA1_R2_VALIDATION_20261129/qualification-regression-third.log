@@ -1,0 +1,26 @@
+test_credential_isolation_and_no_stage_chaining (test_qualification.CollectorTests.test_credential_isolation_and_no_stage_chaining) ... ok
+test_every_collection_failure_is_unknown (test_qualification.CollectorTests.test_every_collection_failure_is_unknown) ... ok
+test_missing_null_wrong_principal_and_retention (test_qualification.CollectorTests.test_missing_null_wrong_principal_and_retention) ...
+  test_missing_null_wrong_principal_and_retention (test_qualification.CollectorTests.test_missing_null_wrong_principal_and_retention) (name='cache') ... FAIL
+test_prerequisites_only_and_receipt_binding (test_qualification.CollectorTests.test_prerequisites_only_and_receipt_binding) ... ok
+test_raw_json_bounds (test_qualification.CollectorTests.test_raw_json_bounds) ... ok
+test_actual_registry_protocol_both_hosts (test_qualification.RegistryTests.test_actual_registry_protocol_both_hosts) ... ok
+test_ambiguous_platform_and_challenge_refused (test_qualification.RegistryTests.test_ambiguous_platform_and_challenge_refused) ... ok
+test_no_arbitrary_exchange_or_redirect (test_qualification.RegistryTests.test_no_arbitrary_exchange_or_redirect) ... ok
+
+======================================================================
+FAIL: test_missing_null_wrong_principal_and_retention (test_qualification.CollectorTests.test_missing_null_wrong_principal_and_retention) (name='cache')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py", line 68, in test_missing_null_wrong_principal_and_retention
+    with self.subTest(name=name):self.assertEqual(self.run_case({name:value})[0]['status'],'QUALIFICATION_UNKNOWN')
+                                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'BUILD_PREREQUISITES_QUALIFIED' != 'QUALIFICATION_UNKNOWN'
+- BUILD_PREREQUISITES_QUALIFIED
++ QUALIFICATION_UNKNOWN
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 7.332s
+
+FAILED (failures=1)

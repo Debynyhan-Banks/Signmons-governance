@@ -1,0 +1,15 @@
+test_actual_argv_sdk_parser_and_readback (test_integration.DeploymentTests.test_actual_argv_sdk_parser_and_readback) ... ok
+test_duplicate_extra_missing_env_and_wrong_image (test_integration.DeploymentTests.test_duplicate_extra_missing_env_and_wrong_image) ... ok
+test_traffic_health_and_delimiter_refused (test_integration.DeploymentTests.test_traffic_health_and_delimiter_refused) ... ok
+test_actual_current_adapter_proof_uses_adopted_image_and_environment (test_integration.IntegrationTests.test_actual_current_adapter_proof_uses_adopted_image_and_environment) ... ok
+test_actual_packet_native_admission_and_expired_cleanup_readback (test_integration.IntegrationTests.test_actual_packet_native_admission_and_expired_cleanup_readback) ... ok
+test_actual_producer_dependency_allowlist_is_exact (test_integration.IntegrationTests.test_actual_producer_dependency_allowlist_is_exact) ... ok
+test_actual_qualification_capability_matches_prospective_operation (test_integration.IntegrationTests.test_actual_qualification_capability_matches_prospective_operation) ... ok
+test_binding_rebind_and_image_pins (test_integration.IntegrationTests.test_binding_rebind_and_image_pins) ... ok
+test_compiled_application_scope_parser_matches_python (test_integration.IntegrationTests.test_compiled_application_scope_parser_matches_python) ... ok
+test_default_binding_and_exact_environment_regression (test_integration.IntegrationTests.test_default_binding_and_exact_environment_regression) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.709s
+
+OK

@@ -1,0 +1,11 @@
+# Next boundary: read-only build qualification
+
+APP-013 / 3A / P08. Prepared from backend b96af77e4805781a2f74d797544bb016811425bf; source and dependency hashes plus the actual descriptor inventory are retained in the adjacent JSON. This is a local boundary record, not an executable packet or external approval. No operation UUID, appointment or live receipt is generated.
+
+The smallest next operation is BUILD_QUALIFY: at most 20 CLI, 40 HTTPS, 0 SQL and 1 credential-cache read; reads end S+900, closeout S+1020 and private purge S+1080. It checks owner/project/billing, enabled APIs, build identity/service-agent prerequisites, existing bucket/repository metadata and retention, tag/object absence, grant absence and owner effective permissions, then resolves only the two fixed public image references. Existing owner impersonation permission and IAM Credentials availability are disclosed prerequisites; this stage issues no build-identity token and changes no resources. Successful metadata evidence explicitly leaves buildPrincipalAccess PENDING_POST_GRANT.
+
+Before requesting exact external approval, the implementer must bind fresh distinct qualification/build IDs, the current window and credential horizon, project/billing hashes, complete current SDK review and the committed decision reference. The owner supplies current readiness/no-overlap/reachability and decides that exact read scope. Prior approvals/windows are consumed or expired and are not reused. No request is launched by this handoff.
+
+Observable result: a safely projected, source-bound BUILD_PREREQUISITES_QUALIFIED receipt or a finite UNKNOWN/refusal. Current cloud facts remain UNKNOWN. Missing permissions, APIs, resources or supported retention/encryption produce refusal; there is no repair grant or automatic retry. Continuing artifact/log/storage liabilities are possible; no hard billing-cap or zero-cost claim is made.
+
+A successful read would support preparation of a separately approved build-only packet. Build, deployment qualification/execution, independent cleanup evidence, later local adoption and the future diagnostic authentication operation remain separate decisions. No attendance is needed now. AUTH_OUTCOME_UNKNOWN remains; accepted 4/8; 3A OPEN; R1 newly closed 0/27. No scope deviation.

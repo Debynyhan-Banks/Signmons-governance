@@ -1,0 +1,208 @@
+{
+  "backendCommit": "b96af77e4805781a2f74d797544bb016811425bf",
+  "ceilings": {
+    "cache": 1,
+    "cli": 20,
+    "https": 40,
+    "sql": 0
+  },
+  "dependencyManifests": {
+    "p08-https-output-category-local-20261029/source/source-manifest.json": "a5bd531c9f31dece141c88120be0f063cc0c2d58430b1e741324daec85100247",
+    "p08-native-entry-local-20261101/source/source-manifest.json": "1a58e8d3395c36de7a50e4828962698032366d90bc37357125b715ab00d5c9d5"
+  },
+  "excluded": [
+    "Resource mutations",
+    "Impersonated build token issuance",
+    "Upload/build/create/cancel",
+    "Deployment/role activation",
+    "Authentication/payment",
+    "Attendance carried from any previous operation"
+  ],
+  "expectedResult": "BUILD_PREREQUISITES_QUALIFIED with buildPrincipalAccess PENDING_POST_GRANT, or QUALIFICATION_UNKNOWN; no resource repair",
+  "externalActionAuthorized": false,
+  "inventoryDescriptors": {
+    "billing": {
+      "args": [
+        "billing",
+        "projects",
+        "describe",
+        "signmons",
+        "--format=json(projectId,billingEnabled,billingAccountName)"
+      ],
+      "kind": "cli"
+    },
+    "billing_account": {
+      "args": [
+        "billing",
+        "accounts",
+        "describe",
+        "<OBSERVED_BILLING>",
+        "--format=json(open)"
+      ],
+      "kind": "cli"
+    },
+    "bucket": {
+      "args": [
+        "storage",
+        "buckets",
+        "describe",
+        "gs://signmons_cloudbuild",
+        "--raw",
+        "--format=json"
+      ],
+      "kind": "cli"
+    },
+    "bucket_policy": {
+      "args": [
+        "storage",
+        "buckets",
+        "get-iam-policy",
+        "gs://signmons_cloudbuild",
+        "--format=json"
+      ],
+      "kind": "cli"
+    },
+    "cache": {
+      "descriptor": "EXISTING_OWNER_HORIZON_ONLY",
+      "kind": "cache"
+    },
+    "identity": {
+      "args": [
+        "iam",
+        "service-accounts",
+        "describe",
+        "signmons-build@signmons.iam.gserviceaccount.com",
+        "--project=signmons",
+        "--format=json(email,disabled)"
+      ],
+      "kind": "cli"
+    },
+    "object_absence": {
+      "descriptor": "SA1_V2_OBJECT_ABSENCE",
+      "kind": "https"
+    },
+    "owner": {
+      "args": [
+        "auth",
+        "list",
+        "--filter=status:ACTIVE",
+        "--format=json(account,status)"
+      ],
+      "kind": "cli"
+    },
+    "owner_permissions": {
+      "descriptor": "SA1_V2_OWNER_PERMISSIONS",
+      "kind": "https"
+    },
+    "owner_token": {
+      "args": [
+        "auth",
+        "print-access-token",
+        "--account=debynyhan@signmons.com"
+      ],
+      "kind": "cli"
+    },
+    "project": {
+      "args": [
+        "projects",
+        "describe",
+        "signmons",
+        "--format=json(projectId,projectNumber,lifecycleState)"
+      ],
+      "kind": "cli"
+    },
+    "project_policy": {
+      "args": [
+        "projects",
+        "get-iam-policy",
+        "signmons",
+        "--format=json"
+      ],
+      "kind": "cli"
+    },
+    "registry_metadata": {
+      "descriptor": "SA1_V2_REGISTRY_METADATA",
+      "kind": "https"
+    },
+    "repository": {
+      "args": [
+        "artifacts",
+        "repositories",
+        "describe",
+        "signmons",
+        "--location=us-east5",
+        "--project=signmons",
+        "--format=json"
+      ],
+      "kind": "cli"
+    },
+    "repository_policy": {
+      "args": [
+        "artifacts",
+        "repositories",
+        "get-iam-policy",
+        "signmons",
+        "--location=us-east5",
+        "--project=signmons",
+        "--format=json"
+      ],
+      "kind": "cli"
+    },
+    "service_agent": {
+      "args": [
+        "iam",
+        "service-accounts",
+        "describe",
+        "service-<OBSERVED_PROJECT_NUMBER>@gcp-sa-cloudbuild.iam.gserviceaccount.com",
+        "--project=signmons",
+        "--format=json(email,disabled)"
+      ],
+      "kind": "cli"
+    },
+    "services": {
+      "descriptor": "SA1_V2_SERVICES",
+      "kind": "https"
+    },
+    "tags": {
+      "args": [
+        "artifacts",
+        "docker",
+        "tags",
+        "list",
+        "us-east5-docker.pkg.dev/signmons/signmons/signmons-calldesk-backend",
+        "--project=signmons",
+        "--format=json(tag,version)"
+      ],
+      "kind": "cli"
+    }
+  },
+  "operationId": null,
+  "qualificationReceipt": null,
+  "relativeSeconds": {
+    "cleanupEnd": 1020,
+    "cutoff": 60,
+    "normalEnd": 1020,
+    "purgeEnd": 1080,
+    "start": 0,
+    "workEnd": 900
+  },
+  "requiredBeforeApproval": [
+    "Fresh distinct qualification/build operation identifiers",
+    "Current attended read-only window and reachability/no-overlap confirmation",
+    "Exact project-number/billing-account hashes and credential horizon",
+    "Current SDK review closure and explicit SDK refresh/cache handling",
+    "Owner-reviewed exact scope and committed decision"
+  ],
+  "sourceManifestSha256": "7ab4cee6921a2ba6fc6cdef7eca3560a69794238445bf52447646213db580a35",
+  "stage": "BUILD_QUALIFY",
+  "status": "LOCAL_BOUNDARY_ONLY_NOT_EXECUTABLE_OR_APPROVED",
+  "targetBuildOperationId": null,
+  "unknowns": [
+    "Existing owner getAccessToken permission on pinned build identity",
+    "IAM Credentials API availability",
+    "Exact owner effective permissions and build service-agent prerequisites",
+    "Bucket/repository ownership, supported encryption and retention",
+    "Current billing open/enabled and continuing cost exposure"
+  ],
+  "window": null
+}
