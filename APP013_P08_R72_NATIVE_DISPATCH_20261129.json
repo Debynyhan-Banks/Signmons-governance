@@ -1,0 +1,13 @@
+{
+  "status": "R72_AUTHENTICATION_ONLY_NATIVE_DISPATCHED",
+  "verifiedAt": "2026-11-29T11:09:32.459745+00:00",
+  "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+  "nativeDecisionCommit": "3ffd210",
+  "nativeScopeSha256": "e8c8c645973467598ed8502aced5da262a12eb534e50dce00279e531782f0833",
+  "parent": {
+    "pid": 85256,
+    "startedAt": 1795950491.848775
+  },
+  "paymentAuthorized": false,
+  "retryAuthorized": false
+}
