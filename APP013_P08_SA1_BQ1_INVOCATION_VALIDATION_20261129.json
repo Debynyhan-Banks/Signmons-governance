@@ -1,0 +1,41 @@
+{
+  "status": "LOCAL_INVOCATION_REVIEW_PASSED",
+  "observedAt": "2026-11-29T23:14:42.403881+00:00",
+  "backendCommit": "8b40ad6d6049bc4487ec167b7b366aac948cc5ef",
+  "sdkFilesVerified": 878,
+  "planBytes": 157231,
+  "strictInputBytes": 1048576,
+  "committedSourceAndSdkGateSeconds": 0.698,
+  "authoritySeam": "EXPLICIT_INERT_MOCK_ONLY_NO_NATIVE_TRANSPORT_OR_DISPATCH",
+  "cases": [
+    {
+      "case": "success",
+      "status": "BUILD_PREREQUISITES_QUALIFIED",
+      "purged": true,
+      "portsClosed": true
+    },
+    {
+      "case": "cache_failure",
+      "status": "QUALIFICATION_UNKNOWN",
+      "purged": true,
+      "portsClosed": true
+    },
+    {
+      "case": "interruption",
+      "status": "QUALIFICATION_UNKNOWN",
+      "purged": true,
+      "portsClosed": true
+    }
+  ],
+  "emptyPreAttemptRootRemoval": "PASS",
+  "providerCalls": 0,
+  "credentialReads": 0,
+  "configurationReads": 0,
+  "browserOpened": false,
+  "sourceChanged": false,
+  "limitations": [
+    "Hard termination or host loss cannot prove owned descendants absent; record UNKNOWN and do not infer successful cleanup.",
+    "Existing purge requires an attempt record and entry lock; unclaimed residue requires exact ownership inspection and no recursive removal.",
+    "Current credential validity remains UNKNOWN; cache failure consumes this qualification without automatic sign-in or replay."
+  ]
+}

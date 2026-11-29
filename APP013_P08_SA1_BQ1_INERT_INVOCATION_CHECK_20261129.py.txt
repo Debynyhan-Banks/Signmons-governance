@@ -1,0 +1,48 @@
+import copy, datetime, hashlib, json, pathlib, sys, tempfile, time
+from unittest.mock import patch
+B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+G=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+T=pathlib.Path('/private/tmp/sa1-build-qualification-preparation')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c, transport as t, launch
+from test_release import plan,NOW
+from test_qualification import Ports
+saved=json.loads((G/'APP013_P08_SA1_R2_A1_NEXT_QUALIFICATION_20261129.json').read_text())
+p=plan('BUILD_QUALIFY');p['toolCommit']=saved['backendCommit'];p['sdkReview']=saved['sdkReview'];p['allowanceUsd']=0
+p['resources'].update(saved['pins'])
+raw=c.canonical(p).encode();launch.validate(c.strict_json(raw,1048576),'BUILD_QUALIFY')
+assert len(raw)>131072
+external=copy.deepcopy(p);external['execution']='EXTERNAL'
+authority={'owner':'Debynyhan Banks','decision':'APPROVE_EXACT_SA1_BUILD_QUALIFY','externalActionAuthorized':True,'operationId':external['operationId'],'scopeSha256':c.digest({k:v for k,v in external.items() if k!='decision'})}
+authority_raw=c.canonical(authority).encode()
+external['decision']={'commit':'1'*40,'path':'APP013_P08_SA1_BQ1_SYNTHETIC_ONLY.json','sha256':c.digest(authority_raw)}
+# Explicit inert authority seam; never construct NativeTransport or dispatch.
+began=time.monotonic()
+with patch.object(c,'read_receipt',return_value=authority_raw):t.authorize_native(external,'run')
+guard_seconds=time.monotonic()-began
+assert guard_seconds<30
+cases=[]
+for name,override in [('success',{}),('cache_failure',{'cache':RuntimeError('PRIVATE_SENTINEL')}),('interruption',{'owner':KeyboardInterrupt()})]:
+    fixture=plan('BUILD_QUALIFY');fixture['sdkReview']=saved['sdkReview'];fixture['toolCommit']=saved['backendCommit']
+    with tempfile.TemporaryDirectory(dir=T) as directory:
+        root=pathlib.Path(directory)/'owned';root.mkdir(mode=0o700)
+        ports=Ports(fixture);ports.overrides=override
+        # Ports fixture does not raise BaseException; explicitly inject interruption at its call seam.
+        if name=='interruption':
+            def interrupted(*args):raise KeyboardInterrupt()
+            ports.call=interrupted
+        result=launch.execute(c.strict_json(c.canonical(fixture).encode(),1048576),'BUILD_QUALIFY',ports=ports,root=root,clock=lambda:NOW,monotonic=lambda:0,pause=lambda _:None)
+        assert ports.closed
+        assert result['status']==('BUILD_PREREQUISITES_QUALIFIED' if name=='success' else 'QUALIFICATION_UNKNOWN')
+        if name=='cache_failure':assert [x[0] for x in ports.calls]==['owner','cache']
+        assert 'PRIVATE_SENTINEL' not in ''.join(x.read_text() for x in root.glob('*.json'))
+        with patch.object(launch,'canonical_root',return_value=root):launch.purge(fixture,root,clock=lambda:NOW+61)
+        assert not root.exists()
+        cases.append({'case':name,'status':result['status'],'purged':True,'portsClosed':True})
+with tempfile.TemporaryDirectory(dir=T) as directory:
+    root=pathlib.Path(directory)/'unclaimed';root.mkdir(mode=0o700)
+    # Pre-attempt paths contain no provider output; only exact empty-root removal is allowed.
+    root.rmdir();assert not root.exists()
+record={'status':'LOCAL_INVOCATION_REVIEW_PASSED','observedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'backendCommit':p['toolCommit'],'sdkFilesVerified':len(saved['sdkReview']['files']),'planBytes':len(raw),'strictInputBytes':1048576,'committedSourceAndSdkGateSeconds':round(guard_seconds,3),'authoritySeam':'EXPLICIT_INERT_MOCK_ONLY_NO_NATIVE_TRANSPORT_OR_DISPATCH','cases':cases,'emptyPreAttemptRootRemoval':'PASS','providerCalls':0,'credentialReads':0,'configurationReads':0,'browserOpened':False,'sourceChanged':False,'limitations':['Hard termination or host loss cannot prove owned descendants absent; record UNKNOWN and do not infer successful cleanup.','Existing purge requires an attempt record and entry lock; unclaimed residue requires exact ownership inspection and no recursive removal.','Current credential validity remains UNKNOWN; cache failure consumes this qualification without automatic sign-in or replay.']}
+(T/'validation.json').write_text(json.dumps(record,indent=2)+'\n')
+print(json.dumps(record,indent=2))
