@@ -1,0 +1,14 @@
+{
+  "status": "OWNER_APPROVED_EXACT_AUTHENTICATION_ONLY_NATIVE_OPERATION",
+  "owner": "Debynyhan Banks",
+  "ownerReply": "Approve exact R72 authentication-only operation and stated limits",
+  "recordedAt": "2026-11-29T11:08:10.832197+00:00",
+  "scopeSha256": "e8c8c645973467598ed8502aced5da262a12eb534e50dce00279e531782f0833",
+  "sdkRefreshInternalRetryCacheHandlingApproved": true,
+  "nativeReviewCommit": "f7d2292",
+  "timingAndLimitsUnchanged": true,
+  "setupCleanupTimingUncertaintyAccepted": true,
+  "attendanceThrough": "2026-11-29T12:15:00Z",
+  "paymentAuthorized": false,
+  "retryAuthorized": false
+}
