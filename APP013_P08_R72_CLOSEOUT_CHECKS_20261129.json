@@ -1,0 +1,20 @@
+{
+  "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+  "checks": {
+    "frozenBaselineBefore": "PASS",
+    "consistencyBefore": "PASS",
+    "governanceTests": 25,
+    "backendWrapper": "PASS",
+    "architecture": "PASS",
+    "frozenBaselineAfter": "PASS",
+    "consistencyAfter": "PASS",
+    "whitespace": "PASS"
+  },
+  "safeArtifactHashes": {
+    "APP013_P08_R72_FINAL_CLOSEOUT_20261129.json": "d9140d3b39d8fe51f39f4bf7fbf1edf7b5aa6176cbbe17c4d58e4faf454b6d68",
+    "APP013_P08_R72_CLOSEOUT_HANDOFF_20261129.md": "dc869bb1e5022b30bb88ade51c2610dfb741d2ba411223759c474a32d671f6f9",
+    "APP013_P08_R72_CLOSEOUT_GOVERNANCE_TESTS_20261129.log": "95c1d10f3c11a9b665001e309f4bee270e79abedb8534a72be21de5289899260"
+  },
+  "finalVerificationScriptSha256": "3e24d44fc2bb73b2f935ad27323b701020dafd4c4bee9c0b4a835404a0bac3e2",
+  "liveReplayAuthorized": false
+}

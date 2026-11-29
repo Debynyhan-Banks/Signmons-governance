@@ -1,0 +1,177 @@
+{
+  "section": "APP-013/3A/P08",
+  "status": "R72_CLOSED_AUTH_OUTCOME_UNKNOWN",
+  "verifiedAt": "2026-11-29T11:21:21.221582+00:00",
+  "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+  "nativeDecisionCommit": "3ffd210",
+  "nativeResult": {
+    "authProofReady": false,
+    "authenticationObserved": false,
+    "childResultSha256": null,
+    "liveAuthorization": true,
+    "operationId": "d9f224f0-1c59-4020-b6cf-92270faaa888",
+    "paymentObserved": false,
+    "paymentReadyForAcceptance": false,
+    "privateInputsAbsent": true,
+    "residuals": [
+      "AUTH_OUTCOME_UNKNOWN"
+    ],
+    "status": "ENTRY_CONTAINMENT_UNCONFIRMED"
+  },
+  "commandExits": {
+    "closeoutExit": 2,
+    "workExit": 2
+  },
+  "failure": "LOCAL_ADAPTER_OR_SOURCE_STOP",
+  "authClient": {
+    "activatedVersion": "2026-11-29T11:17:17.867Z",
+    "activationIntent": true,
+    "authStage": "AUTH_RUNTIME_READ",
+    "authenticated": false,
+    "closeoutAttempted": true,
+    "disabledVersion": "2026-11-29T11:17:24.448Z",
+    "failureCategory": "TIMEOUT",
+    "failureCode": "AUTHENTICATION_REFUSED",
+    "failureStage": "RUNTIME_AUTH_INTENT",
+    "firebaseEnableIntent": true,
+    "httpStatus": null,
+    "operationId": "d9f224f0-1c59-4020-b6cf-92270faaa888",
+    "phase": "CLOSEOUT_FINISHED",
+    "residuals": [],
+    "revocationIntentAt": "2026-11-29T11:17:23.000Z",
+    "sessionClosed": true,
+    "status": "P08_COORDINATOR_AUTH_STOPPED_AND_CLOSED",
+    "tokenIssueIntent": true,
+    "transportPhase": "REQUEST",
+    "version": 10
+  },
+  "payment": {
+    "bridgeClosed": true,
+    "enableIntent": false,
+    "endpointCalls": 2,
+    "endpointDisabled": true,
+    "failureCode": null,
+    "operationId": "d9f224f0-1c59-4020-b6cf-92270faaa888",
+    "outcome": "NOT_OBSERVED",
+    "phase": "QUALIFIED",
+    "residuals": [],
+    "revision": 6,
+    "scopeSha256": "6266f4e863003e22583544915188c8b66d57aa012e3fde11abbc3a586a52072a",
+    "secretReads": 2
+  },
+  "childObservations": [
+    {
+      "childCall": 1,
+      "code": "NONE",
+      "journalMerge": "ACCEPTED",
+      "mode": "--payment-preflight",
+      "processOutcome": "RETURNED",
+      "stage": "RESULT"
+    },
+    {
+      "childCall": 2,
+      "code": "NONE",
+      "journalMerge": "ACCEPTED",
+      "mode": "--run",
+      "processOutcome": "RETURNED",
+      "stage": "RESULT"
+    },
+    {
+      "childCall": 3,
+      "code": "NONE",
+      "journalMerge": "ACCEPTED",
+      "mode": "--closeout",
+      "processOutcome": "RETURNED",
+      "stage": "RESULT"
+    },
+    {
+      "childCall": 4,
+      "code": "NONE",
+      "journalMerge": "ACCEPTED",
+      "mode": "--readback",
+      "processOutcome": "RETURNED",
+      "stage": "RESULT"
+    },
+    {
+      "childCall": 5,
+      "code": "NONE",
+      "journalMerge": "ACCEPTED",
+      "mode": "--closeout",
+      "processOutcome": "RETURNED",
+      "stage": "RESULT"
+    },
+    {
+      "childCall": 6,
+      "code": "NONE",
+      "journalMerge": "ACCEPTED",
+      "mode": "--readback",
+      "processOutcome": "RETURNED",
+      "stage": "RESULT"
+    }
+  ],
+  "identityReadbacks": [
+    {
+      "decodedState": "MISSING",
+      "elapsedMs": 466.836,
+      "identity": "MATCH",
+      "ordinal": 1,
+      "phase": "MAIN",
+      "requestedEnabled": true,
+      "result": "MATCH"
+    },
+    {
+      "decodedState": "MISSING",
+      "elapsedMs": 447.923,
+      "identity": "MATCH",
+      "ordinal": 1,
+      "phase": "CLEANUP",
+      "requestedEnabled": false,
+      "result": "RUNTIME_IDENTITY_DISABLED_MISSING"
+    },
+    {
+      "decodedState": "BOOL_TRUE",
+      "elapsedMs": 6028.225,
+      "identity": "MATCH",
+      "ordinal": 2,
+      "phase": "CLEANUP",
+      "requestedEnabled": false,
+      "result": "MATCH"
+    }
+  ],
+  "transportReservations": {
+    "child": 6,
+    "cli": 178,
+    "https": 18,
+    "sql": 9
+  },
+  "reservationSemantics": "RESERVATIONS_NOT_PROVIDER_REQUEST_COUNTS",
+  "mainOwnedChildren": 132,
+  "independentOwnedChildren": 61,
+  "knownOwnedPidsChecked": 198,
+  "knownOwnedGroupsChecked": 195,
+  "knownOwnedPidsAbsent": true,
+  "knownOwnedGroupsAbsent": true,
+  "exactOperationProcessCensusEmpty": true,
+  "mainClosureVerified": true,
+  "independentCleanupReceiptPresent": true,
+  "resourceCleanupResiduals": [],
+  "privateInputsAbsent": true,
+  "purge": {
+    "completedAt": 1795951168.978925,
+    "onTime": true,
+    "operationId": "94e25bc4-eb9b-4db0-95e2-d587d9162930",
+    "rawFilesAbsent": true,
+    "residuals": [],
+    "status": "PRIVATE_PURGE_VERIFIED"
+  },
+  "ownedTerminalCommandRemoved": true,
+  "retryAuthorized": false,
+  "authenticationConfirmed": false,
+  "paymentConfirmed": false,
+  "ownerAcceptanceChanged": false,
+  "mainInterimResiduals": [
+    "AUTH_OUTCOME_UNKNOWN",
+    "RUNTIME_FINAL"
+  ],
+  "interpretation": "Retained REQUEST transport phase narrows the timeout boundary; server receipt, underlying cause and successful authentication remain UNKNOWN."
+}
