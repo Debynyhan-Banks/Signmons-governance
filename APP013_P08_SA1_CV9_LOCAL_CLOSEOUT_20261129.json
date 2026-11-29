@@ -1,0 +1,19 @@
+{
+  "beforeCloseoutEnd": true,
+  "beforePurgeEnd": true,
+  "cleanupAt": "2026-11-29T23:38:43Z",
+  "credentialCachePreserved": true,
+  "credentialHorizon": "2026-11-29T23:55:36Z",
+  "operationId": "3ba4b8bc-b4e3-4481-bf7a-23ca453e51ca",
+  "ownedProcessNormalFinallyUsed": true,
+  "processGroupAbsenceSeparatelyMeasured": false,
+  "providerCalls": 0,
+  "purgedAfterLaunchCutoff": true,
+  "retry": false,
+  "rootAbsent": true,
+  "scopeSha256": "553c3913273d5432ad6ba159fcc9c31a8557cbb351b050f4696124cbd1e6d0a6",
+  "sdkInvocations": 0,
+  "status": "LOCAL_ROOT_PURGED_AND_ABSENCE_VERIFIED",
+  "workerExitCode": 0,
+  "workerExitConfirmedByTool": true
+}

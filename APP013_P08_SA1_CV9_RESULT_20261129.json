@@ -1,0 +1,11 @@
+{
+  "cacheReadReservations": 1,
+  "category": "CACHED_TOKEN_EXPIRED",
+  "decisionCommit": "52e5ab7ae3581911758fd12f1340f1d2c32f780c",
+  "finishedAt": "2026-11-29T23:37:46Z",
+  "operationId": "3ba4b8bc-b4e3-4481-bf7a-23ca453e51ca",
+  "phase": "CACHE",
+  "providerCalls": 0,
+  "scopeSha256": "553c3913273d5432ad6ba159fcc9c31a8557cbb351b050f4696124cbd1e6d0a6",
+  "sdkInvocations": 0
+}
