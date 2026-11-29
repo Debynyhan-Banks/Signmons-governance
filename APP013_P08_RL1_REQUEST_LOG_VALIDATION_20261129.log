@@ -1,0 +1,18 @@
+test_actual_owned_transport (__main__.Boundaries.test_actual_owned_transport) ... ok
+test_actual_sdk_projection_privacy (__main__.Boundaries.test_actual_sdk_projection_privacy) ... ok
+test_actual_sdk_proto_projection (__main__.Boundaries.test_actual_sdk_proto_projection) ... ok
+test_actual_sdk_run_pagination_and_limit (__main__.Boundaries.test_actual_sdk_run_pagination_and_limit) ... ok
+test_empty_and_limit (__main__.Boundaries.test_empty_and_limit) ... ok
+test_exact_preflight_and_denials_no_reservation (__main__.Boundaries.test_exact_preflight_and_denials_no_reservation) ... ok
+test_foreign_scope_missing_and_extra_fields (__main__.Boundaries.test_foreign_scope_missing_and_extra_fields) ... ok
+test_invalid_latency (__main__.Boundaries.test_invalid_latency) ... ok
+test_invalid_status (__main__.Boundaries.test_invalid_status) ... ok
+test_main_interruption_and_single_attempt_closeout (__main__.Boundaries.test_main_interruption_and_single_attempt_closeout) ... ok
+test_missing_null_zero (__main__.Boundaries.test_missing_null_zero) ... ok
+test_out_of_window_and_bad_json (__main__.Boundaries.test_out_of_window_and_bad_json) ... ok
+test_owned_interruption_cleanup (__main__.Boundaries.test_owned_interruption_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.679s
+
+OK

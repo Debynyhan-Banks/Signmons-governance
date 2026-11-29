@@ -1,0 +1,44 @@
+{
+  "section": "APP-013/3A/P08",
+  "status": "QUALIFICATION_ONLY_EXACT_OWNER_APPROVAL_PENDING",
+  "verifiedAt": "2026-11-29T11:44:41Z",
+  "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+  "operationId": "1631777e-63f0-4bef-8a23-c430c75a087e",
+  "scopeSha256": "c28ca7c2c027e05d2d46399f79d01dce219c1f8dbefe98861a9149b9f8655394",
+  "templateSha256": "4d6f7c6f67069345085ac8a58016af27fc0093ebc12394c1573ed15611b75ad8",
+  "localChecks": {
+    "sourceAndManifestGuards": "PASS",
+    "sdkFilesVerified": 75,
+    "sdkEnvironmentAndNoncredentialConfiguration": "PASS",
+    "inertBoundaryTests": 13,
+    "governanceTests": 25,
+    "baselineBefore": "PASS",
+    "consistencyBefore": "PASS",
+    "architecture": "PASS",
+    "baselineAfter": "PASS",
+    "consistencyAfter": "PASS",
+    "backendGovernanceWrapper": "PASS",
+    "whitespaceBothRepositories": "PASS"
+  },
+  "unknown": [
+    "current logging permission",
+    "Logging API availability",
+    "historical log availability",
+    "exact R72 correlation",
+    "authentication outcome"
+  ],
+  "providerCalls": 0,
+  "actualAttemptReserved": false,
+  "ownerDecisionPresent": false,
+  "acceptedMilestones": "4/8",
+  "section3A": "OPEN",
+  "r1NewlyClosed": "0/27",
+  "artifacts": {
+    "APP013_P08_RL1_REQUEST_LOG_TEMPLATE_20261129.py": "4d6f7c6f67069345085ac8a58016af27fc0093ebc12394c1573ed15611b75ad8",
+    "APP013_P08_RL1_REQUEST_LOG_SCOPE_20261129.json": "c28ca7c2c027e05d2d46399f79d01dce219c1f8dbefe98861a9149b9f8655394",
+    "APP013_P08_RL1_REQUEST_LOG_VALIDATION_20261129.py": "269d36b4d8e05199f11685b1073c5c0f5b535ca4c580dc13b738a51b0a0221a8",
+    "APP013_P08_RL1_REQUEST_LOG_VALIDATION_20261129.log": "c1d30b9f46c7e6b0f603c9ab0f9b4e9d19c75c99e1a116c9412de18eb43e056d",
+    "APP013_P08_RL1_GOVERNANCE_TESTS_20261129.log": "55beef5620a960cf769813388b98a91f1bc67d76d15407ca392bcbbc777738ab",
+    "APP013_P08_RL1_REQUEST_LOG_PROPOSAL_20261129.md": "b283e0d65f07841b20fa636c11984318d2e2225db53eabfba0d2f762e921f898"
+  }
+}
