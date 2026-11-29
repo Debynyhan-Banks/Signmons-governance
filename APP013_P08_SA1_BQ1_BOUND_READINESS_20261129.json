@@ -1,0 +1,38 @@
+{
+  "approvalDeadline": "2026-11-29T23:25:00Z",
+  "authorityFileCreated": false,
+  "backendCommit": "8b40ad6d6049bc4487ec167b7b366aac948cc5ef",
+  "canonicalRoot": "/private/tmp/signmons-sa1-build-qualify-e78c5f02-9ad6-4806-993f-3617cca25919",
+  "command": [
+    "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+    "-I",
+    "-B",
+    "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery/APP013_P08_SA1_BQ1_OPERATOR_20261129.py.txt"
+  ],
+  "configurationReads": 0,
+  "credentialReads": 0,
+  "externalActionAuthorized": false,
+  "finalPlanCreated": false,
+  "governanceReviewBase": "e92253d19c934cc4d6173687237c1ccdc73554e5",
+  "interpretedAs": "Confirmation of preceding 25-minute availability/no-overlap question and authority to bind review; not exact external approval",
+  "operationId": "e78c5f02-9ad6-4806-993f-3617cca25919",
+  "operatorInertDispatch": "PASS_SINGLE_EXPLICIT_BUILD_QUALIFY_NO_INJECTION",
+  "operatorSha256": "60df172aee92f325d4816d7cf503d890a02125e1c4ec9c98ae654ea4875da7e9",
+  "owner": "Debynyhan Banks",
+  "ownerResponse": "i approve proceed",
+  "providerCalls": 0,
+  "readinessThrough": "2026-11-29T23:46:00Z",
+  "recordedAt": "2026-11-29T23:22:39Z",
+  "scopeSha256": "9a1c65fcfbc609a71cff0a4e12b789387331a70a7e5ef0e15e8f480294a37146",
+  "sdkPinsVerified": 878,
+  "status": "BOUND_REVIEW_PENDING_EXACT_EXTERNAL_APPROVAL",
+  "targetBuildOperationId": "0ceab59a-802b-458d-b50f-9706ff9a5580",
+  "window": {
+    "cleanupEnd": "2026-11-29T23:43:00Z",
+    "cutoff": "2026-11-29T23:27:00Z",
+    "normalEnd": "2026-11-29T23:43:00Z",
+    "purgeEnd": "2026-11-29T23:44:00Z",
+    "start": "2026-11-29T23:26:00Z",
+    "workEnd": "2026-11-29T23:41:00Z"
+  }
+}
