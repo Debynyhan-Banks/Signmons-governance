@@ -1,0 +1,105 @@
+{
+  "status": "PREPARED_AWAITING_SEPARATE_OWNER_NATIVE_APPROVAL",
+  "safePublicReviewSha256": "8571f8f987740d174aee5340d10357eb297552c2d6c6f930f3d32406efb0ae87",
+  "review": {
+    "decisionForReview": {
+      "decision": "APPROVE_EXACT_P08_AUTH_QUALIFICATION",
+      "externalActionAuthorized": true,
+      "operationId": "d9f224f0-1c59-4020-b6cf-92270faaa888",
+      "owner": "Debynyhan Banks",
+      "scopeSha256": "e8c8c645973467598ed8502aced5da262a12eb534e50dce00279e531782f0833",
+      "sourceManifestSha256": "f2b4967bf58c3781de791713764460233845e8cf66324de1391a1c934c4de91c"
+    },
+    "limits": {
+      "child": 6,
+      "childRequests": 200,
+      "cli": 196,
+      "https": 100,
+      "sql": 60
+    },
+    "operationId": "d9f224f0-1c59-4020-b6cf-92270faaa888",
+    "paymentWorkEnd": "2026-11-29T11:46:00Z",
+    "purpose": "NATIVE_AUTH_QUALIFICATION_ONLY",
+    "qualification": {
+      "checks": {
+        "billing": true,
+        "database": true,
+        "effectiveAccess": true,
+        "firebase": true,
+        "job": true,
+        "owner": true,
+        "privateInventory": true,
+        "retiredRuntime": true,
+        "services": true
+      },
+      "operationId": "d9f224f0-1c59-4020-b6cf-92270faaa888",
+      "qualifiedUntil": "2026-11-29T11:58:00Z",
+      "roleAclSha256": "649d517af81c235f8045894d73207b7d892b3607ee165418151af6b9975c1560",
+      "runtimeEnvironmentSha256": "e5fb2160ac529c02ef73d8d288bb25b2fe1d64209386478c21d37daf97a4d02d",
+      "scopeSha256": "903a59d8f294728bf507ced5a8d7eb36dd04d833e63f597ecb429d6c20cac196",
+      "status": "QUALIFIED_FOR_NATIVE_ENTRY"
+    },
+    "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+    "stage": "native",
+    "summary": {
+      "actions": [
+        "Retain current qualification and temporary runtime/IAM/key/test-account setup",
+        "Read exact Sandbox secret/disabled webhook preflight",
+        "Verify token and protected same-job authentication",
+        "Mandatory normal and independent cleanup/private purge"
+      ],
+      "browserAuthorized": false,
+      "cost": {
+        "allowanceUsd": 0,
+        "existingLiabilitiesUnchanged": true,
+        "hardBillingCap": false
+      },
+      "limits": {
+        "child": 6,
+        "childRequests": 200,
+        "cli": 196,
+        "https": 100,
+        "sql": 60
+      },
+      "paymentAuthorized": false,
+      "webhookEnableAuthorized": false
+    },
+    "window": {
+      "cleanupEnd": "2026-11-29T11:58:00Z",
+      "cutoff": "2026-11-29T11:46:00Z",
+      "purgeEnd": "2026-11-29T12:00:00Z",
+      "start": "2026-11-29T11:00:00Z",
+      "workEnd": "2026-11-29T11:47:00Z"
+    }
+  },
+  "sdkRefreshInternalRetryCacheHandlingIncluded": true,
+  "dispatchStrictlyBeforeEastern": "2026-11-29 06:16",
+  "mainEndEastern": "2026-11-29 06:47",
+  "independentCleanupEndEastern": "2026-11-29 06:58",
+  "fixedPurgeEastern": "2026-11-29 07:00",
+  "attendanceThroughEastern": "2026-11-29 07:15",
+  "actions": [
+    "Temporarily enable pinned runtime identity, secret versions and IAM/resource bindings",
+    "Activate bounded database role and existing candidate tag with normal traffic percentages unchanged",
+    "Create and delete owned restricted key; enable and close exact test identities",
+    "Read exact Sandbox secret and confirm existing webhook disabled",
+    "Verify token and protected same-job authentication",
+    "Mandatory normal and independent cleanup and private purge"
+  ],
+  "paymentCheckoutWebhookEnableBrowserBookingCustomerMessagesAuthorized": false,
+  "setupEstimateSeconds": 762,
+  "setupBudgetSeconds": 780,
+  "independentWindowSeconds": 660,
+  "independentActiveSeconds": 656,
+  "cleanupTimingLimitation": "Some partial-failure cleanup estimates exceed the active independent window. Completion and restoration are not guaranteed; UNKNOWN is possible.",
+  "retryPolicy": "No caller retry of issued or ambiguous mutations; SDK exception remains bounded by existing controls.",
+  "historicalBudgetHeadroom": {
+    "operation": "R70",
+    "cliReservations": 193,
+    "cliMaximum": 196,
+    "childReservations": 6,
+    "childMaximum": 6,
+    "futureAllBranchSufficiencyEstablished": false
+  },
+  "diagnosticRetention": "TP1 optional fixed REQUEST/RESPONSE_READ/RESPONSE_DISPOSE label only; no raw payload; source371fa85; no timeout change or success guarantee"
+}
