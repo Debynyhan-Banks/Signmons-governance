@@ -1,0 +1,82 @@
+{
+  "status": "LOCAL_ACTUAL_CHILD_TIMEOUT_AMBIGUITY_REPRODUCED",
+  "sourceCommit": "331df03632caf45178260ce29fb6955609ca7a3d",
+  "providerCalls": 0,
+  "realCredentialsRead": false,
+  "realDatabaseConnections": 0,
+  "allFixtureRootsRemoved": true,
+  "observations": [
+    {
+      "scenario": "normal",
+      "runtimeCalls": 1,
+      "headersDelivered": true,
+      "bodyFinished": true,
+      "cancelCalls": 0,
+      "elapsedMs": 94,
+      "resultAuthenticated": true,
+      "sessionClosed": true,
+      "residuals": [],
+      "retained": {
+        "authStage": null,
+        "failureCategory": null,
+        "failureCode": null,
+        "failureStage": null,
+        "httpStatus": null
+      }
+    },
+    {
+      "scenario": "headers-never-return",
+      "runtimeCalls": 1,
+      "headersDelivered": false,
+      "bodyFinished": false,
+      "cancelCalls": 0,
+      "elapsedMs": 5095,
+      "resultAuthenticated": false,
+      "sessionClosed": true,
+      "residuals": [],
+      "retained": {
+        "authStage": "AUTH_RUNTIME_READ",
+        "failureCategory": "TIMEOUT",
+        "failureCode": "AUTHENTICATION_REFUSED",
+        "failureStage": "RUNTIME_AUTH_INTENT",
+        "httpStatus": null
+      }
+    },
+    {
+      "scenario": "body-never-finishes",
+      "runtimeCalls": 1,
+      "headersDelivered": true,
+      "bodyFinished": false,
+      "cancelCalls": 1,
+      "elapsedMs": 5087,
+      "resultAuthenticated": false,
+      "sessionClosed": true,
+      "residuals": [],
+      "retained": {
+        "authStage": "AUTH_RUNTIME_READ",
+        "failureCategory": "TIMEOUT",
+        "failureCode": "AUTHENTICATION_REFUSED",
+        "failureStage": "RUNTIME_AUTH_INTENT",
+        "httpStatus": null
+      }
+    },
+    {
+      "scenario": "cancel-never-finishes",
+      "runtimeCalls": 1,
+      "headersDelivered": true,
+      "bodyFinished": true,
+      "cancelCalls": 1,
+      "elapsedMs": 1102,
+      "resultAuthenticated": false,
+      "sessionClosed": true,
+      "residuals": [],
+      "retained": {
+        "authStage": "AUTH_RUNTIME_READ",
+        "failureCategory": "TIMEOUT",
+        "failureCode": "AUTHENTICATION_REFUSED",
+        "failureStage": "RUNTIME_AUTH_INTENT",
+        "httpStatus": null
+      }
+    }
+  ]
+}

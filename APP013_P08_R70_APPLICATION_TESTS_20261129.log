@@ -1,0 +1,22 @@
+PASS src/auth/__tests__/authenticated-job-contract.spec.ts
+  authenticated exact-job application contract
+    ✓ binds to the existing protected GET route and its parameter pipe (1 ms)
+    ✓ passes verified identity through the real guards, controller and job reader (2 ms)
+    ✓ refuses auth/argument-error without database access or private error disclosure
+    ✓ refuses auth/id-token-expired without database access or private error disclosure (1 ms)
+    ✓ refuses auth/id-token-revoked without database access or private error disclosure
+    ✓ refuses auth/insufficient-permission without database access or private error disclosure
+    ✓ refuses verified claims with wrong issuer before database access
+    ✓ refuses verified claims with wrong audience before database access
+    ✓ refuses verified claims with missing tenant before database access
+    ✓ refuses verified claims with missing role before database access
+    ✓ keeps another tenant's verified identity out of the exact job (1 ms)
+    ✓ refuses an absent job through the real tenant-scoped lookup
+    ✓ refuses a malformed job identifier using the registered pipe before lookup (1 ms)
+    ✓ isolates two interleaved authenticated requests and later refusals
+
+Test Suites: 1 passed, 1 total
+Tests:       14 passed, 14 total
+Snapshots:   0 total
+Time:        0.815 s
+Ran all test suites matching src/auth/__tests__/authenticated-job-contract.spec.ts.
