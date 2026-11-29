@@ -1,0 +1,13 @@
+# SA1-R1-A1 exact producer allowlist extension
+
+APP-013/3A/P08. Owner approved SA1-R1 review aee6f94; implementation remains in progress. **One additional source path requires approval before editing:** evidence/APP-013/p08-https-output-category-local-20261029/source/composed_qualification.py. The preparation card missed this exact-set validator. The first real-boundary test run produced PRODUCER_SOURCE_SET for three integration tests after adding the three release dependencies expressly approved in the original card. The validator file remains unchanged.
+
+Proposed exact three-line addition to expected_dependencies: p08-sa1-release-local-20261129/contract.py, release-binding.json and source-manifest.json. Preserve set equality, file/hash verification and all other behavior. Do not replace equality with subset acceptance or bypass validation. The companion patch and JSON pin before/after source hashes; git apply --check passes. Refresh references only through the nine current manifests already in SA1-R1. The EC1/RV1 historical source audits remain immutable. This expands backend scope from23 to24paths, with no new subsystem, external authority, acceptance criterion or section.
+
+Alternatives: approve this exact extension and finish the existing implementation/tests; or defer it and retain an explicitly incomplete, disabled local implementation. Runtime monkey-patching or dropping the newly approved dependency pins is not proposed.
+
+After approval: apply only the reviewed patch, refresh the existing graph, add refusal regression coverage inside the already-approved new integration test file, and run actual producer/packet/qualification/native checks plus all SA1-R1 regressions and safeguards. Positive proof requires exact new dependencies; missing, extra and changed hash inputs must refuse. No provider calls, credentials, deployment/build submission, real SQL or payments. No attendance needed.
+
+Rollback restores this one file from a33d0be together with the matching SA1-R1 source/manifest rollback; do not leave a partial graph. Implementer owns completion and evidence; Debynyhan Banks owns the scope decision and later external actions/acceptance. AUTH_OUTCOME_UNKNOWN remains; accepted4/8;3A OPEN;R1newlyclosed0/27.
+
+Initial test evidence:30new tests,26passed,4errors. Three are this exact-set blocker; the fourth is an isolated SDK parser import missing its already-installed third_party search path, being corrected within approved test scope. This is not full local completion. **Prospective one-file scope extension disclosed before edit; no out-of-scope source change performed.**

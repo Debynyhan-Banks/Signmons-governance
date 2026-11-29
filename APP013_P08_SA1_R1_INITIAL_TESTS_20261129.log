@@ -1,0 +1,98 @@
+test_all_command_failures_contain_and_never_retry (test_release.BuildTests.test_all_command_failures_contain_and_never_retry) ... ok
+test_archive_exact_and_repeatable (test_release.BuildTests.test_archive_exact_and_repeatable) ... ok
+test_archive_rejects_link_traversal_or_blob_drift (test_release.BuildTests.test_archive_rejects_link_traversal_or_blob_drift) ... ok
+test_bad_source_registry_status_and_returned_ids (test_release.BuildTests.test_bad_source_registry_status_and_returned_ids) ... ok
+test_cleanup_failure_is_unknown_and_call_budget_shared (test_release.BuildTests.test_cleanup_failure_is_unknown_and_call_budget_shared) ... ok
+test_concurrent_lock_and_deadline (test_release.BuildTests.test_concurrent_lock_and_deadline) ... ok
+test_independent_readback_never_removes_later_membership (test_release.BuildTests.test_independent_readback_never_removes_later_membership) ... ok
+test_interruption_and_journal_failure_cleanup (test_release.BuildTests.test_interruption_and_journal_failure_cleanup) ... ok
+test_native_refuses_proof_and_missing_approval_before_process (test_release.BuildTests.test_native_refuses_proof_and_missing_approval_before_process) ... ok
+test_native_rejects_extra_inventory_without_process (test_release.BuildTests.test_native_rejects_extra_inventory_without_process) ... ok
+test_persistence_failure_does_not_skip_cleanup (test_release.BuildTests.test_persistence_failure_does_not_skip_cleanup) ... ok
+test_preexisting_and_conditional_grants_preserved (test_release.BuildTests.test_preexisting_and_conditional_grants_preserved) ... ok
+test_rollback_and_monotonic_stall (test_release.BuildTests.test_rollback_and_monotonic_stall) ... ok
+test_success_one_submission_cleanup_and_receipt (test_release.BuildTests.test_success_one_submission_cleanup_and_receipt) ... ok
+test_disabled_and_adopted_strict_receipts (test_release.ContractTests.test_disabled_and_adopted_strict_receipts) ... ok
+test_json_duplicates_and_nonfinite (test_release.ContractTests.test_json_duplicates_and_nonfinite) ... ok
+test_manifest_tamper_at_every_new_dependency (test_release.ContractTests.test_manifest_tamper_at_every_new_dependency) ... ok
+test_prepared_deployment_has_no_retirement_circularity (test_release.ContractTests.test_prepared_deployment_has_no_retirement_circularity) ... ok
+test_receipt_false_bool_or_unknown_never_adopts (test_release.ContractTests.test_receipt_false_bool_or_unknown_never_adopts) ... ok
+test_scope_edges_and_cleanup_no_current_time_dependency (test_release.ContractTests.test_scope_edges_and_cleanup_no_current_time_dependency) ... ok
+test_bounded_local_process_success_and_invalid_output (test_release.ProcessTests.test_bounded_local_process_success_and_invalid_output) ... ok
+test_actual_argv_sdk_parser_and_readback (test_integration.DeploymentTests.test_actual_argv_sdk_parser_and_readback) ... ERROR
+test_duplicate_extra_missing_env_and_wrong_image (test_integration.DeploymentTests.test_duplicate_extra_missing_env_and_wrong_image) ... ok
+test_traffic_health_and_delimiter_refused (test_integration.DeploymentTests.test_traffic_health_and_delimiter_refused) ... ok
+test_actual_current_adapter_proof_uses_adopted_image_and_environment (test_integration.IntegrationTests.test_actual_current_adapter_proof_uses_adopted_image_and_environment) ... ERROR
+test_actual_packet_native_admission_and_expired_cleanup_readback (test_integration.IntegrationTests.test_actual_packet_native_admission_and_expired_cleanup_readback) ... ERROR
+test_actual_qualification_capability_matches_prospective_operation (test_integration.IntegrationTests.test_actual_qualification_capability_matches_prospective_operation) ... ERROR
+test_binding_rebind_and_image_pins (test_integration.IntegrationTests.test_binding_rebind_and_image_pins) ... ok
+test_compiled_application_scope_parser_matches_python (test_integration.IntegrationTests.test_compiled_application_scope_parser_matches_python) ... ok
+test_default_binding_and_exact_environment_regression (test_integration.IntegrationTests.test_default_binding_and_exact_environment_regression) ... ok
+
+======================================================================
+ERROR: test_actual_argv_sdk_parser_and_readback (test_integration.DeploymentTests.test_actual_argv_sdk_parser_and_readback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_integration.py", line 144, in test_actual_argv_sdk_parser_and_readback
+    from googlecloudsdk.calliope.arg_parsers import ArgDict
+  File "/opt/homebrew/share/google-cloud-sdk/lib/googlecloudsdk/calliope/arg_parsers.py", line 57, in <module>
+    from dateutil import tz
+ModuleNotFoundError: No module named 'dateutil'
+
+======================================================================
+ERROR: test_actual_current_adapter_proof_uses_adopted_image_and_environment (test_integration.IntegrationTests.test_actual_current_adapter_proof_uses_adopted_image_and_environment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_integration.py", line 68, in test_actual_current_adapter_proof_uses_adopted_image_and_environment
+    result=case.run_proof();self.assertEqual(result['status'],'CURRENT_EVIDENCE_LOCAL_VERIFIED',result)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-https-output-category-local-20261029/source/test_qualification_launch.py", line 381, in run_proof
+    def run_proof(self):return launch.produce_native_qualification(self.p,self.scope,self.io,lambda:self.now)
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-https-output-category-local-20261029/source/qualification_launch.py", line 1027, in produce_native_qualification
+    return _produce_current(plan,native_scope,io,clock)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-https-output-category-local-20261029/source/qualification_launch.py", line 1034, in _produce_current
+    model.verify_local_manifest();model.verify_locked_sources()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-https-output-category-local-20261029/source/composed_qualification.py", line 93, in verify_local_manifest
+    need(set(value.get('producerDependencies',{}))==expected_dependencies,'PRODUCER_SOURCE_SET')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-https-output-category-local-20261029/source/composed_qualification.py", line 51, in need
+    raise Stop(code)
+composed_qualification.Stop: PRODUCER_SOURCE_SET
+
+======================================================================
+ERROR: test_actual_packet_native_admission_and_expired_cleanup_readback (test_integration.IntegrationTests.test_actual_packet_native_admission_and_expired_cleanup_readback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_integration.py", line 96, in test_actual_packet_native_admission_and_expired_cleanup_readback
+    qualification=tp.packet.construct_values(fixture.spec,fixture.values,'we_synthetic',fixture.cap)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/packet.py", line 162, in construct_values
+    manifest=m.verify_local_manifest();e={'version':1,'plan':plan,'nativeScope':scope,'sourceCommit':spec['sourceCommit'],'manifestSha256':q.source_manifest_sha256(),'sdkReview':manifest['sdkReview']}
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-https-output-category-local-20261029/source/composed_qualification.py", line 93, in verify_local_manifest
+    need(set(value.get('producerDependencies',{}))==expected_dependencies,'PRODUCER_SOURCE_SET')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-https-output-category-local-20261029/source/composed_qualification.py", line 51, in need
+    raise Stop(code)
+composed_qualification.Stop: PRODUCER_SOURCE_SET
+
+======================================================================
+ERROR: test_actual_qualification_capability_matches_prospective_operation (test_integration.IntegrationTests.test_actual_qualification_capability_matches_prospective_operation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_integration.py", line 71, in test_actual_qualification_capability_matches_prospective_operation
+    fixture=tq.ExternalBindingTests();fixture.setUp();self.addCleanup(fixture.doCleanups)
+                                      ~~~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-https-output-category-local-20261029/source/test_qualification_launch.py", line 804, in setUp
+    manifest=model.verify_local_manifest();paths=[model.ROOT/'source-manifest.json',*[model.ROOT/n for n in manifest['files']],
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-https-output-category-local-20261029/source/composed_qualification.py", line 93, in verify_local_manifest
+    need(set(value.get('producerDependencies',{}))==expected_dependencies,'PRODUCER_SOURCE_SET')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-https-output-category-local-20261029/source/composed_qualification.py", line 51, in need
+    raise Stop(code)
+composed_qualification.Stop: PRODUCER_SOURCE_SET
+
+----------------------------------------------------------------------
+Ran 30 tests in 18.957s
+
+FAILED (errors=4)

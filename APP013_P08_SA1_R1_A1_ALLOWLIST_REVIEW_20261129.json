@@ -1,0 +1,25 @@
+{
+  "path": "evidence/APP-013/p08-https-output-category-local-20261029/source/composed_qualification.py",
+  "beforeSha256": "42c91024ad5fc2aae74a190127aebc4f964fb97b46d5674eab8eaaea602e092a",
+  "afterSha256": "ac67a96ea77599f458a35a24d511e4e8c6621c7d79351158f808e8ac3855e45b",
+  "directHashReferences": [
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json",
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json",
+    "evidence/APP-013/p08-connected-packet-20261110/ec1-local-20261124/source-audit.json",
+    "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json",
+    "evidence/APP-013/p08-connected-packet-20261110/rv1-local-20261124/source-audit.json",
+    "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json",
+    "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json",
+    "evidence/APP-013/p08-key-correction-20261110/source-manifest.json"
+  ],
+  "status": "PROPOSED_NOT_APPLIED",
+  "review": "SA1-R1-A1",
+  "sourceCommit": "a33d0bedcc3b1386f5c0cbed438daa6bccadc716",
+  "patchSha256": "119a4bd57699bf00a36d5547d50b3661eb93be030cd37bf9dbf40cf659be34b3",
+  "externalActionAuthorized": false,
+  "historicalExcluded": [
+    "evidence/APP-013/p08-connected-packet-20261110/ec1-local-20261124/source-audit.json",
+    "evidence/APP-013/p08-connected-packet-20261110/rv1-local-20261124/source-audit.json"
+  ],
+  "derivedScope": "Only the nine current manifests already approved by SA1-R1; no historical audit updates."
+}
