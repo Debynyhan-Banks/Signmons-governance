@@ -1,0 +1,50 @@
+{
+  "status": "PREPARED_AWAITING_SEPARATE_OWNER_APPROVAL",
+  "safePublicReviewSha256": "8daac4d8ca43f2a5a21d7ccd29f867250ae5a19ec9fcfb0c1655d17e330c3a88",
+  "review": {
+    "decisionForReview": {
+      "cleanupScopeSha256": "fb5bf59ce6660d8779331cb032a0d2732e82524621e1cfe017d97a17c674f72a",
+      "decision": "APPROVE_EXACT_P08_CURRENT_QUALIFICATION",
+      "externalReadAuthorized": true,
+      "owner": "Debynyhan Banks",
+      "scopeSha256": "bde2ac2917d5b371d4674beca2ae36fb563319a4355b2ba2817ecb37e8368b2f"
+    },
+    "endpointHashMatched": true,
+    "limits": {
+      "cache": 1,
+      "cli": 27,
+      "https": 20,
+      "sql": 4
+    },
+    "localCapabilityPreflight": "PASS_PROPOSED_CLOCK_ONLY",
+    "nativeScopeSha256": "903a59d8f294728bf507ced5a8d7eb36dd04d833e63f597ecb429d6c20cac196",
+    "operationId": "6278277d-7eff-4694-8b21-08f643efdb2e",
+    "providerCalls": 0,
+    "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+    "stage": "qualification",
+    "window": {
+      "closeoutEnd": "2026-11-29T11:22:00Z",
+      "cutoff": "2026-11-29T11:12:00Z",
+      "purgeEnd": "2026-11-29T12:00:00Z",
+      "readEnd": "2026-11-29T11:17:00Z",
+      "start": "2026-11-29T11:00:00Z"
+    }
+  },
+  "actions": [
+    "Read current cloud identity/configuration, billing state, services, revision, secret metadata, IAM permissions and retired resources",
+    "Read exact test identity and same-job payment policy",
+    "Normal and independent database session closeout; private purge"
+  ],
+  "sdkRefreshInternalRetryCacheHandlingIncluded": true,
+  "providerMutationsAuthorized": false,
+  "paymentAuthorized": false,
+  "spendingAuthorized": false,
+  "allowanceUsd": 0,
+  "hardBillingCap": false,
+  "existingLiabilitiesUnchanged": true,
+  "qualificationDecisionBeforeEastern": "2026-11-29 06:12",
+  "readsEndEastern": "2026-11-29 06:17",
+  "cleanupEndEastern": "2026-11-29 06:22",
+  "fixedPurgeEastern": "2026-11-29 07:00",
+  "nativeRequiresSeparateApprovalAndAdmissionBeforeEastern": "2026-11-29 06:16"
+}
