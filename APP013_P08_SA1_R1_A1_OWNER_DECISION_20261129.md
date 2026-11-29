@@ -1,0 +1,3 @@
+# SA1-R1-A1 owner decision
+
+Debynyhan Banks explicitly replied **“Approve exact SA1-R1-A1 extension”** to review `a94d272`. This authorizes only the companion exact three-line patch to composed_qualification.py, its nine already-approved current manifest updates, and completion of the existing local test card. Backend scope is24paths. Equality/hash checks remain intact. Historical audits/receipts remain unchanged. No external operation, credentials, real SQL, image adoption, build/deployment, payment or attendance authority is granted. No scope deviation beyond this explicitly approved extension.

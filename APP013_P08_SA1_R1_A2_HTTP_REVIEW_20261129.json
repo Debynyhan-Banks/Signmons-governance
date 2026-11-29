@@ -1,0 +1,12 @@
+{
+  "status": "PROPOSED_NOT_APPLIED",
+  "path": "evidence/APP-013/p08-https-output-category-local-20261029/source/qualification_launch.py",
+  "beforeSha256": "bfd04ba76f1c5397de453acc9bb53175cccadfbf73500394796da1017398e565",
+  "afterSha256": "80418916046e92f793e6109c7b7ece0da254c4b13663d02ef7c463d8c23380e5",
+  "patchSha256": "dd92aec22edee9f021331134d90437e780330ac1bd143fb008630277f34cc0fa",
+  "newBackendPaths": 0,
+  "totalBackendPaths": 24,
+  "externalActionAuthorized": false,
+  "baselineReproduced": true,
+  "baselineCommit": "a33d0bedcc3b1386f5c0cbed438daa6bccadc716"
+}

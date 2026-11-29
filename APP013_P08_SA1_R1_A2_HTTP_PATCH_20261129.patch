@@ -1,0 +1,11 @@
+--- a/evidence/APP-013/p08-https-output-category-local-20261029/source/qualification_launch.py
++++ b/evidence/APP-013/p08-https-output-category-local-20261029/source/qualification_launch.py
+@@ -595,7 +595,7 @@
+             return value
+         try:
+             seconds=remaining(15)
+-            with acl.http_deadline(seconds):
++            with acl.http_deadline(seconds-min(1.0,seconds/2)):
+                 try:response=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect()).open(request,timeout=seconds)
+                 except urllib.error.HTTPError as error:response=error
+                 raw=response.read(MAX_OUTPUT+1);status=response.status

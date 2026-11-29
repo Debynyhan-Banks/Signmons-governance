@@ -1,0 +1,13 @@
+# SA1-R1-A2 bounded HTTP close reservation
+
+APP-013/3A/P08. Local implementation/testing remains in progress under SA1-R1 plus approved A1. **This transport-timing amendment is proposed, not applied.** It adds no backend paths: qualification_launch.py and test_qualification_launch.py are already in the24-path card, as are all nine derived manifests.
+
+The full307-method qualification regression has306passes and one failure: OwnedProcessTests.test_slow_http_body_is_bounded_and_closed. NativeIO.https reads until its absolute deadline; its finally block then calls remaining(1), which can refuse before response.close. The unchanged test fails both on current source and on the original a33d0be module in an isolated synthetic run. The HTTP method AST is unchanged by SA1-R1. No real HTTP request occurred; urllib's opener supplied the synthetic Slow response.
+
+Exact proposed one-line change: the existing HTTP alarm becomes seconds - min(1.0, seconds / 2). This reserves at most the existing one-second close bound, or half a shorter remaining interval, for the existing finally-block close. The original absolute deadline and all descriptor/resource checks, request counts, response/output limits, error classifications, SDK rules, retry prohibition and cleanup flow remain. A slow read may stop up to one second earlier. No new grace period after the deadline, provider call, retry or authority is added. Closure is still an observed outcome; a failing or blocked close is not guaranteed successful.
+
+The companion patch/review JSON binds exact before/after hashes. After approval, add bounded close/deadline regression coverage within the already-approved qualifier test file, run the existing failure unchanged, test close failure/deadline exhaustion with no additional requests, refresh only the nine current manifests, and finish all SA1-R1 checks. No test weakening or expected-failure annotation. The reviewed one-line patch does not authorize changing other legacy HTTP behavior.
+
+Alternatives: approve this local correction to satisfy the existing cleanup regression, or defer it and retain the explicitly failing local readiness result. Implementer owns correction and proof; Debynyhan Banks owns this timing decision and later external authority/acceptance. Rollback restores this line and its matching hashes; it restores the demonstrated failing behavior rather than a passing result. No credentials, real SQL, build/deployment, runtime image adoption, payment or attendance.
+
+No acceptance change: AUTH_OUTCOME_UNKNOWN remains; accepted4/8;3A OPEN;R1newlyclosed0/27. **Explicit prospective timing amendment before implementation; no additional scope deviation.**
