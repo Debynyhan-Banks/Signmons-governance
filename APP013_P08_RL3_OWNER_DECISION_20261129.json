@@ -1,0 +1,13 @@
+{
+  "owner": "Debynyhan Banks",
+  "decision": "APPROVE_EXACT_RL3_HISTORICAL_LOG_READ",
+  "operationId": "babf5228-5654-45d7-8a19-94f7e8a51f42",
+  "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+  "scopeSha256": "20c51ae7649e3113ee52374fb20ca6b08df39fa8f606e008163b202da2459227",
+  "approvedAt": "2026-11-29T15:59:31Z",
+  "launchBefore": "2026-11-29T16:09:31Z",
+  "noOverlapConfirmed": true,
+  "fourMinuteReachabilityConfirmed": true,
+  "sdkException": "SDK_EXISTING_OWNER_REFRESH_INTERNAL_RETRIES_CACHE_AND_LOG_READ_PAGINATION_NO_TOKEN_EXPORT",
+  "externalReadAuthorized": true
+}
