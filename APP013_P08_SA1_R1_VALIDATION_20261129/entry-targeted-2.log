@@ -1,0 +1,6 @@
+test_ap2_runtime_diagnostics_survive_lost_output_but_never_create_proof (test_entry.JournalContractIntegrationTests.test_ap2_runtime_diagnostics_survive_lost_output_but_never_create_proof) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 7.563s
+
+OK

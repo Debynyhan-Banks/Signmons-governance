@@ -1,0 +1,3 @@
+# SA1-R1-A2 owner decision
+
+Debynyhan Banks explicitly replied **“Approve exact SA1-R1-A2 correction”** to review `1b34b75`. This authorizes the exact one-line HTTP close-time reservation, local regressions and existing manifest updates. It reserves at most one second or half a shorter interval within the original deadline. No added requests, retries, grace period, backend paths, external action or attendance. The existing24-path SA1-R1/A1 scope otherwise remains unchanged. Implementation and full verification evidence follow separately. AUTH_OUTCOME_UNKNOWN remains; accepted4/8;3A OPEN;R1newlyclosed0/27. No additional scope deviation.

@@ -1,0 +1,29 @@
+test_actual_argv_sdk_parser_and_readback (test_integration.DeploymentTests.test_actual_argv_sdk_parser_and_readback) ... ok
+test_duplicate_extra_missing_env_and_wrong_image (test_integration.DeploymentTests.test_duplicate_extra_missing_env_and_wrong_image) ... ok
+test_traffic_health_and_delimiter_refused (test_integration.DeploymentTests.test_traffic_health_and_delimiter_refused) ... ok
+test_actual_current_adapter_proof_uses_adopted_image_and_environment (test_integration.IntegrationTests.test_actual_current_adapter_proof_uses_adopted_image_and_environment) ... FAIL
+test_actual_packet_native_admission_and_expired_cleanup_readback (test_integration.IntegrationTests.test_actual_packet_native_admission_and_expired_cleanup_readback) ... ok
+test_actual_producer_dependency_allowlist_is_exact (test_integration.IntegrationTests.test_actual_producer_dependency_allowlist_is_exact) ... ok
+test_actual_qualification_capability_matches_prospective_operation (test_integration.IntegrationTests.test_actual_qualification_capability_matches_prospective_operation) ... ok
+test_binding_rebind_and_image_pins (test_integration.IntegrationTests.test_binding_rebind_and_image_pins) ... ok
+test_compiled_application_scope_parser_matches_python (test_integration.IntegrationTests.test_compiled_application_scope_parser_matches_python) ... ok
+test_default_binding_and_exact_environment_regression (test_integration.IntegrationTests.test_default_binding_and_exact_environment_regression) ... ok
+
+======================================================================
+FAIL: test_actual_current_adapter_proof_uses_adopted_image_and_environment (test_integration.IntegrationTests.test_actual_current_adapter_proof_uses_adopted_image_and_environment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_integration.py", line 82, in test_actual_current_adapter_proof_uses_adopted_image_and_environment
+    result=case.run_proof();self.assertEqual(result['status'],'CURRENT_EVIDENCE_LOCAL_VERIFIED',result)
+                            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CURRENT_EVIDENCE_UNQUALIFIED' != 'CURRENT_EVIDENCE_LOCAL_VERIFIED'
+- CURRENT_EVIDENCE_UNQUALIFIED
+?                  ^^^^
++ CURRENT_EVIDENCE_LOCAL_VERIFIED
+?                  ^^^  ++++
+ : {'status': 'CURRENT_EVIDENCE_UNQUALIFIED', 'execution': 'PROOF_ONLY', 'liveObserved': False, 'executionReady': False, 'failure': 'CLOUD_NOT_READY', 'residuals': [], 'candidate': None, 'failureStage': 'cloud', 'databaseFailedChecks': []}
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.832s
+
+FAILED (failures=1)

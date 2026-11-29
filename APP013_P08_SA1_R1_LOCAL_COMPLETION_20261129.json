@@ -1,0 +1,523 @@
+{
+  "adopted": false,
+  "approvalReviews": {
+    "SA1-R1": "aee6f94",
+    "SA1-R1-A1": "a94d272",
+    "SA1-R1-A2": "1b34b75"
+  },
+  "backendCommit": "8bdfd7a8f113472bedacea9134f127178f1e0e60",
+  "buildSubmitted": false,
+  "candidateUnchanged": true,
+  "checkedAtUtc": "2026-11-29T20:20:03.489478+00:00",
+  "committedSourceFilesCompared": 110,
+  "currentManifestFilesCompared": 107,
+  "deployed": false,
+  "evidenceNote": "The first launch-suite raw log (five PRODUCER_SOURCE_SET errors) was overwritten by the initial runner before unique run suffixes were added. Its observed count/cause are retained here; later raw logs and all other available initial logs are preserved. No original log is fabricated.",
+  "externalActionAuthorized": false,
+  "files": {
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json": "99c9e692e4b1802339d794b3c0ab351d15e4164dfe01dc527e72f03a8948a383",
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json": "30bc7fcd50bb2f564273665aca51ae35f70d215b05c903ca0145ad7166938a2c",
+    "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json": "931e40beb10802cf6fec8384729a541ed12eb2a489e73d94e80fe2fea2ad2a07",
+    "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json": "54108f6aecae00daa2dbe26911189cd916e9bc33ce1c4d5ae43502061075abfa",
+    "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json": "30833c8fc92f48bbeff84ce4dcfe6956487d0480a3d8f919b9d59b81cfd68349",
+    "evidence/APP-013/p08-https-output-category-local-20261029/source/composed_qualification.py": "ac67a96ea77599f458a35a24d511e4e8c6621c7d79351158f808e8ac3855e45b",
+    "evidence/APP-013/p08-https-output-category-local-20261029/source/qualification_launch.py": "80418916046e92f793e6109c7b7ece0da254c4b13663d02ef7c463d8c23380e5",
+    "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json": "b850ef77ab6a2fe92cba085911f951e62a8c96f8bd533a203f2cf92ea407b586",
+    "evidence/APP-013/p08-https-output-category-local-20261029/source/test_qualification_launch.py": "4db123d74952897d8eb8b0b0d8b68ab69cba5dab6931e88bbfc273b05a8fa3eb",
+    "evidence/APP-013/p08-key-correction-20261110/binding.py": "bd66eb3999419aa1eab2228055ad36745456e9abc74841882f038a83c7bea853",
+    "evidence/APP-013/p08-key-correction-20261110/source-manifest.json": "198f7b123d27a8c8d0f05e59c5c6f119ffcdf6d034a7e957041a58bd16a66471",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/authority.py": "515f3f1ca829cfd72455d3167f2e7c4c3b7c9bfa02530f5dfd775a6ce603b8ef",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json": "dcb8a0eb1c711b3c2f000992bd141b8c4f58a15e66bbe7685c03633928aad44a",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json": "9b62eee33cbf15a1f2a98666c3f6c6d57c58832ee2a04ec920d8dac9883acdfc",
+    "evidence/APP-013/p08-sa1-release-local-20261129/artifact.py": "8d8803e74319c4fb8033e11ceb53f87a18ec5a5e83b3473370bd425d3c7bbe19",
+    "evidence/APP-013/p08-sa1-release-local-20261129/build-inputs.json": "5de9123e78453d5215872aad84c48e5401127b67d5e513765b7650bab2442953",
+    "evidence/APP-013/p08-sa1-release-local-20261129/build.py": "a36f82810a2585222bd02044d6e89000f7f58dab48c224c05edbc7dda0631bf0",
+    "evidence/APP-013/p08-sa1-release-local-20261129/contract.py": "1b28218fa8919a3fb794bbfdc7c992f37f0c133292924afa7d802a17e628cc3c",
+    "evidence/APP-013/p08-sa1-release-local-20261129/deployment.py": "908ebf398e93f3cf70c395e467081c27ef7f94c570c6d65f9e02284748a5ea56",
+    "evidence/APP-013/p08-sa1-release-local-20261129/release-binding.json": "e3fa0375ffb129e329526044ef05271c01dae4482a53671c348b696ec92ed155",
+    "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": "141ef401d8519274f8802d620d152f7441d8ab8de26daf2b83648f78d6dee6a2",
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_integration.py": "b6612bfa1ea2676d34d0c6f4077a00aadc8900d6d96e913af00fb08ac91a799c",
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py": "bd5eb97a46a517e64ce1ee617be1eab7a58e1d089bbef41ebb94285a0ad41974",
+    "evidence/APP-013/p08-sa1-release-local-20261129/transport.py": "49a3612ca793ff14af4a1ec0035f3b062105abdb66ee601536f3c0b0ff81a988"
+  },
+  "historicalAudits": {
+    "evidence/APP-013/p08-connected-packet-20261110/ec1-local-20261124/source-audit.json": "371176f1185c43f841296c7950c6387463f76ea0ffa77436f9b73d5fcd63886e",
+    "evidence/APP-013/p08-connected-packet-20261110/rv1-local-20261124/source-audit.json": "516631f17c35504d053bd6d18074f418efdc937bbe4dc8003752e5604b69e48f"
+  },
+  "historicalReceipts": {
+    "APP013_P08_R72_FINAL_CLOSEOUT_20261129.json": "d9140d3b39d8fe51f39f4bf7fbf1edf7b5aa6176cbbe17c4d58e4faf454b6d68",
+    "APP013_P08_RL1_FINAL_CLOSEOUT_20261129.json": "979d10019978b0afbe8e4e0c39ec50024439af7c23ee264921c9004bad5bf502",
+    "APP013_P08_RL2_FINAL_CLOSEOUT_20261129.json": "f3fa67fcbd259793ffc3c2debcb12eb9a597587f052631cb80d3df286cb9a9fd",
+    "APP013_P08_RL3_FINAL_CLOSEOUT_20261129.json": "31a1b4fba26bbb614baf9bed77408e5dfadc77b07c570267d66f38e12ef64704"
+  },
+  "imageInputsUnchanged": 416,
+  "initialFailureReconciliation": [
+    {
+      "cause": "Preparation omitted exact dependency-set validator",
+      "failure": "PRODUCER_SOURCE_SET",
+      "resolution": "Owner-approved exact A1 addition; strict equality retained; full final suites pass"
+    },
+    {
+      "cause": "Isolated fixture omitted installed SDK third_party search path",
+      "failure": "SDK parser dateutil import",
+      "resolution": "Fixture includes installed directory only; no installation"
+    },
+    {
+      "cause": "New synthetic diagnostic fixture retained old Stripe state/image and lacked adopted binding at final native admission",
+      "failure": "STRIPE_VERSION_STATE / CLOUD_NOT_READY / finalization CURRENT_READ_UNCONFIRMED",
+      "resolution": "Synthetic responses and receipt injection updated; real guards unchanged and final integration passes"
+    },
+    {
+      "cause": "Implementer refreshed a manifest while suite was running",
+      "failure": "MANIFEST_BINDING during first native suite",
+      "resolution": "Failure retained; unchanged narrow method and final 161-method frozen-source run pass"
+    },
+    {
+      "cause": "Original HTTP deadline left no close budget; reproduced from a33d0be and identical method AST",
+      "failure": "response.closed false in original qualification test",
+      "resolution": "Owner-approved A2 reserve inside deadline; explicit timing/closure assertions updated; final full suite passes"
+    },
+    {
+      "cause": "Assertions still expected original 15-second read alarm and zero close at short deadline",
+      "failure": "Eight legacy HTTP budget/phase assertions after A2",
+      "resolution": "Aligned with approved 14-second read/1-second close maximum and proved close occurs within original deadline; no test removed"
+    },
+    {
+      "cause": "Three suites initially launched without permission to create nested local sandboxes",
+      "failure": "macOS sandbox-exec PermissionError and dependent fixture results",
+      "resolution": "Same tests pass with fixture permission; no provider network"
+    }
+  ],
+  "liveAuthenticationObserved": false,
+  "logs": {
+    "bound-regression-1.log": {
+      "bytes": 3401,
+      "sha256": "3aabd1fecfd7a5e859bfa02aad25e0dcae0b9383676b5ce5b8d36e9e68272237"
+    },
+    "bound-regression-closing.log": {
+      "bytes": 3401,
+      "sha256": "2e860e87db36427d532aa5b7d5c21cb4e561e07e06cabdda9d98e6a8e9d8ed20"
+    },
+    "bound-regression-final.log": {
+      "bytes": 3401,
+      "sha256": "6af0f8418ddf49fdbfd6f01f2df3b7899887cd9b647b468d6dc77012bf2ceb67"
+    },
+    "containment-regression-1.log": {
+      "bytes": 3753,
+      "sha256": "efbdc67504e4fb17267fe7895718c20f4bbe92eb0a650675e711730f53b2e351"
+    },
+    "containment-regression-closing.log": {
+      "bytes": 3753,
+      "sha256": "76d488457459abed632d1b3f5899e267e64841fd16c0dc706b7d4e623430cf8c"
+    },
+    "containment-regression-final.log": {
+      "bytes": 3753,
+      "sha256": "efbdc67504e4fb17267fe7895718c20f4bbe92eb0a650675e711730f53b2e351"
+    },
+    "containment_read-regression-1.log": {
+      "bytes": 9560,
+      "sha256": "65e0425b15627f40a60a999235fa3c7d3eea0d285d0614e2825e33cc7020a730"
+    },
+    "containment_read-regression-closing.log": {
+      "bytes": 9560,
+      "sha256": "2b7921cbf43905bfedfaa8612a47f5b0600caeb9a45c50d407835e7dacb37690"
+    },
+    "containment_read-regression-final.log": {
+      "bytes": 12764,
+      "sha256": "336ce26a9691456d57107ee1174c0a7bf1c0972c4110c8aae11d4fafd5234e96"
+    },
+    "containment_read-regression-permission.log": {
+      "bytes": 9560,
+      "sha256": "71383f6aa38f9a453982189ed63336b6aff32ceb97895eb1f9a551092cd46800"
+    },
+    "correction-regression-1.log": {
+      "bytes": 3999,
+      "sha256": "fe0932e0f1be23cbd34247cc0ad13f98d06cfc167aab11bc27a74ca3da4840eb"
+    },
+    "correction-regression-closing.log": {
+      "bytes": 3999,
+      "sha256": "32995f54430a45554524b05588e13f39d1056dcc8dc512cd34f043bafdff7344"
+    },
+    "correction-regression-final.log": {
+      "bytes": 3999,
+      "sha256": "28d646aa518f56503d21aa80e3d3f59483161eef0af55e9745eb43264e68adc5"
+    },
+    "entry-regression-1.log": {
+      "bytes": 30020,
+      "sha256": "00e15b183e695e1a02f688661fc69751dc22947f74036a716ebdf0f8c0d7876a"
+    },
+    "entry-regression-closing.log": {
+      "bytes": 27295,
+      "sha256": "7894623dc3649e060961189b8003bfa935653ddec3819733c04bc028175525f2"
+    },
+    "entry-regression-final.log": {
+      "bytes": 27295,
+      "sha256": "7370bb063893ce4bc4db92338154c271b1e6807f269ef1cf110888449464daaa"
+    },
+    "entry-targeted-2.log": {
+      "bytes": 293,
+      "sha256": "117cedffed96fa2c1cd23d8c128af8fafd1a2cfe0ae4a2a7111dcabe8c9ce639"
+    },
+    "http-a2-contract-final.log": {
+      "bytes": 2402,
+      "sha256": "8d8c0520f218bc3e6d3e0612455f2fe0d82ba013bbcb8292bd67a900ec036b70"
+    },
+    "http-final-targeted.log": {
+      "bytes": 567,
+      "sha256": "46b7583eeadf1d66c7eb969dfebe52b0a99c329aaf4ef934c2f16e11d48db8a1"
+    },
+    "integration-regression-1.log": {
+      "bytes": 2836,
+      "sha256": "05b983892639362175f1652f10480ea5b66fca2262f021c12eac29b3408c5242"
+    },
+    "integration-regression-2.log": {
+      "bytes": 2831,
+      "sha256": "93a910f0d1fc38ec3dea22e8707ab73527265e6f64e6a7166f2d448755e4815c"
+    },
+    "integration-regression-closing.log": {
+      "bytes": 1580,
+      "sha256": "2a6c7c4a69a6d68ec80f5a8e272c4a75378b639e176c0166ac48186f6875bf2e"
+    },
+    "integration-regression-final.log": {
+      "bytes": 2847,
+      "sha256": "592489d4cea81f219fbb1e6b17d8e4f33546b6e251ef985ce68cd0346c0384a2"
+    },
+    "iq1-regression-1.log": {
+      "bytes": 11513,
+      "sha256": "95da8c30b4cef583942ded6b90e26708af6d79d171aff20d5c5f89a729af2728"
+    },
+    "iq1-regression-closing.log": {
+      "bytes": 11513,
+      "sha256": "b27455bee1c17f5f6186faf7e94bc56b264e37c9bf49178b1aa7c54b67d3ff39"
+    },
+    "iq1-regression-final.log": {
+      "bytes": 16419,
+      "sha256": "52716184e7c5844bd07455194bb8de978f2453d8746cbf6c55dd4389bfb15c2e"
+    },
+    "iq1-regression-permission.log": {
+      "bytes": 11513,
+      "sha256": "5511c2a53282a3583be0ae59d5508ebd6899be20d9ff701980f4de95feb0a08e"
+    },
+    "launch-regression-1.log": {
+      "bytes": 1396,
+      "sha256": "26377e15e6bb5c5547da64e5b8837e8f7b07b4ae3544ea0c603206101a226166"
+    },
+    "launch-regression-closing.log": {
+      "bytes": 1396,
+      "sha256": "9c2a31457b277dc4fed3eb20bb751f118eb97c21356fda6570bf72d2a76bea84"
+    },
+    "launch-regression-final.log": {
+      "bytes": 1396,
+      "sha256": "9b7439c79fb7822a5c640741d7d58f9100f1848edc9aae313ff37fbf65cf4d18"
+    },
+    "new-tests-1.log": {
+      "bytes": 10639,
+      "sha256": "cd19192d523345f3fdc5faf632f3f2438fda1ecba9b9a4224145fafb7697360e"
+    },
+    "node-1.log": {
+      "bytes": 9989,
+      "sha256": "124892b406c649507700b9418baaafa449fe82ca9327cfe44235d7f408a5e6d3"
+    },
+    "node-final.log": {
+      "bytes": 9983,
+      "sha256": "7121d9c9ecbe777cc3e644b388c8ff40c59c4db3ec2adf806d47bce0849268b1"
+    },
+    "packet-regression-1.log": {
+      "bytes": 4552,
+      "sha256": "6c4cfa65506c16c23c0f05612eca33a489f0a6b54e7d452f998b9387b88eb5d1"
+    },
+    "packet-regression-closing.log": {
+      "bytes": 4552,
+      "sha256": "745b8fbbdc30e05000975005f9538bd30a26dcd481fbbf3d795e60e7b1772c26"
+    },
+    "packet-regression-final.log": {
+      "bytes": 4552,
+      "sha256": "5000adce8ef51d601195024eb9f1520853b7c819adab12f4b4af5e90b53d022c"
+    },
+    "ports-regression-1.log": {
+      "bytes": 2303,
+      "sha256": "fda4c494ad5f8161c6a3c61c413b8ab55172742778c674fc5ffb3784a36ba9e6"
+    },
+    "ports-regression-closing.log": {
+      "bytes": 2303,
+      "sha256": "3f390b0faa146bcf93c375e489d47dd8adfeb3ca1b1233da2238813066199986"
+    },
+    "ports-regression-final.log": {
+      "bytes": 2303,
+      "sha256": "6a3829e52b181d8e0a7cea55e004ac852809fde0079218868c0cca672b1e5e2e"
+    },
+    "qualifier-baseline-http.log": {
+      "bytes": 899,
+      "sha256": "53cedcbe93f13d804f973e89dbd5ef6dc20afcaaea7691a836534439a570d6ba"
+    },
+    "qualifier-regression-1.log": {
+      "bytes": 59516,
+      "sha256": "836bb56a336132d5763d0981e69d90ad4a72362213f3e755ce1cc8be844b476b"
+    },
+    "qualifier-regression-closing.log": {
+      "bytes": 59183,
+      "sha256": "241b3a1f9f5a4464a8879309beeea0d9bab2640e77d5f6b2e2436575a570ff57"
+    },
+    "qualifier-regression-final.log": {
+      "bytes": 67084,
+      "sha256": "1b501fe8875cdd7e2aae3205d83b6e297837a6bbe466dc12e9b8d76a3b4f8d09"
+    },
+    "qualifier-targeted-2.log": {
+      "bytes": 934,
+      "sha256": "9a035b53f8c7f3f02e07f5fc0c9be24e4aae807cc380e800b7b5fdfeb8e78428"
+    },
+    "release-regression-1.log": {
+      "bytes": 2936,
+      "sha256": "9f4fe145f647e23cc8b0e94d66dfcbc4765e334c311bb85cb508234604d0b8ea"
+    },
+    "release-regression-2.log": {
+      "bytes": 3662,
+      "sha256": "46990a997359b4f97ddd6dc34c201deae71d83e4e8b0f12f1d8b2f87215ac50b"
+    },
+    "release-regression-closing.log": {
+      "bytes": 3662,
+      "sha256": "570c7a8444d893fba8c20f350368e9fe4bdc9dcdae29aca554985be6e11d9067"
+    },
+    "release-regression-final.log": {
+      "bytes": 3662,
+      "sha256": "2ba43cb43547c3bd2988f2dda61c96bd6871d7137dd0e1d8f111c1bb8c9ba310"
+    },
+    "sq1-regression-1.log": {
+      "bytes": 17373,
+      "sha256": "842ee4d9fc6543d24666bb29961da1ea9b64b865d63edfa3f34cbbef8298f2c9"
+    },
+    "sq1-regression-closing.log": {
+      "bytes": 17373,
+      "sha256": "fec31167d29429bc266d9e7d7d0b074f604a0da8114e3fb4c4dae41c0b9f6d57"
+    },
+    "sq1-regression-final.log": {
+      "bytes": 43551,
+      "sha256": "ec0193811619673d986563fbbb80962583949917e4bd8cb3f54829861669e58f"
+    },
+    "sq1-regression-permission.log": {
+      "bytes": 17373,
+      "sha256": "48260b3d26ab6d6bc99d6516ac536161515a60f590e02d36c3a329f359b2c703"
+    },
+    "unaffected-2.log": {
+      "bytes": 3209,
+      "sha256": "9cae96561c80287a1911a7dd9fdf65b0171c9a5c24978081a5be5b348ad6c14c"
+    },
+    "vm2-regression-1.log": {
+      "bytes": 10655,
+      "sha256": "70f2c6f794a77b68419f4bab1343441c5cafd94b4e06d770d2375383cd9d5be8"
+    },
+    "vm2-regression-closing.log": {
+      "bytes": 10655,
+      "sha256": "e4d829ce93ba253e098c7cfc540d617efb16c64bb67022d20734c7c450c091b5"
+    },
+    "vm2-regression-final.log": {
+      "bytes": 10655,
+      "sha256": "b6aed2ebc3845a29be75b7796d559092d3fcb5616649ad3887c26f54d254d52e"
+    }
+  },
+  "milestones": {
+    "R1NewlyClosed": 0,
+    "accepted": 4,
+    "historicalAuthOutcome": "AUTH_OUTCOME_UNKNOWN",
+    "section3A": "OPEN",
+    "total": 8
+  },
+  "node": {
+    "failed": 0,
+    "log": "node-final.log",
+    "passed": 139
+  },
+  "python": {
+    "bound": {
+      "failed": 0,
+      "log": "bound-regression-closing.log",
+      "methods": 23,
+      "passed": 23,
+      "seconds": 1.361,
+      "sha256": "2e860e87db36427d532aa5b7d5c21cb4e561e07e06cabdda9d98e6a8e9d8ed20"
+    },
+    "containment": {
+      "failed": 0,
+      "log": "containment-regression-closing.log",
+      "methods": 26,
+      "passed": 26,
+      "seconds": 0.01,
+      "sha256": "76d488457459abed632d1b3f5899e267e64841fd16c0dc706b7d4e623430cf8c"
+    },
+    "containment_read": {
+      "failed": 0,
+      "log": "containment_read-regression-closing.log",
+      "methods": 59,
+      "passed": 59,
+      "seconds": 4.912,
+      "sha256": "2b7921cbf43905bfedfaa8612a47f5b0600caeb9a45c50d407835e7dacb37690"
+    },
+    "correction": {
+      "failed": 0,
+      "log": "correction-regression-closing.log",
+      "methods": 28,
+      "passed": 28,
+      "seconds": 0.153,
+      "sha256": "32995f54430a45554524b05588e13f39d1056dcc8dc512cd34f043bafdff7344"
+    },
+    "entry": {
+      "failed": 0,
+      "log": "entry-regression-closing.log",
+      "methods": 161,
+      "passed": 161,
+      "seconds": 244.883,
+      "sha256": "7894623dc3649e060961189b8003bfa935653ddec3819733c04bc028175525f2"
+    },
+    "integration": {
+      "failed": 0,
+      "log": "integration-regression-closing.log",
+      "methods": 10,
+      "passed": 10,
+      "seconds": 0.836,
+      "sha256": "2a6c7c4a69a6d68ec80f5a8e272c4a75378b639e176c0166ac48186f6875bf2e"
+    },
+    "iq1": {
+      "failed": 0,
+      "log": "iq1-regression-closing.log",
+      "methods": 80,
+      "passed": 80,
+      "seconds": 3.251,
+      "sha256": "b27455bee1c17f5f6186faf7e94bc56b264e37c9bf49178b1aa7c54b67d3ff39"
+    },
+    "launch": {
+      "failed": 0,
+      "log": "launch-regression-closing.log",
+      "methods": 9,
+      "passed": 9,
+      "seconds": 0.249,
+      "sha256": "9c2a31457b277dc4fed3eb20bb751f118eb97c21356fda6570bf72d2a76bea84"
+    },
+    "packet": {
+      "failed": 0,
+      "log": "packet-regression-closing.log",
+      "methods": 27,
+      "passed": 27,
+      "seconds": 3.327,
+      "sha256": "745b8fbbdc30e05000975005f9538bd30a26dcd481fbbf3d795e60e7b1772c26"
+    },
+    "ports": {
+      "failed": 0,
+      "log": "ports-regression-closing.log",
+      "methods": 15,
+      "passed": 15,
+      "seconds": 0.193,
+      "sha256": "3f390b0faa146bcf93c375e489d47dd8adfeb3ca1b1233da2238813066199986"
+    },
+    "qualifier": {
+      "failed": 0,
+      "log": "qualifier-regression-closing.log",
+      "methods": 309,
+      "passed": 309,
+      "seconds": 207.439,
+      "sha256": "241b3a1f9f5a4464a8879309beeea0d9bab2640e77d5f6b2e2436575a570ff57"
+    },
+    "release": {
+      "failed": 0,
+      "log": "release-regression-closing.log",
+      "methods": 27,
+      "passed": 27,
+      "seconds": 18.71,
+      "sha256": "570c7a8444d893fba8c20f350368e9fe4bdc9dcdae29aca554985be6e11d9067"
+    },
+    "sq1": {
+      "failed": 0,
+      "log": "sq1-regression-closing.log",
+      "methods": 100,
+      "passed": 100,
+      "seconds": 21.383,
+      "sha256": "fec31167d29429bc266d9e7d7d0b074f604a0da8114e3fb4c4dae41c0b9f6d57"
+    },
+    "vm2": {
+      "failed": 0,
+      "log": "vm2-regression-closing.log",
+      "methods": 60,
+      "passed": 60,
+      "seconds": 0.244,
+      "sha256": "e4d829ce93ba253e098c7cfc540d617efb16c64bb67022d20734c7c450c091b5"
+    }
+  },
+  "pythonMethods": 934,
+  "releaseDisabled": true,
+  "remaining": [
+    "Current external access/cost qualification",
+    "Exact build and deployment operation packets",
+    "Real image provenance and separate adoption",
+    "Live authentication outcome and same-job payment/event/gate acceptance"
+  ],
+  "safeguards": {
+    "commands": [
+      {
+        "argv": [
+          "node",
+          "scripts/frozen-baseline-check.mjs"
+        ],
+        "cwd": "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery",
+        "exitCode": 0
+      },
+      {
+        "argv": [
+          "node",
+          "scripts/docs-consistency-check.mjs"
+        ],
+        "cwd": "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery",
+        "exitCode": 0
+      },
+      {
+        "argv": [
+          "node",
+          "--test",
+          "scripts/frozen-baseline-check.test.mjs",
+          "scripts/execution-placement.test.mjs",
+          "scripts/intelligence-alignment-check.test.mjs"
+        ],
+        "cwd": "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery",
+        "exitCode": 0
+      },
+      {
+        "argv": [
+          "node",
+          "scripts/check-governance-baseline.mjs"
+        ],
+        "cwd": "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery",
+        "exitCode": 0
+      },
+      {
+        "argv": [
+          "node",
+          "scripts/architecture-check.mjs"
+        ],
+        "cwd": "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery",
+        "exitCode": 0
+      },
+      {
+        "argv": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "cwd": "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery",
+        "exitCode": 0
+      },
+      {
+        "argv": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "cwd": "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery",
+        "exitCode": 0
+      }
+    ],
+    "governanceTestsPassed": 25,
+    "log": "final-safeguards.log",
+    "sha256": "4497f4df5e0b5acbb578c7cd150ce517f12a0e3af69f64114522d8a7080da4c4"
+  },
+  "section": "APP-013/3A/P08",
+  "sourceBase": "a33d0bedcc3b1386f5c0cbed438daa6bccadc716",
+  "status": "LOCAL_IMPLEMENTATION_VALIDATED_RELEASE_DISABLED"
+}

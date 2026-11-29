@@ -1,0 +1,8 @@
+test_slow_http_body_is_bounded_and_closed (test_qualification_launch.OwnedProcessTests.test_slow_http_body_is_bounded_and_closed) ... ok
+test_sa1_http_close_reservation_never_extends_original_deadline (test_qualification_launch.OwnedProcessTests.test_sa1_http_close_reservation_never_extends_original_deadline) ... ok
+test_sa1_http_expired_budget_refuses_before_open (test_qualification_launch.OwnedProcessTests.test_sa1_http_expired_budget_refuses_before_open) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.115s
+
+OK

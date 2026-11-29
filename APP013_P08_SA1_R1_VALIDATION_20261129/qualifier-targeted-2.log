@@ -1,0 +1,16 @@
+NativeIO.https AST unchanged: True
+test_slow_http_body_is_bounded_and_closed (test_qualification_launch.OwnedProcessTests.test_slow_http_body_is_bounded_and_closed) ... FAIL
+
+======================================================================
+FAIL: test_slow_http_body_is_bounded_and_closed (test_qualification_launch.OwnedProcessTests.test_slow_http_body_is_bounded_and_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-https-output-category-local-20261029/source/test_qualification_launch.py", line 769, in test_slow_http_body_is_bounded_and_closed
+    self.assertTrue(response.closed)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.056s
+
+FAILED (failures=1)

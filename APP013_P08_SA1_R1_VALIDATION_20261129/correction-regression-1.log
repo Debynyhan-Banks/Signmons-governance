@@ -1,0 +1,33 @@
+test_active_binding_matches_approved_deployment_and_retirement (test_correction.BindingTests.test_active_binding_matches_approved_deployment_and_retirement) ... ok
+test_actual_deploy_readback_rejects_traffic_and_environment_drift (test_correction.BindingTests.test_actual_deploy_readback_rejects_traffic_and_environment_drift) ... ok
+test_bad_adoption_fields_refused (test_correction.BindingTests.test_bad_adoption_fields_refused) ... ok
+test_legacy_deployment_renderer_preserves_image_and_numeric_map (test_correction.BindingTests.test_legacy_deployment_renderer_preserves_image_and_numeric_map) ... ok
+test_real_restore_commands_and_readbacks_bind_numeric_version (test_correction.BindingTests.test_real_restore_commands_and_readbacks_bind_numeric_version) ... ok
+test_clock_rollback_and_cutoff (test_correction.CorrectionTests.test_clock_rollback_and_cutoff) ... ok
+test_concurrent_attempt_refused (test_correction.CorrectionTests.test_concurrent_attempt_refused) ... ok
+test_every_mutation_failure_cleans_known_ownership (test_correction.CorrectionTests.test_every_mutation_failure_cleans_known_ownership) ... ok
+test_independent_cleanup_never_recreates (test_correction.CorrectionTests.test_independent_cleanup_never_recreates) ... ok
+test_journal_failure_cannot_skip_cleanup (test_correction.CorrectionTests.test_journal_failure_cannot_skip_cleanup) ... ok
+test_success_requires_cleanup_and_separate_adoption (test_correction.CorrectionTests.test_success_requires_cleanup_and_separate_adoption) ... ok
+test_unowned_journal_refused (test_correction.CorrectionTests.test_unowned_journal_refused) ... ok
+test_wrong_returned_versions_refused (test_correction.CorrectionTests.test_wrong_returned_versions_refused) ... ok
+test_actual_shared_validator_error_survives_driver_and_closeout (test_correction.FailureReportingTests.test_actual_shared_validator_error_survives_driver_and_closeout) ... ok
+test_arbitrary_exception_stage_and_counts_never_leak (test_correction.FailureReportingTests.test_arbitrary_exception_stage_and_counts_never_leak) ... ok
+test_cleanup_failure_is_separate_and_recoverable (test_correction.FailureReportingTests.test_cleanup_failure_is_separate_and_recoverable) ... ok
+test_database_categories_survive_shared_exception_boundary (test_correction.FailureReportingTests.test_database_categories_survive_shared_exception_boundary) ... ok
+test_mutation_failure_stage_is_not_overwritten_by_cleanup (test_correction.FailureReportingTests.test_mutation_failure_stage_is_not_overwritten_by_cleanup) ... ok
+test_safe_exception_categories (test_correction.FailureReportingTests.test_safe_exception_categories) ... ok
+test_input_diagnostic_strict_shape_and_redaction (test_correction.InputOrderTests.test_input_diagnostic_strict_shape_and_redaction) ... ok
+test_run_endpoint_refusal_precedes_preflight_and_mutation (test_correction.InputOrderTests.test_run_endpoint_refusal_precedes_preflight_and_mutation) ... ok
+test_reuse_concurrent_and_late_entry_refused (test_correction.ReuseTests.test_reuse_concurrent_and_late_entry_refused) ... ok
+test_reuse_failures_retire_without_creation (test_correction.ReuseTests.test_reuse_failures_retire_without_creation) ... ok
+test_reuse_interruption_after_enable_cleans (test_correction.ReuseTests.test_reuse_interruption_after_enable_cleans) ... ok
+test_reuse_journal_cannot_add_creation_or_foreign_version (test_correction.ReuseTests.test_reuse_journal_cannot_add_creation_or_foreign_version) ... ok
+test_reuse_partial_cleanup_then_independent_recovery (test_correction.ReuseTests.test_reuse_partial_cleanup_then_independent_recovery) ... ok
+test_reuse_success_and_independent_closeout_never_create (test_correction.ReuseTests.test_reuse_success_and_independent_closeout_never_create) ... ok
+test_reuse_wrong_provenance_and_original_operation_refused (test_correction.ReuseTests.test_reuse_wrong_provenance_and_original_operation_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.111s
+
+OK

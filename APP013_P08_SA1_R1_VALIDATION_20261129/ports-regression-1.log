@@ -1,0 +1,20 @@
+test_actual_child_refusal_transfers_safe_shape_before_cloud_sql (test_ports.NativeSeamTests.test_actual_child_refusal_transfers_safe_shape_before_cloud_sql) ... ok
+test_actual_lifecycle_new_version_enable_disable_and_role_acl (test_ports.NativeSeamTests.test_actual_lifecycle_new_version_enable_disable_and_role_acl) ... ok
+test_actual_reuse_lifecycle_pins_two_and_retires_every_resource (test_ports.NativeSeamTests.test_actual_reuse_lifecycle_pins_two_and_retires_every_resource) ... ok
+test_adopted_binding_refuses_correction_before_provider_calls (test_ports.NativeSeamTests.test_adopted_binding_refuses_correction_before_provider_calls) ... ok
+test_binding_malformed_output_has_safe_code_and_no_retry (test_ports.NativeSeamTests.test_binding_malformed_output_has_safe_code_and_no_retry) ... ok
+test_binding_output_is_explicit_json_for_add_and_remove (test_ports.NativeSeamTests.test_binding_output_is_explicit_json_for_add_and_remove) ... ok
+test_corrected_native_preflight_runs_after_owned_version_enable (test_ports.NativeSeamTests.test_corrected_native_preflight_runs_after_owned_version_enable) ... ok
+test_current_preflight_full_role_and_permissions (test_ports.NativeSeamTests.test_current_preflight_full_role_and_permissions) ... ok
+test_qualification_binding_mutation_refused_before_dispatch (test_ports.NativeSeamTests.test_qualification_binding_mutation_refused_before_dispatch) ... ok
+test_qualification_ports_refuse_mutations_before_dispatch (test_ports.NativeSeamTests.test_qualification_ports_refuse_mutations_before_dispatch) ... ok
+test_reuse_ports_refuse_create_before_network (test_ports.NativeSeamTests.test_reuse_ports_refuse_create_before_network) ... ok
+test_reuse_preflight_does_not_request_create_permission (test_ports.NativeSeamTests.test_reuse_preflight_does_not_request_create_permission) ... ok
+test_reuse_requires_exact_disabled_numeric_version (test_ports.NativeSeamTests.test_reuse_requires_exact_disabled_numeric_version) ... ok
+test_work_budget_reserves_cleanup (test_ports.NativeSeamTests.test_work_budget_reserves_cleanup) ... ok
+test_wrong_environment_stops_before_any_mutation (test_ports.NativeSeamTests.test_wrong_environment_stops_before_any_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.092s
+
+OK

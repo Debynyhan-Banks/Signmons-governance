@@ -1,0 +1,454 @@
+test_actual_worker_execs_fresh_cleanup_with_same_owned_lease (test_sq1_signing_boundary.ActualProcessBoundaries.test_actual_worker_execs_fresh_cleanup_with_same_owned_lease) ... ERROR
+test_cleanup_sigterm_does_not_skip_authorized_restoration (test_sq1_signing_boundary.ActualProcessBoundaries.test_cleanup_sigterm_does_not_skip_authorized_restoration) ... ERROR
+test_main_sigint_stops_following_main_dispatch_and_restores (test_sq1_signing_boundary.ActualProcessBoundaries.test_main_sigint_stops_following_main_dispatch_and_restores) ... ERROR
+test_main_sigterm_stops_following_main_dispatch_and_restores (test_sq1_signing_boundary.ActualProcessBoundaries.test_main_sigterm_stops_following_main_dispatch_and_restores) ... ERROR
+test_sigint_during_settling_wait_restores_without_sign (test_sq1_signing_boundary.ActualProcessBoundaries.test_sigint_during_settling_wait_restores_without_sign) ... ERROR
+test_signal_in_spawn_registration_gap_stops_worker_and_closes_fresh_root (test_sq1_signing_boundary.ActualProcessBoundaries.test_signal_in_spawn_registration_gap_stops_worker_and_closes_fresh_root) ... ok
+test_sigterm_during_settling_wait_restores_without_sign (test_sq1_signing_boundary.ActualProcessBoundaries.test_sigterm_during_settling_wait_restores_without_sign) ... ERROR
+test_supervisor_kill_during_wait_preserves_worker_cleanup (test_sq1_signing_boundary.ActualProcessBoundaries.test_supervisor_kill_during_wait_preserves_worker_cleanup) ... ERROR
+test_supervisor_sigkill_leaves_worker_exec_cleanup_route (test_sq1_signing_boundary.ActualProcessBoundaries.test_supervisor_sigkill_leaves_worker_exec_cleanup_route) ... ERROR
+test_worker_kill_during_wait_uses_independent_supervisor_cleanup (test_sq1_signing_boundary.ActualProcessBoundaries.test_worker_kill_during_wait_uses_independent_supervisor_cleanup) ... ERROR
+test_worker_sigkill_leaves_supervisor_owned_independent_cleanup (test_sq1_signing_boundary.ActualProcessBoundaries.test_worker_sigkill_leaves_supervisor_owned_independent_cleanup) ... ERROR
+test_exact_separate_committed_authority_is_required (test_sq1_signing_boundary.ApprovalContract.test_exact_separate_committed_authority_is_required) ... ok
+test_native_constructor_refuses_before_building_opener (test_sq1_signing_boundary.ApprovalContract.test_native_constructor_refuses_before_building_opener) ... ok
+test_untrusted_error_text_or_same_named_code_remains_unknown (test_sq1_signing_boundary.ApprovalContract.test_untrusted_error_text_or_same_named_code_remains_unknown) ... ok
+test_body_limit_keeps_observed_status_without_partial_raw_return (test_sq1_signing_boundary.HttpBoundary.test_body_limit_keeps_observed_status_without_partial_raw_return) ... ok
+test_http_error_body_uses_actual_urllib_exception_boundary (test_sq1_signing_boundary.HttpBoundary.test_http_error_body_uses_actual_urllib_exception_boundary) ... ok
+test_partial_response_chunks_are_fully_bounded_and_collected (test_sq1_signing_boundary.HttpBoundary.test_partial_response_chunks_are_fully_bounded_and_collected) ... ok
+test_preheader_failure_has_unknown_status_and_does_not_retry (test_sq1_signing_boundary.HttpBoundary.test_preheader_failure_has_unknown_status_and_does_not_retry) ... ok
+test_read_timeout_keeps_observed_status_and_drops_exception_text (test_sq1_signing_boundary.HttpBoundary.test_read_timeout_keeps_observed_status_and_drops_exception_text) ... ok
+test_redirect_is_a_single_refusal_without_followup (test_sq1_signing_boundary.HttpBoundary.test_redirect_is_a_single_refusal_without_followup) ... ok
+test_real_delayed_body_preserves_received403 (test_sq1_signing_boundary.LocalHttpBoundary.test_real_delayed_body_preserves_received403) ... ERROR
+test_real_delayed_headers_are_unknown_without_retry (test_sq1_signing_boundary.LocalHttpBoundary.test_real_delayed_headers_are_unknown_without_retry) ... ERROR
+test_real_http403_stream_is_projected_without_raw_denial_retention (test_sq1_signing_boundary.LocalHttpBoundary.test_real_http403_stream_is_projected_without_raw_denial_retention) ... ERROR
+test_real_redirect_is_not_followed_or_retried (test_sq1_signing_boundary.LocalHttpBoundary.test_real_redirect_is_not_followed_or_retried) ... ERROR
+test_real_streaming_output_limit_keeps_observed403 (test_sq1_signing_boundary.LocalHttpBoundary.test_real_streaming_output_limit_keeps_observed403) ... ERROR
+test_already_enabled_initial_identity_never_mutates (test_sq1_signing_boundary.PhaseContract.test_already_enabled_initial_identity_never_mutates) ... ok
+test_cleanup_cache_horizon_failure_never_dispatches_mutation (test_sq1_signing_boundary.PhaseContract.test_cleanup_cache_horizon_failure_never_dispatches_mutation) ... ok
+test_cleanup_configuration_drift_between_branches_preserves_unrestored_state (test_sq1_signing_boundary.PhaseContract.test_cleanup_configuration_drift_between_branches_preserves_unrestored_state) ... ok
+test_cleanup_fresh_token_is_used_instead_of_main_token (test_sq1_signing_boundary.PhaseContract.test_cleanup_fresh_token_is_used_instead_of_main_token) ... ok
+test_cleanup_uses_current_etag_and_preserves_concurrent_unrelated_binding (test_sq1_signing_boundary.PhaseContract.test_cleanup_uses_current_etag_and_preserves_concurrent_unrelated_binding) ... ok
+test_clock_rollback_stops_following_dispatch_and_cleanup_requires_restored_clock (test_sq1_signing_boundary.PhaseContract.test_clock_rollback_stops_following_dispatch_and_cleanup_requires_restored_clock) ... ok
+test_condition_free_policy_with_omitted_version_is_supported (test_sq1_signing_boundary.PhaseContract.test_condition_free_policy_with_omitted_version_is_supported) ... ok
+test_condition_free_version_one_policy_roundtrip_uses_version_three_for_add (test_sq1_signing_boundary.PhaseContract.test_condition_free_version_one_policy_roundtrip_uses_version_three_for_add) ... ok
+test_configuration_drift_after_activation_stops_sign_and_restores_independently (test_sq1_signing_boundary.PhaseContract.test_configuration_drift_after_activation_stops_sign_and_restores_independently) ... ok
+test_configuration_drift_before_dispatch_cannot_reach_provider_or_cache (test_sq1_signing_boundary.PhaseContract.test_configuration_drift_before_dispatch_cannot_reach_provider_or_cache) ... ok
+test_consumed_main_and_cleanup_cannot_replay (test_sq1_signing_boundary.PhaseContract.test_consumed_main_and_cleanup_cannot_replay) ... ok
+test_empty_or_invalid_unrelated_policy_members_refuse_before_activation (test_sq1_signing_boundary.PhaseContract.test_empty_or_invalid_unrelated_policy_members_refuse_before_activation) ... ok
+test_enabled_false_may_be_omitted_without_inventing_explicit_false (test_sq1_signing_boundary.PhaseContract.test_enabled_false_may_be_omitted_without_inventing_explicit_false) ... ok
+test_entry_requires_720_seconds_and_accepts_exact_boundary (test_sq1_signing_boundary.PhaseContract.test_entry_requires_720_seconds_and_accepts_exact_boundary) ... ok
+test_exact_maximum_trace_keeps_reserved_cleanup_capacity (test_sq1_signing_boundary.PhaseContract.test_exact_maximum_trace_keeps_reserved_cleanup_capacity) ... ok
+test_exact_pre_enable_720_second_boundary_can_finish (test_sq1_signing_boundary.PhaseContract.test_exact_pre_enable_720_second_boundary_can_finish) ... ok
+test_exact_pre_wait_480_second_boundary_can_finish (test_sq1_signing_boundary.PhaseContract.test_exact_pre_wait_480_second_boundary_can_finish) ... ok
+test_failed_service_permission_and_policy_reads_never_activate (test_sq1_signing_boundary.PhaseContract.test_failed_service_permission_and_policy_reads_never_activate) ... ok
+test_foreign_cleanup_uid_is_never_disabled_or_modified (test_sq1_signing_boundary.PhaseContract.test_foreign_cleanup_uid_is_never_disabled_or_modified) ... ok
+test_foreign_policy_member_is_not_removed_but_disable_still_runs (test_sq1_signing_boundary.PhaseContract.test_foreign_policy_member_is_not_removed_but_disable_still_runs) ... ok
+test_foreign_root_and_duplicate_operation_refuse_before_transport (test_sq1_signing_boundary.PhaseContract.test_foreign_root_and_duplicate_operation_refuse_before_transport) ... ok
+test_frozen_wait_clock_stops_without_spinning (test_sq1_signing_boundary.PhaseContract.test_frozen_wait_clock_stops_without_spinning) ... ok
+test_identity_disable_failure_preserves_independent_policy_readback (test_sq1_signing_boundary.PhaseContract.test_identity_disable_failure_preserves_independent_policy_readback) ... ok
+test_lost_policy_add_ack_is_not_replayed_and_exact_binding_is_removed (test_sq1_signing_boundary.PhaseContract.test_lost_policy_add_ack_is_not_replayed_and_exact_binding_is_removed) ... ok
+test_lost_policy_remove_ack_does_not_retry_or_suppress_disable (test_sq1_signing_boundary.PhaseContract.test_lost_policy_remove_ack_does_not_retry_or_suppress_disable) ... ok
+test_malformed_disable_success_body_keeps_unknown_despite_disabled_readback (test_sq1_signing_boundary.PhaseContract.test_malformed_disable_success_body_keeps_unknown_despite_disabled_readback) ... ok
+test_malformed_enable_success_body_does_not_acknowledge_mutation (test_sq1_signing_boundary.PhaseContract.test_malformed_enable_success_body_does_not_acknowledge_mutation) ... ok
+test_missing_initial_policy_etag_blocks_enable_and_policy_add (test_sq1_signing_boundary.PhaseContract.test_missing_initial_policy_etag_blocks_enable_and_policy_add) ... ok
+test_no_mutation_does_not_invent_unobserved_current_restoration (test_sq1_signing_boundary.PhaseContract.test_no_mutation_does_not_invent_unobserved_current_restoration) ... ok
+test_phase_lock_prevents_overlapping_cleanup_before_any_dispatch (test_sq1_signing_boundary.PhaseContract.test_phase_lock_prevents_overlapping_cleanup_before_any_dispatch) ... ok
+test_policy_add_http_conflict_is_not_retried_and_identity_is_restored (test_sq1_signing_boundary.PhaseContract.test_policy_add_http_conflict_is_not_retried_and_identity_is_restored) ... ok
+test_policy_remove_failure_does_not_suppress_identity_disable (test_sq1_signing_boundary.PhaseContract.test_policy_remove_failure_does_not_suppress_identity_disable) ... ok
+test_policy_with_conditional_binding_cannot_claim_version_one (test_sq1_signing_boundary.PhaseContract.test_policy_with_conditional_binding_cannot_claim_version_one) ... ok
+test_post_enable_work_deadline_stops_main_but_cleanup_has_separate_reserve (test_sq1_signing_boundary.PhaseContract.test_post_enable_work_deadline_stops_main_but_cleanup_has_separate_reserve) ... ok
+test_pre_enable_short_window_stops_before_mutations (test_sq1_signing_boundary.PhaseContract.test_pre_enable_short_window_stops_before_mutations) ... ok
+test_pre_wait_short_window_restores_without_sleep_or_sign (test_sq1_signing_boundary.PhaseContract.test_pre_wait_short_window_restores_without_sleep_or_sign) ... ok
+test_presign_uid_mismatch_stops_sign_and_cleanup_checks_fresh_uid (test_sq1_signing_boundary.PhaseContract.test_presign_uid_mismatch_stops_sign_and_cleanup_checks_fresh_uid) ... ok
+test_settling_early_wakeups_do_not_shorten_interval (test_sq1_signing_boundary.PhaseContract.test_settling_early_wakeups_do_not_shorten_interval) ... ok
+test_settling_interval_precedes_fresh_prediction_and_single_sign (test_sq1_signing_boundary.PhaseContract.test_settling_interval_precedes_fresh_prediction_and_single_sign) ... ok
+test_sign_prediction_denial_prevents_sign_and_still_restores (test_sq1_signing_boundary.PhaseContract.test_sign_prediction_denial_prevents_sign_and_still_restores) ... ok
+test_signature_response_does_not_override_unconfirmed_process_close (test_sq1_signing_boundary.PhaseContract.test_signature_response_does_not_override_unconfirmed_process_close) ... ok
+test_source_drift_after_activation_stops_sign_and_preserves_unknown (test_sq1_signing_boundary.PhaseContract.test_source_drift_after_activation_stops_sign_and_preserves_unknown) ... ok
+test_source_drift_before_dispatch_cannot_reach_provider_or_cache (test_sq1_signing_boundary.PhaseContract.test_source_drift_before_dispatch_cannot_reach_provider_or_cache) ... ok
+test_structured_denial_then_independent_restoration (test_sq1_signing_boundary.PhaseContract.test_structured_denial_then_independent_restoration) ... ok
+test_success_signs_public_nonjwt_challenge_and_never_exchanges (test_sq1_signing_boundary.PhaseContract.test_success_signs_public_nonjwt_challenge_and_never_exchanges) ... ok
+test_successful_but_mismatching_provider_metadata_prevents_mutations (test_sq1_signing_boundary.PhaseContract.test_successful_but_mismatching_provider_metadata_prevents_mutations) ... ok
+test_token_cache_mismatch_blocks_main_mutations (test_sq1_signing_boundary.PhaseContract.test_token_cache_mismatch_blocks_main_mutations) ... ok
+test_uid_refusal_after_full_wait_never_signs (test_sq1_signing_boundary.PhaseContract.test_uid_refusal_after_full_wait_never_signs) ... ok
+test_uncertain_enable_ack_preserves_unknown_even_after_restored_readback (test_sq1_signing_boundary.PhaseContract.test_uncertain_enable_ack_preserves_unknown_even_after_restored_readback) ... ok
+test_unsupported_policy_fields_refuse_before_any_policy_overwrite (test_sq1_signing_boundary.PhaseContract.test_unsupported_policy_fields_refuse_before_any_policy_overwrite) ... ok
+test_wait_configuration_drift_prevents_sign_and_restores (test_sq1_signing_boundary.PhaseContract.test_wait_configuration_drift_prevents_sign_and_restores) ... ok
+test_wait_custody_drift_prevents_sign_and_keeps_unknown (test_sq1_signing_boundary.PhaseContract.test_wait_custody_drift_prevents_sign_and_keeps_unknown) ... ok
+test_wait_monotonic_forward_jump_stops_sign_and_restores (test_sq1_signing_boundary.PhaseContract.test_wait_monotonic_forward_jump_stops_sign_and_restores) ... ok
+test_wait_monotonic_rollback_preserves_failure_then_restores (test_sq1_signing_boundary.PhaseContract.test_wait_monotonic_rollback_preserves_failure_then_restores) ... ok
+test_wait_source_drift_prevents_sign_and_restores (test_sq1_signing_boundary.PhaseContract.test_wait_source_drift_prevents_sign_and_restores) ... ok
+test_wait_wall_clock_forward_jump_stops_sign_and_restores (test_sq1_signing_boundary.PhaseContract.test_wait_wall_clock_forward_jump_stops_sign_and_restores) ... ok
+test_wait_wall_clock_rollback_preserves_failure_then_restores (test_sq1_signing_boundary.PhaseContract.test_wait_wall_clock_rollback_preserves_failure_then_restores) ... ok
+test_wrong_role_definition_is_not_fixed_or_bypassed (test_sq1_signing_boundary.PhaseContract.test_wrong_role_definition_is_not_fixed_or_bypassed) ... ok
+test_carried_main_receipt_is_strict_and_never_copies_untrusted_fields (test_sq1_signing_boundary.ReceiptBoundary.test_carried_main_receipt_is_strict_and_never_copies_untrusted_fields) ... ok
+test_body_error_code_requires_exact_nonboolean_http_consistency (test_sq1_signing_boundary.SafeProjection.test_body_error_code_requires_exact_nonboolean_http_consistency) ... ok
+test_conflicting_error_info_cannot_select_a_convenient_reason (test_sq1_signing_boundary.SafeProjection.test_conflicting_error_info_cannot_select_a_convenient_reason) ... ok
+test_error_info_limit_and_nonstring_metadata_are_unknown (test_sq1_signing_boundary.SafeProjection.test_error_info_limit_and_nonstring_metadata_are_unknown) ... ok
+test_malformed_body_preserves_http_status_and_never_copies_raw_input (test_sq1_signing_boundary.SafeProjection.test_malformed_body_preserves_http_status_and_never_copies_raw_input) ... ok
+test_metadata_projects_only_equality_flags_and_never_values (test_sq1_signing_boundary.SafeProjection.test_metadata_projects_only_equality_flags_and_never_values) ... ok
+test_missing_or_invalid_success_signature_never_claims_signed (test_sq1_signing_boundary.SafeProjection.test_missing_or_invalid_success_signature_never_claims_signed) ... ok
+test_structured_denial_retains_only_finite_reason (test_sq1_signing_boundary.SafeProjection.test_structured_denial_retains_only_finite_reason) ... ok
+test_success_discards_signature_key_id_and_payload (test_sq1_signing_boundary.SafeProjection.test_success_discards_signature_key_id_and_payload) ... ok
+test_unknown_domain_reason_and_metadata_are_not_retained (test_sq1_signing_boundary.SafeProjection.test_unknown_domain_reason_and_metadata_are_not_retained) ... ok
+test_exact_scope_accepts_only_declared_limits (test_sq1_signing_boundary.ScopeContract.test_exact_scope_accepts_only_declared_limits) ... ok
+test_role_cli_projects_every_field_required_by_actual_role_validator (test_sq1_signing_boundary.ScopeContract.test_role_cli_projects_every_field_required_by_actual_role_validator) ... ok
+test_scope_refuses_expired_launch_and_insufficient_cleanup_reserve (test_sq1_signing_boundary.ScopeContract.test_scope_refuses_expired_launch_and_insufficient_cleanup_reserve) ... ok
+test_scope_refuses_unknown_field_mutated_commands_and_authority_shape (test_sq1_signing_boundary.ScopeContract.test_scope_refuses_unknown_field_mutated_commands_and_authority_shape) ... ok
+test_same_process_watchdog_survives_sdk_sigalarm_replacement (test_sq1_signing_boundary.SdkWatchdog.test_same_process_watchdog_survives_sdk_sigalarm_replacement) ... FAIL
+test_sdk_mutations_and_unknown_read_vectors_are_rejected_before_spawn (test_sq1_signing_boundary.SdkWatchdog.test_sdk_mutations_and_unknown_read_vectors_are_rejected_before_spawn) ... ok
+test_sdk_watchdog_expires_after_owning_parent_is_sigkilled (test_sq1_signing_boundary.SdkWatchdog.test_sdk_watchdog_expires_after_owning_parent_is_sigkilled) ... FAIL
+
+======================================================================
+ERROR: test_actual_worker_execs_fresh_cleanup_with_same_owned_lease (test_sq1_signing_boundary.ActualProcessBoundaries.test_actual_worker_execs_fresh_cleanup_with_same_owned_lease)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/test_sq1_signing_boundary.py", line 1650, in close
+    check = subprocess.run(["/bin/ps", "-p", str(pid), "-o", "command="],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=2)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1989, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+PermissionError: [Errno 1] Operation not permitted: '/bin/ps'
+
+======================================================================
+ERROR: test_cleanup_sigterm_does_not_skip_authorized_restoration (test_sq1_signing_boundary.ActualProcessBoundaries.test_cleanup_sigterm_does_not_skip_authorized_restoration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/test_sq1_signing_boundary.py", line 1650, in close
+    check = subprocess.run(["/bin/ps", "-p", str(pid), "-o", "command="],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=2)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1989, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+PermissionError: [Errno 1] Operation not permitted: '/bin/ps'
+
+======================================================================
+ERROR: test_main_sigint_stops_following_main_dispatch_and_restores (test_sq1_signing_boundary.ActualProcessBoundaries.test_main_sigint_stops_following_main_dispatch_and_restores)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/test_sq1_signing_boundary.py", line 1650, in close
+    check = subprocess.run(["/bin/ps", "-p", str(pid), "-o", "command="],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=2)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1989, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+PermissionError: [Errno 1] Operation not permitted: '/bin/ps'
+
+======================================================================
+ERROR: test_main_sigterm_stops_following_main_dispatch_and_restores (test_sq1_signing_boundary.ActualProcessBoundaries.test_main_sigterm_stops_following_main_dispatch_and_restores)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/test_sq1_signing_boundary.py", line 1650, in close
+    check = subprocess.run(["/bin/ps", "-p", str(pid), "-o", "command="],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=2)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1989, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+PermissionError: [Errno 1] Operation not permitted: '/bin/ps'
+
+======================================================================
+ERROR: test_sigint_during_settling_wait_restores_without_sign (test_sq1_signing_boundary.ActualProcessBoundaries.test_sigint_during_settling_wait_restores_without_sign)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/test_sq1_signing_boundary.py", line 1650, in close
+    check = subprocess.run(["/bin/ps", "-p", str(pid), "-o", "command="],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=2)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1989, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+PermissionError: [Errno 1] Operation not permitted: '/bin/ps'
+
+======================================================================
+ERROR: test_sigterm_during_settling_wait_restores_without_sign (test_sq1_signing_boundary.ActualProcessBoundaries.test_sigterm_during_settling_wait_restores_without_sign)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/test_sq1_signing_boundary.py", line 1650, in close
+    check = subprocess.run(["/bin/ps", "-p", str(pid), "-o", "command="],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=2)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1989, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+PermissionError: [Errno 1] Operation not permitted: '/bin/ps'
+
+======================================================================
+ERROR: test_supervisor_kill_during_wait_preserves_worker_cleanup (test_sq1_signing_boundary.ActualProcessBoundaries.test_supervisor_kill_during_wait_preserves_worker_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/test_sq1_signing_boundary.py", line 1650, in close
+    check = subprocess.run(["/bin/ps", "-p", str(pid), "-o", "command="],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=2)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1989, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+PermissionError: [Errno 1] Operation not permitted: '/bin/ps'
+
+======================================================================
+ERROR: test_supervisor_sigkill_leaves_worker_exec_cleanup_route (test_sq1_signing_boundary.ActualProcessBoundaries.test_supervisor_sigkill_leaves_worker_exec_cleanup_route)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/test_sq1_signing_boundary.py", line 1650, in close
+    check = subprocess.run(["/bin/ps", "-p", str(pid), "-o", "command="],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=2)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1989, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+PermissionError: [Errno 1] Operation not permitted: '/bin/ps'
+
+======================================================================
+ERROR: test_worker_kill_during_wait_uses_independent_supervisor_cleanup (test_sq1_signing_boundary.ActualProcessBoundaries.test_worker_kill_during_wait_uses_independent_supervisor_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/test_sq1_signing_boundary.py", line 1650, in close
+    check = subprocess.run(["/bin/ps", "-p", str(pid), "-o", "command="],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=2)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1989, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+PermissionError: [Errno 1] Operation not permitted: '/bin/ps'
+
+======================================================================
+ERROR: test_worker_sigkill_leaves_supervisor_owned_independent_cleanup (test_sq1_signing_boundary.ActualProcessBoundaries.test_worker_sigkill_leaves_supervisor_owned_independent_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/test_sq1_signing_boundary.py", line 1650, in close
+    check = subprocess.run(["/bin/ps", "-p", str(pid), "-o", "command="],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=2)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1989, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+PermissionError: [Errno 1] Operation not permitted: '/bin/ps'
+
+======================================================================
+ERROR: test_real_delayed_body_preserves_received403 (test_sq1_signing_boundary.LocalHttpBoundary.test_real_delayed_body_preserves_received403)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/test_sq1_signing_boundary.py", line 1276, in setUp
+    self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socketserver.py", line 457, in __init__
+    self.server_bind()
+    ~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/server.py", line 148, in server_bind
+    socketserver.TCPServer.server_bind(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_real_delayed_headers_are_unknown_without_retry (test_sq1_signing_boundary.LocalHttpBoundary.test_real_delayed_headers_are_unknown_without_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/test_sq1_signing_boundary.py", line 1276, in setUp
+    self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socketserver.py", line 457, in __init__
+    self.server_bind()
+    ~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/server.py", line 148, in server_bind
+    socketserver.TCPServer.server_bind(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_real_http403_stream_is_projected_without_raw_denial_retention (test_sq1_signing_boundary.LocalHttpBoundary.test_real_http403_stream_is_projected_without_raw_denial_retention)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/test_sq1_signing_boundary.py", line 1276, in setUp
+    self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socketserver.py", line 457, in __init__
+    self.server_bind()
+    ~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/server.py", line 148, in server_bind
+    socketserver.TCPServer.server_bind(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_real_redirect_is_not_followed_or_retried (test_sq1_signing_boundary.LocalHttpBoundary.test_real_redirect_is_not_followed_or_retried)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/test_sq1_signing_boundary.py", line 1276, in setUp
+    self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socketserver.py", line 457, in __init__
+    self.server_bind()
+    ~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/server.py", line 148, in server_bind
+    socketserver.TCPServer.server_bind(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_real_streaming_output_limit_keeps_observed403 (test_sq1_signing_boundary.LocalHttpBoundary.test_real_streaming_output_limit_keeps_observed403)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/test_sq1_signing_boundary.py", line 1276, in setUp
+    self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socketserver.py", line 457, in __init__
+    self.server_bind()
+    ~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/server.py", line 148, in server_bind
+    socketserver.TCPServer.server_bind(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socketserver.py", line 478, in server_bind
+    self.socket.bind(self.server_address)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+FAIL: test_same_process_watchdog_survives_sdk_sigalarm_replacement (test_sq1_signing_boundary.SdkWatchdog.test_same_process_watchdog_survives_sdk_sigalarm_replacement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/test_sq1_signing_boundary.py", line 1447, in test_same_process_watchdog_survives_sdk_sigalarm_replacement
+    self.assertEqual(result.returncode, 124, result.stderr.decode(errors="replace"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 71 != 124 : sandbox-exec: sandbox_apply: Operation not permitted
+
+
+======================================================================
+FAIL: test_sdk_watchdog_expires_after_owning_parent_is_sigkilled (test_sq1_signing_boundary.SdkWatchdog.test_sdk_watchdog_expires_after_owning_parent_is_sigkilled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-connected-packet-20261110/test_sq1_signing_boundary.py", line 1471, in test_sdk_watchdog_expires_after_owning_parent_is_sigkilled
+    self.assertTrue(raw.isdigit(), "Only the inert SDK PID is emitted")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Only the inert SDK PID is emitted
+
+----------------------------------------------------------------------
+Ran 100 tests in 20.122s
+
+FAILED (failures=2, errors=15)

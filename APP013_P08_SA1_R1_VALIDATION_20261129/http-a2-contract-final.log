@@ -1,0 +1,18 @@
+test_active_alarm_is_refused_before_opener_and_preserved (test_qualification_launch.QualificationHttpDeadlineTests.test_active_alarm_is_refused_before_opener_and_preserved) ... ok
+test_clock_rollback_refuses_success_without_replacing_primary_failure (test_qualification_launch.QualificationHttpDeadlineTests.test_clock_rollback_refuses_success_without_replacing_primary_failure) ... ok
+test_hanging_and_dripping_read_have_one_wall_deadline (test_qualification_launch.QualificationHttpDeadlineTests.test_hanging_and_dripping_read_have_one_wall_deadline) ... ok
+test_http_error_body_is_closed_and_read_timeout_retains_refusal (test_qualification_launch.QualificationHttpDeadlineTests.test_http_error_body_is_closed_and_read_timeout_retains_refusal) ... ok
+test_normal_and_leftover_close_hang_cannot_report_success (test_qualification_launch.QualificationHttpDeadlineTests.test_normal_and_leftover_close_hang_cannot_report_success) ... ok
+test_open_timeout_is_one_request_and_restores_alarm (test_qualification_launch.QualificationHttpDeadlineTests.test_open_timeout_is_one_request_and_restores_alarm) ... ok
+test_phase_expiry_never_adds_local_disposal_time (test_qualification_launch.QualificationHttpDeadlineTests.test_phase_expiry_never_adds_local_disposal_time) ... ok
+test_primary_failure_and_interrupt_survive_failed_leftover_close (test_qualification_launch.QualificationHttpDeadlineTests.test_primary_failure_and_interrupt_survive_failed_leftover_close) ... ok
+test_sampled_rollback_above_initial_clock_still_refuses_success (test_qualification_launch.QualificationHttpDeadlineTests.test_sampled_rollback_above_initial_clock_still_refuses_success) ... ok
+test_success_and_rejected_output_close_before_success (test_qualification_launch.QualificationHttpDeadlineTests.test_success_and_rejected_output_close_before_success) ... ok
+test_slow_http_body_is_bounded_and_closed (test_qualification_launch.OwnedProcessTests.test_slow_http_body_is_bounded_and_closed) ... ok
+test_sa1_http_close_reservation_never_extends_original_deadline (test_qualification_launch.OwnedProcessTests.test_sa1_http_close_reservation_never_extends_original_deadline) ... ok
+test_sa1_http_expired_budget_refuses_before_open (test_qualification_launch.OwnedProcessTests.test_sa1_http_expired_budget_refuses_before_open) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.645s
+
+OK

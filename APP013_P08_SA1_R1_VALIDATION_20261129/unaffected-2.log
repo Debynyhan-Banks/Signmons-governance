@@ -1,0 +1,29 @@
+test_all_command_failures_contain_and_never_retry (test_release.BuildTests.test_all_command_failures_contain_and_never_retry) ... ok
+test_archive_exact_and_repeatable (test_release.BuildTests.test_archive_exact_and_repeatable) ... ok
+test_archive_rejects_link_traversal_or_blob_drift (test_release.BuildTests.test_archive_rejects_link_traversal_or_blob_drift) ... ok
+test_bad_source_registry_status_and_returned_ids (test_release.BuildTests.test_bad_source_registry_status_and_returned_ids) ... ok
+test_cleanup_failure_is_unknown_and_call_budget_shared (test_release.BuildTests.test_cleanup_failure_is_unknown_and_call_budget_shared) ... ok
+test_concurrent_lock_and_deadline (test_release.BuildTests.test_concurrent_lock_and_deadline) ... ok
+test_independent_readback_never_removes_later_membership (test_release.BuildTests.test_independent_readback_never_removes_later_membership) ... ok
+test_interruption_and_journal_failure_cleanup (test_release.BuildTests.test_interruption_and_journal_failure_cleanup) ... ok
+test_native_refuses_proof_and_missing_approval_before_process (test_release.BuildTests.test_native_refuses_proof_and_missing_approval_before_process) ... ok
+test_native_rejects_extra_inventory_without_process (test_release.BuildTests.test_native_rejects_extra_inventory_without_process) ... ok
+test_persistence_failure_does_not_skip_cleanup (test_release.BuildTests.test_persistence_failure_does_not_skip_cleanup) ... ok
+test_preexisting_and_conditional_grants_preserved (test_release.BuildTests.test_preexisting_and_conditional_grants_preserved) ... ok
+test_rollback_and_monotonic_stall (test_release.BuildTests.test_rollback_and_monotonic_stall) ... ok
+test_success_one_submission_cleanup_and_receipt (test_release.BuildTests.test_success_one_submission_cleanup_and_receipt) ... ok
+test_disabled_and_adopted_strict_receipts (test_release.ContractTests.test_disabled_and_adopted_strict_receipts) ... ok
+test_json_duplicates_and_nonfinite (test_release.ContractTests.test_json_duplicates_and_nonfinite) ... ok
+test_manifest_tamper_at_every_new_dependency (test_release.ContractTests.test_manifest_tamper_at_every_new_dependency) ... ok
+test_prepared_deployment_has_no_retirement_circularity (test_release.ContractTests.test_prepared_deployment_has_no_retirement_circularity) ... ok
+test_receipt_false_bool_or_unknown_never_adopts (test_release.ContractTests.test_receipt_false_bool_or_unknown_never_adopts) ... ok
+test_scope_edges_and_cleanup_no_current_time_dependency (test_release.ContractTests.test_scope_edges_and_cleanup_no_current_time_dependency) ... ok
+test_bounded_local_process_success_and_invalid_output (test_release.ProcessTests.test_bounded_local_process_success_and_invalid_output) ... ok
+test_actual_argv_sdk_parser_and_readback (test_integration.DeploymentTests.test_actual_argv_sdk_parser_and_readback) ... ok
+test_duplicate_extra_missing_env_and_wrong_image (test_integration.DeploymentTests.test_duplicate_extra_missing_env_and_wrong_image) ... ok
+test_traffic_health_and_delimiter_refused (test_integration.DeploymentTests.test_traffic_health_and_delimiter_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 16.558s
+
+OK
