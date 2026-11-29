@@ -1,0 +1,34 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_APPLIED",
+  "sourceCommit": "920c391b1ca255ca44090ba46a7cb25ed17adc98",
+  "patchSha256": "e046c79bb2c66cb0a069f2fdc6d3eff75348ae3a1ef8b2482b287d043ce360c7",
+  "paths": {
+    "evidence/APP-013/p08-restoration-local-20261028/source/auth/reuse/backend-lock.json": {
+      "beforeSha256": "5322d485db54dd743082203ed471d5c03a564ce3450a68af95cdf4f2da4b1d05",
+      "proposedSha256": "28f5e9ecb42c864a671c20cbc4217da1b5b3ef022441dc5ded06d8b0e7100880"
+    },
+    "evidence/APP-013/p08-restoration-local-20261028/source/auth/source-lock.json": {
+      "beforeSha256": "cc0b6666e4f385602943c8988a0418fcbd9074fdea23524bb7b2986ae6704303",
+      "proposedSha256": "7b401aeef33c36ae63fa0d1a07b1a47faa339db8f15373f1d3d2ca2d3367ad37"
+    },
+    "evidence/APP-013/p08-restoration-local-20261028/source/source-manifest.json": {
+      "beforeSha256": "1bb87c987d6450f4727c9813c8636e33a5fe3029433696b1d288c47e77e7f41d",
+      "proposedSha256": "6e4d4fdf8cbc39aaccf64f533b2e6a861de59fc37f2568d1be629d19ca48db47"
+    }
+  },
+  "reboundEntries": [
+    "src/auth/request-auth.guard.ts",
+    "dist/auth/request-auth.guard.js"
+  ],
+  "addedEntries": [
+    "src/auth/auth-diagnostic.ts",
+    "dist/auth/auth-diagnostic.js",
+    "src/config/app.config.ts",
+    "dist/config/app.config.js",
+    "src/config/env.validation.ts",
+    "dist/config/env.validation.js"
+  ],
+  "proposedHashClosure": "PASS_IN_MEMORY_ONLY",
+  "actualSourceGuardAfterChange": "NOT_RUN_NOT_APPLIED",
+  "externalActionAuthorized": false
+}

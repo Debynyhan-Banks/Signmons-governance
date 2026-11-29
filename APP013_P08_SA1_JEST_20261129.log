@@ -1,0 +1,11 @@
+PASS src/auth/__tests__/authenticated-job-contract.spec.ts
+PASS src/auth/__tests__/request-auth.guard.spec.ts
+PASS src/config/env.validation.spec.ts
+PASS src/auth/__tests__/auth-diagnostic.spec.ts
+PASS src/config/app.config.spec.ts
+
+Test Suites: 5 passed, 5 total
+Tests:       104 passed, 104 total
+Snapshots:   0 total
+Time:        0.945 s
+Ran all test suites within paths "src/auth/__tests__/auth-diagnostic.spec.ts", "src/auth/__tests__/request-auth.guard.spec.ts", "src/auth/__tests__/authenticated-job-contract.spec.ts", "src/config/app.config.spec.ts", "src/config/env.validation.spec.ts".

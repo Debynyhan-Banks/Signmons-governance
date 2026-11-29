@@ -1,0 +1,5 @@
+# SA1 owner decision — local implementation
+
+APP-013/3A/P08. Owner replied **“i approve”** to the exact SA1 local implementation and inert validation decision at review c32133a. Proposal SHA256 556c8d5d46a7bc3297e700ad8a74db0ffc1bc92f9c062d1fce045c1dd94d8d9d; backend base371fa859cd0d022732e6aa491b6810e66b74ddc0. The full section card is APP013_P08_SA1_SERVER_AUTH_DIAGNOSTIC_PROPOSAL_20261129.md; its 25-path scope and finite proof checklist are approved. All 23 existing source pins and four historical closeout receipts matched before implementation; two new paths absent. Frozen baseline and documentation consistency passed before changes.
+
+Implementer owns the approved local source changes, inert validation, exact derived hashes and completion evidence. No external action, deployment, live authentication, credential access, provider read, SQL or payment is authorized. Historical R72/RL1/RL2/RL3 remain consumed; AUTH_OUTCOME_UNKNOWN remains. Accepted4/8;3A OPEN;R1newlyclosed0/27. No scope deviation.

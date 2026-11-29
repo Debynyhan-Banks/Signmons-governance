@@ -1,0 +1,135 @@
+{
+  "section": "APP-013/3A/P08",
+  "status": "IMPLEMENTED_LOCAL_VALIDATION_INCOMPLETE_SOURCE_LOCK_STOP",
+  "sourceCommit": "920c391b1ca255ca44090ba46a7cb25ed17adc98",
+  "ownerDecision": "APP013_P08_SA1_OWNER_DECISION_20261129.md",
+  "proposalCommit": "c32133a3c50819aec89f2d0c8cdc36fc42d67cdd",
+  "approvedPaths": 25,
+  "files": {
+    "src/auth/request-auth.guard.ts": "5d0ad30681e36c69bd9c4cd1dd191670fc148cd0297e88450b9afc69aff5db37",
+    "src/auth/auth-diagnostic.ts": "47970c5924e3c56ee46d55dad8ac8c3c3309abb29207e953298cd4af4216947c",
+    "src/config/app.config.ts": "a6e8852cb221c2caa30b86c41954dd5ecb14f91c29c14e718933a971fd166164",
+    "src/config/env.validation.ts": "152252c12106a590cedd665ff8af69b1a7bd8eae1be7d4001542b7cc414c931c",
+    "src/auth/__tests__/auth-diagnostic.spec.ts": "6810c363c789d0782a8e9a6a57859cb48eede40f6dffa1e8515c2265197734b1",
+    "src/auth/__tests__/request-auth.guard.spec.ts": "6f34a709e50f9937a9d4a1d56744902c193fba937423896faf3a620386096fe1",
+    "src/auth/__tests__/authenticated-job-contract.spec.ts": "69facf2404dba8aa3a3c2adaa453d78705009346190cc883766a8c85b9bf2abe",
+    "src/config/app.config.spec.ts": "f045fdb61a59dee6fa279a5cb17d0718a84f202b501598e5f80856c344b1a499",
+    "src/config/env.validation.spec.ts": "f090f9949076501543c8ddcaebe91c8abb9be89e839d6a4116298f68823afb5d",
+    "evidence/APP-013/p08-coordinator-auth-local-20261031/source/client.mjs": "26bb4cef02dea85b8cb2445702c618d8fb6332847dc25cc2403a6a89e28c5f4a",
+    "evidence/APP-013/p08-coordinator-auth-local-20261031/source/authority.mjs": "4a962ad4da98453180fc6151acb3f4c9a83304283196cff2a263aa4369cefe4b",
+    "evidence/APP-013/p08-coordinator-auth-local-20261031/source/test_client.mjs": "cf4dae924be2786b92d5990bf0f58fcff86c42a3c2f82dcc4cb5835117850845",
+    "evidence/APP-013/p08-serialized-handoff-local-20261031/source/handoff.py": "8c442068014e441d4af81c5082d9df18f22b5b8558d862e6637bc95e81000388",
+    "evidence/APP-013/p08-real-client-binding-local-20261031/source/bound_handoff.py": "0f58cf1042e07e27662dc5fbe00e8c795793998f228090c2adf2b53b5354d5f8",
+    "evidence/APP-013/p08-coordinator-auth-local-20261031/source/source-manifest.json": "0dd69f57f06a4427ccc173255d047beee18c08e074d1f6abfdcc9e676bcbc697",
+    "evidence/APP-013/p08-serialized-handoff-local-20261031/source/source-manifest.json": "625e75fd1deb9f2f3ade48003cf0442ac753b68999396c226fdd7ff82302072c",
+    "evidence/APP-013/p08-real-client-binding-local-20261031/source/source-manifest.json": "26d214ce6cb697b9cad029407123d9065a304e45ff4e4d582f6ee3f77dcd8c03",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json": "0c4cd80b3db48d46420d3643c49d7b873a7f561eb4069b31ba2404fe184fb365",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json": "a3e40baf1ba779c26c4340a2102f3f0b09a0917ced746ee73ab922a4f701232f",
+    "evidence/APP-013/p08-key-correction-20261110/source-manifest.json": "10eaad5a754755d6ccefacd5f97b45bf388ca58b58b306a197d0abc7cf9e39f2",
+    "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json": "917b898a0e2b5fa49fa0a003c5036db700687050fb34bc653a7f09b5cc6f7adf",
+    "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json": "b1277921061750b179e3cc6e36c1348092b787c955a1d7f44ef220b2a457dbdc",
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json": "ce882a1390fc27baf3e9e6df85672ce8c512befa61b1be6c9cd6581d1a85ed60",
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json": "a1520d523af11a317c914c08a46de8bdf1cee2bda9791eef14a72f51dcad1a44",
+    "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json": "e48549d3b31b08dbdf674ff611af0932464efcd51029e752780ffb01efb17a6f"
+  },
+  "checks": {
+    "jest": {
+      "passed": 104,
+      "suites": 5
+    },
+    "eslint": "PASS",
+    "localBuild": "PASS",
+    "node": {
+      "passed": 111,
+      "failed": 28,
+      "total": 139,
+      "failure": "BACKEND_SOURCE_DRIFT in native fixture source admission"
+    },
+    "pythonBound": "BLOCKED_AT_IMPORT_BACKEND_SOURCE_DRIFT",
+    "pythonEntry": "BLOCKED_AT_IMPORT_BACKEND_SOURCE_DRIFT",
+    "coordinatorExactExtractionCurrentAndCommitted": "PASS",
+    "completeNativeCurrentAndCommittedSourceGuard": "BLOCKED_BACKEND_SOURCE_DRIFT",
+    "governanceSafeguards": 25,
+    "frozenBaseline": "PASS",
+    "consistency": "PASS",
+    "backendGovernanceWrapper": "PASS",
+    "architecture": "PASS",
+    "whitespace": "PASS",
+    "hashOnlyInvariants": "PASS",
+    "historicalReceipts": "UNCHANGED"
+  },
+  "logs": {
+    "jest": {
+      "path": "APP013_P08_SA1_JEST_20261129.log",
+      "sha256": "aa301607b8aca808426cd71a8e3510af74889bd28d193ba994481eea847844dc",
+      "rawSha256": "aa301607b8aca808426cd71a8e3510af74889bd28d193ba994481eea847844dc",
+      "normalization": "Trailing line whitespace and final blank lines removed; content retained"
+    },
+    "eslint": {
+      "path": "APP013_P08_SA1_ESLINT_20261129.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalization": "Trailing line whitespace and final blank lines removed; content retained"
+    },
+    "build": {
+      "path": "APP013_P08_SA1_BUILD_20261129.log",
+      "sha256": "b555022ce78de9097c864dd38fcbc87c513e125613666122e7417abacf79ef87",
+      "rawSha256": "db6539d3e12080be099dc0170078916e41426120981be48494106c00164ee679",
+      "normalization": "Trailing line whitespace and final blank lines removed; content retained"
+    },
+    "node": {
+      "path": "APP013_P08_SA1_NODE_20261129.log",
+      "sha256": "188f7e4e9b19c4456cea4fd8bf133bd0adf59bc4cff6ec5f1efb3b38d95c9fc6",
+      "rawSha256": "b1a9a40b6c88cde02d2da3aa8da3d3aaa21c161e858d7ef75abfdaffb80962f8",
+      "normalization": "Trailing line whitespace and final blank lines removed; content retained"
+    },
+    "python-bound": {
+      "path": "APP013_P08_SA1_PYTHON-BOUND_20261129.log",
+      "sha256": "7ecee67a0b25f65c8e59c486783e8009b3c57c827145d4790d5cbca5f58a609b",
+      "rawSha256": "7ecee67a0b25f65c8e59c486783e8009b3c57c827145d4790d5cbca5f58a609b",
+      "normalization": "Trailing line whitespace and final blank lines removed; content retained"
+    },
+    "python-entry": {
+      "path": "APP013_P08_SA1_PYTHON-ENTRY_20261129.log",
+      "sha256": "3ef26c1d4bcdddce6262bc1e1374c802831bb9013c790fa91832fa079b4aeee9",
+      "rawSha256": "3ef26c1d4bcdddce6262bc1e1374c802831bb9013c790fa91832fa079b4aeee9",
+      "normalization": "Trailing line whitespace and final blank lines removed; content retained"
+    },
+    "governance": {
+      "path": "APP013_P08_SA1_GOVERNANCE_20261129.log",
+      "sha256": "bd7cc9f95f831ee1a978c1a257c857cf33e1a3d47408fbc9385a06013de07bcc",
+      "rawSha256": "bd7cc9f95f831ee1a978c1a257c857cf33e1a3d47408fbc9385a06013de07bcc",
+      "normalization": "Trailing line whitespace and final blank lines removed; content retained"
+    }
+  },
+  "externalCalls": 0,
+  "credentialReads": 0,
+  "realSqlCalls": 0,
+  "deployed": false,
+  "completeLocalValidation": false,
+  "liveReady": false,
+  "historicalAuthOutcome": "AUTH_OUTCOME_UNKNOWN",
+  "acceptedMilestones": "4/8",
+  "section3A": "OPEN",
+  "r1NewlyClosed": "0/27",
+  "scopeExpansionImplemented": false,
+  "next": "Owner decision on exact SA1-L1 three-file local source-lock extension; then existing blocked regressions",
+  "immutablePriorReceipts": {
+    "APP013_P08_R72_FINAL_CLOSEOUT_20261129.json": {
+      "commit": "314839d",
+      "sha256": "d9140d3b39d8fe51f39f4bf7fbf1edf7b5aa6176cbbe17c4d58e4faf454b6d68"
+    },
+    "APP013_P08_RL1_FINAL_CLOSEOUT_20261129.json": {
+      "commit": "4206875",
+      "sha256": "979d10019978b0afbe8e4e0c39ec50024439af7c23ee264921c9004bad5bf502"
+    },
+    "APP013_P08_RL2_FINAL_CLOSEOUT_20261129.json": {
+      "commit": "a4e2d49",
+      "sha256": "f3fa67fcbd259793ffc3c2debcb12eb9a597587f052631cb80d3df286cb9a9fd"
+    },
+    "APP013_P08_RL3_FINAL_CLOSEOUT_20261129.json": {
+      "commit": "2bd3a0c",
+      "sha256": "31a1b4fba26bbb614baf9bed77408e5dfadc77b07c570267d66f38e12ef64704"
+    }
+  }
+}

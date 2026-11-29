@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-real-client-binding-local-20261031/source/test_bound.py", line 16, in <module>
+    import test_adapter as ta
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-native-closeout-local-20261031/source/test_adapter.py", line 15, in <module>
+    c, bridge, restore = a.load_sources()
+                         ~~~~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-native-closeout-local-20261031/source/adapter.py", line 48, in load_sources
+    result = _loaded_sources()
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-native-closeout-local-20261031/source/adapter.py", line 58, in _loaded_sources
+    modules = module.sources()
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-live-binder-local-20261029/source/coordinator.py", line 44, in sources
+    out["restore"].check_sources()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-restoration-local-20261028/source/restore.py", line 35, in check_sources
+    for name,h in json.loads((root/'auth/reuse/backend-lock.json').read_text()).items():need(hashlib.sha256((backend/name).read_bytes()).hexdigest()==h,'BACKEND_SOURCE_DRIFT')
+                                                                                        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-restoration-local-20261028/source/restore.py", line 16, in need
+    if not v:raise Stop(code)
+             ^^^^^^^^^^^^^^^^
+p08_coordinator_restore.Stop: BACKEND_SOURCE_DRIFT
