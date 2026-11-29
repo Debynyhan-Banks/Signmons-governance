@@ -1,0 +1,275 @@
+{
+  "R1NewlyClosed": "0/27",
+  "acceptedWalkthrough": "4/8",
+  "approvalReceipt": null,
+  "approvedImplementationPathsUnchanged": 24,
+  "archiveBytes": 610516,
+  "archivePersisted": false,
+  "archiveSha256": "b98b4f0f77d44e4f258b29dd140a6111627e4767bc1c9b2fdd624bf1cb58a6bf",
+  "attendanceScheduled": false,
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "authority": "LOCAL_PREPARATION_ONLY",
+  "backendCommit": "8bdfd7a8f113472bedacea9134f127178f1e0e60",
+  "blockers": [
+    "SDK_IMPLICIT_BUCKET_CREATION",
+    "PROVIDER_QUEUE_LIFETIME",
+    "QUALIFICATION_PRODUCER_AND_EFFECTIVE_ACCESS",
+    "DEPLOYMENT_LIFECYCLE_AND_SCOPE_WINDOW",
+    "RESOLVED_BUILD_INPUT_PROVENANCE"
+  ],
+  "candidateSha256": "d384d310122470abe16b4dd034b91e8faa47e5f5db89b2d512534784f474e112",
+  "checkedAtUtc": "2026-11-29T20:30:47.550125+00:00",
+  "currentCloudFacts": "UNKNOWN",
+  "externalActionAuthorized": false,
+  "governanceBase": "98491be0f1556ca00bf9081ab664dbe00837413f",
+  "historicalAudits": {
+    "evidence/APP-013/p08-connected-packet-20261110/ec1-local-20261124/source-audit.json": "371176f1185c43f841296c7950c6387463f76ea0ffa77436f9b73d5fcd63886e",
+    "evidence/APP-013/p08-connected-packet-20261110/rv1-local-20261124/source-audit.json": "516631f17c35504d053bd6d18074f418efdc937bbe4dc8003752e5604b69e48f"
+  },
+  "historicalReceipts": {
+    "APP013_P08_R72_FINAL_CLOSEOUT_20261129.json": "d9140d3b39d8fe51f39f4bf7fbf1edf7b5aa6176cbbe17c4d58e4faf454b6d68",
+    "APP013_P08_RL1_FINAL_CLOSEOUT_20261129.json": "979d10019978b0afbe8e4e0c39ec50024439af7c23ee264921c9004bad5bf502",
+    "APP013_P08_RL2_FINAL_CLOSEOUT_20261129.json": "f3fa67fcbd259793ffc3c2debcb12eb9a597587f052631cb80d3df286cb9a9fd",
+    "APP013_P08_RL3_FINAL_CLOSEOUT_20261129.json": "31a1b4fba26bbb614baf9bed77408e5dfadc77b07c570267d66f38e12ef64704"
+  },
+  "imageInputsUnchanged": 416,
+  "launchWindow": null,
+  "qualificationReceipt": null,
+  "releaseStatus": "DISABLED",
+  "reviewOnlyBuildParameters": {
+    "archivePath": "<UNBOUND_PRIVATE_ROOT>/source.tar.gz",
+    "configPath": "<UNBOUND_PRIVATE_ROOT>/cloudbuild.deploy.yaml",
+    "machine": "e2-standard-2",
+    "providerTimeoutSeconds": 1200,
+    "tag": "<FRESH_BUILD_TAG>"
+  },
+  "sdkInspectedPins": {
+    "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/api_lib/storage/storage_api.py": "41561cdfa2a271385d1b1e9ab90a6aac4eaee323dbe0c9f81562730a17bf01c5",
+    "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/command_lib/builds/submit_util.py": "5a63ee73d5b4f664f82bff5e98c43b245fb4cd8117f2310bf3bf7c24bb90a693",
+    "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/command_lib/storage/resources/resource_util.py": "6524b661b1910d4b34824ebd7ce4cc60f95307faa91acf35ff589b803e472907",
+    "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/core/resource/resource_printer.py": "bd9c31aa8e626b68918cec22d9a03f74178c3ea78f53148eaf7a8451989af89b",
+    "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/generated_clients/apis/iam/v1/iam_v1_messages.py": "5afc8f08c9a04eb4f956a7ca6771cd657f708f474255e5ca0d98d6dc367b8f85",
+    "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/surface/storage/buckets/describe.py": "3c34e17278a565ca19a1a98aa0289e2bf09d5447fd71bac552b4508667bc473c"
+  },
+  "sdkReviewComplete": false,
+  "section": "3A OPEN",
+  "sourcePins": {
+    "Dockerfile": "110f26a1eb9f9cd5f95276096df7e94fd5f095837967939f9c2969afcb3a476c",
+    "cloudbuild.deploy.yaml": "7a0fb42b31a1ab26a419ed4f109f36464e881d0c6bfaa42d014366dcb48ba5c5",
+    "evidence/APP-013/p08-key-correction-20261110/candidate.json": "d384d310122470abe16b4dd034b91e8faa47e5f5db89b2d512534784f474e112",
+    "evidence/APP-013/p08-key-correction-20261110/ports.py": "8f2f063194ed4de30abf2ccaaf0fc7c59f79d37982d33f35dd23b45ca475f98e",
+    "evidence/APP-013/p08-sa1-release-local-20261129/artifact.py": "8d8803e74319c4fb8033e11ceb53f87a18ec5a5e83b3473370bd425d3c7bbe19",
+    "evidence/APP-013/p08-sa1-release-local-20261129/build-inputs.json": "5de9123e78453d5215872aad84c48e5401127b67d5e513765b7650bab2442953",
+    "evidence/APP-013/p08-sa1-release-local-20261129/build.py": "a36f82810a2585222bd02044d6e89000f7f58dab48c224c05edbc7dda0631bf0",
+    "evidence/APP-013/p08-sa1-release-local-20261129/contract.py": "1b28218fa8919a3fb794bbfdc7c992f37f0c133292924afa7d802a17e628cc3c",
+    "evidence/APP-013/p08-sa1-release-local-20261129/deployment.py": "908ebf398e93f3cf70c395e467081c27ef7f94c570c6d65f9e02284748a5ea56",
+    "evidence/APP-013/p08-sa1-release-local-20261129/release-binding.json": "e3fa0375ffb129e329526044ef05271c01dae4482a53671c348b696ec92ed155",
+    "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": "141ef401d8519274f8802d620d152f7441d8ab8de26daf2b83648f78d6dee6a2",
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_integration.py": "b6612bfa1ea2676d34d0c6f4077a00aadc8900d6d96e913af00fb08ac91a799c",
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py": "bd5eb97a46a517e64ce1ee617be1eab7a58e1d089bbef41ebb94285a0ad41974",
+    "evidence/APP-013/p08-sa1-release-local-20261129/transport.py": "49a3612ca793ff14af4a1ec0035f3b062105abdb66ee601536f3c0b0ff81a988"
+  },
+  "status": "READINESS_REVIEW_COMPLETE_EXECUTION_BLOCKED",
+  "unboundCurrentBuildInventory": {
+    "bucket": [
+      "storage",
+      "buckets",
+      "describe",
+      "gs://signmons_cloudbuild",
+      "--format=json(name)"
+    ],
+    "bucket_add": [
+      "storage",
+      "buckets",
+      "add-iam-policy-binding",
+      "gs://signmons_cloudbuild",
+      "--member=serviceAccount:signmons-build@signmons.iam.gserviceaccount.com",
+      "--role=roles/storage.objectViewer",
+      "--condition=None",
+      "--quiet",
+      "--format=json"
+    ],
+    "bucket_policy": [
+      "storage",
+      "buckets",
+      "get-iam-policy",
+      "gs://signmons_cloudbuild",
+      "--format=json"
+    ],
+    "bucket_remove": [
+      "storage",
+      "buckets",
+      "remove-iam-policy-binding",
+      "gs://signmons_cloudbuild",
+      "--member=serviceAccount:signmons-build@signmons.iam.gserviceaccount.com",
+      "--role=roles/storage.objectViewer",
+      "--condition=None",
+      "--quiet",
+      "--format=json"
+    ],
+    "identity": [
+      "iam",
+      "service-accounts",
+      "describe",
+      "signmons-build@signmons.iam.gserviceaccount.com",
+      "--project=signmons",
+      "--format=json(email,disabled)"
+    ],
+    "owner": [
+      "auth",
+      "list",
+      "--filter=status:ACTIVE",
+      "--format=json(account,status)"
+    ],
+    "poll": [
+      "builds",
+      "describe",
+      "<buildId>",
+      "--region=global",
+      "--project=signmons",
+      "--format=json"
+    ],
+    "project_add": [
+      "projects",
+      "add-iam-policy-binding",
+      "signmons",
+      "--member=serviceAccount:signmons-build@signmons.iam.gserviceaccount.com",
+      "--role=roles/logging.logWriter",
+      "--condition=None",
+      "--quiet",
+      "--format=json"
+    ],
+    "project_policy": [
+      "projects",
+      "get-iam-policy",
+      "signmons",
+      "--format=json"
+    ],
+    "project_remove": [
+      "projects",
+      "remove-iam-policy-binding",
+      "signmons",
+      "--member=serviceAccount:signmons-build@signmons.iam.gserviceaccount.com",
+      "--role=roles/logging.logWriter",
+      "--condition=None",
+      "--quiet",
+      "--format=json"
+    ],
+    "registry": [
+      "artifacts",
+      "docker",
+      "images",
+      "describe",
+      "us-east5-docker.pkg.dev/signmons/signmons/signmons-calldesk-backend:<FRESH_BUILD_TAG>",
+      "--project=signmons",
+      "--format=json(image_summary)"
+    ],
+    "repository": [
+      "artifacts",
+      "repositories",
+      "describe",
+      "signmons",
+      "--location=us-east5",
+      "--project=signmons",
+      "--format=json(name,format)"
+    ],
+    "repository_add": [
+      "artifacts",
+      "repositories",
+      "add-iam-policy-binding",
+      "signmons",
+      "--location=us-east5",
+      "--project=signmons",
+      "--member=serviceAccount:signmons-build@signmons.iam.gserviceaccount.com",
+      "--role=roles/artifactregistry.writer",
+      "--condition=None",
+      "--quiet",
+      "--format=json"
+    ],
+    "repository_policy": [
+      "artifacts",
+      "repositories",
+      "get-iam-policy",
+      "signmons",
+      "--location=us-east5",
+      "--project=signmons",
+      "--format=json"
+    ],
+    "repository_remove": [
+      "artifacts",
+      "repositories",
+      "remove-iam-policy-binding",
+      "signmons",
+      "--location=us-east5",
+      "--project=signmons",
+      "--member=serviceAccount:signmons-build@signmons.iam.gserviceaccount.com",
+      "--role=roles/artifactregistry.writer",
+      "--condition=None",
+      "--quiet",
+      "--format=json"
+    ],
+    "source": [
+      "storage",
+      "cat",
+      "<sourceObjectGeneration>"
+    ],
+    "submit": [
+      "builds",
+      "submit",
+      "<UNBOUND_PRIVATE_ROOT>/source.tar.gz",
+      "--config=<UNBOUND_PRIVATE_ROOT>/cloudbuild.deploy.yaml",
+      "--async",
+      "--region=global",
+      "--service-account=projects/signmons/serviceAccounts/signmons-build@signmons.iam.gserviceaccount.com",
+      "--gcs-source-staging-dir=gs://signmons_cloudbuild/source",
+      "--machine-type=e2-standard-2",
+      "--timeout=1200s",
+      "--substitutions=_IMAGE=us-east5-docker.pkg.dev/signmons/signmons/signmons-calldesk-backend:<FRESH_BUILD_TAG>",
+      "--project=signmons",
+      "--quiet",
+      "--format=json"
+    ],
+    "tags": [
+      "artifacts",
+      "docker",
+      "tags",
+      "list",
+      "us-east5-docker.pkg.dev/signmons/signmons/signmons-calldesk-backend",
+      "--project=signmons",
+      "--format=json(tag,version)"
+    ]
+  },
+  "version": 1,
+  "witnesses": {
+    "formatterInitialHarnessFailure": "resource_printer.Format does not exist; corrected to inspected Print interface; no repository source change",
+    "queueLifetime": {
+      "cancelVectorPresent": false,
+      "configHasQueueTtl": false,
+      "documentedDefaultSeconds": 3600,
+      "possibleQueuePlusBuildSeconds": 4800,
+      "proposedBuildTimeoutSeconds": 1200,
+      "transportMaximumWindowSeconds": 3600
+    },
+    "sdkBucketMissing": {
+      "method": "StorageClient.CreateBucketIfNotExists",
+      "realRequests": 0,
+      "syntheticClientCalls": [
+        "GET",
+        "INSERT"
+      ]
+    },
+    "sdkIdentityFormatting": {
+      "false": {
+        "disabled": false,
+        "email": "signmons-build@signmons.iam.gserviceaccount.com"
+      },
+      "omitted": {
+        "email": "signmons-build@signmons.iam.gserviceaccount.com"
+      },
+      "true": {
+        "disabled": true,
+        "email": "signmons-build@signmons.iam.gserviceaccount.com"
+      }
+    }
+  }
+}
