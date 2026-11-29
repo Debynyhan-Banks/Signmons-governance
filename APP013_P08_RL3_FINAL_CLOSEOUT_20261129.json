@@ -1,0 +1,100 @@
+{
+  "status": "INDEPENDENT_LOCAL_CLOSEOUT_PASS",
+  "checkedAt": "2026-11-29T16:00:43.232352+00:00",
+  "closedBeforeDeadline": true,
+  "processAbsence": [
+    {
+      "pid": 24140,
+      "pgid": 24140,
+      "pidAbsent": true,
+      "groupAbsent": true
+    }
+  ],
+  "executorProcessAbsent": true,
+  "executorFileAbsent": true,
+  "expectedNoncredentialConfigurationValid": true,
+  "receiptInventory": [
+    "attempt.json",
+    "read-reservation.json",
+    "result.json"
+  ],
+  "receiptSha256": {
+    "attempt.json": "385c97b1addc380a95725afa6d22fc6dc6a3bc9a70d24328b5c976a117cbf87e",
+    "read-reservation.json": "cd5665dd820aa457cd524055781e0a40b2d5f8264462a30229e9114ab09f0fce",
+    "result.json": "5aa7574a874d6a74c3f25c6e581f7487184764d971bea6002d49640ab8e85da4"
+  },
+  "privateRawDataFilesPresent": false,
+  "consumedAttemptMarkerPreserved": true,
+  "providerCallsDuringCloseout": 0,
+  "receipts": {
+    "attempt.json": {
+      "argvSha256": "2670a82c101f5ed18463a87e78aefabc6895ff27b36d6e0f358db2a079c67af7",
+      "cliReserved": 0,
+      "closeoutEnd": 1795968247.629021,
+      "decisionCommit": "e2c2f5daffeee8a373821d2e76b997f9f5ecef9a",
+      "executorSha256": "ce9e48bda27f5e187f86bc76400f07f17cf1f39b4dcc49d3bf95198ae48bd784",
+      "operationId": "babf5228-5654-45d7-8a19-94f7e8a51f42",
+      "providerRequestCount": "UNKNOWN_SDK_PAGINATION_RETRIES",
+      "readEnd": 1795968127.629021,
+      "sdkException": "SDK_EXISTING_OWNER_REFRESH_INTERNAL_RETRIES_CACHE_AND_LOG_READ_PAGINATION_NO_TOKEN_EXPORT",
+      "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+      "startedAt": 1795968007.629021
+    },
+    "read-reservation.json": {
+      "argvSha256": "2670a82c101f5ed18463a87e78aefabc6895ff27b36d6e0f358db2a079c67af7",
+      "ordinal": 1
+    },
+    "result.json": {
+      "cliReserved": 1,
+      "closeoutEnd": 1795968247.629021,
+      "completedAt": 1795968009.116101,
+      "configurationUnchanged": true,
+      "decisionCommit": "e2c2f5daffeee8a373821d2e76b997f9f5ecef9a",
+      "failure": null,
+      "normalProcessCloseout": true,
+      "observation": {
+        "authenticationProven": false,
+        "classification": "MATCHING_REQUEST_METADATA_OBSERVED",
+        "completeness": "BOUNDED_QUERY_ONLY",
+        "count": 1,
+        "exactR72CorrelationProven": false,
+        "rows": [
+          {
+            "diagnosticCategory": "MISSING_OR_EMPTY",
+            "latency": "6.740539245s",
+            "status": 401,
+            "timestamp": "2026-11-29T11:17:18.968091Z"
+          }
+        ],
+        "underlyingSdkCauseProven": false
+      },
+      "onTime": true,
+      "operationId": "babf5228-5654-45d7-8a19-94f7e8a51f42",
+      "ownedChildren": [
+        {
+          "closedWithinBound": true,
+          "leaderReaped": true,
+          "pgid": 24140,
+          "pid": 24140
+        }
+      ],
+      "providerRequestCount": "UNKNOWN_SDK_PAGINATION_RETRIES",
+      "rawOutputPersisted": false,
+      "readEnd": 1795968127.629021,
+      "sdkException": "SDK_EXISTING_OWNER_REFRESH_INTERNAL_RETRIES_CACHE_AND_LOG_READ_PAGINATION_NO_TOKEN_EXPORT",
+      "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+      "startedAt": 1795968007.629021,
+      "status": "LOG_METADATA_OBSERVED"
+    }
+  },
+  "section": "APP-013/3A/P08",
+  "approvalCommit": "e2c2f5daffeee8a373821d2e76b997f9f5ecef9a",
+  "reviewCommit": "c4ddc91aa9195e2823c4b5b177ba3377668f1014",
+  "scopeSha256": "20c51ae7649e3113ee52374fb20ca6b08df39fa8f606e008163b202da2459227",
+  "historicalR72Rl1Rl2EvidenceUnchanged": true,
+  "attemptConsumed": true,
+  "retryAuthorized": false,
+  "acceptedMilestones": "4/8",
+  "section3A": "OPEN",
+  "r1NewlyClosed": "0/27"
+}
