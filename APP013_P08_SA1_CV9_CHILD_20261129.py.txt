@@ -1,0 +1,34 @@
+"""CV9 single observation; no SDK invocation, network, refresh or mutation."""
+import sys
+def no_external(event,args):
+    if event in ('socket.connect','socket.getaddrinfo','subprocess.Popen','os.system'):
+        raise RuntimeError('EXTERNAL_ACTION_FORBIDDEN')
+sys.addaudithook(no_external)
+sys.path.insert(0,'/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129')
+import transport as t
+a=t.load('p08-narrow-access-check-local-20261101/source/access_check.py','cv9_cache')
+r=t.load('p08-restoration-local-20261028/source/restore.py','cv9_environment')
+CODES=frozenset(('CREDENTIAL_OVERRIDE','CLOUD_CONFIG_OVERRIDE','CONFIG_NAME','PERSISTED_CREDENTIAL_OVERRIDE',
+ 'CONFIG_DIRECTORY_UNSAFE','CACHE_FILE_UNSAFE','CONFIG_CHANGED','CONFIG_UNSUPPORTED','CONFIG_IDENTITY_OR_OVERRIDE',
+ 'CACHE_BUSY','CACHE_CHANGED','CACHE_JOURNAL_UNSUPPORTED','CACHE_FORMAT_UNSUPPORTED','CACHE_SCHEMA_UNSUPPORTED',
+ 'CACHED_TOKEN_MISSING','TOKEN_SHAPE','TOKEN_RESTRICTION_UNSUPPORTED','TOKEN_EXPIRY_UNKNOWN','CACHED_TOKEN_EXPIRED',
+ 'CACHE_READ_UNCONFIRMED','HTTP_TIMER_CONFLICT','HTTP_TIMEOUT','CACHE_QUERY_SCOPE'))
+def probe(horizon,config_root=None,env=None):
+    token=None;phase='ENVIRONMENT'
+    try:
+        with a.http_deadline(8):
+            r.local_environment_gate(env=env,config_root=config_root)
+            phase='CACHE'
+            token=a.read_cached_token(a.CONFIG_ROOT if config_root is None else config_root,horizon,env=env)
+            token=None
+        return {'phase':'CACHE','category':'VALID_THROUGH_CUTOFF'}
+    except BaseException as error:
+        code=error.args[0] if type(error) in (a.Stop,r.Stop) and len(error.args)==1 else None
+        return {'phase':phase,'category':code if type(code) is str and code in CODES else 'CHECK_UNCONFIRMED'}
+    finally:token=None
+if __name__=='__main__':
+    import contract as c
+    try:
+        c.need(len(sys.argv)==2,'ARGUMENT')
+        print(c.canonical(probe(c.timestamp(sys.argv[1]))))
+    except BaseException:print('{"phase":"ENTRY","category":"CHECK_UNCONFIRMED"}')

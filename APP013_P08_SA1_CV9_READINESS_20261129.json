@@ -1,0 +1,138 @@
+{
+  "actualOwnedProcessSyntheticChild": "PASS",
+  "backendModified": false,
+  "cases": [
+    {
+      "case": "valid",
+      "configurationAndCacheUnchanged": true,
+      "result": {
+        "category": "VALID_THROUGH_CUTOFF",
+        "phase": "CACHE"
+      }
+    },
+    {
+      "case": "horizon",
+      "configurationAndCacheUnchanged": true,
+      "result": {
+        "category": "CACHED_TOKEN_EXPIRED",
+        "phase": "CACHE"
+      }
+    },
+    {
+      "case": "missing",
+      "configurationAndCacheUnchanged": true,
+      "result": {
+        "category": "CACHED_TOKEN_MISSING",
+        "phase": "CACHE"
+      }
+    },
+    {
+      "case": "config",
+      "configurationAndCacheUnchanged": true,
+      "result": {
+        "category": "CONFIG_UNSUPPORTED",
+        "phase": "CACHE"
+      }
+    },
+    {
+      "case": "environment",
+      "configurationAndCacheUnchanged": true,
+      "result": {
+        "category": "CREDENTIAL_OVERRIDE",
+        "phase": "ENVIRONMENT"
+      }
+    },
+    {
+      "case": "proxy",
+      "configurationAndCacheUnchanged": true,
+      "result": {
+        "category": "CREDENTIAL_OVERRIDE",
+        "phase": "CACHE"
+      }
+    },
+    {
+      "case": "unsafe",
+      "configurationAndCacheUnchanged": true,
+      "result": {
+        "category": "CACHE_FILE_UNSAFE",
+        "phase": "CACHE"
+      }
+    },
+    {
+      "case": "journal",
+      "configurationAndCacheUnchanged": true,
+      "result": {
+        "category": "CACHE_JOURNAL_UNSUPPORTED",
+        "phase": "CACHE"
+      }
+    }
+  ],
+  "categories": [
+    "CACHED_TOKEN_EXPIRED",
+    "CACHED_TOKEN_MISSING",
+    "CACHE_BUSY",
+    "CACHE_CHANGED",
+    "CACHE_FILE_UNSAFE",
+    "CACHE_FORMAT_UNSUPPORTED",
+    "CACHE_JOURNAL_UNSUPPORTED",
+    "CACHE_QUERY_SCOPE",
+    "CACHE_READ_UNCONFIRMED",
+    "CACHE_SCHEMA_UNSUPPORTED",
+    "CLOUD_CONFIG_OVERRIDE",
+    "CONFIG_CHANGED",
+    "CONFIG_DIRECTORY_UNSAFE",
+    "CONFIG_IDENTITY_OR_OVERRIDE",
+    "CONFIG_NAME",
+    "CONFIG_UNSUPPORTED",
+    "CREDENTIAL_OVERRIDE",
+    "HTTP_TIMEOUT",
+    "HTTP_TIMER_CONFLICT",
+    "PERSISTED_CREDENTIAL_OVERRIDE",
+    "TOKEN_EXPIRY_UNKNOWN",
+    "TOKEN_RESTRICTION_UNSUPPORTED",
+    "TOKEN_SHAPE"
+  ],
+  "childSha256": "5315fed187f775d45abdab8db439ce89e4583fcdbd10b5a416a09b8be32b58a8",
+  "existingAttemptReplayRefused": true,
+  "networkAndChildLaunchAuditBlocks": 4,
+  "observedAt": "2026-11-29T23:34:55Z",
+  "operatorCompiled": true,
+  "operatorFullInertAuthorityAndChildBoundary": "PASS",
+  "operatorTemplateSha256": "8d37b9deeb92a8261eda6b645b33bec7a29db15d333de967ca9c482c6982ab40",
+  "providerCalls": 0,
+  "pythonSha256": "2cbb3ee843d8abcf93ed35bb9102391f18eefccb03d47908547bd8db67bc395c",
+  "realConfigurationReads": 0,
+  "realCredentialReads": 0,
+  "sdkInvocations": 0,
+  "sourceCommit": "8b40ad6d6049bc4487ec167b7b366aac948cc5ef",
+  "sourceFiles": {
+    "evidence/APP-013/p08-key-correction-20261110/binding.py": "bd66eb3999419aa1eab2228055ad36745456e9abc74841882f038a83c7bea853",
+    "evidence/APP-013/p08-key-correction-20261110/correction.py": "f700e548bb517aeeda76badfcd4f18b08ed68b3db5f49031d9efb2b0ad941003",
+    "evidence/APP-013/p08-narrow-access-check-local-20261101/source/access_check.py": "720842849586323e06eef0993578b0a7e10d35bcf6266d68628228242c5be9d9",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/authority.py": "515f3f1ca829cfd72455d3167f2e7c4c3b7c9bfa02530f5dfd775a6ce603b8ef",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/entry.py": "8f5442271b2d78ab3e100afe22f5f80fe3ab4db3f96dd7e94662c6c5ca271698",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/handoff.py": "6632f67d87d747b766ff987e42bce6960d1b01ee03ec0f12e24d98292b62b09d",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/native_io.py": "749834f41ddaa73c88cf71e15020926d40d804945d1e2fb5ffb76ffb6ef31bda",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/private_inventory.py": "97d2f27b6c4047420ff97f3a08e42bcc718d2577adecea3aaebaf98a99e446d0",
+    "evidence/APP-013/p08-restoration-local-20261028/source/legacy/controller.py": "093a69824feef7f0885680ba92685927ca5e8259c0752608ca2e84f3abc285ae",
+    "evidence/APP-013/p08-restoration-local-20261028/source/restore.py": "a0bf4bc90cca0bd52935915d710ccb44e065dd3deed841a12ab49cb3ac4a1cb9",
+    "evidence/APP-013/p08-sa1-release-local-20261129/artifact.py": "7a0871128d927540179f480f2c3a759ff6ecfaa695332bc0b8efd95598e65933",
+    "evidence/APP-013/p08-sa1-release-local-20261129/build-inputs.json": "5de9123e78453d5215872aad84c48e5401127b67d5e513765b7650bab2442953",
+    "evidence/APP-013/p08-sa1-release-local-20261129/build.py": "6c2a3751f096d3b5c62260d6f9a9a00f7f4424bb2ea66484d2a5b565e668b79c",
+    "evidence/APP-013/p08-sa1-release-local-20261129/contract.py": "fb92a755bc1ac80e43fe2718a9c436a06004ee9c66871745054d04b533597075",
+    "evidence/APP-013/p08-sa1-release-local-20261129/deployment.py": "6bdef55db12c7a2975d9734f52aaf4414d123dadd348212da299da898953990c",
+    "evidence/APP-013/p08-sa1-release-local-20261129/launch.py": "bf651499f0034380c185b4792de2664f93e5f380c1f277de39ca500f1db06dc6",
+    "evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py": "4c6caea94dad1c4a731d05bb5f830d817c5357427ea1bf77366074d7c0693bd0",
+    "evidence/APP-013/p08-sa1-release-local-20261129/qualification.py": "5ec50aac4d9e5fdd88bb78e6b440e2253d4d0b5cc6b330f0be47e2518764a0c0",
+    "evidence/APP-013/p08-sa1-release-local-20261129/release-binding.json": "e3fa0375ffb129e329526044ef05271c01dae4482a53671c348b696ec92ed155",
+    "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": "7780339306ce543c8ad491e94e69927f88f3a5f38ac05871b394a977b7ec4199",
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_integration.py": "fd459dd5f523ed8eac46d9ae318519dd7bdb1bda130f6a7fcac2535d6ecb33b0",
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py": "04735fdf5afd77dd81b66cfa0bc5528f82185aa0a414e1028dbe56da82da3939",
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py": "befd9e54aedcdff598bdf15ca220e6f651d8921286e69a7c8e215b7a2932e565",
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py": "073f26024f9a03a5e844aec46d006eceea4d371f37890282bb3201f365487746",
+    "evidence/APP-013/p08-sa1-release-local-20261129/transport.py": "870d0e87b74d16dbbbe556e8858406f87611f170928609fec5cc15a3f6d9cdae"
+  },
+  "status": "LOCAL_SYNTHETIC_READINESS_PASS",
+  "syntheticOperatorRootPurged": true,
+  "unexpectedExceptionSanitized": true
+}

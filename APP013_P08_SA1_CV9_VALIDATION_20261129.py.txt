@@ -1,0 +1,53 @@
+import copy,hashlib,importlib.util,json,os,pathlib,sqlite3,subprocess,sys,tempfile,time
+from unittest.mock import patch
+T=pathlib.Path('/private/tmp/signmons-cv9-preparation');B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c,transport as t
+spec=importlib.util.spec_from_file_location('cv9_inert',T/'child.py');mod=importlib.util.module_from_spec(spec)
+with patch.object(sys,'addaudithook') as audit:spec.loader.exec_module(mod)
+assert audit.call_count==1
+sys.path.insert(0,str(B/'evidence/APP-013/p08-narrow-access-check-local-20261101/source'))
+from test_access_check import make_cache
+results=[]
+for case in ('valid','horizon','missing','config','environment','proxy','unsafe','journal'):
+    with tempfile.TemporaryDirectory(dir=T) as name:
+        root=pathlib.Path(name);end=int(time.time())+1080;db=make_cache(root,end+1000);env={}
+        expected={'valid':('CACHE','VALID_THROUGH_CUTOFF'),'horizon':('CACHE','CACHED_TOKEN_EXPIRED'),'missing':('CACHE','CACHED_TOKEN_MISSING'),'config':('CACHE','CONFIG_UNSUPPORTED'),'environment':('ENVIRONMENT','CREDENTIAL_OVERRIDE'),'proxy':('CACHE','CREDENTIAL_OVERRIDE'),'unsafe':('CACHE','CACHE_FILE_UNSAFE'),'journal':('CACHE','CACHE_JOURNAL_UNSUPPORTED')}[case]
+        if case in ('horizon','missing'):
+            con=sqlite3.connect(db)
+            con.execute('UPDATE access_tokens SET token_expiry=?' if case=='horizon' else 'DELETE FROM access_tokens',('2020-01-01 00:00:00',) if case=='horizon' else ())
+            con.commit();con.close()
+        elif case=='config':
+            with (root/'configurations/config_default').open('a') as f:f.write('[other]\nfixture = yes\n')
+        elif case=='environment':env={'PGHOST':'PRIVATE_SENTINEL'}
+        elif case=='proxy':env={'HTTPS_PROXY':'PRIVATE_SENTINEL'}
+        elif case=='unsafe':db.chmod(0o644)
+        elif case=='journal':pathlib.Path(str(db)+'-journal').write_bytes(b'fixture')
+        before={str(p.relative_to(root)):(p.read_bytes(),p.stat().st_mode,p.stat().st_mtime_ns) for p in root.rglob('*') if p.is_file()}
+        out=mod.probe(end,root,env)
+        assert out==dict(zip(('phase','category'),expected)),(case,out)
+        after={str(p.relative_to(root)):(p.read_bytes(),p.stat().st_mode,p.stat().st_mtime_ns) for p in root.rglob('*') if p.is_file()}
+        assert before==after and not any(x in json.dumps(out) for x in ('PRIVATE_SENTINEL','SYNTHETIC_BEARER','OTHER_ACCOUNT'))
+        results.append({'case':case,'result':out,'configurationAndCacheUnchanged':True})
+with patch.object(mod.r,'local_environment_gate',return_value=True),patch.object(mod.a,'read_cached_token',side_effect=RuntimeError('PRIVATE_SENTINEL')):
+    assert mod.probe(time.time()+1080,env={})=={'phase':'CACHE','category':'CHECK_UNCONFIRMED'}
+for event in ('socket.connect','socket.getaddrinfo','subprocess.Popen','os.system'):
+    try:mod.no_external(event,())
+    except RuntimeError:pass
+    else:raise AssertionError('audit boundary')
+# Exercise exact owned-process seam with the actual child module and synthetic cache only.
+with tempfile.TemporaryDirectory(dir=T) as name:
+    root=pathlib.Path(name);end=int(time.time())+1080;make_cache(root,end+1000)
+    code="import importlib.util,json,pathlib; s=importlib.util.spec_from_file_location('cv9',"+repr(str(T/'child.py'))+"); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); print(json.dumps(m.probe("+str(end)+",pathlib.Path("+repr(str(root))+"),{})))"
+    raw=t.owned_process([t.PYTHON,'-I','-B','-c',code],time.monotonic()+10,{},1024)
+    assert json.loads(raw)=={'phase':'CACHE','category':'VALID_THROUGH_CUTOFF'}
+compile((T/'operator.py').read_text(),'CV9_OPERATOR','exec')
+manifest=c.verify_local();pins={str((c.HERE/n).relative_to(B)):h for n,h in manifest['files'].items()}
+pins.update({str((c.APP/n).relative_to(B)):h for n,h in manifest['reuse'].items()})
+pins[str((c.HERE/'source-manifest.json').relative_to(B))]=c.digest(c.local_bytes(c.HERE/'source-manifest.json'))
+commit=subprocess.check_output(['/usr/bin/git','rev-parse','HEAD'],cwd=B,text=True).strip()
+assert commit=='8b40ad6d6049bc4487ec167b7b366aac948cc5ef'
+for name,pin in pins.items():assert c.digest(subprocess.check_output(['/usr/bin/git','show',commit+':'+name],cwd=B))==pin
+record={'status':'LOCAL_SYNTHETIC_READINESS_PASS','sourceCommit':commit,'sourceFiles':pins,'pythonSha256':c.digest(c.local_bytes(t.PYTHON)),'childSha256':c.digest(c.local_bytes(T/'child.py')),'operatorTemplateSha256':c.digest(c.local_bytes(T/'operator.py')),'categories':sorted(mod.CODES),'cases':results,'unexpectedExceptionSanitized':True,'networkAndChildLaunchAuditBlocks':4,'actualOwnedProcessSyntheticChild':'PASS','operatorCompiled':True,'realCredentialReads':0,'realConfigurationReads':0,'providerCalls':0,'sdkInvocations':0,'backendModified':False}
+(T/'validation.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+print(json.dumps({'status':record['status'],'syntheticCases':len(results),'sourceFilesVerified':len(pins),'actualOwnedProcessSyntheticChild':'PASS','realCredentialReads':0,'realConfigurationReads':0,'providerCalls':0}))

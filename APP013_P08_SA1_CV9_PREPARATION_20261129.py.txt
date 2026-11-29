@@ -1,0 +1,68 @@
+import copy,datetime,importlib.util,json,pathlib,sys,tempfile,time,uuid
+from unittest.mock import patch
+T=pathlib.Path('/private/tmp/signmons-cv9-preparation');B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c,transport as t
+v=json.loads((T/'validation.json').read_text())
+scope={'version':1,'operationId':str(uuid.uuid4()),'owner':'Debynyhan Banks','account':c.OWNER,'action':'READ_BQ1_ENVIRONMENT_AND_CACHE_CATEGORY_ONCE','sourceCommit':v['sourceCommit'],'sourceFiles':v['sourceFiles'],'pythonSha256':v['pythonSha256'],'operatorTemplateSha256':v['operatorTemplateSha256'],'childSha256':v['childSha256'],'categories':v['categories'],'environment':'INHERIT_UNCHANGED_AS_BQ1_NO_SDK_ENVIRONMENT_OR_OVERRIDE_CLEANING','configRoot':'/Users/debynyhanbanks/.config/gcloud','relativeSeconds':{'cutoff':60,'lastChildExit':70,'closeoutEnd':120,'purgeEnd':240,'credentialHorizon':1080},'binding':'Bind S once at approval recording; launch within60seconds ofS and within10minutes of approval. No automatic reschedule.','limits':{'localChild':1,'childSeconds':10,'internalDeadlineSeconds':8,'cacheAccountReads':1,'cloudCli':0,'providerHttps':0,'remoteSql':0,'sdkInvocations':0,'refresh':0,'retry':0},'localSql':'Existing immutable SQLite helper only: one schema query and at most one owner token-row query; no other account/secret query','retention':'Only fixed phase/category plus operation/timing/count/ownership hashes. No environment values, configuration contents, token, token hash or actual expiry. Existing SDK cache unchanged.','allowanceUsd':0,'automaticRetryAllowed':False}
+assert not pathlib.Path('/private/tmp/signmons-cv9-'+scope['operationId']).exists()
+# Exercise full operator through explicit synthetic committed-authority/child seams.
+testscope=copy.deepcopy(scope);testscope['operationId']=str(uuid.uuid4());S=int(time.time())
+body={'owner':'Debynyhan Banks','decision':'APPROVE_EXACT_CV9_LOCAL_CREDENTIAL_DIAGNOSTIC_ONCE','credentialReadAuthorized':True,'scopeSha256':c.digest(testscope),'start':datetime.datetime.fromtimestamp(S,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'approvedAt':datetime.datetime.fromtimestamp(S,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
+raw=c.canonical(body).encode();sha=c.digest(raw);template=(T/'operator.py').read_text();inst=template.replace('PENDING_EXACT_CV9_APPROVAL','1'*40,1).replace('PENDING_EXACT_CV9_APPROVAL',sha,1)
+with tempfile.TemporaryDirectory(dir=T) as name:
+    g=pathlib.Path(name);(g/'APP013_P08_SA1_CV9_SCOPE_20261129.json').write_text(c.canonical(testscope));(g/'APP013_P08_SA1_CV9_OPERATOR_TEMPLATE_20261129.py.txt').write_text(template);(g/'APP013_P08_SA1_CV9_CHILD_20261129.py.txt').write_bytes((T/'child.py').read_bytes());f=g/'operator.py';f.write_text(inst)
+    ns={'__name__':'CV9_EXPLICIT_INERT','__file__':str(f)};exec(compile(inst,str(f),'exec'),ns);ns['G']=g
+    with patch.object(sys,'argv',[str(f)]),patch.object(c,'read_receipt',return_value=raw),patch.object(t,'owned_process',return_value=b'{"phase":"CACHE","category":"CACHED_TOKEN_EXPIRED"}') as child:
+        ns['main']();assert child.call_count==1
+        try:ns['main']()
+        except FileExistsError:pass
+        else:raise AssertionError('replay')
+        assert child.call_count==1
+    root=pathlib.Path('/private/tmp/signmons-cv9-'+testscope['operationId']);result=json.loads((root/'result.json').read_text());assert result['category']=='CACHED_TOKEN_EXPIRED'
+    assert {p.name for p in root.iterdir()}=={'attempt.json','result.json','entry.lock'}
+    for p in root.iterdir():p.unlink()
+    root.rmdir();assert not root.exists()
+v.update(operatorFullInertAuthorityAndChildBoundary='PASS',existingAttemptReplayRefused=True,syntheticOperatorRootPurged=True,observedAt=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+files={'APP013_P08_SA1_CV9_SCOPE_20261129.json':json.dumps(scope,sort_keys=True,indent=2)+'\n','APP013_P08_SA1_CV9_READINESS_20261129.json':json.dumps(v,sort_keys=True,indent=2)+'\n','APP013_P08_SA1_CV9_CHILD_20261129.py.txt':(T/'child.py').read_text(),'APP013_P08_SA1_CV9_OPERATOR_TEMPLATE_20261129.py.txt':template,'APP013_P08_SA1_CV9_VALIDATION_20261129.py.txt':(T/'validate.py').read_text(),'APP013_P08_SA1_CV9_PREPARATION_20261129.py.txt':pathlib.Path(__file__).read_text()}
+scopehash=c.digest(scope)
+md=f'''# CV9 exact local credential diagnostic review
+
+APP-013 / 3A / P08. **Prepared; not credential-read approved.** Backend8b40ad6 unchanged; BQ1f7f2419 remains consumed/UNKNOWN. Scope `{scopehash}`; fresh operation `{scope['operationId']}`. The customer acceptance criterion remains authentic same-job Sandbox settlement; this observation only identifies the credential/configuration prerequisite that BQ1's generic result could not distinguish. Proceed authorizes preparation, not a credential read.
+
+## Existing interfaces and narrow change
+
+Reuse restore.local_environment_gate followed by access_check.read_cached_token, in the same order and with the unchanged inherited environment as BQ1. The older CV8 operator used a cleaned environment and only three output categories; reusing those choices would hide the environment failure now under investigation. CV9's one-use operator retains a fixed phase and existing allowlisted error category. This is an explicit observation scope for owner review, not a backend correction, new reusable subsystem, repaired configuration or evidence of BQ1's historical cause. All production files/manifests and earlier receipts remain unchanged.
+
+One local Python child, bounded10seconds using the existing owned_process primitive, including its normal process-group kill/reap. An8second existing deadline covers environment/configuration and cache checks. At most one owner cache read, using the existing immutable read-only SQLite helper and exactly its two allowed query shapes. No remote SQL, cloud CLI, provider HTTPS, SDK invocation, refresh, sign-in, browser, token export, write to config/cache, resource mutation, payment, message or retry. The child audit hook refuses network connect/name resolution and child process launch. No live configuration/environment/cache inspection occurred during preparation.
+
+The child reads the default gcloud active configuration and exact account/project settings through the existing gates. Environment values are used only to detect forbidden overrides and are never retained. The credential helper checks ownership/modes, locks, sidecars, SQLite format/schema, owner row, token shape/restrictions and expiry, then rechecks stability on success. No raw token, token hash, actual expiry, configuration content, variable name/value or exception string leaves the child. Token is discarded immediately. Retained output is only fixed phase ENVIRONMENT/CACHE/ENTRY/SUPERVISOR and an allowlisted category; unexpected errors become CHECK_UNCONFIRMED. A cache reservation does not prove the row query was reached.
+
+Interpret CACHED_TOKEN_EXPIRED as insufficient requested horizon, not necessarily expired now. CONFIG/CREDENTIAL_OVERRIDE categories do not identify a particular setting/value or authorize repair. A current observation cannot prove BQ1's past cause. VALID_THROUGH_CUTOFF establishes local cache coverage only, not provider acceptance or a future qualification/build approval.
+
+## Timing, exact authority and invocation
+
+Approval also confirms no other Signmons operation and four-minute reachability. Record approval time and bind S once at recording, within10minutes of approval; launch strictly before S+60. Existing scope fixes child exit byS+70 at worst, local closeout byS+120 and private-root purge byS+240. Test credential horizon strictly afterS+1080 (18minutes), matching a qualification-sized horizon without authorizing a new qualification. No rolling deadline, automatic reschedule or inferred attendance after the window.
+
+After exact approval, commit APP013_P08_SA1_CV9_OWNER_DECISION_20261129.json with owner, decision APPROVE_EXACT_CV9_LOCAL_CREDENTIAL_DIAGNOSTIC_ONCE, credentialReadAuthorized:true, this scopeSha256, UTC approvedAt and start. Instantiate only the two decision-reference constants in the reviewed operator template; commit its exact resulting bytes. Invoke pinned Python -I -B with that one file and no arguments. The operator verifies its exact template substitution, committed authority, scope,25current/committed source hashes, Python/runtime, child bytes and timing before reservation or private reads. It never invokes the consumed BQ1 authority. The actual current release dependency set covers all imported implementation interfaces; historical standalone access_check aggregate guards are not claimed as current or bypassed.
+
+Operator source, child source, source/runtime pins, exact category list and limits are in the adjacent files. Authority, instantiated operator and actual S are absent until owner approval. Reserve a fresh0700 `/private/tmp/signmons-cv9-{scope['operationId']}` root and0600 attempt/entry.lock/result using existing primitives; existing root refuses before a child is launched. This one-shot root and the retained consumed receipt prevent replay. No credentials are written there.
+
+## Local cleanup and limitations
+
+On normal exit/interruption the existing supervisor kills/reaps its owned child group and writes only finite output. The child timer and no-child audit hook bound credential retention in memory. SIGINT/SIGTERM enter the normal supervisor exception/cleanup path. Hard kill/host loss may leave closure UNKNOWN; never claim independently measured group absence. Parent/child both must have exited before local purge; preserve unknown ownership instead of recursive deletion or fabricated attempt.
+
+Independent cleanup reads only the exact root, verifies owner/0700, exact attempt binding and exclusive entry.lock, and permits only the three0600 non-symlink owned files attempt.json, result.json and entry.lock. Retain safe result, remove those exact files and rmdir, then verify root absent byS+240. Missing attempt, foreign file, live lock or uncertain ownership stops removal and records a residual. Existing credential cache is preserved; cleanup does not sign out or refresh. The consumed public receipt remains. USD0 additional allowance; no provider/spending action is invoked, and existing liabilities remain.
+
+## Readiness and finish
+
+Eight actual synthetic helper cases pass: valid coverage, insufficient horizon, missing token, unsupported configuration, environment override, proxy override, unsafe cache mode and journal. Config/cache bytes, modes and modification times remain unchanged. Unexpected exception sanitation and four forbidden audit events pass. Actual owned-process execution of the child against synthetic cache passes. Full operator with explicit inert authority/child seams passes exact dispatch, existing-root replay refusal, safe result and root purge.25current and committed source hashes and runtime pins pass. No real credentials, configuration or provider reads occurred; local fixtures do not establish live readiness.
+
+Completed: exact source/interfaces, finite output/privacy contract, bounds, one-shot reservation, normal/independent cleanup, synthetic checks and concrete operator. Remaining: owner exact credential-read/no-overlap/four-minute decision; implementer binds S/authority, checks pins, runs once, records finite category and closes/purges. Outcome will determine the smallest next proposal; no automatic diagnostic widening, fix, refresh, sign-in or repeat. Owner acceptance remains4/8;3A OPEN;R1newlyclosed0/27;release DISABLED;AUTH_OUTCOME_UNKNOWN. No scope deviation.
+
+Approval is required by AGENTS.md: “Planning/implementation approval does not imply external action approval.” Existing credential-custodian approval is separate; old BQ1/CV approvals are consumed or expired. No attendance needed until a fresh CV9 approval.
+'''
+files['APP013_P08_SA1_CV9_REVIEW_20261129.md']=md
+for name,data in files.items():(T/name).write_text(data)
+(T/'files.json').write_text(json.dumps(list(files)))
+print(json.dumps({'scopeSha256':scopehash,'operationId':scope['operationId'],'files':len(files),'status':'EXACT_CV9_REVIEW_READY_NO_CREDENTIAL_AUTHORITY'}))
