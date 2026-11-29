@@ -1,0 +1,36 @@
+{
+  "status": "BOUND_ONCE_UNDER_EXPLICIT_OWNER_APPROVAL",
+  "bindingClockUtc": "2026-11-29T10:57:54.901744+00:00",
+  "anchor": "2026-11-29T11:00:00Z",
+  "templateSha256": "97e856fe0a87d0de99eae374182504293ea32f6d1403466166bf165bb72b2e0d",
+  "nonTimeFieldsUnchanged": true,
+  "signInCutoff": "2026-11-29T11:03:00Z",
+  "signInCleanupEnd": "2026-11-29T11:10:00Z",
+  "recovery": {
+    "start": "2026-11-29T11:00:00Z",
+    "cutoff": "2026-11-29T11:05:00Z",
+    "readEnd": "2026-11-29T11:09:00Z",
+    "closeoutEnd": "2026-11-29T11:14:00Z",
+    "purgeEnd": "2026-11-29T12:00:00Z"
+  },
+  "qualification": {
+    "start": "2026-11-29T11:00:00Z",
+    "cutoff": "2026-11-29T11:12:00Z",
+    "readEnd": "2026-11-29T11:17:00Z",
+    "closeoutEnd": "2026-11-29T11:22:00Z",
+    "purgeEnd": "2026-11-29T12:00:00Z"
+  },
+  "native": {
+    "start": "2026-11-29T11:00:00Z",
+    "cutoff": "2026-11-29T11:46:00Z",
+    "workEnd": "2026-11-29T11:47:00Z",
+    "cleanupEnd": "2026-11-29T11:58:00Z",
+    "purgeEnd": "2026-11-29T12:00:00Z"
+  },
+  "manualNativeDispatchCutoff": "2026-11-29T11:16:00Z",
+  "credentialCoverageBeyond": "2026-11-29T12:00:00Z",
+  "attendanceThrough": "2026-11-29T12:15:00Z",
+  "recoveryPacketSha256": "6bfad4740557c4faca8f6df5450c36156ab032ae06d233048b0ab621b91aea51",
+  "specSha256": "f2c6786249f875a0cebc22a464cb9aab197a881907f09e25e24fcaf52c7c777c",
+  "openingReceiptBindingPending": true
+}

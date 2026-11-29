@@ -1,0 +1,11 @@
+{
+  "owner": "Debynyhan Banks",
+  "attendanceStart": "2026-11-29T11:00:00Z",
+  "attendanceThrough": "2026-11-29T12:15:00Z",
+  "proposalSha256": "09c6ad004d0eb6ae3d2fbf25f98c1d1ed37f4e89df7794c320eed7d4fa63f6eb",
+  "terminalReady": true,
+  "browserReady": true,
+  "hiddenInputsReady": true,
+  "noOverlapConfirmed": true,
+  "source": "Owner R72 opening approval and one-time binding"
+}

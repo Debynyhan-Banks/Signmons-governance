@@ -1,0 +1,20 @@
+{
+  "status": "APPROVED_BY_R72_OPENING_DECISION",
+  "decisionForReview": {
+    "owner": "Debynyhan Banks",
+    "decision": "APPROVE_TR1_CREDENTIAL_RENEWAL_SDK_RETRY_CACHE_AND_CLEANUP",
+    "proposalSha256": "09c6ad004d0eb6ae3d2fbf25f98c1d1ed37f4e89df7794c320eed7d4fa63f6eb",
+    "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+    "reservation": "owner-signin-20261129-tr45",
+    "cutoff": "2026-11-29T11:03:00Z",
+    "closeoutEnd": "2026-11-29T11:10:00Z",
+    "validThrough": "2026-11-29T12:00:00Z",
+    "externalActionAuthorized": true,
+    "connectedSession": {
+      "recoveryId": "94e25bc4-eb9b-4db0-95e2-d587d9162930",
+      "qualificationId": "6278277d-7eff-4694-8b21-08f643efdb2e",
+      "nativeOperationId": "d9f224f0-1c59-4020-b6cf-92270faaa888",
+      "purgeEnd": "2026-11-29T12:00:00Z"
+    }
+  }
+}

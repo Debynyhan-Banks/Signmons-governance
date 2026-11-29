@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "execution": "EXTERNAL_READ_ONLY",
+  "operationId": "94e25bc4-eb9b-4db0-95e2-d587d9162930",
+  "qualificationId": "6278277d-7eff-4694-8b21-08f643efdb2e",
+  "project": "signmons",
+  "owner": "debynyhan@signmons.com",
+  "database": {
+    "host": "ep-jolly-flower-ayc6w9hv.c-5.us-east-2.aws.neon.tech",
+    "port": 5432,
+    "database": "neondb",
+    "user": "neondb_owner"
+  },
+  "projectNumberSha256": "37d4aa0f46ca5b8f0b81b1148bda235a0f4a9a424b6b4638ec993d889563be54",
+  "targetSha256": "23d7b71141e7cdba27558c97333e6821fc76ec872a84cdc2f2f19a980bee029c",
+  "limits": {
+    "cli": 2,
+    "sql": 3,
+    "https": 0,
+    "cache": 0
+  },
+  "sdkException": "SDK_EXISTING_OWNER_REFRESH_CACHE_INTERNAL_RETRIES_NO_TOKEN_EXPORT",
+  "sdkFilesSha256": "ecd62311871d8d39cd2fc94a14b38a16b01a12032d7da04853226feacd6c71b2",
+  "manifestSha256": "31f67453f7f4a52538c78812dd979c2ca41f754cd557e3a7c1f2db9b4cb03629",
+  "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+  "nativeOperationId": "d9f224f0-1c59-4020-b6cf-92270faaa888",
+  "paymentAccountSha256": "a008b806d6ea2cbe47eda0e27bfc855f1d8a376752c434c5efc36c571ece0248",
+  "window": {
+    "start": "2026-11-29T11:00:00Z",
+    "cutoff": "2026-11-29T11:05:00Z",
+    "readEnd": "2026-11-29T11:09:00Z",
+    "closeoutEnd": "2026-11-29T11:14:00Z",
+    "purgeEnd": "2026-11-29T12:00:00Z"
+  }
+}

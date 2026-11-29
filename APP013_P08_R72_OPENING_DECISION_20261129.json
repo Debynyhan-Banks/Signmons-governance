@@ -1,0 +1,18 @@
+{
+  "owner": "Debynyhan Banks",
+  "decision": "APPROVE_TR45_R72_OPENING_AND_ONE_TIME_BINDING",
+  "reviewCommit": "78390f41e4082ccbcc36fbed777e2d2e0fbde306",
+  "reviewSha256": "0b266c8ca63d6f62e87f2b02e1868d11f53777ac8d45725f49f3de4470303fd8",
+  "templateSha256": "97e856fe0a87d0de99eae374182504293ea32f6d1403466166bf165bb72b2e0d",
+  "response": "i approve",
+  "recordedAt": "2026-11-29T10:57:54.901744+00:00",
+  "anchor": "2026-11-29T11:00:00Z",
+  "attendanceThrough": "2026-11-29T12:15:00Z",
+  "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+  "signInAndConditionalRecoveryAuthorized": true,
+  "qualificationAuthorized": false,
+  "nativeAuthenticationAuthorized": false,
+  "paymentAuthorized": false,
+  "terminalDelegationAuthorized": false,
+  "retryAuthorized": false
+}

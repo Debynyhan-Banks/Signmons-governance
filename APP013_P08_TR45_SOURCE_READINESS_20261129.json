@@ -1,5 +1,5 @@
 {
-  "status": "TR45_ACTUAL_TEMPLATE_PREFLIGHT_PASS_INERT_AUTHORITY_ONLY",
+  "status": "BOUND_PREPARED_PENDING_COMMITTED_AUTHORITY_PREFLIGHT",
   "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
   "templateSha256": "73686cddb7f5f70332155432d82f2d87c325c4a95a4a0bd1c8b717a00866084d",
   "proposalSha256": "09c6ad004d0eb6ae3d2fbf25f98c1d1ed37f4e89df7794c320eed7d4fa63f6eb",
@@ -42,5 +42,11 @@
   "browserOpened": false,
   "executorCreated": false,
   "liveAuthority": false,
-  "constantsOnly": true
+  "constantsOnly": true,
+  "preparedExecutorPath": "/private/tmp/signmons-tr45-owner-signin.py",
+  "startNotBefore": "2026-11-29T11:00:00Z",
+  "cutoff": "2026-11-29T11:03:00Z",
+  "closeoutEnd": "2026-11-29T11:10:00Z",
+  "validThrough": "2026-11-29T12:00:00Z",
+  "attendanceThrough": "2026-11-29T12:15:00Z"
 }
