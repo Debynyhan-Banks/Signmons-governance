@@ -1,0 +1,60 @@
+import copy,datetime,hashlib,json,os,pathlib,subprocess,sys,tempfile,time,uuid
+from unittest.mock import patch
+from types import SimpleNamespace
+T=pathlib.Path('/private/tmp/signmons-tr46-preparation');B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');G=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-connected-packet-20261110'))
+import packet as p
+q=p.q;m=q.model
+sdk=json.loads((G/'APP013_P08_SA1_R2_A1_NEXT_QUALIFICATION_20261129.json').read_text())['sdkReview']['files']
+sdk.update(json.loads((T/'sdk-files.json').read_text()))
+for name,h in sdk.items():assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==h
+template=(T/'operator.py').read_text();ns={'__name__':'TR46_INERT','__file__':str(T/'operator.py')};exec(compile(template,'TR46_TEMPLATE','exec'),ns)
+scope={'version':1,'owner':'Debynyhan Banks','operationId':str(uuid.uuid4()),'reservation':'owner-renewal-20261129-tr46','sourceCommit':'8b40ad6d6049bc4487ec167b7b366aac948cc5ef','argv':ns['ARGV'],'operatorTemplateSha256':m.digest(template.encode()),'sdkFiles':dict(sorted(sdk.items())),'earliestStart':'2026-11-29T23:50:38Z','earliestStartBasis':'CV9 expiry comparison establishes expiry <=23:55:36Z. Earliest start is 300seconds earlier plus2seconds; this is a bound, not the actual expiry.','relativeSeconds':{'cutoff':60,'sdkRuntime':60,'groupCleanup':3,'cacheCheck':8,'closeoutEnd':180,'purgeEnd':240,'validThrough':1800},'bindRule':'S=max(approval recording time,earliestStart), once, within10minutes of approval; no automatic reschedule','limits':{'cli':1,'conditionalCacheReads':1,'providerResourceRequests':0,'directHttps':0,'remoteSql':0,'retry':0},'sdkException':'Existing owner refresh, internal authentication retry, credential/token/cache metadata maintenance only; internal request count UNKNOWN','output':'SDK stdin/stdout/stderr OS_DEVNULL; token never captured; cache token memory only and immediately discarded','configuration':'Existing strict config_snapshot before SDK environment controls and after operation; no changes authorized','allowanceUsd':0,'cacheCategories':json.loads((G/'APP013_P08_SA1_CV9_SCOPE_20261129.json').read_text())['categories'],'authority':'APPROVE_TR1_CREDENTIAL_RENEWAL_SDK_RETRY_CACHE_AND_CLEANUP','automaticRetryAllowed':False}
+assert not pathlib.Path('/private/tmp/signmons-tr46-'+scope['operationId']).exists()
+now=int(time.time());iso=lambda n:datetime.datetime.fromtimestamp(n,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+d={'owner':'Debynyhan Banks','externalActionAuthorized':True,'decision':scope['authority'],'sourceCommit':scope['sourceCommit'],'scopeSha256':m.digest(scope),'reservation':scope['reservation'],'start':iso(now),'approvedAt':iso(now),'cutoff':iso(now+60),'closeoutEnd':iso(now+180),'purgeEnd':iso(now+240),'validThrough':iso(now+1800)}
+raw=json.dumps(d,sort_keys=True,separators=(',',':')).encode();ref={'commit':'1'*40,'path':'APP013_P08_TR46_DECISION_20261129.json','sha256':m.digest(raw)}
+original=q.current_module('authority').committed
+def read_commit(repo,commit,path):
+    if pathlib.Path(repo)==G and commit=='1'*40 and path==ref['path']:return raw
+    return original(repo,commit,path)
+with tempfile.TemporaryDirectory(dir=T) as directory:
+    root=pathlib.Path(directory);(root/'configurations').mkdir(mode=0o700);(root/'active_config').write_text('default\n');(root/'configurations/config_default').write_text('[core]\naccount = debynyhan@signmons.com\nproject = signmons\n')
+    verified=p.renewal_preflight(scope['sourceCommit'],ref,d,config_root=root,environment={},clock=lambda:now,read_commit=read_commit)
+assert verified['status']=='PREFLIGHT_VERIFIED_NO_OPERATION_RESERVED'
+acl=ns['acl'];results=[];real_popen=subprocess.Popen
+for case in ('success','insufficient_horizon','sdk_nonzero','timeout'):
+    with tempfile.TemporaryDirectory(dir=T) as directory:
+        root=pathlib.Path(directory)/'owned';one=copy.deepcopy(scope);one['operationId']=str(uuid.uuid4())
+        env=q.sdk_environment({'HOME':'/Users/debynyhanbanks'});env['CLOUDSDK_CORE_LOG_HTTP']='false'
+        decision=copy.deepcopy(d);base=int(time.time());decision.update(start=iso(base),cutoff=iso(base+60),closeoutEnd=iso(base+180),validThrough=iso(base+1800))
+        ns['preflight']=lambda:(one,decision,'SYNTHETIC_CONFIG',root,env)
+        code='import sys;print("SYNTHETIC_TOKEN_MUST_BE_DEVNULL");sys.exit('+('1' if case=='sdk_nonzero' else '0')+')'
+        if case=='timeout':code='import time;time.sleep(2)'
+        def launch(argv,**kw):
+            assert argv==scope['argv'] and kw['stdin']==kw['stdout']==kw['stderr']==subprocess.DEVNULL and kw['start_new_session'] is True
+            return real_popen([q.SDK_ENV['CLOUDSDK_PYTHON'],'-I','-B','-c',code],**kw)
+        check=lambda *a: 'SYNTHETIC_TOKEN_MUST_NOT_BE_RETAINED'
+        if case=='insufficient_horizon':
+            def check(*a):raise acl.Stop('CACHED_TOKEN_EXPIRED')
+        original_mono=time.monotonic;origin=original_mono();ticks=[0]
+        def fast_mono():
+            ticks[0]+=1
+            return origin+(0 if ticks[0]==1 else 61)+original_mono()-origin
+        with patch.object(sys,'argv',['INERT']),patch.object(subprocess,'Popen',side_effect=launch),patch.object(acl,'config_snapshot',return_value='SYNTHETIC_CONFIG'),patch.object(acl,'read_cached_token',side_effect=check) as cache:
+            if case=='timeout':
+                with patch.object(time,'monotonic',side_effect=fast_mono):ns['main']()
+            else:ns['main']()
+            assert cache.call_count==(1 if case in ('success','insufficient_horizon') else 0)
+        result=json.loads((root/'result.json').read_text())
+        assert result['status']=={'success':'VALID_THROUGH_CUTOFF','insufficient_horizon':'CACHED_TOKEN_EXPIRED','sdk_nonzero':'RENEWAL_UNCONFIRMED','timeout':'RENEWAL_UNCONFIRMED'}[case]
+        assert result['leaderReaped'] and result['groupAbsent'] and result['configurationUnchanged'] and not result['localResiduals']
+        assert 'SYNTHETIC_TOKEN' not in ''.join(x.read_text() for x in root.glob('*.json'))
+        results.append({'case':case,'status':result['status'],'groupAbsent':True,'cacheCalls':result['cacheReserved'],'rawOutputRetained':False})
+        for x in root.iterdir():x.unlink()
+        root.rmdir()
+record={'status':'LOCAL_READINESS_PASS','sourceCommit':scope['sourceCommit'],'scopeSha256':m.digest(scope),'observedAt':iso(int(time.time())),'alignedActualRenewalPreflight':verified,'sdkFilesVerified':len(sdk),'installedSdkWitness':json.loads((T/'sdk-result.json').read_text()),'operatorCases':results,'realCredentialReads':0,'realConfigReads':0,'providerCalls':0,'actualSdkInvocations':0,'fixtureCorrections':['Initial witness used PrintAccessToken instead of installed AccessToken class; corrected before successful actual Run witness.','Reauth fixture originally supplied object without _Refresh; corrected to uninitialized installed Credentials instance with refresh mocked.'],'unknowns':['Current credential usability and provider renewal acceptance','SDK internal retry/request count','Actual cached expiry and whether later command issues or reuses a token']}
+files={'APP013_P08_TR46_SCOPE_20261129.json':json.dumps(scope,sort_keys=True,indent=2)+'\n','APP013_P08_TR46_READINESS_20261129.json':json.dumps(record,sort_keys=True,indent=2)+'\n','APP013_P08_TR46_OPERATOR_TEMPLATE_20261129.py.txt':template,'APP013_P08_TR46_SDK_WITNESS_20261129.py.txt':(T/'sdk_witness.py').read_text(),'APP013_P08_TR46_PREPARATION_20261129.py.txt':pathlib.Path(__file__).read_text()}
+for name,data in files.items():(T/name).write_text(data)
+(T/'files.json').write_text(json.dumps(list(files)))
+print(json.dumps({'scopeSha256':m.digest(scope),'sdkFiles':len(sdk),'renewalPreflight':'PASS_SYNTHETIC_AUTHORITY_AND_CONFIG','operatorCases':len(results),'status':'PREPARED_NOT_EXTERNALLY_APPROVED'}))

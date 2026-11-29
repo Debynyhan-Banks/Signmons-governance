@@ -1,0 +1,96 @@
+{
+  "actualSdkInvocations": 0,
+  "alignedActualRenewalPreflight": {
+    "credentialStoresRead": false,
+    "dependencyMapping": {
+      "p08-exact-role-provisioning-local-20261028/source/role_provisioner.py": {
+        "changed": false,
+        "current": "e1fbc15d95450da7662db684e2cfe6f063c8a60fd7c8243053e5431fc3f973f9",
+        "historical": "e1fbc15d95450da7662db684e2cfe6f063c8a60fd7c8243053e5431fc3f973f9"
+      },
+      "p08-native-entry-local-20261101/source/authority.py": {
+        "changed": true,
+        "current": "515f3f1ca829cfd72455d3167f2e7c4c3b7c9bfa02530f5dfd775a6ce603b8ef",
+        "historical": "763dd24f5dac70b3ec87d350ab2efc6d0fe110aae9f261708aba8c54e481e365"
+      },
+      "p08-restoration-local-20261028/source/restore.py": {
+        "changed": false,
+        "current": "a0bf4bc90cca0bd52935915d710ccb44e065dd3deed841a12ab49cb3ac4a1cb9",
+        "historical": "a0bf4bc90cca0bd52935915d710ccb44e065dd3deed841a12ab49cb3ac4a1cb9"
+      },
+      "p08-role-contract-local-20261029/source/composed_qualification.py": {
+        "changed": false,
+        "current": "2c2f9603cb71957239816f4942549be8277c446cbcc5f2b7bae1f139fd552df4",
+        "historical": "2c2f9603cb71957239816f4942549be8277c446cbcc5f2b7bae1f139fd552df4"
+      },
+      "p08-role-contract-local-20261029/source/qualification_launch.py": {
+        "changed": false,
+        "current": "76722d3265cda655b6b2433bc83d3bbcee06c12c6d0f66c07cad9fe2ae2e7e18",
+        "historical": "76722d3265cda655b6b2433bc83d3bbcee06c12c6d0f66c07cad9fe2ae2e7e18"
+      }
+    },
+    "providerCalls": 0,
+    "sdkFilesVerified": 51,
+    "sourceCommit": "8b40ad6d6049bc4487ec167b7b366aac948cc5ef",
+    "status": "PREFLIGHT_VERIFIED_NO_OPERATION_RESERVED"
+  },
+  "fixtureCorrections": [
+    "Initial witness used PrintAccessToken instead of installed AccessToken class; corrected before successful actual Run witness.",
+    "Reauth fixture originally supplied object without _Refresh; corrected to uninitialized installed Credentials instance with refresh mocked."
+  ],
+  "installedSdkWitness": {
+    "cases": [
+      "ACTUAL_PRINT_TOKEN_NO_FORCE_OR_MIN_EXPIRY",
+      "ACTUAL_300_SECOND_THRESHOLD_REUSE_AND_REFRESH",
+      "NONINTERACTIVE_REAUTH_REFUSES"
+    ],
+    "loadedSdkFiles": 444,
+    "providerCalls": 0,
+    "realCredentialReads": 0,
+    "sdkInvocations": 0,
+    "status": "PASS"
+  },
+  "observedAt": "2026-11-29T23:44:59Z",
+  "operatorCases": [
+    {
+      "cacheCalls": 1,
+      "case": "success",
+      "groupAbsent": true,
+      "rawOutputRetained": false,
+      "status": "VALID_THROUGH_CUTOFF"
+    },
+    {
+      "cacheCalls": 1,
+      "case": "insufficient_horizon",
+      "groupAbsent": true,
+      "rawOutputRetained": false,
+      "status": "CACHED_TOKEN_EXPIRED"
+    },
+    {
+      "cacheCalls": 0,
+      "case": "sdk_nonzero",
+      "groupAbsent": true,
+      "rawOutputRetained": false,
+      "status": "RENEWAL_UNCONFIRMED"
+    },
+    {
+      "cacheCalls": 0,
+      "case": "timeout",
+      "groupAbsent": true,
+      "rawOutputRetained": false,
+      "status": "RENEWAL_UNCONFIRMED"
+    }
+  ],
+  "providerCalls": 0,
+  "realConfigReads": 0,
+  "realCredentialReads": 0,
+  "scopeSha256": "d20e89fcb6f467f483fd228006a046eefa48783fde461b0c7c112178cd0efb28",
+  "sdkFilesVerified": 887,
+  "sourceCommit": "8b40ad6d6049bc4487ec167b7b366aac948cc5ef",
+  "status": "LOCAL_READINESS_PASS",
+  "unknowns": [
+    "Current credential usability and provider renewal acceptance",
+    "SDK internal retry/request count",
+    "Actual cached expiry and whether later command issues or reuses a token"
+  ]
+}
