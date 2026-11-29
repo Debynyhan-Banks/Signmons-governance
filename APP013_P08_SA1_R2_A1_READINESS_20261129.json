@@ -1,0 +1,138 @@
+{
+  "acceptedMilestones": "4/8; 3A OPEN; R1 newly closed 0/27",
+  "authenticationOutcome": "AUTH_OUTCOME_UNKNOWN",
+  "backendBase": "b96af77e4805781a2f74d797544bb016811425bf",
+  "billingAccountRawUtf8Sha256": "df8c89e72b72b59ac6b06c0a20fa7d5f85a15b5d6d7450ff57a72722be172935",
+  "derivedManifestCount": 10,
+  "evidence": {
+    "fixture_resolution.txt": "6f309e4346d24f8ccd12080beea429a11b2b944a0067ca2cfb9b3843fcc1f46c",
+    "readiness_witness.py": "df69695710546864331116cbdf680dc7303698e0d24d3d22ac796742cb529648",
+    "readiness_witness_result.json": "275be4f29dabb30168f6d185b3774438ab31e74d9619475c51f33df5ade8f2d1",
+    "sdk_witness.py": "a95de90a0d0d9e920a3a296528208ec6eddca075f5c906f7121124c9a0c18fad",
+    "sdk_witness_result.json": "87dc4503050bf40ed1eeaf3978b40caeaed775215e0268c2a5319f99007e0b63",
+    "validation.json": "a9f804ee8e615f96e3792efbe58329649fcd86f3cd07218449f494482ff539a0"
+  },
+  "existingSdkPinsCurrent": {
+    "allMatch": true,
+    "count": 43,
+    "reviewClosureCompleteForFutureQualification": false
+  },
+  "externalActionAuthorized": false,
+  "governanceBase": "4671ad91b682e603d85f744103ffe1bd1d1a7f83",
+  "implementationAuthorized": false,
+  "independentDeploymentWindowSeconds": 600,
+  "localReviewValidation": "25 governance tests and baseline/consistency/architecture/whitespace checks pass; current-source witnesses only",
+  "noImplementationOrExternalOperation": true,
+  "observedAt": "2026-11-29T22:40:51Z",
+  "paths": {
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json": {
+      "change": "existing derived hashes only",
+      "preimageSha256": "8593b862151a9e35723c1cde0800054115a1d726f83a5bed13f62aebbb22ef7c"
+    },
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json": {
+      "change": "existing derived hashes only",
+      "preimageSha256": "95d4fb22e64a56e5d909255503521dbde7386b4ac071661e64f622f692155080"
+    },
+    "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json": {
+      "change": "existing derived hashes only",
+      "preimageSha256": "62bbba2b22ce970e66c27e6c8db21bc08b395454a717d3e5b2477f23090f8e77"
+    },
+    "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json": {
+      "change": "existing derived hashes only",
+      "preimageSha256": "0f956c78256530931523eac500c0a3ce11ed83feb562dd770ad14378c41da9c2"
+    },
+    "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json": {
+      "change": "existing derived hashes only",
+      "preimageSha256": "f864cf48afba140e79c2c58cd637377a9231a7b8f7743d447f82aacc578d145c"
+    },
+    "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json": {
+      "change": "existing derived hashes only",
+      "preimageSha256": "a5bd531c9f31dece141c88120be0f063cc0c2d58430b1e741324daec85100247"
+    },
+    "evidence/APP-013/p08-key-correction-20261110/source-manifest.json": {
+      "change": "existing derived hashes only",
+      "preimageSha256": "a1d106fde570d6da820e96f3b056b19014072cd66562d0c38c75047c1e59339e"
+    },
+    "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json": {
+      "change": "existing derived hashes only",
+      "preimageSha256": "1a58e8d3395c36de7a50e4828962698032366d90bc37357125b715ab00d5c9d5"
+    },
+    "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json": {
+      "change": "existing derived hashes only",
+      "preimageSha256": "63e54fc967ea94fddf1012ebe39e42c3b5241abfde9d3f94e4fd0710dd492205"
+    },
+    "evidence/APP-013/p08-sa1-release-local-20261129/build.py": {
+      "change": "behavior or regression",
+      "preimageSha256": "c6fbd97505ff05a2879a41cd9240ca9644d4ae9db60c37650cb946915a5e348a"
+    },
+    "evidence/APP-013/p08-sa1-release-local-20261129/contract.py": {
+      "change": "behavior or regression",
+      "preimageSha256": "eacee9e1668c6a0587a16765b9130d3faa5482d4da10333f5d998b734b520c24"
+    },
+    "evidence/APP-013/p08-sa1-release-local-20261129/launch.py": {
+      "change": "behavior or regression",
+      "preimageSha256": "0314f7d38e4baf40ee9b85b47af63310f8f6d71e4d00c7eb646f72de58eaaa9e"
+    },
+    "evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py": {
+      "change": "behavior or regression",
+      "preimageSha256": "351a1e1ea674479b2787fc16b6edd22ab0eeb38b7535bda6e1fe393f50983a04"
+    },
+    "evidence/APP-013/p08-sa1-release-local-20261129/qualification.py": {
+      "change": "behavior or regression",
+      "preimageSha256": "42fd4d9c086d82b931eaab48a61aef9cc3f7d579ab718e6701d6a365a1ce74e5"
+    },
+    "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": {
+      "change": "existing derived hashes only",
+      "preimageSha256": "7ab4cee6921a2ba6fc6cdef7eca3560a69794238445bf52447646213db580a35"
+    },
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py": {
+      "change": "behavior or regression",
+      "preimageSha256": "1b869d916a30ed1c7c68b493755fde7b8e8a6640c7cc9499c65d94e80dae2e23"
+    },
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py": {
+      "change": "behavior or regression",
+      "preimageSha256": "36130b5131afca521f3775217f70182a65388e2971040326e0d36a9fbebddbe7"
+    },
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py": {
+      "change": "behavior or regression",
+      "preimageSha256": "a00bd3181585cd5e92ac6d67c860b20c962c445d59563224af7d6d8ae306c425"
+    },
+    "evidence/APP-013/p08-sa1-release-local-20261129/transport.py": {
+      "change": "behavior or regression",
+      "preimageSha256": "d6cb02139a5121c677c3aac7e6ace5d3ffb6c8fca0c875bce28a053b8ef02685"
+    }
+  },
+  "pinEvidence": [
+    "APP013_P08_R72_TIMING_TEMPLATE_20261129.json",
+    "APP013_P08_BA1_SCOPE_20261124_089eb0aa.json",
+    "backend qualification_launch.py lines 42-43 and 884"
+  ],
+  "predictedIndependentDeploymentWorstSeconds": 594,
+  "projectNumberSha256": "37d4aa0f46ca5b8f0b81b1148bda235a0f4a9a424b6b4638ec993d889563be54",
+  "proposedCacheCeilings": {
+    "BUILD": 2,
+    "BUILD_QUALIFY": 1,
+    "DEPLOY": 2,
+    "DEPLOY_QUALIFY": 1
+  },
+  "proposedCredentialHorizon": "Current stage purgeEnd; unchanged metadata qualifiedUntil; fresh coverage verification before each mutation stage and independent closeout",
+  "publicReference": {
+    "fact": "User access token lifetime is one hour",
+    "reviewedAt": "2026-11-29T22:40:51Z",
+    "url": "https://docs.cloud.google.com/docs/authentication/token-types?hl=en"
+  },
+  "scopeCount": 19,
+  "section": "APP-013/3A/P08",
+  "sourceAndTestCount": 9,
+  "status": "LOCAL_CORRECTION_PROPOSAL_OWNER_DECISION_PENDING",
+  "timingStatus": "SOURCE_ARITHMETIC_ONLY; actual maximum-branch regression required before completion",
+  "unchangedCliHttpsSqlLimits": true,
+  "unchangedWindows": true,
+  "unknowns": [
+    "Current credential validity/configuration",
+    "Current owner and build-principal access",
+    "Current provider API/resource/billing/retention state",
+    "Future fresh-sign-in opening/readiness",
+    "Complete installed SDK closure for all qualification vectors"
+  ]
+}

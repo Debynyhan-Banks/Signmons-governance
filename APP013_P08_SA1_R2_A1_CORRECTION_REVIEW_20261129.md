@@ -1,0 +1,67 @@
+# SA1-R2-A1 stage credential coverage and billing-pin compatibility
+
+APP-013 / 3A / P08. **Local correction proposal; implementation decision pending.** Backend base `b96af77e4805781a2f74d797544bb016811425bf`; governance base `4671ad91b682e603d85f744103ffe1bd1d1a7f83`. This review is the result of preparing the next read-only BUILD_QUALIFY packet. No executable packet, operation ID, attended window, real cache read or cloud operation has been created. The completed R2 evidence remains immutable; its passing fixtures did not cover these newly reproduced integration boundaries.
+
+## Criterion and demonstrated gaps
+
+The unchanged 3A criterion is authentic same-job Sandbox settlement and its durable payment gate. SA1 diagnostics remain an intermediate step for the unresolved authentication outcome. This correction makes the existing release qualification usable without inferring long-lived credentials or adding a release subsystem.
+
+1. Existing billing authority pins SHA-256 of the UTF-8 billing-account resource name. The new transport and collector use `contract.digest(str)`, which hashes a canonical JSON string, including its quotes. These conventions differ. The saved historical hash cannot be converted without the original identifier. The current native billing boundary rejects a synthetic old-convention pin as `BILLING_ACCOUNT`; the actual collector returns `QUALIFICATION_UNKNOWN`. The existing project pin already uses canonical JSON and must not change. Copying the billing hash into an executable packet would be wrong.
+2. `NativeTransport._dispatch(cache)` asks the existing cache reader for coverage through `resources.qualifiedUntil`, which is metadata validity for a later operation. Current fixtures use S+7200. An inert one-hour token, valid beyond this qualification's S+1080 purge, is rejected because it does not cover two hours. Even choosing a one-hour metadata validity leaves at most180seconds for qualification, review, exact approval and the next build start: the build independent-cleanup span is3420seconds. Qualification reads alone may last900seconds and purge is1080seconds. That is not a robust attended schedule. [Google documents a one-hour user access-token lifetime](https://docs.cloud.google.com/docs/authentication/token-types?hl=en).
+3. Simply shortening the qualification credential check would remove the old downstream coverage assumption. The actual BUILD/DEPLOY `owner_token` path checks token shape, not expiry; both stages currently have cache ceiling0. Therefore the proposal includes their own finite coverage checks before mutation and independent closeout. It does not call the proposed qualification change sufficient build readiness.
+
+`READINESS_EVIDENCE` retains current-source witnesses and outcomes. Native CLI/cache bodies were replaced only with inert data; no native authority was constructed and no real cache/provider access occurred. Installed SDK service-account JSON and Docker-tag projection were fed into the actual collector: explicit enabled identity and valid tags pass; disabled/missing state refuses. The initial SDK fixture lacked its synthetic cache directory; its recorded setup correction passed without modifying backend source. Existing SDK pins still match, but complete new-command SDK review remains pending; this is not an external-ready claim.
+
+## Exact proposed behavior
+
+- Keep project-number hashing unchanged. For billing only, validate the resource-name string before encoding and use SHA-256 of its UTF-8 bytes in both native transport and collector, matching the existing committed billing pin. Reject missing/null/non-string/malformed/wrong values; no alternate-format fallback. Update the synthetic billing fixture and prove raw-versus-JSON pin distinction.
+- All qualification cache reads must require token expiry strictly later than that qualification's fixed `window.purgeEnd`. Keep metadata `qualifiedUntil`, its two-hour maximum, receipt target/source/resource binding and consuming-stage cleanup coverage checks unchanged. Add safe receipt observations identifying credential coverage as this qualification only and retaining the coverage timestamp; never retain token or actual expiry.
+- Give BUILD and DEPLOY exactly two explicit read-only cache reservations shared across forward work and independent closeout: one after their existing owner-token CLI in forward preflight, before any mutation, and one after the existing independent-closeout owner-token CLI. Normal cleanup reuses the already verified in-memory credential. Reserve one cache slot for independent closeout. No extra token CLI, refresh loop, provider request or fallback.
+- Reuse `access_check.read_cached_token`, its owner/configuration/SQLite/override/locking checks and strict expiry comparison. Require each mutation-stage cached token to match the just-acquired owner token in memory and cover that stage's fixed purge deadline. A mismatch/insufficient horizon blocks mutation. Later fresh sign-in/refresh authority remains a separate reviewed opening; neither this approval nor metadata qualification performs it automatically. Independent failure remains an explicit unresolved closeout, never a claim of cleanup success.
+- Qualification limits stay20CLI/40HTTPS/0SQL/1cache and30CLI/20HTTPS/4SQL/1cache. BUILD remains40CLI/220HTTPS/0SQL, cache0 becomes2; DEPLOY remains140CLI/12HTTPS/16SQL, cache0 becomes2. No window, output bound, resource set, IAM grant, SQL vocabulary, retry rule or receipt/adoption condition is widened.
+- Each cache operation retains the existing8second bound. Derive independent deployment's entry reserve from actual owner, token and cache descriptors:6+30+8seconds. Existing worst first retirement550 plus44 becomes594 of600seconds, leaving less than6seconds for hidden-input and other overhead in that maximum branch. This is conservative source arithmetic, not a new passing test; implementation must prove it through actual call-duration fixtures and refuse late entry without grace. Preserve the hidden-input reserve for the entire remaining branch. Build/deployment forward and both closeout branches must also remain within existing budgets.
+
+## Finite files and reuse
+
+Exactly19 existing backend paths: nine source/test files below plus ten current derived manifests. No new backend file, dependency, SDK installation, application change or additional acceptance section. The adjacent readiness JSON lists every current/committed preimage SHA-256.
+
+| Release file | Change |
+| --- | --- |
+| contract.py | BUILD/DEPLOY cache ceilings2; all other stage schemas/limits/windows unchanged. |
+| transport.py | Billing byte-hash compatibility; cache descriptor for all stages; minimum cache budgets; stage-purge horizon; mutation-stage in-memory token equality. |
+| qualification.py | Matching billing byte hash; safe qualification-only credential coverage observations. |
+| launch.py | Reserve one of the two mutation-stage cache slots for independent closeout; retain durable shared counting. |
+| build.py | One coverage check after existing owner-token acquisition in forward preflight and independent closeout, before their provider work. |
+| lifecycle.py | Same coverage checks and descriptor-derived independent-entry timing reserve. |
+| test_qualification.py | Actual native/cache/collector compatibility and negative boundary regressions. |
+| test_release.py | Updated synthetic pin/cache fixtures and BUILD/admission/concurrency/recovery regressions. |
+| test_lifecycle.py | DEPLOY credential failures, shared budgets and actual594-second maximum retirement regression. |
+
+All nine live under `evidence/APP-013/p08-sa1-release-local-20261129/`. Refresh only their enclosing release source-manifest and these existing consumers in dependency order: qualifier source-manifest; native source-manifest and test-manifest; correction source-manifest; IQ1; SQ1; CT1; CT2; VM2. VM2's exact two owning entries stay two. No allowlist/schema weakening or historical receipt rewrite.
+
+Reuse current contract hashing/strict JSON, NativeTransport dispatch/owner-token CLI, Operation durable counters, `access_check.read_cached_token`, qualification collectors and BUILD/DEPLOY lifecycle entrypoints. No credential service, new launcher, background worker, arbitrary command or alternative authentication principal.
+
+## Finite implementation and validation checklist
+
+1. Apply only the19 pinned paths after the exact decision. Freeze source during testing; preserve initial failures and resolutions.
+2. Prove saved-convention billing success through actual CLI serialization/native projection/collector; canonical-JSON substitute, wrong/missing/null/non-string/resource name fail. Project pin behavior is unchanged. No raw account ID retained.
+3. Through the real cache reader with isolated synthetic SQLite/config fixtures, prove expiry at/before purge fails and expiry after purge succeeds even when metadata validity is later. Exercise both qualification stages. Record only safe horizon/category fields; test config/owner override, cache race/schema/lock and secret-redaction behavior using existing fixtures.
+4. Through actual BUILD and DEPLOY dispatch, prove coverage check occurs after owner-token acquisition but before any mutation; missing/short/mismatched token yields zero forward mutations. Metadata receipt cannot stand in for current credentials. Prove one forward/one independent cache read, shared ledger reservation, no third read/retry, no overlap and no new HTTP/CLI/SQL calls.
+5. Prove interruption, failed coverage, partial activation and independent recovery preserve truthful residuals and existing ownership. Prove current credential covers purge; normal cleanup uses the verified token; independent closeout checks its own token. No extra refresh or token persistence. Recompute all budget maxima and run actual worst-case594-second deployment branch, late-entry and hidden-input exhaustion tests without extending600seconds.
+6. Refresh declared manifest edges only; verify current and committed release/qualifier/native/IQ1/SQ1/CT1/CT2/VM2 bytes/guards. Keep candidate, DISABLED binding,416 image inputs, archive hash, compiled source and R72/RL receipts unchanged.
+7. Run all16 R2 Python suites with pinned Python `-I -B`, the three existing Node suites and25 governance tests; do not preclaim counts after regressions are added. Run baseline/consistency/architecture/whitespace before and after. The prior962 Python/139Node passes are historical, not new proof of this correction.
+8. Commit coherent source/manifest closure and a local completion handoff. Then finish the exact SDK/command/environment/retention review and prepare the smallest fresh read-only qualification/opening, with separate external authority. No attendance during this local correction.
+
+The authoritative commands and sixteen owning suite mappings are retained in `APP013_P08_SA1_R2_RELEASE_COMPLETION_CARD_20261129.md` and its completion evidence. Governance commands: `node scripts/frozen-baseline-check.mjs`; `SIGNMONS_BACKEND_REPO=<focused backend> node scripts/docs-consistency-check.mjs`; `node --test scripts/frozen-baseline-check.test.mjs scripts/execution-placement.test.mjs scripts/intelligence-alignment-check.test.mjs`. Backend: `SIGNMONS_GOVERNANCE_REPO=<focused governance> node scripts/check-governance-baseline.mjs`; `node scripts/architecture-check.mjs`; `git diff --check` in both. Frozen failure is STOP.
+
+## Alternatives, owners and finish
+
+Keeping source unchanged would require separately obtaining a newly encoded billing pin and fitting qualification/next approval into less than three minutes of a newly issued one-hour credential. No guaranteed branch fits that assumption; it is not proposed as an attended operation. Extending token lifetime or changing principal/configuration would add external authority and is excluded. Deferring with the release DISABLED remains an alternative.
+
+Debynyhan Banks owns this material cache-budget/credential-evidence decision, future external action/cost approvals and customer acceptance. Implementer owns the bounded local correction and proof. Current credential/provider/access/API/resource/billing/retention facts remain UNKNOWN. Fresh sign-in readiness and complete SDK closure remain prerequisites to a later external proposal; do not claim this review establishes them.
+
+Rollback restores all19 paths together from b96af77, preserving unrelated AGENTS.md/renewal artifacts. It restores the currently demonstrated limitations as well. No provider rollback is involved.
+
+Observable local finish: compatible immutable billing pins, stage-specific expiry proof before mutation, bounded independent coverage checks and actual passing source/branch regressions, with the release still DISABLED. No upload/build/deploy/adoption/authentication/payment/customer action or owner attendance is authorized here. AUTH_OUTCOME_UNKNOWN remains; accepted4/8;3A OPEN;R1 newly closed0/27.
+
+**Explicit prospective amendment: BUILD/DEPLOY cache ceilings0→2 and qualification credential-evidence semantics change. No amendment implemented during preparation.** This exact decision is requested because AGENTS.md says, “Do not change scope, dependencies, section IDs/counts, acceptance criteria or substantial prerequisites without explicit owner approval BEFORE implementation.” The separate external-action rule also remains in force. All approval/attendance from prior operations remains consumed or expired.

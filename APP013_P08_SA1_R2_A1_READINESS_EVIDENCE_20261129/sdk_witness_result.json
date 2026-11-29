@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "identity_False",
+      "projected": {
+        "disabled": false,
+        "email": "signmons-build@signmons.iam.gserviceaccount.com"
+      },
+      "status": "BUILD_PREREQUISITES_QUALIFIED"
+    },
+    {
+      "case": "identity_True",
+      "projected": {
+        "disabled": true,
+        "email": "signmons-build@signmons.iam.gserviceaccount.com"
+      },
+      "status": "QUALIFICATION_UNKNOWN"
+    },
+    {
+      "case": "identity_None",
+      "projected": {
+        "email": "signmons-build@signmons.iam.gserviceaccount.com"
+      },
+      "status": "QUALIFICATION_UNKNOWN"
+    },
+    {
+      "case": "actual_sdk_tag_projection",
+      "status": "BUILD_PREREQUISITES_QUALIFIED"
+    }
+  ]
+}

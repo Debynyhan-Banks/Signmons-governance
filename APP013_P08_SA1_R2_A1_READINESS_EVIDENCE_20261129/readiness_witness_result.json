@@ -1,0 +1,28 @@
+{
+  "status": "CURRENT_BOUNDARY_CONFLICTS_REPRODUCED",
+  "billing": {
+    "savedConvention": "SHA256_UTF8_TEXT",
+    "currentConvention": "SHA256_CANONICAL_JSON_STRING",
+    "nativeFailure": "BILLING_ACCOUNT",
+    "collectorStatus": "QUALIFICATION_UNKNOWN",
+    "syntheticOnly": true
+  },
+  "credential": {
+    "syntheticExpiryOffset": 3600,
+    "cacheRequiredOffset": 7200.0,
+    "qualificationPurgeOffset": 1080,
+    "status": "SYNTHETIC_CACHED_TOKEN_EXPIRED",
+    "credentialValidThroughoutQualification": true
+  },
+  "timing": {
+    "readEnd": 900,
+    "purgeEnd": 1080,
+    "laterBuildCleanupSpan": 3420,
+    "earliestGuaranteedBuildCleanupAfterReadEnd": 4320,
+    "afterPurge": 4500,
+    "maximumHandoffWithFreshOneHourToken": 180
+  },
+  "externalCalls": 0,
+  "credentialStoreReads": 0,
+  "sourceChanges": 0
+}
