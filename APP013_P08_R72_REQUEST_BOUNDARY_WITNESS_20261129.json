@@ -1,0 +1,58 @@
+{
+  "status": "PASS_FOUR_INERT_BOUNDARY_CASES",
+  "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+  "cases": [
+    {
+      "kind": "immediate_response",
+      "success": true,
+      "calls": 1,
+      "fetchReturned": true,
+      "bodyCalls": 1,
+      "diagnostic": null,
+      "elapsedMs": 0
+    },
+    {
+      "kind": "fetch_pending",
+      "success": false,
+      "calls": 1,
+      "fetchReturned": false,
+      "bodyCalls": 0,
+      "diagnostic": {
+        "phase": "REQUEST",
+        "category": "TIMEOUT",
+        "validation": null
+      },
+      "elapsedMs": 5002
+    },
+    {
+      "kind": "response_returned_after_bound",
+      "success": false,
+      "calls": 1,
+      "fetchReturned": true,
+      "bodyCalls": 0,
+      "diagnostic": {
+        "phase": "REQUEST",
+        "category": "TIMEOUT",
+        "validation": null
+      },
+      "elapsedMs": 5105
+    },
+    {
+      "kind": "body_pending",
+      "success": false,
+      "calls": 1,
+      "fetchReturned": true,
+      "bodyCalls": 1,
+      "diagnostic": {
+        "phase": "RESPONSE_READ",
+        "category": "TIMEOUT",
+        "validation": null
+      },
+      "elapsedMs": 5001
+    }
+  ],
+  "providerCalls": 0,
+  "realSqlQueries": 0,
+  "credentialReads": 0,
+  "interpretation": "REQUEST can be retained even when the injected fetch returned a response, because the response-bound post-check precedes phase advancement. This does not identify the historical R72 cause."
+}

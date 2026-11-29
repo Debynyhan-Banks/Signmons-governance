@@ -1,0 +1,41 @@
+✔ native defaults reject a local proof capability before any owner/DB/fetch (207.217625ms)
+✔ actual child entry runs with injected ports and rejects reuse of one reserved call (314.876583ms)
+✔ outer capability cannot be forged for native ports (0.117916ms)
+✔ serialized oversized provider body fails before authentication (205.950833ms)
+✔ unapproved HTTPS host refuses before injected transport (216.256209ms)
+✔ child budget is finite and cleanup capability cannot run activation path (228.507625ms)
+✔ native clients scope UTC timestamp parsing and delegate other OIDs/formats (207.967583ms)
+✔ native timestamp versions reject malformed calendars and excess precision without rounding (207.44275ms)
+✔ actual native child retains bounded HTTP failure status without response body (211.423084ms)
+✔ refusal contract is finite and ignores provider stage, messages and accessors (0.161417ms)
+✔ shared result serializer fixes the RESULT boundary without exposing thrown contents (0.096416ms)
+✔ real process and fixture share bounded INPUT refusal serialization (424.542708ms)
+✔ actual child labels input, authority and reservation independently (410.880167ms)
+✔ actual child startup failure retains CLIENT_BINDING: owner (206.996708ms)
+✔ actual child startup failure retains CLIENT_BINDING: connect (206.655541ms)
+✔ actual child startup failure retains CLIENT_BINDING: tls (206.067167ms)
+✔ actual child startup failure retains CLIENT_BINDING: preflight (202.7735ms)
+✔ sequence initialization refusal retains its boundary (203.474459ms)
+✔ primary readback refusal survives a failing independent session close (204.120417ms)
+✔ session end failure still refuses successful containment (212.1ms)
+✔ session probe failure still refuses successful containment (209.745833ms)
+▶ AP2 native transport classifies its own boundaries without trusting exception metadata
+  ✔ request (203.243416ms)
+  ✔ read (203.620958ms)
+  ✔ bytes (203.486417ms)
+  ✔ decode (204.177167ms)
+  ✔ forged (223.618417ms)
+✔ AP2 native transport classifies its own boundaries without trusting exception metadata (1038.516375ms)
+✔ AP2 native bounded timeout remains one request and cannot become HTTP evidence (5207.3175ms)
+✔ TC1 native hanging cancellation is bounded and preserves primary failure: false (340.061ms)
+✔ TC1 native hanging cancellation is bounded and preserves primary failure: true (317.330542ms)
+✔ TC1 native cancellation refusal prevents success without another reservation (215.0405ms)
+✔ TC1 native body validation survives cancellation refusal without private diagnostics (202.145625ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11693.6095
