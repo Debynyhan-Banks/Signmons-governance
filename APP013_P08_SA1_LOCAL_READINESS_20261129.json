@@ -1,0 +1,187 @@
+{
+  "section": "APP-013/3A/P08",
+  "status": "LOCAL_IMPLEMENTATION_PROPOSAL_PENDING_OWNER_DECISION",
+  "verifiedAt": "2026-11-29T16:09:36.005667+00:00",
+  "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+  "proposalSha256": "556c8d5d46a7bc3297e700ad8a74db0ffc1bc92f9c062d1fce045c1dd94d8d9d",
+  "allowedFileScope": {
+    "src/auth/request-auth.guard.ts": {
+      "kind": "application",
+      "exists": true,
+      "sha256": "c73758c437dffdf556f08fec9c880a196eb1d50666c0780de12e057fe5f588c9"
+    },
+    "src/auth/auth-diagnostic.ts": {
+      "kind": "application",
+      "exists": false
+    },
+    "src/config/app.config.ts": {
+      "kind": "application",
+      "exists": true,
+      "sha256": "c0db19d27c8370c36bf19ac3bd24926e267791392992c8b97809b6929061f6a5"
+    },
+    "src/config/env.validation.ts": {
+      "kind": "application",
+      "exists": true,
+      "sha256": "1ff24921e1a67f8990c3ca04d80558eedd4be318329999179583fe08f9d8c4f6"
+    },
+    "src/auth/__tests__/auth-diagnostic.spec.ts": {
+      "kind": "application",
+      "exists": false
+    },
+    "src/auth/__tests__/request-auth.guard.spec.ts": {
+      "kind": "application",
+      "exists": true,
+      "sha256": "8dd10662af0f587046ac8899fff719dae89d07f806eee66b0c5502cafa8470ac"
+    },
+    "src/auth/__tests__/authenticated-job-contract.spec.ts": {
+      "kind": "application",
+      "exists": true,
+      "sha256": "27873e40080eb930dbd5274a2eba891a71ed37cc87d57f2933bd91357cb6ddd3"
+    },
+    "src/config/app.config.spec.ts": {
+      "kind": "application",
+      "exists": true,
+      "sha256": "4f7c335be8e21e96aca072703802b81051df59fcecd5805c70a2fe34a8cd81ba"
+    },
+    "src/config/env.validation.spec.ts": {
+      "kind": "application",
+      "exists": true,
+      "sha256": "9a6927ef2ff4d8210ac74e700e2293122d4986713ed26ca2dc860453bc8c9af7"
+    },
+    "evidence/APP-013/p08-coordinator-auth-local-20261031/source/client.mjs": {
+      "kind": "client",
+      "exists": true,
+      "sha256": "33edb5f91ee96e5a1a47c0556ebc19e0e577fd28eefb3183228f64f97499a47d"
+    },
+    "evidence/APP-013/p08-coordinator-auth-local-20261031/source/authority.mjs": {
+      "kind": "client",
+      "exists": true,
+      "sha256": "4c1dde290aee3c25b261b38163f1a8c15ffb5443677fd4ea66d01c27ab1d4b27"
+    },
+    "evidence/APP-013/p08-coordinator-auth-local-20261031/source/test_client.mjs": {
+      "kind": "client",
+      "exists": true,
+      "sha256": "68801066bd795266c016a3d521d17809abf9a752e984a3d670b6da3346539263"
+    },
+    "evidence/APP-013/p08-serialized-handoff-local-20261031/source/handoff.py": {
+      "kind": "embedded-hash-only",
+      "exists": true,
+      "sha256": "1be662e7a146bb8f192a37615aafb06270942e85bb1372a04134a545f6e3c0bf"
+    },
+    "evidence/APP-013/p08-real-client-binding-local-20261031/source/bound_handoff.py": {
+      "kind": "embedded-hash-only",
+      "exists": true,
+      "sha256": "9f8540bc504bb085ff3789bad9f03592923832c609d19e6567840c94c0913e95"
+    },
+    "evidence/APP-013/p08-coordinator-auth-local-20261031/source/source-manifest.json": {
+      "kind": "manifest-hash-only",
+      "exists": true,
+      "sha256": "e54b87fcd808bc4f142e2407ec57d1f87aff66a3ba39a056005b13593c773093"
+    },
+    "evidence/APP-013/p08-serialized-handoff-local-20261031/source/source-manifest.json": {
+      "kind": "manifest-hash-only",
+      "exists": true,
+      "sha256": "89dd543d857c4debbb6bf310b863f466c090eb9643d7608ac713aa5dd9c4b68e"
+    },
+    "evidence/APP-013/p08-real-client-binding-local-20261031/source/source-manifest.json": {
+      "kind": "manifest-hash-only",
+      "exists": true,
+      "sha256": "66b65a6972cc541499dc3bb41c4b6a690a9b49d8a45c83d1407061264c95b425"
+    },
+    "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json": {
+      "kind": "manifest-hash-only",
+      "exists": true,
+      "sha256": "f2b4967bf58c3781de791713764460233845e8cf66324de1391a1c934c4de91c"
+    },
+    "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json": {
+      "kind": "manifest-hash-only",
+      "exists": true,
+      "sha256": "acf48da4ab99e574b2d0733af11a549a5f81b9f7d25c82fe0b3e14c9d7ed12b5"
+    },
+    "evidence/APP-013/p08-key-correction-20261110/source-manifest.json": {
+      "kind": "manifest-hash-only",
+      "exists": true,
+      "sha256": "d0d1d6fb6b284c95949a2c2ee8c59a16ddf4f7ce0a18401fbfb21c46c4c0e338"
+    },
+    "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json": {
+      "kind": "manifest-hash-only",
+      "exists": true,
+      "sha256": "6e5a7ad46eac2418f40bebc75d974df25e9790be03893f227582576217a48d15"
+    },
+    "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json": {
+      "kind": "manifest-hash-only",
+      "exists": true,
+      "sha256": "f18e30a2509f8909e8db7ae333a7cbb16a799bdcc583eb98e65659c491a2c969"
+    },
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json": {
+      "kind": "manifest-hash-only",
+      "exists": true,
+      "sha256": "81b35b10724f34e9fa797352206e2d73043173ccfccfaf2db7e636a1113bb51e"
+    },
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json": {
+      "kind": "manifest-hash-only",
+      "exists": true,
+      "sha256": "437b3015c460b5d65ca2ed32522b741d36e66a509865ddf376113ee844c24497"
+    },
+    "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json": {
+      "kind": "manifest-hash-only",
+      "exists": true,
+      "sha256": "1492a3f5fdfe73d58d236101cad586672e8138a055c02ed08f57a58e2a69b478"
+    }
+  },
+  "immutablePriorReceipts": {
+    "APP013_P08_R72_FINAL_CLOSEOUT_20261129.json": {
+      "commit": "314839d",
+      "sha256": "d9140d3b39d8fe51f39f4bf7fbf1edf7b5aa6176cbbe17c4d58e4faf454b6d68"
+    },
+    "APP013_P08_RL1_FINAL_CLOSEOUT_20261129.json": {
+      "commit": "4206875",
+      "sha256": "979d10019978b0afbe8e4e0c39ec50024439af7c23ee264921c9004bad5bf502"
+    },
+    "APP013_P08_RL2_FINAL_CLOSEOUT_20261129.json": {
+      "commit": "a4e2d49",
+      "sha256": "f3fa67fcbd259793ffc3c2debcb12eb9a597587f052631cb80d3df286cb9a9fd"
+    },
+    "APP013_P08_RL3_FINAL_CLOSEOUT_20261129.json": {
+      "commit": "2bd3a0c",
+      "sha256": "31a1b4fba26bbb614baf9bed77408e5dfadc77b07c570267d66f38e12ef64704"
+    }
+  },
+  "inspectedInstalledSdkErrorSource": {
+    "path": "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/node_modules/firebase-admin/lib/utils/error.js",
+    "sha256": "cb9daf6d4f329b1d2aee725ac4b9de0776811069bc320e6a885610562b1b7fba"
+  },
+  "checks": {
+    "sourceFilesMatchCommittedBase": "PASS",
+    "newFilePathsAbsent": "PASS",
+    "baselineBefore": "PASS",
+    "consistencyBefore": "PASS",
+    "governanceTests": 25,
+    "architecture": "PASS",
+    "backendWhitespace": "PASS",
+    "baselineAfter": "PASS",
+    "consistencyAfter": "PASS",
+    "backendGovernanceWrapper": "PASS",
+    "governanceWhitespace": "PASS"
+  },
+  "implementationAuthorized": false,
+  "backendSourceModified": false,
+  "proposedBehaviorImplemented": false,
+  "proposedBehaviorTestsRun": false,
+  "privateProviderCalls": 0,
+  "credentialReads": 0,
+  "realSqlCalls": 0,
+  "externalActionAuthorized": false,
+  "attendanceRequiredNow": false,
+  "liveReady": false,
+  "acceptedMilestones": "4/8",
+  "section3A": "OPEN",
+  "r1NewlyClosed": "0/27",
+  "unknown": [
+    "historical rejection layer and cause",
+    "future live access",
+    "future build/deployment feasibility",
+    "future diagnostic delivery",
+    "future exact same-job authentication"
+  ]
+}
