@@ -1,0 +1,15 @@
+{
+  "status": "CURRENT_AND_COMMITTED_SOURCE_GUARDS_PASS",
+  "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+  "checks": [
+    "qualification local and committed",
+    "native source and locked dependencies",
+    "renewal committed tree",
+    "IQ1 SDK and source",
+    "SQ1 through VM2",
+    "VM2",
+    "containment read and key dependencies"
+  ],
+  "providerCalls": 0,
+  "credentialStoresRead": false
+}

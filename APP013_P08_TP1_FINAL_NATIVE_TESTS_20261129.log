@@ -1,0 +1,8 @@
+test_tp1_transport_phases_survive_actual_aq1_child_parent_and_cleanup (test_entry.JournalContractIntegrationTests.test_tp1_transport_phases_survive_actual_aq1_child_parent_and_cleanup) ... ok
+test_tp1_transport_phase_survives_lost_child_output_and_cleanup (test_entry.JournalContractIntegrationTests.test_tp1_transport_phase_survives_lost_child_output_and_cleanup) ... ok
+test_final_source_gate_and_separate_test_provenance (test_entry.EntryTests.test_final_source_gate_and_separate_test_provenance) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 20.815s
+
+OK

@@ -1,0 +1,11 @@
+test_aq1_actual_authentication_failure_matrix (test_entry.JournalContractIntegrationTests.test_aq1_actual_authentication_failure_matrix) ... ok
+test_aq1_diagnostic_failure_and_lost_output_matrix (test_entry.JournalContractIntegrationTests.test_aq1_diagnostic_failure_and_lost_output_matrix) ... ok
+test_aq1_success_stops_after_authentication_and_closes_independently (test_entry.JournalContractIntegrationTests.test_aq1_success_stops_after_authentication_and_closes_independently) ... ok
+test_aq1_successful_child_lost_output_never_becomes_parent_proof (test_entry.JournalContractIntegrationTests.test_aq1_successful_child_lost_output_never_becomes_parent_proof) ... ok
+test_tp1_transport_phase_survives_lost_child_output_and_cleanup (test_entry.JournalContractIntegrationTests.test_tp1_transport_phase_survives_lost_child_output_and_cleanup) ... ok
+test_tp1_transport_phases_survive_actual_aq1_child_parent_and_cleanup (test_entry.JournalContractIntegrationTests.test_tp1_transport_phases_survive_actual_aq1_child_parent_and_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 58.290s
+
+OK

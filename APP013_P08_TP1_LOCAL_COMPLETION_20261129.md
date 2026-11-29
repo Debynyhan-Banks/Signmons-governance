@@ -1,0 +1,15 @@
+# TP1 local completion
+
+APP-013/3A/P08. Owner-directed scope8a74f5e is implemented at backend371fa859cd0d022732e6aa491b6810e66b74ddc0. The bounded diagnostic change is locally verified; no external operation ran.
+
+The native transport now distinguishes REQUEST, RESPONSE_READ and RESPONSE_DISPOSE. The client retains one optional transportPhase field only on TIMEOUT/TRANSPORT failures at AUTH_IDENTITY_READ/AUTH_RUNTIME_READ. The parent rejects incompatible fields, categories, stages, types and values. Older diagnostics without the field remain valid. Provider exception properties and getters cannot supply the retained label. No raw error, headers, body, URL, token, provider ID, elapsed time or new HTTP status is retained.
+
+If disposal also fails after a primary body-read error, the original phase/category/validation survives. Actual AQ1 child-to-parent tests prove each timeout label survives normal and independent cleanup; identity-read failure and lost child output are covered. Successful authentication fixtures still succeed, failed or lost results do not become authentication proof, and no extra request or retry is issued. R70 remains consumed and its historical cause is still UNKNOWN.
+
+Source scope: four functional source files, four existing test files and12hash-only dependent files. The extraction guard still checks exact generated client bytes. All changed dependencies are in the recorded22-file scope; no stale old pins remain outside it. Historical receipts, frozen criteria and unrelated AGENTS.md/renewals were preserved.
+
+Verification:139Node client/bound/transport tests;23Python handoff tests;7unique native/provenance tests across the initial6-test run and final3-test run (two strengthened TP1 tests rerun);25governance tests. All passed. The final assertions explicitly check retained phase after lost output and independent cleanup. Current and committed qualification/native/renewal/IQ1/SQ1/VM2/containment/key source guards pass, as do architecture and whitespace. Logs and hash-bound evidence are adjacent. No build/browser/database deployment test applies to these local Python/JavaScript evidence tools; no application source changed.
+
+Completed checklist: implementation and exact extraction; finite parent validation and legacy compatibility; phase distinction/primary preservation; spoof/getter/invalid-input rejection; actual child/parent cleanup and lost-output recovery; hash propagation; committed-source/SDK verification; canonical handoff. All5second response,1second disposal,8second outer signal, operation windows, request limits, no-retry, cleanup and success predicates are unchanged. Private retention adds only the fixed optional label under existing journal custody.
+
+Next: implementer reviews fresh source-bound readiness before proposing any new attended qualification. TP1 is not proof that the deployed runtime timeout is fixed and cannot recover the discarded R70 subphase. No operation ID, attendance window or external approval is created here. Owner retains live decisions and acceptance. Accepted4/8;3A OPEN;R1newlyclosed0/27. No scope deviation.

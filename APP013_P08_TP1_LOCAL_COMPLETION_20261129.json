@@ -1,0 +1,117 @@
+{
+  "section": "APP-013/3A/P08",
+  "status": "TP1_LOCAL_IMPLEMENTATION_AND_PROOF_COMPLETE",
+  "verifiedAt": "2026-11-29T10:27:30.712073+00:00",
+  "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+  "baselineCommit": "331df03632caf45178260ce29fb6955609ca7a3d",
+  "ownerScopeCommit": "8a74f5e",
+  "ownerInstruction": "proceed after fixed transport-phase recommendation",
+  "diagnosticContract": {
+    "field": "transportPhase",
+    "optional": true,
+    "values": [
+      "REQUEST",
+      "RESPONSE_READ",
+      "RESPONSE_DISPOSE"
+    ],
+    "categories": [
+      "TIMEOUT",
+      "TRANSPORT"
+    ],
+    "authStages": [
+      "AUTH_IDENTITY_READ",
+      "AUTH_RUNTIME_READ"
+    ],
+    "authenticated": false,
+    "httpStatus": null,
+    "legacyOmissionAccepted": true
+  },
+  "changedFiles": {
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json": "437b3015c460b5d65ca2ed32522b741d36e66a509865ddf376113ee844c24497",
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json": "81b35b10724f34e9fa797352206e2d73043173ccfccfaf2db7e636a1113bb51e",
+    "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json": "6e5a7ad46eac2418f40bebc75d974df25e9790be03893f227582576217a48d15",
+    "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json": "f18e30a2509f8909e8db7ae333a7cbb16a799bdcc583eb98e65659c491a2c969",
+    "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json": "1492a3f5fdfe73d58d236101cad586672e8138a055c02ed08f57a58e2a69b478",
+    "evidence/APP-013/p08-coordinator-auth-local-20261031/source/authority.mjs": "4c1dde290aee3c25b261b38163f1a8c15ffb5443677fd4ea66d01c27ab1d4b27",
+    "evidence/APP-013/p08-coordinator-auth-local-20261031/source/client.mjs": "33edb5f91ee96e5a1a47c0556ebc19e0e577fd28eefb3183228f64f97499a47d",
+    "evidence/APP-013/p08-coordinator-auth-local-20261031/source/source-manifest.json": "e54b87fcd808bc4f142e2407ec57d1f87aff66a3ba39a056005b13593c773093",
+    "evidence/APP-013/p08-coordinator-auth-local-20261031/source/test_client.mjs": "68801066bd795266c016a3d521d17809abf9a752e984a3d670b6da3346539263",
+    "evidence/APP-013/p08-key-correction-20261110/source-manifest.json": "d0d1d6fb6b284c95949a2c2ee8c59a16ddf4f7ce0a18401fbfb21c46c4c0e338",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json": "f2b4967bf58c3781de791713764460233845e8cf66324de1391a1c934c4de91c",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json": "acf48da4ab99e574b2d0733af11a549a5f81b9f7d25c82fe0b3e14c9d7ed12b5",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/test_entry.py": "30d8896ffc7d1b8e6540f29c3ce5565c26558edd948c8e60e86c4ef80482591c",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/test_transports.mjs": "44cab11f2f6d082b0a858ac152e92ab25d8745bb45252c74b71ca80a583fdef9",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/transports.mjs": "ef113fa8349568a5f0aefdaa53a2b13c53b3af881f90572092e206a1440b2780",
+    "evidence/APP-013/p08-real-client-binding-local-20261031/source/bound_handoff.py": "9f8540bc504bb085ff3789bad9f03592923832c609d19e6567840c94c0913e95",
+    "evidence/APP-013/p08-real-client-binding-local-20261031/source/source-manifest.json": "66b65a6972cc541499dc3bb41c4b6a690a9b49d8a45c83d1407061264c95b425",
+    "evidence/APP-013/p08-real-client-binding-local-20261031/source/test_bound.py": "ab3b7f54608f43ae18915b25f24cab281b0d68e1ef146050a998e92030f3060c",
+    "evidence/APP-013/p08-serialized-handoff-local-20261031/source/handoff.py": "1be662e7a146bb8f192a37615aafb06270942e85bb1372a04134a545f6e3c0bf",
+    "evidence/APP-013/p08-serialized-handoff-local-20261031/source/source-manifest.json": "89dd543d857c4debbb6bf310b863f466c090eb9643d7608ac713aa5dd9c4b68e"
+  },
+  "functionalSourceFiles": 4,
+  "testFiles": 4,
+  "hashOnlyDependentFiles": 12,
+  "tests": {
+    "nodeClientBoundTransport": 139,
+    "pythonBoundHandoff": 23,
+    "nativeUniqueTests": 7,
+    "nativeInitialRun": 6,
+    "nativeFinalRun": 3,
+    "finalRunExplanation": "Two strengthened TP1 tests rerun plus one source-provenance test; no duplicate total claimed.",
+    "nativeTp1FaultScenarios": [
+      "identity request refusal",
+      "runtime request timeout",
+      "runtime body timeout",
+      "runtime disposal timeout",
+      "primary body refusal with hanging disposal",
+      "lost output with disposal timeout"
+    ],
+    "governance": 25
+  },
+  "checks": {
+    "frozenBaseline": "PASS",
+    "docsConsistency": "PASS",
+    "backendGovernanceWrapper": "PASS",
+    "architecture": "PASS",
+    "whitespace": "PASS",
+    "committedSourceGuards": {
+      "status": "CURRENT_AND_COMMITTED_SOURCE_GUARDS_PASS",
+      "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+      "checks": [
+        "qualification local and committed",
+        "native source and locked dependencies",
+        "renewal committed tree",
+        "IQ1 SDK and source",
+        "SQ1 through VM2",
+        "VM2",
+        "containment read and key dependencies"
+      ],
+      "providerCalls": 0,
+      "credentialStoresRead": false
+    }
+  },
+  "artifactHashes": {
+    "APP013_P08_TP1_NODE_TESTS_20261129.log": "0aeba0692b0bff19480fbcb17e85b2cb79e4b5c121c044809407271fcf726da3",
+    "APP013_P08_TP1_BOUND_TESTS_20261129.log": "2f9d1cafa9a08fef9572a20dc65dcbf52d4f58f6cf5f5d0c00125decee222677",
+    "APP013_P08_TP1_NATIVE_TESTS_20261129.log": "b2b7499feee2d1ebca14bcf3454f24fc55b8a074303629073ec36551fd71b927",
+    "APP013_P08_TP1_FINAL_NATIVE_TESTS_20261129.log": "f130beaa19d2fefef3e20be43714e962dda233afac32e5dc15be8075c2f740ab",
+    "APP013_P08_TP1_COMMITTED_GUARDS_20261129.json": "7bcb17f3b1f634251fd7567113e5d194775fdefb4e2724f9710e0194656340d2"
+  },
+  "unchanged": {
+    "responseDeadlineMs": 5000,
+    "disposalMaximumMs": 1000,
+    "outerSignalMs": 8000,
+    "countsWindowsRetryCleanupAndSuccessPredicates": true,
+    "r70Receipts": true,
+    "unrelatedBackendChangesPreserved": true
+  },
+  "liveAuthentication": "UNKNOWN",
+  "historicalR70Cause": "UNKNOWN",
+  "providerCalls": 0,
+  "credentialStoresRead": false,
+  "realSqlQueries": 0,
+  "browserOpened": false,
+  "liveRetryAuthorized": false,
+  "acceptedMilestones": "4/8; 3A OPEN; R1 newly closed 0/27",
+  "scopeDeviation": "NONE"
+}
