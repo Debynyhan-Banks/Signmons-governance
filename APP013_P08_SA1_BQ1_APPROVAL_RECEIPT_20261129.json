@@ -1,0 +1,11 @@
+{
+  "answer": "Approve exact BQ1 qualification and stated limits",
+  "approvalDeadline": "2026-11-29T23:25:00Z",
+  "externalActionAuthorized": true,
+  "operationId": "e78c5f02-9ad6-4806-993f-3617cca25919",
+  "owner": "Debynyhan Banks",
+  "recordedAt": "2026-11-29T23:24:09Z",
+  "reviewCommit": "83e7aa8c5a8182d48607392201cb2f84f690c211",
+  "scope": "Exact BQ1 only, including stated SDK handling, finite limits, timing, local cleanup/purge and disclosed UNKNOWN limitations",
+  "scopeSha256": "9a1c65fcfbc609a71cff0a4e12b789387331a70a7e5ef0e15e8f480294a37146"
+}
