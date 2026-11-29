@@ -1,0 +1,57 @@
+"""CV9 one-shot operator template. Only decision commit/hash are bound after approval."""
+import datetime,fcntl,json,os,pathlib,signal,stat,sys,time
+sys.path.insert(0,'/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129')
+import contract as c,transport as t
+G=c.GOVERNANCE
+DECISION_COMMIT='52e5ab7ae3581911758fd12f1340f1d2c32f780c'
+DECISION_SHA256='2aab31c8da53a1ada77f1f3f4a81dcbc3adbe07bedf87d0ae727a4af938af4ac'
+def main():
+    c.need(sys.argv[1:]==[],'ARGUMENT')
+    scope=c.strict_json(c.local_bytes(G/'APP013_P08_SA1_CV9_SCOPE_20261129.json'))
+    ref={'commit':DECISION_COMMIT,'path':'APP013_P08_SA1_CV9_OWNER_DECISION_20261129.json','sha256':DECISION_SHA256}
+    raw=c.read_receipt(ref);d=c.strict_json(raw)
+    c.need(c.digest(raw)==DECISION_SHA256 and d['owner']=='Debynyhan Banks' and d['decision']=='APPROVE_EXACT_CV9_LOCAL_CREDENTIAL_DIAGNOSTIC_ONCE' and d['credentialReadAuthorized'] is True and d['scopeSha256']==c.digest(scope),'OWNER_APPROVAL')
+    S=c.timestamp(d['start']);approved=c.timestamp(d['approvedAt'])
+    c.need(approved<=S<=approved+600 and S<=time.time()<S+60,'WINDOW')
+    template=c.local_bytes(G/'APP013_P08_SA1_CV9_OPERATOR_TEMPLATE_20261129.py.txt')
+    expected=template.replace(b'PENDING_EXACT_CV9_APPROVAL',DECISION_COMMIT.encode(),1).replace(b'PENDING_EXACT_CV9_APPROVAL',DECISION_SHA256.encode(),1)
+    c.need(c.local_bytes(__file__)==expected and c.digest(template)==scope['operatorTemplateSha256'],'OPERATOR_BINDING')
+    import subprocess
+    for name,pin in scope['sourceFiles'].items():
+        c.need(c.digest(c.local_bytes(c.BACKEND/name))==pin,'SOURCE_DRIFT')
+        c.need(c.digest(subprocess.check_output(['/usr/bin/git','show',scope['sourceCommit']+':'+name],cwd=c.BACKEND,timeout=5))==pin,'COMMITTED_SOURCE')
+    c.need(c.digest(c.local_bytes(t.PYTHON))==scope['pythonSha256'],'PYTHON_DRIFT')
+    child=c.local_bytes(G/'APP013_P08_SA1_CV9_CHILD_20261129.py.txt')
+    c.need(c.digest(child)==scope['childSha256'],'CHILD_DRIFT')
+    acl=t.load('p08-narrow-access-check-local-20261101/source/access_check.py','cv9_runtime_check')
+    c.need((sys.platform,sys.version_info[:3],acl.sqlite3.sqlite_version)==acl.LOCAL_RUNTIME,'RUNTIME_DRIFT')
+    c.need(S<=time.time()<S+60,'WINDOW')
+    root=pathlib.Path('/private/tmp/signmons-cv9-'+scope['operationId']);os.umask(0o077)
+    root.mkdir(mode=0o700)
+    disk=t.load('p08-key-correction-20261110/correction.py','cv9_storage')
+    fd=os.open(root/'entry.lock',os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    proof={'operationId':scope['operationId'],'scopeSha256':c.digest(scope),'decisionCommit':DECISION_COMMIT}
+    disk.reserve(root/'attempt.json',proof)
+    def interrupted(*args):raise KeyboardInterrupt()
+    previous={sig:signal.signal(sig,interrupted) for sig in (signal.SIGINT,signal.SIGTERM)}
+    result={**proof,'phase':'SUPERVISOR','category':'CHECK_UNCONFIRMED','cacheReadReservations':1,'providerCalls':0,'sdkInvocations':0}
+    try:
+        c.need(S<=time.time()<S+60,'WINDOW')
+        horizon=datetime.datetime.fromtimestamp(S+1080,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        out=t.owned_process([t.PYTHON,'-I','-B',str(G/'APP013_P08_SA1_CV9_CHILD_20261129.py.txt'),horizon],time.monotonic()+10,dict(os.environ),limit=1024)
+        parsed=c.strict_json(out,1024)
+        # Fixed finite outputs only; child neither returns nor serializes credentials.
+        c.need(type(parsed) is dict and set(parsed)=={'phase','category'} and parsed['phase'] in ('ENTRY','ENVIRONMENT','CACHE'),'OUTPUT')
+        codes=set(scope['categories'])|{'VALID_THROUGH_CUTOFF','CHECK_UNCONFIRMED'}
+        c.need(parsed['category'] in codes,'OUTPUT')
+        result.update(parsed)
+    except BaseException:pass
+    finally:
+        result['finishedAt']=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        disk.reserve(root/'result.json',result);os.close(fd)
+        for sig,handler in previous.items():signal.signal(sig,handler)
+    print(c.canonical(result))
+if __name__=='__main__':
+    try:main()
+    except BaseException:print('{"phase":"ENTRY","category":"CHECK_UNCONFIRMED"}')
