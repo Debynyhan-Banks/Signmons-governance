@@ -1,0 +1,1 @@
+{"currentGuards": {"CT2": "PASS", "IQ1": "PASS", "SQ1": "PASS", "VM2": "VM2_SOURCE"}, "existingPaths": 18, "newPaths": 5, "providerCalls": 0, "scopeCount": 23, "sourceMutated": false, "timingAllPositiveMargin": true}

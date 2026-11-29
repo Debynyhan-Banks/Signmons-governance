@@ -1,0 +1,695 @@
+{
+  "acceptance": "4/8; 3A OPEN; R1 newly closed 0/27",
+  "actualCurrentGuardResults": {
+    "CT2": "PASS",
+    "IQ1": "PASS",
+    "SQ1": "PASS",
+    "VM2": "VM2_SOURCE"
+  },
+  "attendanceScheduled": false,
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "backendBase": "8bdfd7a8f113472bedacea9134f127178f1e0e60",
+  "changeId": "SA1-R2",
+  "currentCloudFacts": "UNKNOWN",
+  "currentHashEdges": [
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/contract.py",
+      "manifest": "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/contract.py",
+      "manifest": "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/contract.py",
+      "manifest": "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/contract.py",
+      "manifest": "evidence/APP-013/p08-key-correction-20261110/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/contract.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/contract.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/contract.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/contract.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/contract.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/artifact.py",
+      "manifest": "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/artifact.py",
+      "manifest": "evidence/APP-013/p08-key-correction-20261110/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/artifact.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/artifact.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/artifact.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/artifact.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/artifact.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/transport.py",
+      "manifest": "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/transport.py",
+      "manifest": "evidence/APP-013/p08-key-correction-20261110/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/transport.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/transport.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/transport.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/transport.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/transport.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/build.py",
+      "manifest": "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/build.py",
+      "manifest": "evidence/APP-013/p08-key-correction-20261110/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/build.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/build.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/build.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/build.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/build.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/deployment.py",
+      "manifest": "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/deployment.py",
+      "manifest": "evidence/APP-013/p08-key-correction-20261110/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/deployment.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/deployment.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/deployment.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/deployment.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/deployment.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py",
+      "manifest": "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py",
+      "manifest": "evidence/APP-013/p08-key-correction-20261110/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/test_integration.py",
+      "manifest": "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/test_integration.py",
+      "manifest": "evidence/APP-013/p08-key-correction-20261110/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/test_integration.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/test_integration.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/test_integration.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/test_integration.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/test_integration.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-connected-packet-20261110/test_vm2_metadata_read.py",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-key-correction-20261110/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-key-correction-20261110/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-key-correction-20261110/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json",
+      "manifest": "evidence/APP-013/p08-key-correction-20261110/source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-key-correction-20261110/source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json"
+    },
+    {
+      "dependency": "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json",
+      "manifest": "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json"
+    }
+  ],
+  "existingPaths": 18,
+  "externalActionAuthorized": false,
+  "governanceBase": "0b4bca63a098e4e367865df09d77dc3ce39e72d9",
+  "localImplementationAuthorized": false,
+  "materialNewDependency": "Existing owner getAccessToken permission on the build identity and IAM Credentials API; absent authority stops, no new grant or API enablement permitted.",
+  "newPaths": 5,
+  "owner": "Debynyhan Banks",
+  "preparedAtUtc": "2026-11-29T21:04:52.210833+00:00",
+  "preservation": {
+    "agentsEditSha256": "26d9e44fa5af183f80f35b2110424448a0e0326d7ae107af68d3388089797ddc",
+    "approvedR1Paths": 24,
+    "candidateSha256": "d384d310122470abe16b4dd034b91e8faa47e5f5db89b2d512534784f474e112",
+    "historicalAudits": {
+      "evidence/APP-013/p08-connected-packet-20261110/ec1-local-20261124/source-audit.json": "371176f1185c43f841296c7950c6387463f76ea0ffa77436f9b73d5fcd63886e",
+      "evidence/APP-013/p08-connected-packet-20261110/rv1-local-20261124/source-audit.json": "516631f17c35504d053bd6d18074f418efdc937bbe4dc8003752e5604b69e48f"
+    },
+    "historicalReceipts": {
+      "APP013_P08_R72_FINAL_CLOSEOUT_20261129.json": "d9140d3b39d8fe51f39f4bf7fbf1edf7b5aa6176cbbe17c4d58e4faf454b6d68",
+      "APP013_P08_RL1_FINAL_CLOSEOUT_20261129.json": "979d10019978b0afbe8e4e0c39ec50024439af7c23ee264921c9004bad5bf502",
+      "APP013_P08_RL2_FINAL_CLOSEOUT_20261129.json": "f3fa67fcbd259793ffc3c2debcb12eb9a597587f052631cb80d3df286cb9a9fd",
+      "APP013_P08_RL3_FINAL_CLOSEOUT_20261129.json": "31a1b4fba26bbb614baf9bed77408e5dfadc77b07c570267d66f38e12ef64704"
+    },
+    "imageInputFiles": 416,
+    "releaseBinding": "DISABLED"
+  },
+  "proposalMdSha256": "29f9c7fba661d9e946da1d2b940435ee1b8a3a33bcebc727402aa73664dc5447",
+  "proposedCeilings": {
+    "BUILD": {
+      "cache": 0,
+      "cli": 40,
+      "https": 220,
+      "sql": 0
+    },
+    "BUILD_QUALIFY": {
+      "cache": 1,
+      "cli": 20,
+      "https": 40,
+      "sql": 0
+    },
+    "DEPLOY": {
+      "cache": 0,
+      "cli": 140,
+      "https": 12,
+      "sql": 16
+    },
+    "DEPLOY_QUALIFY": {
+      "cache": 1,
+      "cli": 30,
+      "https": 20,
+      "sql": 4
+    }
+  },
+  "proposedImplementationTestsRun": false,
+  "proposedRelativeSeconds": {
+    "build": {
+      "forward": 2700,
+      "independent": 3420,
+      "normal": 3060,
+      "purge": 3480,
+      "submitCutoff": 1200
+    },
+    "deployment": {
+      "firstActivationCutoff": 300,
+      "forward": 1800,
+      "independent": 3000,
+      "normal": 2400,
+      "purge": 3060
+    },
+    "diagnosticIntervalMaximum": 4500,
+    "diagnosticNotBeforeMinimumAfterDeployPurge": 900,
+    "qualification": {
+      "closeout": 1020,
+      "purge": 1080,
+      "reads": 900
+    }
+  },
+  "providerCalls": 0,
+  "reuseSourcePins": {
+    "p08-key-correction-20261110/binding.py": "bd66eb3999419aa1eab2228055ad36745456e9abc74841882f038a83c7bea853",
+    "p08-key-correction-20261110/correction.py": "f700e548bb517aeeda76badfcd4f18b08ed68b3db5f49031d9efb2b0ad941003",
+    "p08-narrow-access-check-local-20261101/source/access_check.py": "720842849586323e06eef0993578b0a7e10d35bcf6266d68628228242c5be9d9",
+    "p08-native-entry-local-20261101/source/authority.py": "515f3f1ca829cfd72455d3167f2e7c4c3b7c9bfa02530f5dfd775a6ce603b8ef",
+    "p08-native-entry-local-20261101/source/entry.py": "8f5442271b2d78ab3e100afe22f5f80fe3ab4db3f96dd7e94662c6c5ca271698",
+    "p08-native-entry-local-20261101/source/handoff.py": "6632f67d87d747b766ff987e42bce6960d1b01ee03ec0f12e24d98292b62b09d",
+    "p08-native-entry-local-20261101/source/native_io.py": "749834f41ddaa73c88cf71e15020926d40d804945d1e2fb5ffb76ffb6ef31bda",
+    "p08-native-entry-local-20261101/source/private_inventory.py": "97d2f27b6c4047420ff97f3a08e42bcc718d2577adecea3aaebaf98a99e446d0",
+    "p08-restoration-local-20261028/source/legacy/controller.py": "093a69824feef7f0885680ba92685927ca5e8259c0752608ca2e84f3abc285ae",
+    "p08-restoration-local-20261028/source/restore.py": "a0bf4bc90cca0bd52935915d710ccb44e065dd3deed841a12ab49cb3ac4a1cb9"
+  },
+  "scope": [
+    {
+      "kind": "source-or-test",
+      "path": "evidence/APP-013/p08-sa1-release-local-20261129/contract.py",
+      "preimageSha256": "1b28218fa8919a3fb794bbfdc7c992f37f0c133292924afa7d802a17e628cc3c"
+    },
+    {
+      "kind": "source-or-test",
+      "path": "evidence/APP-013/p08-sa1-release-local-20261129/artifact.py",
+      "preimageSha256": "8d8803e74319c4fb8033e11ceb53f87a18ec5a5e83b3473370bd425d3c7bbe19"
+    },
+    {
+      "kind": "source-or-test",
+      "path": "evidence/APP-013/p08-sa1-release-local-20261129/transport.py",
+      "preimageSha256": "49a3612ca793ff14af4a1ec0035f3b062105abdb66ee601536f3c0b0ff81a988"
+    },
+    {
+      "kind": "source-or-test",
+      "path": "evidence/APP-013/p08-sa1-release-local-20261129/build.py",
+      "preimageSha256": "a36f82810a2585222bd02044d6e89000f7f58dab48c224c05edbc7dda0631bf0"
+    },
+    {
+      "kind": "source-or-test",
+      "path": "evidence/APP-013/p08-sa1-release-local-20261129/deployment.py",
+      "preimageSha256": "908ebf398e93f3cf70c395e467081c27ef7f94c570c6d65f9e02284748a5ea56"
+    },
+    {
+      "kind": "source-or-test",
+      "path": "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py",
+      "preimageSha256": "bd5eb97a46a517e64ce1ee617be1eab7a58e1d089bbef41ebb94285a0ad41974"
+    },
+    {
+      "kind": "source-or-test",
+      "path": "evidence/APP-013/p08-sa1-release-local-20261129/test_integration.py",
+      "preimageSha256": "b6612bfa1ea2676d34d0c6f4077a00aadc8900d6d96e913af00fb08ac91a799c"
+    },
+    {
+      "kind": "source-or-test",
+      "path": "evidence/APP-013/p08-connected-packet-20261110/test_vm2_metadata_read.py",
+      "preimageSha256": "6944f6a079370c90c3c89819c9cce43ef67623cc4332c13ec66ea3d64749412b"
+    },
+    {
+      "kind": "current-manifest",
+      "path": "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json",
+      "preimageSha256": "141ef401d8519274f8802d620d152f7441d8ab8de26daf2b83648f78d6dee6a2"
+    },
+    {
+      "kind": "current-manifest",
+      "path": "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json",
+      "preimageSha256": "b850ef77ab6a2fe92cba085911f951e62a8c96f8bd533a203f2cf92ea407b586"
+    },
+    {
+      "kind": "current-manifest",
+      "path": "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json",
+      "preimageSha256": "dcb8a0eb1c711b3c2f000992bd141b8c4f58a15e66bbe7685c03633928aad44a"
+    },
+    {
+      "kind": "current-manifest",
+      "path": "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json",
+      "preimageSha256": "9b62eee33cbf15a1f2a98666c3f6c6d57c58832ee2a04ec920d8dac9883acdfc"
+    },
+    {
+      "kind": "current-manifest",
+      "path": "evidence/APP-013/p08-key-correction-20261110/source-manifest.json",
+      "preimageSha256": "198f7b123d27a8c8d0f05e59c5c6f119ffcdf6d034a7e957041a58bd16a66471"
+    },
+    {
+      "kind": "current-manifest",
+      "path": "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json",
+      "preimageSha256": "931e40beb10802cf6fec8384729a541ed12eb2a489e73d94e80fe2fea2ad2a07"
+    },
+    {
+      "kind": "current-manifest",
+      "path": "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json",
+      "preimageSha256": "54108f6aecae00daa2dbe26911189cd916e9bc33ce1c4d5ae43502061075abfa"
+    },
+    {
+      "kind": "current-manifest",
+      "path": "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json",
+      "preimageSha256": "30bc7fcd50bb2f564273665aca51ae35f70d215b05c903ca0145ad7166938a2c"
+    },
+    {
+      "kind": "current-manifest",
+      "path": "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json",
+      "preimageSha256": "99c9e692e4b1802339d794b3c0ab351d15e4164dfe01dc527e72f03a8948a383"
+    },
+    {
+      "kind": "current-manifest",
+      "path": "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json",
+      "preimageSha256": "30833c8fc92f48bbeff84ce4dcfe6956487d0480a3d8f919b9d59b81cfd68349"
+    },
+    {
+      "kind": "new",
+      "path": "evidence/APP-013/p08-sa1-release-local-20261129/qualification.py",
+      "preimageSha256": null
+    },
+    {
+      "kind": "new",
+      "path": "evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py",
+      "preimageSha256": null
+    },
+    {
+      "kind": "new",
+      "path": "evidence/APP-013/p08-sa1-release-local-20261129/launch.py",
+      "preimageSha256": null
+    },
+    {
+      "kind": "new",
+      "path": "evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py",
+      "preimageSha256": null
+    },
+    {
+      "kind": "new",
+      "path": "evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py",
+      "preimageSha256": null
+    }
+  ],
+  "scopeCount": 23,
+  "sourceMutated": false,
+  "status": "LOCAL_IMPLEMENTATION_PROPOSED_OWNER_DECISION_PENDING",
+  "timingArithmetic": {
+    "buildBeforeSubmit": {
+      "available": 1200,
+      "bound": 844,
+      "margin": 356,
+      "terms": [
+        64,
+        180,
+        420,
+        30,
+        30,
+        60,
+        60
+      ]
+    },
+    "buildIndependentCleanup": {
+      "available": 360,
+      "bound": 328,
+      "margin": 32,
+      "terms": [
+        138,
+        60,
+        30,
+        60,
+        10,
+        30
+      ]
+    },
+    "buildKnownLatestTerminalAndProvenance": {
+      "available": 2700,
+      "bound": 2678,
+      "margin": 22,
+      "terms": [
+        1200,
+        30,
+        120,
+        1200,
+        30,
+        60,
+        8,
+        30
+      ]
+    },
+    "buildNormalCleanup": {
+      "available": 360,
+      "bound": 298,
+      "margin": 62,
+      "terms": [
+        138,
+        30,
+        30,
+        60,
+        10,
+        30
+      ]
+    },
+    "buildQualification": {
+      "available": 900,
+      "bound": 628,
+      "margin": 272,
+      "terms": [
+        160,
+        400,
+        8,
+        60
+      ]
+    },
+    "deployForward": {
+      "available": 1800,
+      "bound": 1568,
+      "margin": 232,
+      "terms": [
+        300,
+        30,
+        56,
+        210,
+        16,
+        120,
+        420,
+        300,
+        16,
+        40,
+        60
+      ]
+    },
+    "deployIndependentWorstFirstRetirement": {
+      "available": 600,
+      "bound": 530,
+      "margin": 70,
+      "terms": [
+        30,
+        56,
+        210,
+        16,
+        120,
+        30,
+        8,
+        60
+      ]
+    },
+    "deployQualification": {
+      "available": 900,
+      "bound": 540,
+      "margin": 360,
+      "terms": [
+        240,
+        200,
+        32,
+        8,
+        60
+      ]
+    },
+    "deployRetirement": {
+      "available": 600,
+      "bound": 530,
+      "margin": 70,
+      "terms": [
+        30,
+        56,
+        210,
+        16,
+        120,
+        30,
+        8,
+        60
+      ]
+    }
+  },
+  "timingEvidenceLimit": "Conservative design arithmetic; implementation must assert actual rendered vectors and all branches. Provider guarantees and actual latencies remain unknown.",
+  "vm2Correction": {
+    "currentFileCount": 12,
+    "removeExactRedundantEntries": {
+      "evidence/APP-013/p08-sa1-release-local-20261129/artifact.py": "8d8803e74319c4fb8033e11ceb53f87a18ec5a5e83b3473370bd425d3c7bbe19",
+      "evidence/APP-013/p08-sa1-release-local-20261129/build-inputs.json": "5de9123e78453d5215872aad84c48e5401127b67d5e513765b7650bab2442953",
+      "evidence/APP-013/p08-sa1-release-local-20261129/build.py": "a36f82810a2585222bd02044d6e89000f7f58dab48c224c05edbc7dda0631bf0",
+      "evidence/APP-013/p08-sa1-release-local-20261129/contract.py": "1b28218fa8919a3fb794bbfdc7c992f37f0c133292924afa7d802a17e628cc3c",
+      "evidence/APP-013/p08-sa1-release-local-20261129/deployment.py": "908ebf398e93f3cf70c395e467081c27ef7f94c570c6d65f9e02284748a5ea56",
+      "evidence/APP-013/p08-sa1-release-local-20261129/release-binding.json": "e3fa0375ffb129e329526044ef05271c01dae4482a53671c348b696ec92ed155",
+      "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": "141ef401d8519274f8802d620d152f7441d8ab8de26daf2b83648f78d6dee6a2",
+      "evidence/APP-013/p08-sa1-release-local-20261129/test_integration.py": "b6612bfa1ea2676d34d0c6f4077a00aadc8900d6d96e913af00fb08ac91a799c",
+      "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py": "bd5eb97a46a517e64ce1ee617be1eab7a58e1d089bbef41ebb94285a0ad41974",
+      "evidence/APP-013/p08-sa1-release-local-20261129/transport.py": "49a3612ca793ff14af4a1ec0035f3b062105abdb66ee601536f3c0b0ff81a988"
+    },
+    "requiredFileCount": 2,
+    "retainExactOwningPaths": [
+      "evidence/APP-013/p08-connected-packet-20261110/test_vm2_metadata_read.py",
+      "evidence/APP-013/p08-connected-packet-20261110/vm2_metadata_read.py"
+    ],
+    "validatorUnchanged": true
+  }
+}
