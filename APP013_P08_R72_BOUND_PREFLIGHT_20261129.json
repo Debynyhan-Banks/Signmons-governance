@@ -1,0 +1,18 @@
+{
+  "section": "APP-013/3A/P08",
+  "status": "BOUND_OPENING_PREFLIGHT_PASS_NO_EXTERNAL_ACTION",
+  "verifiedAt": "2026-11-29T10:58:21.773384+00:00",
+  "sourceCommit": "371fa859cd0d022732e6aa491b6810e66b74ddc0",
+  "openingDecisionCommit": "b83ec85076ade3deaffde75c9193280d7cabeac4",
+  "signInPreflight": "PREFLIGHT_VERIFIED_NO_OPERATION_RESERVED",
+  "actualRecoveryPrepare": "PASS_COMMITTED_AUTHORITY_AT_SIMULATED_S_PLUS_1_METADATA_ONLY",
+  "publicSpec": "PASS",
+  "lowerBoundOperatorGate": "2026-11-29T11:00:00Z",
+  "latestNativeAdmission": "2026-11-29T11:16:00+00:00",
+  "openingReceipt": "PENDING_SUCCESSFUL_VERIFIED_SIGNIN",
+  "executorPath": "/private/tmp/signmons-tr45-owner-signin.py",
+  "executorSha256": "764a7cb973b2bd1a955a5119e375c408625b3a79c43d5139d54381fd084313dc",
+  "providerCalls": 0,
+  "credentialReads": 0,
+  "operationReserved": false
+}
