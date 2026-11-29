@@ -1,0 +1,13 @@
+{
+  "status": "VERIFIED_SUCCESSFUL_OPENING_BOUND",
+  "opening": {
+    "receipt": {
+      "commit": "d6f2b5be2e32bd74078753bb4cc16f1de3596ce2",
+      "path": "APP013_P08_TR45_CLOSEOUT_20261129.json",
+      "sha256": "e9de8d7b57749ee6cada177d5b6d6060de0c71bb4972fdd956604a5fd2ae2117"
+    },
+    "decisionPath": "APP013_P08_TR45_DECISION_20261129.json"
+  },
+  "onlySpecFieldChanged": "opening",
+  "timingAuthorityUnchanged": true
+}
