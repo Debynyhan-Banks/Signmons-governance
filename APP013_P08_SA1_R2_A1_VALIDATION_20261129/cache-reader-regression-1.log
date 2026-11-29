@@ -1,0 +1,19 @@
+test_authorizer_and_query_allowlist_deny_mutations_and_other_secrets (test_access_check.CacheTests.test_authorizer_and_query_allowlist_deny_mutations_and_other_secrets) ... ok
+test_competing_real_sqlite_writer_is_blocked_during_query (test_access_check.CacheTests.test_competing_real_sqlite_writer_is_blocked_during_query) ... ok
+test_config_file_symlink_and_cache_oversize_refuse (test_access_check.CacheTests.test_config_file_symlink_and_cache_oversize_refuse) ... ok
+test_config_identity_unknown_sections_defaults_and_environment_refuse (test_access_check.CacheTests.test_config_identity_unknown_sections_defaults_and_environment_refuse) ... ok
+test_database_replacement_and_config_drift_refuse (test_access_check.CacheTests.test_database_replacement_and_config_drift_refuse) ... ok
+test_exact_owner_read_no_network_no_other_secret_no_cache_or_sidecar_write (test_access_check.CacheTests.test_exact_owner_read_no_network_no_other_secret_no_cache_or_sidecar_write) ... ok
+test_existing_writer_refuses_without_wait_or_retry (test_access_check.CacheTests.test_existing_writer_refuses_without_wait_or_retry) ... ok
+test_journals_and_wal_format_refuse_without_side_effects (test_access_check.CacheTests.test_journals_and_wal_format_refuse_without_side_effects) ... ok
+test_missing_foreign_or_expired_cached_token_refuses_without_refresh (test_access_check.CacheTests.test_missing_foreign_or_expired_cached_token_refuses_without_refresh) ... ok
+test_query_exception_closes_connection_and_releases_writer_lock (test_access_check.CacheTests.test_query_exception_closes_connection_and_releases_writer_lock) ... ok
+test_schema_and_missing_database_fail_without_creation (test_access_check.CacheTests.test_schema_and_missing_database_fail_without_creation) ... ok
+test_symlink_hardlink_mode_and_owner_refuse (test_access_check.CacheTests.test_symlink_hardlink_mode_and_owner_refuse) ... ok
+test_token_shape_and_restrictions_refuse (test_access_check.CacheTests.test_token_shape_and_restrictions_refuse) ... ok
+test_total_cache_deadline_closes_database_and_releases_lock (test_access_check.CacheTests.test_total_cache_deadline_closes_database_and_releases_lock) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.138s
+
+OK

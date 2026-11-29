@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/private/tmp/sa1-r2-a1-implementation/next_sdk_witness.py", line 45, in <module>
+    bucket=encoding.DictToMessage(raw,sm.Bucket);policy=encoding.DictToMessage({'bindings':[],'etag':'fixture'},sm.Policy)
+                                                        ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/third_party/apitools/base/py/encoding_helper.py", line 129, in DictToMessage
+    return JsonToMessage(message_type, json.dumps(d))
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/third_party/apitools/base/py/encoding_helper.py", line 123, in JsonToMessage
+    return _ProtoJsonApiTools.Get().decode_message(message_type, message)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/third_party/apitools/base/py/encoding_helper.py", line 308, in decode_message
+    result = super(_ProtoJsonApiTools, self).decode_message(
+        message_type, result)
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/third_party/apitools/base/protorpclite/protojson.py", line 214, in decode_message
+    message = self.__decode_dictionary(message_type, dictionary)
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/third_party/apitools/base/protorpclite/protojson.py", line 313, in __decode_dictionary
+    setattr(message, field.name, self.decode_field(field, value))
+                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/third_party/apitools/base/py/encoding_helper.py", line 325, in decode_field
+    result = decoder(field, value)
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/third_party/apitools/base/py/encoding_helper.py", line 505, in _SafeDecodeBytes
+    result = base64.urlsafe_b64decode(str(value))
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/base64.py", line 131, in urlsafe_b64decode
+    return b64decode(s)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/base64.py", line 85, in b64decode
+    return binascii.a2b_base64(s, strict_mode=validate)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+binascii.Error: Incorrect padding

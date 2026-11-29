@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/private/tmp/sa1-r2-a1-implementation/next_sdk_witness.py", line 35, in <module>
+    values=List().Run(SimpleNamespace(filter_account=None,GetDisplayInfo=lambda:SimpleNamespace(AddFormat=lambda _:None)))
+           ~~~~^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/calliope/base.py", line 1025, in __init__
+    super(CacheCommand, self).__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+TypeError: Command.__init__() missing 2 required positional arguments: 'cli' and 'context'

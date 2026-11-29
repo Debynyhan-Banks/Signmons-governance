@@ -1,0 +1,656 @@
+{
+  "additionalCacheReaderMethods": 14,
+  "adopted": false,
+  "attendanceScheduled": false,
+  "backendBase": "b96af77e4805781a2f74d797544bb016811425bf",
+  "backendCommit": "8b40ad6d6049bc4487ec167b7b366aac948cc5ef",
+  "billingPinEncoding": "SHA256_UTF8_RESOURCE_NAME",
+  "buildSubmitted": false,
+  "cacheCeilings": {
+    "BUILD": 2,
+    "BUILD_QUALIFY": 1,
+    "DEPLOY": 2,
+    "DEPLOY_QUALIFY": 1
+  },
+  "changeId": "SA1-R2-A1",
+  "checkedAt": "2026-11-29T23:06:29Z",
+  "credentialHorizon": "Each current stage purgeEnd; strict expiry, explicit mutation-stage token equality, separate metadata validity",
+  "deployed": false,
+  "derivedManifestCount": 10,
+  "externalActionAuthorized": false,
+  "failureReconciliation": [
+    {
+      "initial": "Eight new qualification subcases failed because the test load shim replaced all restore modules with a cache-environment stub lacking SECRETS.",
+      "resolution": "Restrict shim to exact cache loader names. Both affected owning suites rerun fully and pass; no production change was needed. Initial log retained."
+    },
+    {
+      "initial": "Legacy entry/IQ1/SQ1/containment-read/qualifier local localhost/TLS, nested sandbox or process-inspection restrictions.",
+      "resolution": "Rerun only the affected unchanged methods or failed setup class with local permissions; all pass. Initial and rerun logs retained."
+    },
+    {
+      "initial": "SDK readiness witness audit blocked SDK import git version probe; follow-up fixture supplied no CLI/context constructor and a non-base64 etag.",
+      "resolution": "Stub only local git/ssh version probes; invoke actual Run methods with inert interfaces; provide a schema-correct synthetic base64 etag. Six installed-SDK boundary checks and actual collector pass. No backend source changes, real credentials or provider access."
+    }
+  ],
+  "files": {
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json": "901ca3d839e0884fe706f5998a3f209011bfb1cab5d4a79a587a74568ca14cc8",
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json": "3bcbd1b21dd98beb4aa62e8a5759dd7c01094d35f4776c5e0697f7f9b650235b",
+    "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json": "5bd3b0f38b3dd47c0445d20e27568d99fefa0e4717be024bce6c5d455d5c02a6",
+    "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json": "e4587b19eb9ededc0972581f160f90e563223e563646dda209a068a24bcf524d",
+    "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json": "4d2b011f56f54fe880f5eadd9bcd60e15439279c41d6979f862229a4fd00b748",
+    "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json": "b7cd1165935b9f937251e0b96bd912ed6cca7295529e8705d6001732811ca34e",
+    "evidence/APP-013/p08-key-correction-20261110/source-manifest.json": "a09e3c1d24a111fe92759fedb5f05fee8f7432161ad75f9e445bfa456d35f12a",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json": "c131fee7e7f8af50b7297855d2e472fc2f847af1a79386306b40f8d59501b9a2",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json": "47634113bf08c40030c3806221f2cc185eddb52f266f9bc1e2ea61e3c7654ef2",
+    "evidence/APP-013/p08-sa1-release-local-20261129/build.py": "6c2a3751f096d3b5c62260d6f9a9a00f7f4424bb2ea66484d2a5b565e668b79c",
+    "evidence/APP-013/p08-sa1-release-local-20261129/contract.py": "fb92a755bc1ac80e43fe2718a9c436a06004ee9c66871745054d04b533597075",
+    "evidence/APP-013/p08-sa1-release-local-20261129/launch.py": "bf651499f0034380c185b4792de2664f93e5f380c1f277de39ca500f1db06dc6",
+    "evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py": "4c6caea94dad1c4a731d05bb5f830d817c5357427ea1bf77366074d7c0693bd0",
+    "evidence/APP-013/p08-sa1-release-local-20261129/qualification.py": "5ec50aac4d9e5fdd88bb78e6b440e2253d4d0b5cc6b330f0be47e2518764a0c0",
+    "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": "7780339306ce543c8ad491e94e69927f88f3a5f38ac05871b394a977b7ec4199",
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py": "04735fdf5afd77dd81b66cfa0bc5528f82185aa0a414e1028dbe56da82da3939",
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py": "befd9e54aedcdff598bdf15ca220e6f651d8921286e69a7c8e215b7a2932e565",
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py": "073f26024f9a03a5e844aec46d006eceea4d371f37890282bb3201f365487746",
+    "evidence/APP-013/p08-sa1-release-local-20261129/transport.py": "870d0e87b74d16dbbbe556e8858406f87611f170928609fec5cc15a3f6d9cdae"
+  },
+  "governanceTests": 25,
+  "independentDeploymentWindowSeconds": 600,
+  "independentDeploymentWorstSeconds": 594,
+  "lateEntryAndHiddenInputExhaustionVerified": true,
+  "logs": {
+    "bound-regression-1.log": {
+      "displaySha256": "0546b111a48ef12423d3f80a9e2027dc758c5946d2eb2c715c9a61f9f749405f",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "3c2b21a0e6ec67eebe5490f4aa4a26fc780bc11f05f91af148900b884157c159",
+      "losslessArtifact": "bound-regression-1.log.gz",
+      "rawBytes": 3401,
+      "rawSha256": "0546b111a48ef12423d3f80a9e2027dc758c5946d2eb2c715c9a61f9f749405f"
+    },
+    "cache-reader-regression-1.log": {
+      "displaySha256": "d4beee48394a8afff20f8747e2cb98750d2e6de30bb68563defe15aecfeca5b9",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "67d8c95f7c34c4071aea717a2994d39a9606f7e85714ec76d9f8b8684aa23d36",
+      "losslessArtifact": "cache-reader-regression-1.log.gz",
+      "rawBytes": 2259,
+      "rawSha256": "d4beee48394a8afff20f8747e2cb98750d2e6de30bb68563defe15aecfeca5b9"
+    },
+    "containment-regression-1.log": {
+      "displaySha256": "76d488457459abed632d1b3f5899e267e64841fd16c0dc706b7d4e623430cf8c",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "9814d2d2f176d7f1ffd2be135e6713090c3b72d5838533db4f1d9ac9757ce160",
+      "losslessArtifact": "containment-regression-1.log.gz",
+      "rawBytes": 3753,
+      "rawSha256": "76d488457459abed632d1b3f5899e267e64841fd16c0dc706b7d4e623430cf8c"
+    },
+    "containment_read-fixture-permission.log": {
+      "displaySha256": "99e439a06e0eea872501eed578542cb3037e907b27973d9ebb04d54ac7ca7d94",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "3ae4aed45a7e8fcf5b2325632b3af387b4ce4bbbf924a78502848159b9cef3bf",
+      "losslessArtifact": "containment_read-fixture-permission.log.gz",
+      "rawBytes": 1353,
+      "rawSha256": "99e439a06e0eea872501eed578542cb3037e907b27973d9ebb04d54ac7ca7d94"
+    },
+    "containment_read-regression-1.log": {
+      "displaySha256": "d38817b79bc2d89901f2e29ac68c0d1557f3941b02fdf60dffd001250c7fbb35",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "19dacffa3ad3bf2ad2ecdd1c00819cb9848bc14896d2760966ccbe4722ffd557",
+      "losslessArtifact": "containment_read-regression-1.log.gz",
+      "rawBytes": 12764,
+      "rawSha256": "d38817b79bc2d89901f2e29ac68c0d1557f3941b02fdf60dffd001250c7fbb35"
+    },
+    "correction-regression-1.log": {
+      "displaySha256": "a4b0ec62b74b0ebf24c8f893d4837355ff429d891677423808a71a783866c57c",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "f5b293641e86edfba1f6afe4f337f248bb07c376cd44e7215bc63290fb0cf984",
+      "losslessArtifact": "correction-regression-1.log.gz",
+      "rawBytes": 3999,
+      "rawSha256": "a4b0ec62b74b0ebf24c8f893d4837355ff429d891677423808a71a783866c57c"
+    },
+    "entry-fixture-permission.log": {
+      "displaySha256": "fc97f83e4d64ff67162e4711c464f41964066cd8e5886145c32eaa32c1f477d6",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "9848cc6983dc5327bb0f43d5c45dd9a7d10136004f5640fed4acc7fc8fae6281",
+      "losslessArtifact": "entry-fixture-permission.log.gz",
+      "rawBytes": 811,
+      "rawSha256": "fc97f83e4d64ff67162e4711c464f41964066cd8e5886145c32eaa32c1f477d6"
+    },
+    "entry-regression-1.log": {
+      "displaySha256": "de34b7c9a6c74e21eb5aa586a8252a9eb53e0b3139b6eca78763c41e8774c7cb",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "6c1dfe68924ff7b95773d0c042b7e28013152ba183447957b59760a86e3ca73c",
+      "losslessArtifact": "entry-regression-1.log.gz",
+      "rawBytes": 39792,
+      "rawSha256": "58653d1325677d5e585ab83c68469516d48fe1f373eed32a5f85f3e22dddcd2a"
+    },
+    "governance-regression-1.log": {
+      "displaySha256": "a90c9f4ac8185aaf16f98914d5d5cc0f4d50d61d81a864e5b81bff6f6eba9c65",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "b1d373bcb37f1aca02eb9b5908ae2277967b90eaafaeaccef4b37408fcc52d93",
+      "losslessArtifact": "governance-regression-1.log.gz",
+      "rawBytes": 2023,
+      "rawSha256": "a90c9f4ac8185aaf16f98914d5d5cc0f4d50d61d81a864e5b81bff6f6eba9c65"
+    },
+    "integration-regression-1.log": {
+      "displaySha256": "0614090f9c2e43c73c3910fae6b81bfd37067715fcc6317ffef087431487b489",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "94b286f0c88fe0e3dd6292915d49a0ebef0326b97861e18e8d17ca3681cc153f",
+      "losslessArtifact": "integration-regression-1.log.gz",
+      "rawBytes": 1580,
+      "rawSha256": "0614090f9c2e43c73c3910fae6b81bfd37067715fcc6317ffef087431487b489"
+    },
+    "iq1-fixture-permission.log": {
+      "displaySha256": "a2234cfec06e4e96f69be29277f5b67403c82f44ee001094dfbd9055fae1a12f",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "ccb16b34c1441093cbe38f97bc4568b19d42d87d7df921883c0f23111f552c15",
+      "losslessArtifact": "iq1-fixture-permission.log.gz",
+      "rawBytes": 755,
+      "rawSha256": "a2234cfec06e4e96f69be29277f5b67403c82f44ee001094dfbd9055fae1a12f"
+    },
+    "iq1-regression-1.log": {
+      "displaySha256": "ea6f29c28135e24bb5f8aded9360c0ab868e4b9ca54e8cb1712a368b2e33a6c7",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "6646e7c26271bb9ea604ae230bedc2bdf92049b05ea1edddadc7049913947c9b",
+      "losslessArtifact": "iq1-regression-1.log.gz",
+      "rawBytes": 16419,
+      "rawSha256": "ea6f29c28135e24bb5f8aded9360c0ab868e4b9ca54e8cb1712a368b2e33a6c7"
+    },
+    "launch-regression-1.log": {
+      "displaySha256": "17aa02986c702c1043b24c60fc46be58a242ddf1ae9637fec3c03e2a8329234a",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "5dcf1e0b48b723cf21ac8d3ab78e9efb292468c1a635b934d4353576cdc35076",
+      "losslessArtifact": "launch-regression-1.log.gz",
+      "rawBytes": 1396,
+      "rawSha256": "17aa02986c702c1043b24c60fc46be58a242ddf1ae9637fec3c03e2a8329234a"
+    },
+    "lifecycle-regression-1.log": {
+      "displaySha256": "ade6f9b9cba37320a2c8e8825bb19bc21f7b309764db82cfb1f20d6f0e5142a4",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "fe72b7d2171962e7c4c8efc4016d2bd0b0d6685029aa3b3e175307778fbea523",
+      "losslessArtifact": "lifecycle-regression-1.log.gz",
+      "rawBytes": 2459,
+      "rawSha256": "ade6f9b9cba37320a2c8e8825bb19bc21f7b309764db82cfb1f20d6f0e5142a4"
+    },
+    "lifecycle-regression-2.log": {
+      "displaySha256": "fc39c700a17db39016fbdb03cbae24ba2114041b23f57f0eaae87ffdde8011db",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "79a7938c4f27138dbc155c75dabd2d4352b6244addc68c582ebf78f2488b1cd5",
+      "losslessArtifact": "lifecycle-regression-2.log.gz",
+      "rawBytes": 2459,
+      "rawSha256": "fc39c700a17db39016fbdb03cbae24ba2114041b23f57f0eaae87ffdde8011db"
+    },
+    "next-sdk-witness-1.log": {
+      "displaySha256": "5af5edf788b7d91d1be5494faedabd83640bc54f3c7ed88bf43abe33354daf12",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "aa6fcaedcb11cee042aacf51172f04e1a4c6265e353226c4700702ee63dc0b54",
+      "losslessArtifact": "next-sdk-witness-1.log.gz",
+      "rawBytes": 4329,
+      "rawSha256": "5af5edf788b7d91d1be5494faedabd83640bc54f3c7ed88bf43abe33354daf12"
+    },
+    "next-sdk-witness-2.log": {
+      "displaySha256": "57a8f849b24db16302cce1035e9818ed34bd156d7fc9ce4d6768614f6d69eddf",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "46913d28fa951d81f538fd4dc5e9dc4eef7eb93a7156895bbd568a955dbda126",
+      "losslessArtifact": "next-sdk-witness-2.log.gz",
+      "rawBytes": 596,
+      "rawSha256": "57a8f849b24db16302cce1035e9818ed34bd156d7fc9ce4d6768614f6d69eddf"
+    },
+    "next-sdk-witness-3.log": {
+      "displaySha256": "9024e1df4dba786e9acd0a1b882093f815765635382216db41b747eea7fd3220",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "23ba95cee6634e9ede3e153196c6d2c1d28f973825909bf5cb362aeb9f88f0e5",
+      "losslessArtifact": "next-sdk-witness-3.log.gz",
+      "rawBytes": 2455,
+      "rawSha256": "9024e1df4dba786e9acd0a1b882093f815765635382216db41b747eea7fd3220"
+    },
+    "next-sdk-witness-4.log": {
+      "displaySha256": "c72ddf3274cad9ccb64fafea3e52d508729b28d8252db7ece414ec28268c1870",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "317a936a9271098d52fe33ecc46666becd88f68122ca78670d94363431701cd6",
+      "losslessArtifact": "next-sdk-witness-4.log.gz",
+      "rawBytes": 427,
+      "rawSha256": "c72ddf3274cad9ccb64fafea3e52d508729b28d8252db7ece414ec28268c1870"
+    },
+    "node-regression-1.log": {
+      "displaySha256": "0987cb236b90d402ad3ef0af7fe08a6afa869a56d008e1592d68b6ba38fbb539",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "1a167718b6b43b9005b334275057e4988e28fdf74107eaea6974f6823ad10eb9",
+      "losslessArtifact": "node-regression-1.log.gz",
+      "rawBytes": 9996,
+      "rawSha256": "0987cb236b90d402ad3ef0af7fe08a6afa869a56d008e1592d68b6ba38fbb539"
+    },
+    "packet-regression-1.log": {
+      "displaySha256": "00999793b4264c3f943fd20a92f1e7417eab5cc49680ccd5c0f976af74236c87",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "37c2072fa8dc018f668d6941f87819e517a64ddee7693a5caeb93e44f013f9bd",
+      "losslessArtifact": "packet-regression-1.log.gz",
+      "rawBytes": 4552,
+      "rawSha256": "00999793b4264c3f943fd20a92f1e7417eab5cc49680ccd5c0f976af74236c87"
+    },
+    "ports-regression-1.log": {
+      "displaySha256": "6a3829e52b181d8e0a7cea55e004ac852809fde0079218868c0cca672b1e5e2e",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "ce13b3a6b533bd18915cf72eeae282e2b79a749f7c743e3d41a0f6c3484fea3e",
+      "losslessArtifact": "ports-regression-1.log.gz",
+      "rawBytes": 2303,
+      "rawSha256": "6a3829e52b181d8e0a7cea55e004ac852809fde0079218868c0cca672b1e5e2e"
+    },
+    "qualification-regression-1.log": {
+      "displaySha256": "eb862af4ade37313dba8b31add2f9dba10b98db5fbfab97dc27e677155ea10f8",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "f15d7b20e39ccfcbcb2bcd48b2564b420f58492f130949271c0222f96eac048b",
+      "losslessArtifact": "qualification-regression-1.log.gz",
+      "rawBytes": 26864,
+      "rawSha256": "06b2cdeb1ab00d3e41bc830cc494a5f05d63ec86ea2c5284917c76de39aaddba"
+    },
+    "qualification-regression-2.log": {
+      "displaySha256": "f1d7f22016e909a8fd0d04ed2aa58bd11bd18bad1108d8a7c31211997d51bdf2",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "8b4f532c740e64772b879fb32dc48d0cb3aa2670ef2a99ed163fcc15ff54950a",
+      "losslessArtifact": "qualification-regression-2.log.gz",
+      "rawBytes": 2121,
+      "rawSha256": "f1d7f22016e909a8fd0d04ed2aa58bd11bd18bad1108d8a7c31211997d51bdf2"
+    },
+    "qualifier-fixture-permission.log": {
+      "displaySha256": "b456c6d8a4e54ff8ff5c074d2ce7a764c24a9d9ee4d0dab61737e4e5df58c1f1",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "c5bdec21596d3a922a91c55d7f04f646efdb5d942a058e706bc9f993bb887cd5",
+      "losslessArtifact": "qualifier-fixture-permission.log.gz",
+      "rawBytes": 259,
+      "rawSha256": "b456c6d8a4e54ff8ff5c074d2ce7a764c24a9d9ee4d0dab61737e4e5df58c1f1"
+    },
+    "qualifier-regression-1.log": {
+      "displaySha256": "4778aa3e1a4ce6a33c533e50951e8bc8f8507bfe51a87ba1fea799dfa7bfd1ae",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "9878a56e54d8b4aad58dd7b2ff5ab00c7bc5853dafa7050fcae0ab52da5c4185",
+      "losslessArtifact": "qualifier-regression-1.log.gz",
+      "rawBytes": 60960,
+      "rawSha256": "4778aa3e1a4ce6a33c533e50951e8bc8f8507bfe51a87ba1fea799dfa7bfd1ae"
+    },
+    "release-regression-1.log": {
+      "displaySha256": "bfaf45bc1ca091c6798f897150939f7fc56f208ecb311fb84cbf6b25dbc0fb0b",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "73e3a454e0d847a2fca11ae62fe8c568d8b45f71ae00ecae8e79ef77fed732b9",
+      "losslessArtifact": "release-regression-1.log.gz",
+      "rawBytes": 5262,
+      "rawSha256": "bfaf45bc1ca091c6798f897150939f7fc56f208ecb311fb84cbf6b25dbc0fb0b"
+    },
+    "safeguards-after-handoff.log": {
+      "displaySha256": "a413392358033e2d7de4c58606154872338af03d669d4d209af5ff68b759c3a8",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "614b708a6164577363dc908e2364544b2244c23a7b3d9b34d0640d342725bc3f",
+      "losslessArtifact": "safeguards-after-handoff.log.gz",
+      "rawBytes": 3139,
+      "rawSha256": "a413392358033e2d7de4c58606154872338af03d669d4d209af5ff68b759c3a8"
+    },
+    "safeguards-before-handoff.log": {
+      "displaySha256": "a26c5ab143f784037674f2d2c01a2ba603d96d087c9b977cab3a7ba86a283955",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "53a15c874b8c22c1ed1c10f2406b82fa30fc224c4d3257650c8ec817ea982114",
+      "losslessArtifact": "safeguards-before-handoff.log.gz",
+      "rawBytes": 3133,
+      "rawSha256": "a26c5ab143f784037674f2d2c01a2ba603d96d087c9b977cab3a7ba86a283955"
+    },
+    "sq1-fixture-permission.log": {
+      "displaySha256": "72cf057e7b134090ec3152add46676937502f99dc19728b3eb533772feb421aa",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "4b00c3d33e955f3a1bb3a5791a2fb6adaf6439b2354c2c7c461c025fd3d51b84",
+      "losslessArtifact": "sq1-fixture-permission.log.gz",
+      "rawBytes": 3000,
+      "rawSha256": "72cf057e7b134090ec3152add46676937502f99dc19728b3eb533772feb421aa"
+    },
+    "sq1-regression-1.log": {
+      "displaySha256": "49933c9acfab80e52448e8b7f9372f30a03ce610f0657affa01734b9512f4d0f",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "e5b358e74a1d30d128c1e932051f0a85c2ce39db94d81f990e850698af123ccc",
+      "losslessArtifact": "sq1-regression-1.log.gz",
+      "rawBytes": 43551,
+      "rawSha256": "49933c9acfab80e52448e8b7f9372f30a03ce610f0657affa01734b9512f4d0f"
+    },
+    "vm2-regression-1.log": {
+      "displaySha256": "1f727816a0c8c722590738d3c5bfe1679e2d22ac5f9f0171f0f53d519be3b1ff",
+      "displayTransformation": "Trailing whitespace removed; original raw bytes retained in deterministic gzip",
+      "gzipSha256": "7f1f761ba3c245d4928005f624b3909e93e57f89b51f6ce9b5a0e0fd1a49cfdf",
+      "losslessArtifact": "vm2-regression-1.log.gz",
+      "rawBytes": 10945,
+      "rawSha256": "1f727816a0c8c722590738d3c5bfe1679e2d22ac5f9f0171f0f53d519be3b1ff"
+    }
+  },
+  "milestones": {
+    "R1NewlyClosed": 0,
+    "accepted": 4,
+    "authentication": "AUTH_OUTCOME_UNKNOWN",
+    "section3A": "OPEN",
+    "total": 8
+  },
+  "nodeTests": 139,
+  "otherCallLimitsAndWindowsUnchanged": true,
+  "ownerDecisionCommit": "30b2c110188d657ca981f7fa70a123e59f7d90cd",
+  "projectPinEncoding": "SHA256_CANONICAL_JSON_STRING",
+  "providerCalls": 0,
+  "python": {
+    "bound": {
+      "failed": 0,
+      "methods": 23,
+      "module": "test_bound",
+      "passed": 23,
+      "primaryLog": "bound-regression-1.log",
+      "resolutionLogs": [],
+      "resolvedInitialFailures": []
+    },
+    "containment": {
+      "failed": 0,
+      "methods": 26,
+      "module": "test_account_containment",
+      "passed": 26,
+      "primaryLog": "containment-regression-1.log",
+      "resolutionLogs": [],
+      "resolvedInitialFailures": []
+    },
+    "containment_read": {
+      "failed": 0,
+      "methods": 59,
+      "module": "test_account_containment_read",
+      "passed": 59,
+      "primaryLog": "containment_read-regression-1.log",
+      "resolutionLogs": [
+        "containment_read-fixture-permission.log"
+      ],
+      "resolvedInitialFailures": [
+        "test_account_containment_read.CT3Composition.test_real_fixed_coordinator_compatible",
+        "test_account_containment_read.CT3DisposableTLS",
+        "test_account_containment_read.Composition.test_real_coordinator_process"
+      ]
+    },
+    "correction": {
+      "failed": 0,
+      "methods": 28,
+      "module": "test_correction",
+      "passed": 28,
+      "primaryLog": "correction-regression-1.log",
+      "resolutionLogs": [],
+      "resolvedInitialFailures": []
+    },
+    "entry": {
+      "failed": 0,
+      "methods": 161,
+      "module": "test_entry",
+      "passed": 161,
+      "primaryLog": "entry-regression-1.log",
+      "resolutionLogs": [
+        "entry-fixture-permission.log"
+      ],
+      "resolvedInitialFailures": [
+        "test_entry.ConnectedEntryTests.test_late_child_return_preserves_payment_intent_for_cleanup",
+        "test_entry.ConnectedEntryTests.test_payment_parent_retains_then_independently_purges",
+        "test_entry.ConnectedIdentityReconciliationTests.test_assembled_worst_case_closes_at195_with_maximum_four_extra_reads",
+        "test_entry.JournalContractIntegrationTests.test_ec1_documented_response_and_optional_identity_reach_authenticated_payment"
+      ]
+    },
+    "integration": {
+      "failed": 0,
+      "methods": 10,
+      "module": "test_integration",
+      "passed": 10,
+      "primaryLog": "integration-regression-1.log",
+      "resolutionLogs": [],
+      "resolvedInitialFailures": []
+    },
+    "iq1": {
+      "failed": 0,
+      "methods": 80,
+      "module": "test_iq1_identity_boundary",
+      "passed": 80,
+      "primaryLog": "iq1-regression-1.log",
+      "resolutionLogs": [
+        "iq1-fixture-permission.log"
+      ],
+      "resolvedInitialFailures": [
+        "test_iq1_identity_boundary.ProcessTests.test_actual_coordinator_and_cleanup",
+        "test_iq1_identity_boundary.ProcessTests.test_actual_sandbox_fork_and_spawn_denied",
+        "test_iq1_identity_boundary.ProcessTests.test_actual_support_probe",
+        "test_iq1_identity_boundary.ProcessTests.test_actual_wrapped_transport_with_disposable_script",
+        "test_iq1_identity_boundary.ProcessTests.test_main_sigkill_still_runs_independent_cleanup"
+      ]
+    },
+    "launch": {
+      "failed": 0,
+      "methods": 9,
+      "module": "test_launch",
+      "passed": 9,
+      "primaryLog": "launch-regression-1.log",
+      "resolutionLogs": [],
+      "resolvedInitialFailures": []
+    },
+    "lifecycle": {
+      "failed": 0,
+      "methods": 16,
+      "module": "test_lifecycle",
+      "passed": 16,
+      "primaryLog": "lifecycle-regression-2.log",
+      "resolutionLogs": [],
+      "resolvedInitialFailures": []
+    },
+    "packet": {
+      "failed": 0,
+      "methods": 27,
+      "module": "test_packet",
+      "passed": 27,
+      "primaryLog": "packet-regression-1.log",
+      "resolutionLogs": [],
+      "resolvedInitialFailures": []
+    },
+    "ports": {
+      "failed": 0,
+      "methods": 15,
+      "module": "test_ports",
+      "passed": 15,
+      "primaryLog": "ports-regression-1.log",
+      "resolutionLogs": [],
+      "resolvedInitialFailures": []
+    },
+    "qualification": {
+      "failed": 0,
+      "methods": 14,
+      "module": "test_qualification",
+      "passed": 14,
+      "primaryLog": "qualification-regression-2.log",
+      "resolutionLogs": [],
+      "resolvedInitialFailures": []
+    },
+    "qualifier": {
+      "failed": 0,
+      "methods": 309,
+      "module": "test_qualification_launch",
+      "passed": 309,
+      "primaryLog": "qualifier-regression-1.log",
+      "resolutionLogs": [
+        "qualifier-fixture-permission.log"
+      ],
+      "resolvedInitialFailures": [
+        "test_qualification_launch.BindingRecoveryTests.test_guard_survives_actual_parent_sigkill_and_purges"
+      ]
+    },
+    "release": {
+      "failed": 0,
+      "methods": 37,
+      "module": "test_release",
+      "passed": 37,
+      "primaryLog": "release-regression-1.log",
+      "resolutionLogs": [],
+      "resolvedInitialFailures": []
+    },
+    "sq1": {
+      "failed": 0,
+      "methods": 100,
+      "module": "test_sq1_signing_boundary",
+      "passed": 100,
+      "primaryLog": "sq1-regression-1.log",
+      "resolutionLogs": [
+        "sq1-fixture-permission.log"
+      ],
+      "resolvedInitialFailures": [
+        "test_sq1_signing_boundary.ActualProcessBoundaries.test_actual_worker_execs_fresh_cleanup_with_same_owned_lease",
+        "test_sq1_signing_boundary.ActualProcessBoundaries.test_cleanup_sigterm_does_not_skip_authorized_restoration",
+        "test_sq1_signing_boundary.ActualProcessBoundaries.test_main_sigint_stops_following_main_dispatch_and_restores",
+        "test_sq1_signing_boundary.ActualProcessBoundaries.test_main_sigterm_stops_following_main_dispatch_and_restores",
+        "test_sq1_signing_boundary.ActualProcessBoundaries.test_sigint_during_settling_wait_restores_without_sign",
+        "test_sq1_signing_boundary.ActualProcessBoundaries.test_sigterm_during_settling_wait_restores_without_sign",
+        "test_sq1_signing_boundary.ActualProcessBoundaries.test_supervisor_kill_during_wait_preserves_worker_cleanup",
+        "test_sq1_signing_boundary.ActualProcessBoundaries.test_supervisor_sigkill_leaves_worker_exec_cleanup_route",
+        "test_sq1_signing_boundary.ActualProcessBoundaries.test_worker_kill_during_wait_uses_independent_supervisor_cleanup",
+        "test_sq1_signing_boundary.ActualProcessBoundaries.test_worker_sigkill_leaves_supervisor_owned_independent_cleanup",
+        "test_sq1_signing_boundary.LocalHttpBoundary.test_real_delayed_body_preserves_received403",
+        "test_sq1_signing_boundary.LocalHttpBoundary.test_real_delayed_headers_are_unknown_without_retry",
+        "test_sq1_signing_boundary.LocalHttpBoundary.test_real_http403_stream_is_projected_without_raw_denial_retention",
+        "test_sq1_signing_boundary.LocalHttpBoundary.test_real_redirect_is_not_followed_or_retried",
+        "test_sq1_signing_boundary.LocalHttpBoundary.test_real_streaming_output_limit_keeps_observed403",
+        "test_sq1_signing_boundary.SdkWatchdog.test_same_process_watchdog_survives_sdk_sigalarm_replacement",
+        "test_sq1_signing_boundary.SdkWatchdog.test_sdk_watchdog_expires_after_owning_parent_is_sigkilled"
+      ]
+    },
+    "vm2": {
+      "failed": 0,
+      "methods": 61,
+      "module": "test_vm2_metadata_read",
+      "passed": 61,
+      "primaryLog": "vm2-regression-1.log",
+      "resolutionLogs": [],
+      "resolvedInitialFailures": []
+    }
+  },
+  "pythonMethods": 975,
+  "pythonSuites": 16,
+  "realCredentialReads": 0,
+  "realSqlCalls": 0,
+  "releaseDisabled": true,
+  "remaining": [
+    "Fresh owner readiness/no-overlap/reachability",
+    "Bind the credential opening if needed, actual invocation, fresh operation IDs/window and exact external approval",
+    "Current cloud identity/access/API/billing/retention qualification",
+    "Separate build and deployment authority/provenance/independent closeout",
+    "Later adoption and diagnostic operation approval",
+    "Live authentication and same-job Sandbox settlement acceptance"
+  ],
+  "reviewCommit": "b1bb75ce799c0a3b4d0fae777eb5300427b7ef2c",
+  "safeguardsAfterHandoff": [
+    {
+      "argv": [
+        "node",
+        "scripts/frozen-baseline-check.mjs"
+      ],
+      "cwd": "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery",
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "node",
+        "scripts/docs-consistency-check.mjs"
+      ],
+      "cwd": "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery",
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "node",
+        "--test",
+        "scripts/frozen-baseline-check.test.mjs",
+        "scripts/execution-placement.test.mjs",
+        "scripts/intelligence-alignment-check.test.mjs"
+      ],
+      "cwd": "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery",
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "node",
+        "scripts/check-governance-baseline.mjs"
+      ],
+      "cwd": "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery",
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "node",
+        "scripts/architecture-check.mjs"
+      ],
+      "cwd": "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery",
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery",
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery",
+      "exitCode": 0
+    }
+  ],
+  "scopeCount": 19,
+  "scopeStatement": "No scope deviation from the approved SA1-R2-A1 review.",
+  "sdkInertWitnessCases": 6,
+  "section": "APP-013/3A/P08",
+  "sourceAndTestCount": 9,
+  "sourceAudit": {
+    "backendCommit": "8b40ad6d6049bc4487ec167b7b366aac948cc5ef",
+    "candidateUnchanged": true,
+    "committedSourcesVerified": true,
+    "currentSourcesVerified": true,
+    "guards": [
+      "release",
+      "qualifier",
+      "native",
+      "IQ1",
+      "SQ1",
+      "VM2",
+      "CT2",
+      "CT1_manifest_current_and_committed"
+    ],
+    "historicalAudits": {
+      "evidence/APP-013/p08-connected-packet-20261110/ec1-local-20261124/source-audit.json": "371176f1185c43f841296c7950c6387463f76ea0ffa77436f9b73d5fcd63886e",
+      "evidence/APP-013/p08-connected-packet-20261110/rv1-local-20261124/source-audit.json": "516631f17c35504d053bd6d18074f418efdc937bbe4dc8003752e5604b69e48f"
+    },
+    "historicalReceipts": {
+      "APP013_P08_R72_FINAL_CLOSEOUT_20261129.json": "d9140d3b39d8fe51f39f4bf7fbf1edf7b5aa6176cbbe17c4d58e4faf454b6d68",
+      "APP013_P08_RL1_FINAL_CLOSEOUT_20261129.json": "979d10019978b0afbe8e4e0c39ec50024439af7c23ee264921c9004bad5bf502",
+      "APP013_P08_RL2_FINAL_CLOSEOUT_20261129.json": "f3fa67fcbd259793ffc3c2debcb12eb9a597587f052631cb80d3df286cb9a9fd",
+      "APP013_P08_RL3_FINAL_CLOSEOUT_20261129.json": "31a1b4fba26bbb614baf9bed77408e5dfadc77b07c570267d66f38e12ef64704"
+    },
+    "imageInputsUnchanged": 416,
+    "releaseDisabled": true,
+    "scopePaths": {
+      "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json": "901ca3d839e0884fe706f5998a3f209011bfb1cab5d4a79a587a74568ca14cc8",
+      "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json": "3bcbd1b21dd98beb4aa62e8a5759dd7c01094d35f4776c5e0697f7f9b650235b",
+      "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json": "5bd3b0f38b3dd47c0445d20e27568d99fefa0e4717be024bce6c5d455d5c02a6",
+      "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json": "e4587b19eb9ededc0972581f160f90e563223e563646dda209a068a24bcf524d",
+      "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json": "4d2b011f56f54fe880f5eadd9bcd60e15439279c41d6979f862229a4fd00b748",
+      "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json": "b7cd1165935b9f937251e0b96bd912ed6cca7295529e8705d6001732811ca34e",
+      "evidence/APP-013/p08-key-correction-20261110/source-manifest.json": "a09e3c1d24a111fe92759fedb5f05fee8f7432161ad75f9e445bfa456d35f12a",
+      "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json": "c131fee7e7f8af50b7297855d2e472fc2f847af1a79386306b40f8d59501b9a2",
+      "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json": "47634113bf08c40030c3806221f2cc185eddb52f266f9bc1e2ea61e3c7654ef2",
+      "evidence/APP-013/p08-sa1-release-local-20261129/build.py": "6c2a3751f096d3b5c62260d6f9a9a00f7f4424bb2ea66484d2a5b565e668b79c",
+      "evidence/APP-013/p08-sa1-release-local-20261129/contract.py": "fb92a755bc1ac80e43fe2718a9c436a06004ee9c66871745054d04b533597075",
+      "evidence/APP-013/p08-sa1-release-local-20261129/launch.py": "bf651499f0034380c185b4792de2664f93e5f380c1f277de39ca500f1db06dc6",
+      "evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py": "4c6caea94dad1c4a731d05bb5f830d817c5357427ea1bf77366074d7c0693bd0",
+      "evidence/APP-013/p08-sa1-release-local-20261129/qualification.py": "5ec50aac4d9e5fdd88bb78e6b440e2253d4d0b5cc6b330f0be47e2518764a0c0",
+      "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": "7780339306ce543c8ad491e94e69927f88f3a5f38ac05871b394a977b7ec4199",
+      "evidence/APP-013/p08-sa1-release-local-20261129/test_lifecycle.py": "04735fdf5afd77dd81b66cfa0bc5528f82185aa0a414e1028dbe56da82da3939",
+      "evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py": "befd9e54aedcdff598bdf15ca220e6f651d8921286e69a7c8e215b7a2932e565",
+      "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py": "073f26024f9a03a5e844aec46d006eceea4d371f37890282bb3201f365487746",
+      "evidence/APP-013/p08-sa1-release-local-20261129/transport.py": "870d0e87b74d16dbbbe556e8858406f87611f170928609fec5cc15a3f6d9cdae"
+    },
+    "unrelatedAgentsSha256": "26d9e44fa5af183f80f35b2110424448a0e0326d7ae107af68d3388089797ddc"
+  },
+  "status": "LOCAL_IMPLEMENTATION_VALIDATED_RELEASE_DISABLED",
+  "totalPythonMethods": 989,
+  "verification": "All owning suites executed; only unchanged sandbox-blocked cases rerun with local fixture permissions. Modified qualification/lifecycle fixtures rerun after test correction. Current and committed source guards pass. No skipped/expected-failure substitutions."
+}

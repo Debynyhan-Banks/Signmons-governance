@@ -1,0 +1,71 @@
+"""Installed SDK serialization/dispatch witnesses; all clients and stores are inert."""
+import hashlib,io,json,os,sys,tempfile
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch,Mock
+T=Path('/private/tmp/sa1-r2-a1-implementation');SDK=Path('/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk')
+B=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+def audit(event,args):
+ if event in ('socket.connect','socket.getaddrinfo','subprocess.Popen','os.system'):raise AssertionError('EXTERNAL_BOUNDARY_REFUSED')
+ if event=='open' and isinstance(args[0],(str,bytes)) and any(x in os.fsdecode(args[0]) for x in ('/.config/gcloud/','/.aws/','/.netrc')):raise AssertionError('PRIVATE_PATH_REFUSED')
+sys.addaudithook(audit)
+sys.path[:0]=[str(SDK/'lib'),str(SDK/'lib/third_party'),str(B/'evidence/APP-013/p08-sa1-release-local-20261129')]
+os.environ.update(CLOUDSDK_CONFIG=str(T/'synthetic-sdk-config'),CLOUDSDK_CORE_ACCOUNT='debynyhan@signmons.com',CLOUDSDK_CORE_PROJECT='signmons',CLOUDSDK_CORE_DISABLE_PROMPTS='true',CLOUDSDK_CORE_DISABLE_FILE_LOGGING='true')
+Path(os.environ['CLOUDSDK_CONFIG']).mkdir(mode=0o700,exist_ok=True)
+from apitools.base.py import encoding
+from googlecloudsdk.core.resource import resource_printer
+from googlecloudsdk.core.credentials import store
+from googlecloudsdk.api_lib.util import api_enablement
+from googlecloudsdk.command_lib import info_holder
+with patch.object(info_holder.ToolsInfo,'_GetVersion',return_value='SYNTHETIC_VERSION'):
+ from googlecloudsdk.api_lib.storage import api_factory,cloud_api
+ from googlecloudsdk.api_lib.storage.gcs_json import client as gcs
+ from googlecloudsdk.command_lib.storage import storage_url
+ from googlecloudsdk.command_lib.storage.resources import resource_util,full_resource_formatter
+ from googlecloudsdk.generated_clients.apis.storage.v1 import storage_v1_messages as sm
+ from googlecloudsdk.command_lib.artifacts import requests as ar,util as ar_util
+ from surface.storage.buckets.describe import Describe
+ from surface.storage.buckets.get_iam_policy import GetIamPolicy
+from surface.auth.list import List
+import contract as c,qualification as q,transport as t,test_qualification as tests
+results=[]
+def projected(v,fmt='json',single=True):
+ out=io.StringIO();resource_printer.Print(v,fmt,out=out,single=single);return c.strict_json(out.getvalue())
+with patch.object(store.c_creds,'GetCredentialStore',return_value=SimpleNamespace(GetAccountsWithUniverseDomain=lambda:{c.OWNER:['googleapis.com']})),patch.object(store.STATIC_CREDENTIAL_PROVIDERS,'GetAccounts',return_value=[]):
+ values=List.Run(None,SimpleNamespace(filter_account=None,GetDisplayInfo=lambda:SimpleNamespace(AddFormat=lambda _:None)))
+ owner=projected(values,'json(account,status)',False)
+ assert owner==[{'account':c.OWNER,'status':'ACTIVE'}]
+ results.append('ACTUAL_AUTH_LIST_OWNER_PROJECTION')
+with patch.object(api_enablement.enable_api,'EnableService',side_effect=AssertionError('ENABLE_FORBIDDEN')) as enable:
+ assert api_enablement.PromptToEnableApi('signmons','artifactregistry.googleapis.com') is False
+ enable.assert_not_called();results.append('DISABLED_PROMPTS_DO_NOT_ENABLE_API')
+assert api_factory._get_api_class(storage_url.ProviderPrefix.GCS,False) is gcs.JsonClient
+results.append('EXACT_DEFAULT_STORAGE_JSON_CLIENT')
+raw={'name':'signmons_cloudbuild','projectNumber':'123456789012','location':'US','storageClass':'STANDARD','softDeletePolicy':{'retentionDurationSeconds':'604800'},'versioning':{'enabled':False}}
+bucket=encoding.DictToMessage(raw,sm.Bucket);policy=encoding.DictToMessage({'bindings':[],'etag':'Zml4dHVyZQ=='},sm.Policy)
+client=gcs.JsonClient.__new__(gcs.JsonClient);client.messages=sm
+client.client=SimpleNamespace(buckets=SimpleNamespace(Get=Mock(return_value=bucket),GetIamPolicy=Mock(return_value=policy)))
+with patch.object(api_factory,'get_api',return_value=client):
+ value=Describe.Run(None,SimpleNamespace(url='gs://signmons_cloudbuild',command_path=['storage','buckets','describe'],raw=True))
+ bucket_json=projected(value);policy_json=projected(GetIamPolicy.Run(None,SimpleNamespace(url='gs://signmons_cloudbuild',command_path=['storage','buckets','get-iam-policy'])))
+assert client.client.buckets.Get.call_count==1 and client.client.buckets.GetIamPolicy.call_count==1
+req=client.client.buckets.Get.call_args.args[0];assert req.bucket=='signmons_cloudbuild' and str(req.projection)=='full'
+req=client.client.buckets.GetIamPolicy.call_args.args[0];assert req.bucket=='signmons_cloudbuild' and req.optionsRequestedPolicyVersion==3
+assert policy_json.get('bindings',[])==[]
+messages=ar.GetMessages();repo=encoding.DictToMessage({'name':t.REPOSITORY,'format':'DOCKER','mode':'STANDARD_REPOSITORY','cleanupPolicies':{}},messages.Repository)
+with patch.object(ar_util.log.status,'Print'):
+ for hook in (ar_util.AddEncryptionLogToRepositoryInfo,ar_util.AddRegistryBaseToRepositoryInfo,ar_util.ConvertBytesToMB):repo=hook(repo,None)
+repo_json=projected(repo)
+evidence=q.build_resources(bucket_json,repo_json,'123456789012');assert evidence['bucketSoftDeleteSeconds']=='604800'
+result,_=tests.CollectorTests().run_case({'owner':owner,'bucket':bucket_json,'repository':repo_json,'bucket_policy':policy_json})
+assert result['status']=='BUILD_PREREQUISITES_QUALIFIED'
+results.extend(['ACTUAL_BUCKET_RAW_FULL_PROJECTION','ACTUAL_BUCKET_IAM_V3_READ','REPOSITORY_RESPONSE_HOOKS_AND_COLLECTOR'])
+files={}
+for module in tuple(sys.modules.values()):
+ name=getattr(module,'__file__',None)
+ if name:
+  path=Path(name)
+  if path.is_file() and str(path).startswith(str(SDK)) and path.suffix in ('.py','.so'):
+   files[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
+(T/'next-sdk-loaded-files.json').write_text(json.dumps(files,indent=2,sort_keys=True)+'\n')
+print(json.dumps({'status':'PASS','cases':results,'externalCalls':0,'realCredentialReads':0,'loadedSdkFiles':len(files),'qualificationCollectorStatus':result['status']},indent=2))

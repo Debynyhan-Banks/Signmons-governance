@@ -1,0 +1,31 @@
+test_account_and_sessions (test_account_containment.Containment.test_account_and_sessions) ... ok
+test_claims_and_foreign_identity (test_account_containment.Containment.test_claims_and_foreign_identity) ... ok
+test_equal_and_newer_seconds (test_account_containment.Containment.test_equal_and_newer_seconds) ... ok
+test_existing_validators_invoked_no_native_fallback (test_account_containment.Containment.test_existing_validators_invoked_no_native_fallback) ... ok
+test_explicit_booleans (test_account_containment.Containment.test_explicit_booleans) ... ok
+test_isolation_concurrency_no_mutation (test_account_containment.Containment.test_isolation_concurrency_no_mutation) ... ok
+test_missing_fields (test_account_containment.Containment.test_missing_fields) ... ok
+test_operation_binding_and_status (test_account_containment.Containment.test_operation_binding_and_status) ... ok
+test_public_provenance_and_safe_unknown (test_account_containment.Containment.test_public_provenance_and_safe_unknown) ... ok
+test_serializers_duplicate_invalid_multiuser (test_account_containment.Containment.test_serializers_duplicate_invalid_multiuser) ... ok
+test_stale_second_and_old_shared_cutoff (test_account_containment.Containment.test_stale_second_and_old_shared_cutoff) ... ok
+test_timestamp_shapes (test_account_containment.Containment.test_timestamp_shapes) ... ok
+test_current_account_strict_shapes_sessions_and_binding (test_account_containment.CurrentContainment.test_current_account_strict_shapes_sessions_and_binding) ... ok
+test_current_helpers_are_inert_and_do_not_mutate_inputs_or_history (test_account_containment.CurrentContainment.test_current_helpers_are_inert_and_do_not_mutate_inputs_or_history) ... ok
+test_final_bound_includes_policy_initial_and_requested (test_account_containment.CurrentContainment.test_final_bound_includes_policy_initial_and_requested) ... ok
+test_firebase_strict_json_types_target_and_binding (test_account_containment.CurrentContainment.test_firebase_strict_json_types_target_and_binding) ... ok
+test_inherited_validator_failure_cannot_leave_accepted_flags (test_account_containment.CurrentContainment.test_inherited_validator_failure_cannot_leave_accepted_flags) ... ok
+test_initial_and_final_account_identity_and_status_drift (test_account_containment.CurrentContainment.test_initial_and_final_account_identity_and_status_drift) ... ok
+test_initial_and_final_account_use_actual_validators (test_account_containment.CurrentContainment.test_initial_and_final_account_use_actual_validators) ... ok
+test_initial_and_final_firebase_identity_claim_status_drift (test_account_containment.CurrentContainment.test_initial_and_final_firebase_identity_claim_status_drift) ... ok
+test_invalid_or_future_requested_and_observed_timestamps (test_account_containment.CurrentContainment.test_invalid_or_future_requested_and_observed_timestamps) ... ok
+test_policy_rejects_inconsistent_operation_absence_or_timestamp (test_account_containment.CurrentContainment.test_policy_rejects_inconsistent_operation_absence_or_timestamp) ... ok
+test_r51_policy_actual_immutable_provenance_and_ceil (test_account_containment.CurrentContainment.test_r51_policy_actual_immutable_provenance_and_ceil) ... ok
+test_stale_current_timestamp_is_observed_but_not_containment (test_account_containment.CurrentContainment.test_stale_current_timestamp_is_observed_but_not_containment) ... ok
+test_exact_r54_receipts_and_tampering (test_account_containment.R54PolicyTests.test_exact_r54_receipts_and_tampering) ... ok
+test_new_policy_cannot_use_old_revocation_bound (test_account_containment.R54PolicyTests.test_new_policy_cannot_use_old_revocation_bound) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.010s
+
+OK

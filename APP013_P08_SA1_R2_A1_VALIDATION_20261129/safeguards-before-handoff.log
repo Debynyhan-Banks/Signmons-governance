@@ -1,0 +1,44 @@
+{"cwd": "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery", "argv": ["node", "scripts/frozen-baseline-check.mjs"]}
+frozen-baseline-check passed
+{"cwd": "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery", "argv": ["node", "scripts/docs-consistency-check.mjs"]}
+docs-consistency-check passed
+{"cwd": "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery", "argv": ["node", "--test", "scripts/frozen-baseline-check.test.mjs", "scripts/execution-placement.test.mjs", "scripts/intelligence-alignment-check.test.mjs"]}
+✔ current pointer and handoff have properly placed status and ordered steps (1.852375ms)
+✔ prior swapped-row/step failure is rejected without touching repository files (2.506ms)
+✔ missing or duplicated backend rows fail (2.908708ms)
+✔ missing or nonsequential next actions fail (3.115208ms)
+✔ current checkout passes pinned baseline (26.387917ms)
+✔ automatic-admission amendment changes exactly two frozen sections and leaves ticket intact (1.617833ms)
+✔ old operator requirement cannot replace adopted automatic admission (0.7935ms)
+✔ core-release amendment changes exactly the approved two frozen sections (6.549458ms)
+✔ core-release proposal refuses malformed data and missing or duplicated targets (3.54725ms)
+✔ core-release amendment retains consent, delivery, privacy, audit and downstream safeguards (6.787958ms)
+✔ amendment does not permit weakening service or downstream authority (2.29575ms)
+✔ malformed amendment and missing or duplicate targets fail closed (0.122ms)
+✔ changing acceptance text is rejected without editing repositories (0.830416ms)
+✔ changing section dependency is rejected (0.825541ms)
+✔ new section cannot silently increase denominator (0.791667ms)
+✔ reordering or renaming section is rejected (0.701375ms)
+✔ missing and duplicate protected section refuse (1.212292ms)
+✔ ticket criterion mutation is rejected, checkbox evidence change permitted (2.038959ms)
+✔ status/evidence outside frozen requirements can be updated (0.771125ms)
+✔ missing pinned history fails closed (0.083084ms)
+✔ missing immutable core-release proposal fails closed even when older pins are available (40.678333ms)
+✔ current synchronized dependency order passes (0.804125ms)
+✔ blank Next and stale backend fail (0.143959ms)
+✔ out-of-order queue and pointer fail (0.065208ms)
+✔ full acceptance promotion can advance to the remaining suffix (0.061875ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.264042
+{"cwd": "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery", "argv": ["node", "scripts/check-governance-baseline.mjs"]}
+docs-consistency-check passed
+{"cwd": "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery", "argv": ["node", "scripts/architecture-check.mjs"]}
+architecture-check passed
+{"cwd": "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery", "argv": ["git", "diff", "--check"]}
+{"cwd": "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery", "argv": ["git", "diff", "--check"]}

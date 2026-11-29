@@ -1,0 +1,42 @@
+test_all_command_failures_contain_and_never_retry (test_release.BuildTests.test_all_command_failures_contain_and_never_retry) ... ok
+test_archive_exact_and_repeatable (test_release.BuildTests.test_archive_exact_and_repeatable) ... ok
+test_archive_rejects_link_traversal_or_blob_drift (test_release.BuildTests.test_archive_rejects_link_traversal_or_blob_drift) ... ok
+test_bad_source_registry_status_and_returned_ids (test_release.BuildTests.test_bad_source_registry_status_and_returned_ids) ... ok
+test_builder_source_generation_and_request_drift_refused (test_release.BuildTests.test_builder_source_generation_and_request_drift_refused) ... ok
+test_cache_phase_boundaries_are_durable_even_without_forward_cache (test_release.BuildTests.test_cache_phase_boundaries_are_durable_even_without_forward_cache) ... ok
+test_cleanup_failure_is_unknown_and_call_budget_shared (test_release.BuildTests.test_cleanup_failure_is_unknown_and_call_budget_shared) ... ok
+test_concurrent_lock_and_deadline (test_release.BuildTests.test_concurrent_lock_and_deadline) ... ok
+test_credential_coverage_before_mutation_and_independent_read_is_reserved (test_release.BuildTests.test_credential_coverage_before_mutation_and_independent_read_is_reserved) ... ok
+test_explicit_stage_and_owned_purge_after_admission_closes (test_release.BuildTests.test_explicit_stage_and_owned_purge_after_admission_closes) ... ok
+test_failed_independent_coverage_is_consumed_without_cleanup_dispatch (test_release.BuildTests.test_failed_independent_coverage_is_consumed_without_cleanup_dispatch) ... ok
+test_independent_readback_never_removes_later_membership (test_release.BuildTests.test_independent_readback_never_removes_later_membership) ... ok
+test_insufficient_shared_budget_refuses_before_dispatch (test_release.BuildTests.test_insufficient_shared_budget_refuses_before_dispatch) ... ok
+test_interruption_and_journal_failure_cleanup (test_release.BuildTests.test_interruption_and_journal_failure_cleanup) ... ok
+test_missing_invalid_or_failed_coverage_cannot_create_build_resources (test_release.BuildTests.test_missing_invalid_or_failed_coverage_cannot_create_build_resources) ... ok
+test_native_fixed_upload_and_build_request_boundary (test_release.BuildTests.test_native_fixed_upload_and_build_request_boundary) ... ok
+test_native_operation_cannot_move_attempt_to_another_root (test_release.BuildTests.test_native_operation_cannot_move_attempt_to_another_root) ... ok
+test_native_refuses_proof_and_missing_approval_before_process (test_release.BuildTests.test_native_refuses_proof_and_missing_approval_before_process) ... ok
+test_native_rejects_extra_inventory_without_process (test_release.BuildTests.test_native_rejects_extra_inventory_without_process) ... ok
+test_persistence_failure_does_not_skip_cleanup (test_release.BuildTests.test_persistence_failure_does_not_skip_cleanup) ... ok
+test_polling_is_finite_and_cleanup_reserved (test_release.BuildTests.test_polling_is_finite_and_cleanup_reserved) ... ok
+test_preexisting_and_conditional_grants_preserved (test_release.BuildTests.test_preexisting_and_conditional_grants_preserved) ... ok
+test_preflight_deadline_is_not_extended_by_a_late_response (test_release.BuildTests.test_preflight_deadline_is_not_extended_by_a_late_response) ... ok
+test_rollback_and_monotonic_stall (test_release.BuildTests.test_rollback_and_monotonic_stall) ... ok
+test_sdk_tag_resource_names_and_collision (test_release.BuildTests.test_sdk_tag_resource_names_and_collision) ... ok
+test_sigterm_runs_owned_cleanup_and_restores_handler (test_release.BuildTests.test_sigterm_runs_owned_cleanup_and_restores_handler) ... ok
+test_success_one_submission_cleanup_and_receipt (test_release.BuildTests.test_success_one_submission_cleanup_and_receipt) ... ok
+test_uncertain_create_empty_or_ambiguous_reconciliation_consumed (test_release.BuildTests.test_uncertain_create_empty_or_ambiguous_reconciliation_consumed) ... ok
+test_disabled_and_adopted_strict_receipts (test_release.ContractTests.test_disabled_and_adopted_strict_receipts) ... ok
+test_json_duplicates_and_nonfinite (test_release.ContractTests.test_json_duplicates_and_nonfinite) ... ok
+test_manifest_tamper_at_every_new_dependency (test_release.ContractTests.test_manifest_tamper_at_every_new_dependency) ... ok
+test_prepared_deployment_has_no_retirement_circularity (test_release.ContractTests.test_prepared_deployment_has_no_retirement_circularity) ... ok
+test_receipt_false_bool_or_unknown_never_adopts (test_release.ContractTests.test_receipt_false_bool_or_unknown_never_adopts) ... ok
+test_release_cannot_substitute_another_well_formed_source_digest (test_release.ContractTests.test_release_cannot_substitute_another_well_formed_source_digest) ... ok
+test_scope_edges_and_cleanup_no_current_time_dependency (test_release.ContractTests.test_scope_edges_and_cleanup_no_current_time_dependency) ... ok
+test_bounded_local_process_success_and_invalid_output (test_release.ProcessTests.test_bounded_local_process_success_and_invalid_output) ... ok
+test_http_dripping_or_slow_close_stays_inside_original_deadline (test_release.ProcessTests.test_http_dripping_or_slow_close_stays_inside_original_deadline) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 32.368s
+
+OK

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "cases": [
+    "ACTUAL_AUTH_LIST_OWNER_PROJECTION",
+    "DISABLED_PROMPTS_DO_NOT_ENABLE_API",
+    "EXACT_DEFAULT_STORAGE_JSON_CLIENT",
+    "ACTUAL_BUCKET_RAW_FULL_PROJECTION",
+    "ACTUAL_BUCKET_IAM_V3_READ",
+    "REPOSITORY_RESPONSE_HOOKS_AND_COLLECTOR"
+  ],
+  "externalCalls": 0,
+  "realCredentialReads": 0,
+  "loadedSdkFiles": 845,
+  "qualificationCollectorStatus": "BUILD_PREREQUISITES_QUALIFIED"
+}

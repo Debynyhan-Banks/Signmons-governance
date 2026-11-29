@@ -1,0 +1,275 @@
+test_billing_pin_and_malformed_values_through_collector (test_qualification.CollectorTests.test_billing_pin_and_malformed_values_through_collector) ... ok
+test_credential_isolation_and_no_stage_chaining (test_qualification.CollectorTests.test_credential_isolation_and_no_stage_chaining) ... ok
+test_every_collection_failure_is_unknown (test_qualification.CollectorTests.test_every_collection_failure_is_unknown) ... ok
+test_missing_null_wrong_principal_and_retention (test_qualification.CollectorTests.test_missing_null_wrong_principal_and_retention) ... ok
+test_prerequisites_only_and_receipt_binding (test_qualification.CollectorTests.test_prerequisites_only_and_receipt_binding) ... ok
+test_raw_json_bounds (test_qualification.CollectorTests.test_raw_json_bounds) ... ok
+test_retention_metadata_is_typed_and_unreviewed_kms_dependency_blocks (test_qualification.CollectorTests.test_retention_metadata_is_typed_and_unreviewed_kms_dependency_blocks) ... ok
+test_installed_sdk_billing_serialization_and_actual_collector (test_qualification.NativeCredentialTests.test_installed_sdk_billing_serialization_and_actual_collector) ... ok
+test_missing_or_mismatched_current_owner_token_refuses (test_qualification.NativeCredentialTests.test_missing_or_mismatched_current_owner_token_refuses) ...
+  test_missing_or_mismatched_current_owner_token_refuses (test_qualification.NativeCredentialTests.test_missing_or_mismatched_current_owner_token_refuses) (stage='DEPLOY', claimed='') ... ERROR
+  test_missing_or_mismatched_current_owner_token_refuses (test_qualification.NativeCredentialTests.test_missing_or_mismatched_current_owner_token_refuses) (stage='DEPLOY', claimed='DIFFERENT_SYNTHETIC_OWNER_TOKEN') ... ERROR
+test_native_billing_and_project_projection_preserve_distinct_hash_conventions (test_qualification.NativeCredentialTests.test_native_billing_and_project_projection_preserve_distinct_hash_conventions) ... ok
+test_stage_purge_horizon_with_real_cache_reader (test_qualification.NativeCredentialTests.test_stage_purge_horizon_with_real_cache_reader) ...
+  test_stage_purge_horizon_with_real_cache_reader (test_qualification.NativeCredentialTests.test_stage_purge_horizon_with_real_cache_reader) (stage='DEPLOY_QUALIFY', offset=-1) ... ERROR
+  test_stage_purge_horizon_with_real_cache_reader (test_qualification.NativeCredentialTests.test_stage_purge_horizon_with_real_cache_reader) (stage='DEPLOY_QUALIFY', offset=0) ... ERROR
+  test_stage_purge_horizon_with_real_cache_reader (test_qualification.NativeCredentialTests.test_stage_purge_horizon_with_real_cache_reader) (stage='DEPLOY_QUALIFY', offset=1) ... ERROR
+  test_stage_purge_horizon_with_real_cache_reader (test_qualification.NativeCredentialTests.test_stage_purge_horizon_with_real_cache_reader) (stage='DEPLOY', offset=-1) ... ERROR
+  test_stage_purge_horizon_with_real_cache_reader (test_qualification.NativeCredentialTests.test_stage_purge_horizon_with_real_cache_reader) (stage='DEPLOY', offset=0) ... ERROR
+  test_stage_purge_horizon_with_real_cache_reader (test_qualification.NativeCredentialTests.test_stage_purge_horizon_with_real_cache_reader) (stage='DEPLOY', offset=1) ... ERROR
+test_actual_registry_protocol_both_hosts (test_qualification.RegistryTests.test_actual_registry_protocol_both_hosts) ... ok
+test_ambiguous_platform_and_challenge_refused (test_qualification.RegistryTests.test_ambiguous_platform_and_challenge_refused) ... ok
+test_no_arbitrary_exchange_or_redirect (test_qualification.RegistryTests.test_no_arbitrary_exchange_or_redirect) ... ok
+
+======================================================================
+ERROR: test_missing_or_mismatched_current_owner_token_refuses (test_qualification.NativeCredentialTests.test_missing_or_mismatched_current_owner_token_refuses) (stage='DEPLOY', claimed='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py", line 171, in test_missing_or_mismatched_current_owner_token_refuses
+    with self.subTest(stage=stage,claimed=claimed),self.native(stage,claimed=claimed) as (_,native,obj,acl,config):
+                                                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py", line 145, in native
+    obj=launch.Operation(p,native,operation,clock=time.time,monotonic=time.monotonic,pause=time.sleep)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 16, in __init__
+    self.p=copy.deepcopy(plan);self.times=t.validate_plan(self.p)
+                                          ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 98, in validate_plan
+    need(p['inventory']==vectors(p),'BUILD_INVENTORY')
+                         ~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 90, in vectors
+    v.update(descriptors(p))
+             ~~~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 44, in descriptors
+    restore,legacy,base,sha=modules();r=p['resources'];restore.CANDIDATE=r['release']['revision'];restore.IMAGE=r['release']['image']
+                            ~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 18, in modules
+    binding.apply_restore(restore,base)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/binding.py", line 53, in apply_restore
+    restore.SECRETS=tuple(s for s in restore.SECRETS if s!=STRIPE)+((STRIPE,) if corrected(cfg) else ())
+                                     ^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'SECRETS'
+
+======================================================================
+ERROR: test_missing_or_mismatched_current_owner_token_refuses (test_qualification.NativeCredentialTests.test_missing_or_mismatched_current_owner_token_refuses) (stage='DEPLOY', claimed='DIFFERENT_SYNTHETIC_OWNER_TOKEN')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py", line 171, in test_missing_or_mismatched_current_owner_token_refuses
+    with self.subTest(stage=stage,claimed=claimed),self.native(stage,claimed=claimed) as (_,native,obj,acl,config):
+                                                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py", line 145, in native
+    obj=launch.Operation(p,native,operation,clock=time.time,monotonic=time.monotonic,pause=time.sleep)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 16, in __init__
+    self.p=copy.deepcopy(plan);self.times=t.validate_plan(self.p)
+                                          ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 98, in validate_plan
+    need(p['inventory']==vectors(p),'BUILD_INVENTORY')
+                         ~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 90, in vectors
+    v.update(descriptors(p))
+             ~~~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 44, in descriptors
+    restore,legacy,base,sha=modules();r=p['resources'];restore.CANDIDATE=r['release']['revision'];restore.IMAGE=r['release']['image']
+                            ~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 18, in modules
+    binding.apply_restore(restore,base)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/binding.py", line 53, in apply_restore
+    restore.SECRETS=tuple(s for s in restore.SECRETS if s!=STRIPE)+((STRIPE,) if corrected(cfg) else ())
+                                     ^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'SECRETS'
+
+======================================================================
+ERROR: test_stage_purge_horizon_with_real_cache_reader (test_qualification.NativeCredentialTests.test_stage_purge_horizon_with_real_cache_reader) (stage='DEPLOY_QUALIFY', offset=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py", line 158, in test_stage_purge_horizon_with_real_cache_reader
+    with self.subTest(stage=stage,offset=offset),self.native(stage,offset) as (p,native,obj,acl,config):
+                                                 ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py", line 145, in native
+    obj=launch.Operation(p,native,operation,clock=time.time,monotonic=time.monotonic,pause=time.sleep)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 16, in __init__
+    self.p=copy.deepcopy(plan);self.times=t.validate_plan(self.p)
+                                          ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 98, in validate_plan
+    need(p['inventory']==vectors(p),'BUILD_INVENTORY')
+                         ~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 90, in vectors
+    v.update(descriptors(p))
+             ~~~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 44, in descriptors
+    restore,legacy,base,sha=modules();r=p['resources'];restore.CANDIDATE=r['release']['revision'];restore.IMAGE=r['release']['image']
+                            ~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 18, in modules
+    binding.apply_restore(restore,base)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/binding.py", line 53, in apply_restore
+    restore.SECRETS=tuple(s for s in restore.SECRETS if s!=STRIPE)+((STRIPE,) if corrected(cfg) else ())
+                                     ^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'SECRETS'
+
+======================================================================
+ERROR: test_stage_purge_horizon_with_real_cache_reader (test_qualification.NativeCredentialTests.test_stage_purge_horizon_with_real_cache_reader) (stage='DEPLOY_QUALIFY', offset=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py", line 158, in test_stage_purge_horizon_with_real_cache_reader
+    with self.subTest(stage=stage,offset=offset),self.native(stage,offset) as (p,native,obj,acl,config):
+                                                 ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py", line 145, in native
+    obj=launch.Operation(p,native,operation,clock=time.time,monotonic=time.monotonic,pause=time.sleep)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 16, in __init__
+    self.p=copy.deepcopy(plan);self.times=t.validate_plan(self.p)
+                                          ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 98, in validate_plan
+    need(p['inventory']==vectors(p),'BUILD_INVENTORY')
+                         ~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 90, in vectors
+    v.update(descriptors(p))
+             ~~~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 44, in descriptors
+    restore,legacy,base,sha=modules();r=p['resources'];restore.CANDIDATE=r['release']['revision'];restore.IMAGE=r['release']['image']
+                            ~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 18, in modules
+    binding.apply_restore(restore,base)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/binding.py", line 53, in apply_restore
+    restore.SECRETS=tuple(s for s in restore.SECRETS if s!=STRIPE)+((STRIPE,) if corrected(cfg) else ())
+                                     ^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'SECRETS'
+
+======================================================================
+ERROR: test_stage_purge_horizon_with_real_cache_reader (test_qualification.NativeCredentialTests.test_stage_purge_horizon_with_real_cache_reader) (stage='DEPLOY_QUALIFY', offset=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py", line 158, in test_stage_purge_horizon_with_real_cache_reader
+    with self.subTest(stage=stage,offset=offset),self.native(stage,offset) as (p,native,obj,acl,config):
+                                                 ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py", line 145, in native
+    obj=launch.Operation(p,native,operation,clock=time.time,monotonic=time.monotonic,pause=time.sleep)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 16, in __init__
+    self.p=copy.deepcopy(plan);self.times=t.validate_plan(self.p)
+                                          ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 98, in validate_plan
+    need(p['inventory']==vectors(p),'BUILD_INVENTORY')
+                         ~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 90, in vectors
+    v.update(descriptors(p))
+             ~~~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 44, in descriptors
+    restore,legacy,base,sha=modules();r=p['resources'];restore.CANDIDATE=r['release']['revision'];restore.IMAGE=r['release']['image']
+                            ~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 18, in modules
+    binding.apply_restore(restore,base)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/binding.py", line 53, in apply_restore
+    restore.SECRETS=tuple(s for s in restore.SECRETS if s!=STRIPE)+((STRIPE,) if corrected(cfg) else ())
+                                     ^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'SECRETS'
+
+======================================================================
+ERROR: test_stage_purge_horizon_with_real_cache_reader (test_qualification.NativeCredentialTests.test_stage_purge_horizon_with_real_cache_reader) (stage='DEPLOY', offset=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py", line 158, in test_stage_purge_horizon_with_real_cache_reader
+    with self.subTest(stage=stage,offset=offset),self.native(stage,offset) as (p,native,obj,acl,config):
+                                                 ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py", line 145, in native
+    obj=launch.Operation(p,native,operation,clock=time.time,monotonic=time.monotonic,pause=time.sleep)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 16, in __init__
+    self.p=copy.deepcopy(plan);self.times=t.validate_plan(self.p)
+                                          ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 98, in validate_plan
+    need(p['inventory']==vectors(p),'BUILD_INVENTORY')
+                         ~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 90, in vectors
+    v.update(descriptors(p))
+             ~~~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 44, in descriptors
+    restore,legacy,base,sha=modules();r=p['resources'];restore.CANDIDATE=r['release']['revision'];restore.IMAGE=r['release']['image']
+                            ~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 18, in modules
+    binding.apply_restore(restore,base)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/binding.py", line 53, in apply_restore
+    restore.SECRETS=tuple(s for s in restore.SECRETS if s!=STRIPE)+((STRIPE,) if corrected(cfg) else ())
+                                     ^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'SECRETS'
+
+======================================================================
+ERROR: test_stage_purge_horizon_with_real_cache_reader (test_qualification.NativeCredentialTests.test_stage_purge_horizon_with_real_cache_reader) (stage='DEPLOY', offset=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py", line 158, in test_stage_purge_horizon_with_real_cache_reader
+    with self.subTest(stage=stage,offset=offset),self.native(stage,offset) as (p,native,obj,acl,config):
+                                                 ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py", line 145, in native
+    obj=launch.Operation(p,native,operation,clock=time.time,monotonic=time.monotonic,pause=time.sleep)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 16, in __init__
+    self.p=copy.deepcopy(plan);self.times=t.validate_plan(self.p)
+                                          ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 98, in validate_plan
+    need(p['inventory']==vectors(p),'BUILD_INVENTORY')
+                         ~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 90, in vectors
+    v.update(descriptors(p))
+             ~~~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 44, in descriptors
+    restore,legacy,base,sha=modules();r=p['resources'];restore.CANDIDATE=r['release']['revision'];restore.IMAGE=r['release']['image']
+                            ~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 18, in modules
+    binding.apply_restore(restore,base)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/binding.py", line 53, in apply_restore
+    restore.SECRETS=tuple(s for s in restore.SECRETS if s!=STRIPE)+((STRIPE,) if corrected(cfg) else ())
+                                     ^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'SECRETS'
+
+======================================================================
+ERROR: test_stage_purge_horizon_with_real_cache_reader (test_qualification.NativeCredentialTests.test_stage_purge_horizon_with_real_cache_reader) (stage='DEPLOY', offset=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py", line 158, in test_stage_purge_horizon_with_real_cache_reader
+    with self.subTest(stage=stage,offset=offset),self.native(stage,offset) as (p,native,obj,acl,config):
+                                                 ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py", line 145, in native
+    obj=launch.Operation(p,native,operation,clock=time.time,monotonic=time.monotonic,pause=time.sleep)
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/launch.py", line 16, in __init__
+    self.p=copy.deepcopy(plan);self.times=t.validate_plan(self.p)
+                                          ~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 98, in validate_plan
+    need(p['inventory']==vectors(p),'BUILD_INVENTORY')
+                         ~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/transport.py", line 90, in vectors
+    v.update(descriptors(p))
+             ~~~~~~~~~~~^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 44, in descriptors
+    restore,legacy,base,sha=modules();r=p['resources'];restore.CANDIDATE=r['release']['revision'];restore.IMAGE=r['release']['image']
+                            ~~~~~~~^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129/lifecycle.py", line 18, in modules
+    binding.apply_restore(restore,base)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-key-correction-20261110/binding.py", line 53, in apply_restore
+    restore.SECRETS=tuple(s for s in restore.SECRETS if s!=STRIPE)+((STRIPE,) if corrected(cfg) else ())
+                                     ^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'SECRETS'
+
+----------------------------------------------------------------------
+Ran 14 tests in 48.464s
+
+FAILED (errors=8)

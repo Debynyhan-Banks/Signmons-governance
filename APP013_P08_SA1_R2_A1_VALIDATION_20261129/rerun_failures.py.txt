@@ -1,0 +1,11 @@
+import json,re,subprocess,sys
+from pathlib import Path
+T=Path('/private/tmp/sa1-r2-a1-implementation');B=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');APP=B/'evidence/APP-013'
+folders={'entry':'p08-native-entry-local-20261101/source','iq1':'p08-connected-packet-20261110','sq1':'p08-connected-packet-20261110','containment_read':'p08-connected-packet-20261110'}
+for key in sys.argv[1:]:
+ raw=(T/'logs'/(key+'-regression-1.log')).read_text()
+ names=sorted(set(re.findall(r'^(?:FAIL|ERROR): \S+ \(([^)]+)\)',raw,re.M)))
+ assert names,key
+ code='import sys,unittest;sys.path.insert(0,'+repr(str(APP/folders[key]))+');suite=unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromName(n) for n in '+repr(names)+');result=unittest.TextTestRunner(verbosity=2).run(suite);sys.exit(not result.wasSuccessful())'
+ with (T/'logs'/(key+'-fixture-permission.log')).open('x') as log:r=subprocess.run([sys.executable,'-I','-B','-c',code],cwd=B,stdout=log,stderr=subprocess.STDOUT,timeout=300)
+ print(json.dumps({'suite':key,'methods':names,'exitCode':r.returncode}),flush=True)

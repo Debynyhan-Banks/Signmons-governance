@@ -1,0 +1,50 @@
+Traceback (most recent call last):
+  File "/private/tmp/sa1-r2-a1-implementation/next_sdk_witness.py", line 19, in <module>
+    from googlecloudsdk.api_lib.storage import api_factory,cloud_api
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/api_lib/storage/api_factory.py", line 22, in <module>
+    from googlecloudsdk.api_lib.storage.gcs_grpc import client as gcs_grpc_client
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/api_lib/storage/gcs_grpc/client.py", line 22, in <module>
+    from googlecloudsdk.api_lib.storage.gcs_grpc import download
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/api_lib/storage/gcs_grpc/download.py", line 20, in <module>
+    from googlecloudsdk.api_lib.storage.gcs_grpc import grpc_util
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/api_lib/storage/gcs_grpc/grpc_util.py", line 24, in <module>
+    from googlecloudsdk.command_lib.storage import encryption_util
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/command_lib/storage/encryption_util.py", line 25, in <module>
+    from googlecloudsdk.command_lib.storage import hash_util
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/command_lib/storage/hash_util.py", line 25, in <module>
+    from googlecloudsdk.command_lib.storage import fast_crc32c_util
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/command_lib/storage/fast_crc32c_util.py", line 269, in <module>
+    _HASH_CHECK_WARNING_BASE = _get_hash_check_warning_base()
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/command_lib/storage/fast_crc32c_util.py", line 254, in _get_hash_check_warning_base
+    google_crc32c_install_step = get_google_crc32c_install_command()
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/command_lib/storage/fast_crc32c_util.py", line 242, in get_google_crc32c_install_command
+    sdk_info = info_holder.InfoHolder()
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/command_lib/info_holder.py", line 157, in __init__
+    self.tools = ToolsInfo(anonymizer)
+                 ~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/command_lib/info_holder.py", line 633, in __init__
+    self.git_version = self._GitVersion()
+                       ~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/command_lib/info_holder.py", line 637, in _GitVersion
+    return self._GetVersion(['git', '--version'])
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/command_lib/info_holder.py", line 645, in _GetVersion
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1857, in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/sa1-r2-a1-implementation/next_sdk_witness.py", line 9, in audit
+    if event in ('socket.connect','socket.getaddrinfo','subprocess.Popen','os.system'):raise AssertionError('EXTERNAL_BOUNDARY_REFUSED')
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: EXTERNAL_BOUNDARY_REFUSED
