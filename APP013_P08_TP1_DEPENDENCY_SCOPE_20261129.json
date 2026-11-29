@@ -1,0 +1,28 @@
+{
+  "baseCommit": "331df03632caf45178260ce29fb6955609ca7a3d",
+  "allowedFiles": [
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json",
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json",
+    "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json",
+    "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json",
+    "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json",
+    "evidence/APP-013/p08-coordinator-auth-local-20261031/source/authority.mjs",
+    "evidence/APP-013/p08-coordinator-auth-local-20261031/source/client.mjs",
+    "evidence/APP-013/p08-coordinator-auth-local-20261031/source/source-manifest.json",
+    "evidence/APP-013/p08-coordinator-auth-local-20261031/source/test_client.mjs",
+    "evidence/APP-013/p08-key-correction-20261110/source-manifest.json",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/test_entry.py",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/test_transports.mjs",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/transports.mjs",
+    "evidence/APP-013/p08-real-client-binding-local-20261031/source/bound_handoff.py",
+    "evidence/APP-013/p08-real-client-binding-local-20261031/source/recovery-sequence.mjs",
+    "evidence/APP-013/p08-real-client-binding-local-20261031/source/source-manifest.json",
+    "evidence/APP-013/p08-real-client-binding-local-20261031/source/test_bound.mjs",
+    "evidence/APP-013/p08-real-client-binding-local-20261031/source/test_bound.py",
+    "evidence/APP-013/p08-serialized-handoff-local-20261031/source/handoff.py",
+    "evidence/APP-013/p08-serialized-handoff-local-20261031/source/source-manifest.json"
+  ],
+  "historicalReceiptsImmutable": true
+}
