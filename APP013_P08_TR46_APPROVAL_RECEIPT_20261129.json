@@ -1,0 +1,17 @@
+{
+  "answer": "Approve exact TR46; no overlap; reachable four minutes",
+  "fixedWindow": {
+    "closeoutEnd": "2026-11-29T23:53:38Z",
+    "cutoff": "2026-11-29T23:51:38Z",
+    "purgeEnd": "2026-11-29T23:54:38Z",
+    "start": "2026-11-29T23:50:38Z",
+    "validThrough": "2026-11-30T00:20:38Z"
+  },
+  "noOverlapConfirmed": true,
+  "operationId": "edfb8a8f-8422-4e46-82a2-2dc1bd6025a6",
+  "owner": "Debynyhan Banks",
+  "reachabilityFromLaunchSeconds": 240,
+  "recordedAt": "2026-11-29T23:47:39Z",
+  "reviewCommit": "e230edffe0321558ffc04101b6ea1fda11290d62",
+  "scopeSha256": "d20e89fcb6f467f483fd228006a046eefa48783fde461b0c7c112178cd0efb28"
+}
