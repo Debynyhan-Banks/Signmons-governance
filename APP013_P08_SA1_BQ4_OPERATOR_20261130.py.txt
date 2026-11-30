@@ -1,0 +1,21 @@
+"""Exact BQ4 invocation. Prepared only; final plan absent until external approval."""
+import sys
+sys.path.insert(0,'/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129')
+import contract as c, launch
+def main():
+    c.need(sys.argv[1:]==[], 'BQ4_ARGUMENT')
+    raw=c.local_bytes('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery/APP013_P08_SA1_BQ4_FINAL_PLAN_20261130.json')
+    plan=c.strict_json(raw,1048576)
+    c.need(c.digest({k:v for k,v in plan.items() if k!='decision'})=='3f80fe713dcc322da8bcf1c02cb64d4e0521e80ec47cf1eddbfff2dbdb663bce','BQ4_EXACT_SCOPE')
+    ref=c.receipt_reference(plan['decision'])
+    c.need(ref['path']=='APP013_P08_SA1_BQ4_OWNER_DECISION_20261130.json' and ref['sha256']=='da61a6681d1287ae8584b2f89227869edfd2ecd315c5f6ee9738f09d2d592431','BQ4_EXACT_DECISION')
+    launch.validate(plan,'BUILD_QUALIFY')
+    result=launch.execute(plan,'BUILD_QUALIFY')
+    print(c.canonical(result))
+    return 0 if result['status']=='BUILD_PREREQUISITES_QUALIFIED' else 2
+if __name__=='__main__':
+    try:raise SystemExit(main())
+    except SystemExit:raise
+    except BaseException:
+        print('{"status":"BQ4_REFUSED_OR_UNCONFIRMED"}')
+        raise SystemExit(2)
