@@ -1,0 +1,96 @@
+{
+  "attemptSha256": "8432c33a717c711f103e19feeef55d51022713e9ac8fb6936473078a0d4335e9",
+  "finalPlanSha256": "a5550455aaf0fe00d397cbfe2a92709eb70a87bb45df652f3a8b16e9f407ca7e",
+  "reservedCalls": [
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "owner"
+    },
+    {
+      "cleanup": false,
+      "kind": "cache",
+      "name": "cache"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "project"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "billing"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "billing_account"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "identity"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "service_agent"
+    }
+  ],
+  "result": {
+    "calls": 14,
+    "counts": {
+      "cache": 1,
+      "cli": 6,
+      "https": 7,
+      "sql": 0
+    },
+    "execution": "EXTERNAL",
+    "independent": false,
+    "operationId": "7c1b54b3-d797-4839-b720-4332e3aca8fe",
+    "receipt": null,
+    "residuals": [
+      "QUALIFICATION_UNCONFIRMED"
+    ],
+    "status": "QUALIFICATION_UNKNOWN"
+  },
+  "scopeSha256": "3f80fe713dcc322da8bcf1c02cb64d4e0521e80ec47cf1eddbfff2dbdb663bce",
+  "sourceCommit": "a46a25f9cb98051fc13bd4890886f747a00c4b11",
+  "status": "BQ4_RESULT_RETAINED_PENDING_LOCAL_PURGE"
+}
