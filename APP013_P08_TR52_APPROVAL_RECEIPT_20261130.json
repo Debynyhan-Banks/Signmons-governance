@@ -1,0 +1,17 @@
+{
+  "answer": "Approve exact TR52 external credential operation",
+  "fixedWindow": {
+    "closeoutEnd": "2026-11-30T14:11:52Z",
+    "cutoff": "2026-11-30T14:09:52Z",
+    "purgeEnd": "2026-11-30T14:12:52Z",
+    "start": "2026-11-30T14:08:52Z",
+    "validThrough": "2026-11-30T14:48:52Z"
+  },
+  "noOverlapConfirmed": true,
+  "operationId": "677b9b4f-d8f6-49f3-9e76-61d106684af6",
+  "owner": "Debynyhan Banks",
+  "reachabilityFromLaunchSeconds": 240,
+  "recordedAt": "2026-11-30T14:08:52Z",
+  "reviewCommit": "e98c4b42f1803aabd343300158629bde2daf8cfd",
+  "scopeSha256": "16faf6d3461df342d58d786f65e752f1aceabc19230465e60a4a1d532b849e9d"
+}
