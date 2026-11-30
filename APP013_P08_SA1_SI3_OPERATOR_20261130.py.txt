@@ -1,0 +1,139 @@
+"""SI3 exact structured service-agent observation. Pending committed owner authority."""
+import urllib.parse
+import datetime,fcntl,json,os,pathlib,signal,stat,subprocess,sys,time
+B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c,transport as t
+G=c.GOVERNANCE
+COMMIT='b2b0469c4f9b2678452617bb3a19da6ab556387c'
+DECISION_SHA256='66df22ae3b4be3d7495e8ef374c715d992e328b9ee6b536dc88c715ccdd0504e'
+PROJECT_ARGV=[t.GCLOUD,'projects','describe','signmons','--format=json(projectId,projectNumber,lifecycleState)','--quiet','--verbosity=none']
+TOKEN_ARGV=[t.GCLOUD,'auth','print-access-token','--account=debynyhan@signmons.com','--quiet','--verbosity=none']
+PREFIX='APP013_P08_SA1_SI3_'
+def classify(raw,expected):
+    try:value=c.strict_json(raw,65536)
+    except c.Stop:return 'OUTPUT_UNSUPPORTED'
+    if type(value) is not dict or not set(value)<= {'email','disabled'}:return 'OUTPUT_UNSUPPORTED'
+    if value.get('email')!=expected:return 'IDENTITY_MISMATCH_OR_MISSING'
+    if 'disabled' not in value:return 'DISABLED_FIELD_OMITTED'
+    if value['disabled'] is False:return 'EXPLICIT_ENABLED'
+    if value['disabled'] is True:return 'EXPLICIT_DISABLED'
+    return 'DISABLED_FIELD_UNSUPPORTED'
+def descriptor(number,number_hash):
+    c.need(c.matches(r'[1-9][0-9]{5,24}',number) and c.digest(number)==number_hash,'SI3_PROJECT')
+    email='service-'+number+'@gcp-sa-cloudbuild.iam.gserviceaccount.com'
+    return {'method':'GET','url':'https://iam.googleapis.com/v1/projects/-/serviceAccounts/'+email+'?fields=email,disabled','body':None}
+
+def observe_http(d,token,number,number_hash,deadline,sq):
+    raw=None;headers=None;response_headers=None;expected=None
+    try:
+        c.need(d==descriptor(number,number_hash) and urllib.parse.urlsplit(d['url']).hostname=='iam.googleapis.com' and urllib.parse.urlsplit(d['url']).scheme=='https','SI3_HTTP_VECTOR')
+        c.need(c.matches(r'[A-Za-z0-9._~+/=-]{20,4096}',token),'TOKEN_SHAPE')
+        headers={'Authorization':'Bearer '+token}
+        status,response_headers,raw=t.bounded_http(d['method'],d['url'],None,headers,deadline,limit=65536)
+        observed=status if type(status) is int and 100<=status<=599 else None
+        value={'httpStatus':observed,'outcome':'UNKNOWN','failureCategory':'RESPONSE_VALIDATION','errorCode':'UNKNOWN','errorStatus':'UNKNOWN','errorInfo':[],'identityCategory':'NOT_OBSERVED'}
+        if status==200 and type(status) is int:
+            value['identityCategory']=classify(raw,'service-'+number+'@gcp-sa-cloudbuild.iam.gserviceaccount.com')
+            if value['identityCategory'] in ('DISABLED_FIELD_OMITTED','EXPLICIT_ENABLED','EXPLICIT_DISABLED'):
+                value.update(outcome='METADATA_OBSERVED',failureCategory=None)
+        elif observed is not None and not 200<=observed<400:
+            expected={'permission':'iam.serviceAccounts.get','service':'iam.googleapis.com','consumer':'projects/'+number,'target':'projects/-/serviceAccounts/service-'+number+'@gcp-sa-cloudbuild.iam.gserviceaccount.com'}
+            safe=sq.classify_sign_response(observed,raw,expected=expected)
+            for key in ('httpStatus','outcome','failureCategory','errorCode','errorStatus','errorInfo'):value[key]=safe[key]
+        return value
+    except TimeoutError:
+        raise c.Stop('HTTP_CLOSEOUT_UNKNOWN') from None
+    finally:
+        token=None;raw=None;headers=None;response_headers=None;expected=None;number=None
+
+def preflight():
+    scope=c.strict_json(c.local_bytes(G/(PREFIX+'SCOPE_20261130.json')),1048576)
+    raw=c.read_receipt({'commit':COMMIT,'path':PREFIX+'DECISION_20261130.json','sha256':DECISION_SHA256})
+    d=c.strict_json(raw)
+    c.need(c.digest(raw)==DECISION_SHA256 and d['owner']=='Debynyhan Banks' and
+           d['decision']=='APPROVE_EXACT_SI3_READ_ONCE' and d['externalActionAuthorized'] is True and
+           d['noOverlapConfirmed'] is True and d['reachableFourMinutes'] is True and
+           d['scopeSha256']==c.digest(scope) and d['operationId']==scope['operationId'],'SI3_AUTHORITY')
+    S=c.timestamp(d['start']);approved=c.timestamp(d['approvedAt'])
+    c.need(approved<=S<=approved+600 and S<=time.time()<S+90,'SI3_WINDOW')
+    template=c.local_bytes(G/(PREFIX+'OPERATOR_TEMPLATE_20261130.py.txt'))
+    expected=template.replace(b'PENDING_EXACT_SI3_APPROVAL',COMMIT.encode(),1).replace(b'PENDING_EXACT_SI3_APPROVAL',DECISION_SHA256.encode(),1)
+    c.need(c.local_bytes(__file__)==expected and c.digest(template)==scope['operatorTemplateSha256'],'SI3_OPERATOR')
+    c.need(TOKEN_ARGV==scope['tokenArgv'] and PROJECT_ARGV==scope['projectArgv'],'SI3_VECTOR')
+    for name,h in scope['sourceFiles'].items():
+        c.need(c.digest(c.local_bytes(B/name))==h,'SI3_SOURCE_DRIFT')
+        c.need(c.digest(subprocess.check_output(['/usr/bin/git','show',scope['sourceCommit']+':'+name],cwd=B,timeout=5))==h,'SI3_COMMITTED_SOURCE')
+    for name,h in scope['sdkFiles'].items():c.need(c.digest(pathlib.Path(name).read_bytes())==h,'SI3_SDK_DRIFT')
+    c.need(sys.platform=='darwin' and sys.version_info[:3]==(3,14,2),'SI3_RUNTIME')
+    c.need(S<=time.time()<S+90,'SI3_WINDOW')
+    return scope,d,S
+def main():
+    c.need(sys.argv[1:]==[],'SI3_ARGUMENT');scope,d,S=preflight()
+    root=pathlib.Path('/private/tmp/signmons-si3-'+scope['operationId']);os.umask(0o077)
+    root.mkdir(mode=0o700)
+    disk=t.load('p08-key-correction-20261110/correction.py','si3_storage')
+    acl=t.load('p08-narrow-access-check-local-20261101/source/access_check.py','si3_config')
+    fd=os.open(root/'entry.lock',os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)
+    fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    proof={'operationId':scope['operationId'],'scopeSha256':c.digest(scope),'decisionCommit':COMMIT}
+    disk.reserve(root/'attempt.json',proof)
+    result={**proof,'phase':'CONFIGURATION','category':'CHECK_UNCONFIRMED','cliReservations':0,
+            'directHttps':0,'directCacheReads':0,'sql':0,'sdkInternalRequestCount':'UNKNOWN',
+            'observation':None,'configurationUnchanged':False,'normalProcessReturn':False,'independentGroupAbsence':'NOT_MEASURED'}
+    before=None;raw=None;token=None;number=None;expected=None;cleaning=False
+    def interrupted(*args):
+        if not cleaning:raise KeyboardInterrupt()
+    handlers={sig:signal.signal(sig,interrupted) for sig in (signal.SIGINT,signal.SIGTERM)}
+    try:
+        with acl.http_deadline(8):
+            c.need(os.environ.get('HOME')=='/Users/debynyhanbanks','SI3_HOME')
+            before=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)
+        env={'HOME':'/Users/debynyhanbanks','PATH':'/usr/bin:/bin:/opt/homebrew/bin','LANG':'en_US.UTF-8',
+             'PYTHONDONTWRITEBYTECODE':'1','CLOUDSDK_PYTHON':t.PYTHON,
+             'CLOUDSDK_CORE_DISABLE_FILE_LOGGING':'true','CLOUDSDK_CORE_MAX_LOG_DAYS':'0',
+             'CLOUDSDK_CORE_DISABLE_USAGE_REPORTING':'true','CLOUDSDK_CORE_DISABLE_PROMPTS':'true','CLOUDSDK_CORE_LOG_HTTP':'false'}
+        c.need(S<=time.time()<S+90,'SI3_WINDOW')
+        result['phase']='PROJECT';result['cliReservations']=1
+        disk.reserve(root/'cli-reservation.json',proof)
+        raw=t.owned_process(PROJECT_ARGV,time.monotonic()+30,env,limit=65536)
+        project=c.strict_json(raw,65536)
+        c.need(type(project) is dict and project.get('projectId')=='signmons' and project.get('lifecycleState')=='ACTIVE' and c.matches(r'[1-9][0-9]{5,24}',project.get('projectNumber')) and c.digest(project['projectNumber'])==scope['projectNumberSha256'],'PROJECT_UNCONFIRMED')
+        number=project['projectNumber'];project=None;raw=None
+        c.need(S<=time.time()<S+90,'SI3_WINDOW')
+        result['phase']='TOKEN';result['cliReservations']=2
+        restore=t.load('p08-restoration-local-20261028/source/restore.py','si3_environment')
+        with acl.http_deadline(8):restore.local_environment_gate()
+        raw=t.owned_process(TOKEN_ARGV,time.monotonic()+30,env,limit=65536)
+        token=raw.decode('utf-8','strict').strip();raw=None
+        c.need(c.matches(r'[A-Za-z0-9._~+/=-]{20,4096}',token),'TOKEN_SHAPE')
+        # Import only the existing pure classifier, after reviewed closure validation.
+        old_path=list(sys.path)
+        try:
+            sys.path.insert(0,str(c.APP/'p08-connected-packet-20261110'))
+            import sq1_signing_boundary as sq
+        finally:sys.path[:]=old_path
+        c.need(S<=time.time()<S+90,'SI3_WINDOW')
+        result['phase']='HTTP';result['directHttps']=1
+        disk.reserve(root/'http-reservation.json',proof)
+        result['observation']=observe_http(descriptor(number,scope['projectNumberSha256']),token,number,scope['projectNumberSha256'],time.monotonic()+30,sq)
+        token=None;number=None
+        result['normalProcessReturn']=True;result['category']='HTTP_OBSERVED'
+    except BaseException as error:
+        code=error.args[0] if type(error) is c.Stop and len(error.args)==1 else None
+        result['category']=code if type(code) is str and code in scope['processCategories'] else 'CHECK_UNCONFIRMED'
+    finally:
+        cleaning=True;raw=None;token=None;number=None;expected=None;project=None
+        if before is not None:
+            try:
+                with acl.http_deadline(8):result['configurationUnchanged']=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)==before
+            except BaseException:pass
+        result['completedAt']=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        result['onTime']=time.time()<S+180
+        disk.reserve(root/'result.json',result)
+        for sig,handler in handlers.items():signal.signal(sig,handler)
+        os.close(fd)
+    print(c.canonical(result))
+if __name__=='__main__':
+    try:main()
+    except BaseException:print('{"phase":"ENTRY","category":"CHECK_UNCONFIRMED"}')
