@@ -1,0 +1,17 @@
+{
+  "answer": "Approve exact TR51 external credential operation",
+  "fixedWindow": {
+    "closeoutEnd": "2026-11-30T14:04:11Z",
+    "cutoff": "2026-11-30T14:02:11Z",
+    "purgeEnd": "2026-11-30T14:05:11Z",
+    "start": "2026-11-30T14:01:11Z",
+    "validThrough": "2026-11-30T14:41:11Z"
+  },
+  "noOverlapConfirmed": true,
+  "operationId": "ea82e253-55d3-4a97-aa9d-e5bc342ade48",
+  "owner": "Debynyhan Banks",
+  "reachabilityFromLaunchSeconds": 240,
+  "recordedAt": "2026-11-30T14:01:11Z",
+  "reviewCommit": "7867a3c55f077df276b4f230a45ea32c94bd2174",
+  "scopeSha256": "c2934db093bb4e19e3bd1f3cf22214f2df120e6a2cfa2b6fd4deee3d59cf6b71"
+}
