@@ -1,0 +1,11 @@
+{
+  "closeoutEnd": "2026-11-30T00:29:45Z",
+  "cutoff": "2026-11-30T00:28:45Z",
+  "decisionCommit": "99a117724f31a5c156b52e8ee84e973951af3420",
+  "decisionSha256": "91330430724b438c1524b28d8766d7ef5daf21b3f593dc3bb2ce69d6afbc0507",
+  "operatorCommit": "397d049b21a7e2dda1d6dacd59538d640969fbee",
+  "operatorSha256": "22e2066ff126c27e696c70bdda3bc0a3d580ec894b7bf1d37ee824add8e60a44",
+  "purgeEnd": "2026-11-30T00:31:45Z",
+  "scopeSha256": "2b88362d7d39c895ef5cafa2e8f8099bdba7b86958b178101ae221a51eca5701",
+  "start": "2026-11-30T00:27:45Z"
+}

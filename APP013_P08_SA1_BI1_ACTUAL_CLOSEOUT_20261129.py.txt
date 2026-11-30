@@ -1,0 +1,26 @@
+import json,pathlib,subprocess,sys
+T=pathlib.Path('/private/tmp/signmons-bi1-preparation');B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');G=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c
+assert sys.argv[1:]==['--worker-exit-confirmed']
+bound=c.strict_json(c.local_bytes(T/'bound.json'));prefix='APP013_P08_SA1_BI1_'
+assert bound['decisionCommit']=='99a117724f31a5c156b52e8ee84e973951af3420'
+scope=c.strict_json(c.local_bytes(G/(prefix+'SCOPE_20261129.json')),1048576)
+assert c.digest(scope)==bound['scopeSha256']=='2b88362d7d39c895ef5cafa2e8f8099bdba7b86958b178101ae221a51eca5701'
+raw=c.read_receipt({'commit':bound['decisionCommit'],'path':prefix+'DECISION_20261129.json','sha256':bound['decisionSha256']})
+assert c.digest(raw)==bound['decisionSha256'];decision=c.strict_json(raw)
+assert decision['decision']=='APPROVE_EXACT_BI1_READ_ONCE' and decision['owner']=='Debynyhan Banks'
+assert c.digest(c.local_bytes(G/(prefix+'OPERATOR_TEMPLATE_20261129.py.txt')))==scope['operatorTemplateSha256']
+assert c.digest(c.local_bytes(G/(prefix+'OPERATOR_20261129.py.txt')))==bound['operatorSha256']
+code=c.local_bytes(G/(prefix+'CLOSEOUT_20261129.py.txt'));assert c.digest(code)==scope['closeoutSha256']
+root=pathlib.Path('/private/tmp/signmons-bi1-'+scope['operationId'])
+# Retain the known finite result before exact purge; the reviewed function validates it again.
+result=c.strict_json(c.local_bytes(root/'result.json'))
+expected={'category':'DISABLED_FIELD_OMITTED','cliReservations':1,'completedAt':'2026-11-30T00:27:55Z','configurationUnchanged':True,'decisionCommit':bound['decisionCommit'],'directCacheReads':0,'directHttps':0,'independentGroupAbsence':'NOT_MEASURED','normalProcessReturn':True,'onTime':True,'operationId':scope['operationId'],'phase':'OUTPUT','scopeSha256':bound['scopeSha256'],'sdkInternalRequestCount':'UNKNOWN','sql':0}
+assert result==expected
+with (T/'actual-result.json').open('x') as f:json.dump(result,f,sort_keys=True,indent=2);f.write('\n')
+ns={};exec(compile(code,str(G/(prefix+'CLOSEOUT_20261129.py.txt')),'exec'),ns)
+out=ns['purge'](c,scope,decision,bound['decisionCommit'],True)
+assert out['result']==result
+with (T/'actual-closeout.json').open('x') as f:json.dump(out['closeout'],f,sort_keys=True,indent=2);f.write('\n')
+print(json.dumps(out['closeout'],sort_keys=True))
