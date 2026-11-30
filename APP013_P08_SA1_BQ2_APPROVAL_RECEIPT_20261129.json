@@ -1,0 +1,11 @@
+{
+  "answer": "Approve exact BQ2; no overlap; reachable through 7:28",
+  "approvalDeadline": "2026-11-30T00:09:00Z",
+  "externalActionAuthorized": true,
+  "operationId": "04f5e156-a93a-40ab-900a-eea052d5ed2c",
+  "owner": "Debynyhan Banks",
+  "recordedAt": "2026-11-30T00:08:26Z",
+  "reviewCommit": "cb414b47cb986021a9acdb667a21dbd6612969af",
+  "scope": "Exact BQ2 only, including stated SDK handling, finite limits, timing, local cleanup/purge and disclosed UNKNOWN limitations",
+  "scopeSha256": "0879f94ff6ca3ffaa562e8e65667fa521fcfe355a6e3aba038a71d42b0f0e4a7"
+}
