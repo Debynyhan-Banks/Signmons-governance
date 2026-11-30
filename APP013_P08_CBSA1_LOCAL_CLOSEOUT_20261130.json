@@ -1,0 +1,16 @@
+{
+  "recordedAt": "2026-11-30T12:55:33.450756+00:00",
+  "workerExitConfirmed": true,
+  "readbackWorkerExitConfirmed": true,
+  "finalConfigurationGuardPassed": true,
+  "tokenPersistence": false,
+  "independentDescendantAbsence": "NOT_MEASURED",
+  "creationAttempts": 1,
+  "creationOutcome": "UNCONFIRMED",
+  "roleAddAttempts": 0,
+  "cliCallsTotal": 7,
+  "directHttpsTotal": 3,
+  "executionLockRetainedForNoReplay": true,
+  "retainedFiles": "Source, finite results and no-replay lock only; no raw policy/token/response artifacts",
+  "automaticRollback": false
+}

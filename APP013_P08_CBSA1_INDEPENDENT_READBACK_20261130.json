@@ -1,0 +1,12 @@
+{
+  "cliCalls": 7,
+  "companyStillOwner": true,
+  "creationRetried": false,
+  "httpsCalls": 3,
+  "identityHttpStatus": 404,
+  "identityVerified": false,
+  "personalStillEditor": true,
+  "roleBindingPresent": true,
+  "stage": "independent_policy_readback",
+  "status": "READBACK_COMPLETED"
+}

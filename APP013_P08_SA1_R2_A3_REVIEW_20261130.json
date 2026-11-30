@@ -1,0 +1,23 @@
+{
+  "section": "APP-013/3A/P08",
+  "amendment": "SA1-R2-A3",
+  "status": "PROPOSED_NOT_IMPLEMENTED",
+  "sourceCommit": "a46a25f9cb98051fc13bd4890886f747a00c4b11",
+  "sourcePreimages": {
+    "evidence/APP-013/p08-sa1-release-local-20261129/qualification.py": "41ea2950fea0cd98d513a23a63cf9e3217d2d0492ee51e540c5f70016503f993",
+    "evidence/APP-013/p08-sa1-release-local-20261129/transport.py": "870d0e87b74d16dbbbe556e8858406f87611f170928609fec5cc15a3f6d9cdae",
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py": "8f46c2c0017d4e7e10d7dd28288693e21a8d967e7a467bac86c01a486ffcfda4",
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json": "0be43b71d3c1ad8ecbcda1d5397c6cc91b1fe4cd472e2096e2d4df7e3052a1ed",
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json": "9249233255b9548b7cc12f16847ec1dee7e9e42b3a6a4d9eff6f11cd100c7b97",
+    "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json": "12fb1f8afc4901ef0e1efefc97cfbee0730e297eb0b823aa0f4d5395fe663cce",
+    "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json": "9c65ebf26643746d0c30e7a7f68f1b53c00599801856389c7f00dbd1f3100d26",
+    "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json": "36edd75454b6fcac28bcc9e6fcb1f2fe408c63b429e432c4ff393675bf8adc2f",
+    "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json": "cef25fb978f4811891e1a877375addd3bcfbe01da108b6bf09a298418ae1aa79",
+    "evidence/APP-013/p08-key-correction-20261110/source-manifest.json": "0411f62e66d3849d9f233abf235992de7620b7a8eac63a30911ed2b8d3cc4267",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json": "e5f73b31ef1233e67ec381a79a23fba0002351ac68bd02cdfe71b8b5ef925027",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json": "154f713d261723fa1173f25e13e2d58c291956f77f84becdecad7c8236745c5f",
+    "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": "dd7fed260b8b256601f7a27e376923549b74ed6b1867027c30532a292b3496aa"
+  },
+  "reviewedAt": "2026-11-30T13:00:01.826225+00:00",
+  "externalActionsAuthorized": false
+}
