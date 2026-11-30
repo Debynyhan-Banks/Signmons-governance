@@ -1,0 +1,52 @@
+import copy,datetime,json,pathlib,sys,time,uuid
+from unittest.mock import patch
+B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');G=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery');T=pathlib.Path('/private/tmp/sa1-bq2-preparation')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c,transport as t,launch
+old=c.strict_json(c.local_bytes(G/'APP013_P08_SA1_BQ1_FINAL_PLAN_20261129.json'),1048576)
+renewal=c.strict_json(c.local_bytes(G/'APP013_P08_TR47_RESULT_20261129.json'));close=c.strict_json(c.local_bytes(G/'APP013_P08_TR47_LOCAL_CLOSEOUT_20261129.json'))
+assert renewal['status']=='VALID_THROUGH_CUTOFF' and renewal['configurationUnchanged'] and not renewal['localResiduals'] and close['renewalAccepted'] and close['rootAbsent']
+S=c.timestamp('2026-11-30T00:10:00Z');assert time.time()<S-120
+iso=lambda n:datetime.datetime.fromtimestamp(n,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+p=copy.deepcopy(old);p['decision']=None;p['operationId']=str(uuid.uuid4());p['resources']['targetOperationId']=str(uuid.uuid4());p['resources']['qualifiedUntil']=iso(S+7200)
+p['window']={k:iso(S+d) for k,d in zip(c.WINDOW_KEYS,c.OFFSETS['BUILD_QUALIFY'])};p['retention']['privatePurge']=p['window']['purgeEnd'];p['inventory']=t.vectors(p)
+assert c.timestamp(p['window']['purgeEnd'])<c.timestamp(renewal['validThrough'])
+assert not launch.canonical_root(p).exists()
+sha=c.digest({k:v for k,v in p.items() if k!='decision'});decision={'owner':'Debynyhan Banks','decision':'APPROVE_EXACT_SA1_BUILD_QUALIFY','externalActionAuthorized':True,'operationId':p['operationId'],'scopeSha256':sha}
+raw=c.canonical(decision).encode();dsha=c.digest(raw)
+previous=json.loads((G/'APP013_P08_SA1_BQ1_EXACT_REVIEW_20261129.json').read_text())
+operator=(G/'APP013_P08_SA1_BQ1_OPERATOR_20261129.py.txt').read_text().replace('BQ1','BQ2').replace(previous['scopeSha256'],sha).replace(previous['prospectiveDecisionBytesSha256'],dsha)
+trial=copy.deepcopy(p);trial['decision']={'commit':'1'*40,'path':'APP013_P08_SA1_BQ2_OWNER_DECISION_20261129.json','sha256':dsha}
+trial_raw=c.canonical(trial).encode();launch.validate(c.strict_json(trial_raw,1048576),'BUILD_QUALIFY')
+assert len(trial_raw)>131072
+with patch.object(c,'read_receipt',return_value=raw):t.authorize_native(trial,'run')
+# Real serialized file/strict parser/operator body; only final path resolution and external dispatch are inert.
+f=T/'synthetic-final-plan.json';f.write_bytes(trial_raw);original=c.local_bytes
+def local_read(path,*args):
+    return original(f,*args) if str(path)==str(G/'APP013_P08_SA1_BQ2_FINAL_PLAN_20261129.json') else original(path,*args)
+ns={'__name__':'BQ2_EXPLICIT_INERT'};exec(compile(operator,'BQ2_OPERATOR','exec'),ns)
+with patch.object(sys,'argv',['INERT']),patch.object(c,'local_bytes',side_effect=local_read),patch.object(launch,'execute',return_value={'status':'BUILD_PREREQUISITES_QUALIFIED'}) as dispatch:
+    assert ns['main']()==0;assert dispatch.call_count==1 and dispatch.call_args.args==(trial,'BUILD_QUALIFY') and not dispatch.call_args.kwargs
+record={'status':'EXACT_REVIEW_PENDING_EXTERNAL_APPROVAL','sourceCommit':p['toolCommit'],'scopeSha256':sha,'operationId':p['operationId'],'window':p['window'],'approvalDeadline':'2026-11-30T00:09:00Z','credentialEvidence':{'commit':'898904c85c6d83651950170a59158e5f53b9c6f9','path':'APP013_P08_TR47_RESULT_20261129.json','sha256':c.digest(c.local_bytes(G/'APP013_P08_TR47_RESULT_20261129.json')),'verifiedBeyond':renewal['validThrough'],'scope':'CACHE_COVERAGE_ONLY; QUALIFICATION_RECHECKS_CURRENT_CREDENTIAL'},'coverageMarginSeconds':c.timestamp(renewal['validThrough'])-c.timestamp(p['window']['purgeEnd']),'sdkFilesVerified':len(p['sdkReview']['files']),'fullPublicPlanBytes':len(trial_raw),'strictParserLimit':1048576,'actualCommittedSourceAndSdkGates':'PASS_EXPLICIT_SYNTHETIC_DECISION_ONLY','operatorPublicFileParserScopeAndSingleDispatch':'PASS_EXTERNAL_DISPATCH_MOCKED','operatorSha256':c.digest(operator.encode()),'command':[t.PYTHON,'-I','-B',str(G/'APP013_P08_SA1_BQ2_OPERATOR_20261129.py.txt')],'freshOwnerNoOverlapAndReachability':'PENDING_IN_EXACT_APPROVAL','providerCalls':0,'credentialReads':0,'realConfigurationReads':0,'externalAuthority':False,'priorCloseoutAndInterruptEvidence':'APP013_P08_SA1_BQ1_INVOCATION_VALIDATION_20261129.json; existing source unchanged'}
+review={'status':'PENDING_EXACT_EXTERNAL_APPROVAL','scopeSha256':sha,'planWithUnboundDecision':p,'prospectiveDecisionOnly':decision,'prospectiveDecisionBytesSha256':dsha,'approvalDeadline':record['approvalDeadline']}
+files={'APP013_P08_SA1_BQ2_EXACT_REVIEW_20261129.json':json.dumps(review,sort_keys=True,indent=2)+'\n','APP013_P08_SA1_BQ2_READINESS_20261129.json':json.dumps(record,sort_keys=True,indent=2)+'\n','APP013_P08_SA1_BQ2_OPERATOR_20261129.py.txt':operator,'APP013_P08_SA1_BQ2_PREPARATION_20261129.py.txt':pathlib.Path(__file__).read_text()}
+md=f'''# BQ2 exact read-only qualification review
+
+APP-013 / 3A / P08. **Prepared; fresh external approval and attendance pending.** Backend8b40ad6 unchanged. Scope `{sha}`, qualification `{p['operationId']}`, potential later build `{p['resources']['targetOperationId']}`. BQ1, CV9, TR46 and TR47 remain consumed; no operation is replayed. The existing BQ1 qualification procedure is reused with fresh identifiers/window/authority only. No backend change or expanded external action.
+
+TR47's committed coverage receipt898904c verified the existing credential strictly beyond **November29 7:31:24p.m.Eastern** and closed without residuals. BQ2 still performs its own strict cache/configuration check. Choose the fixed window: approval before **7:09p.m.**, launch at **7:10** and strictly before **7:11**, reads end **7:25**, normal/independent local closeout **7:27**, private purge strictly before **7:28**. UTC values are00:09/00:10/00:11/00:25/00:27/00:28Z November30. This leaves204seconds inside previously verified coverage. Metadata validUntil02:10Z (9:10p.m.Eastern) is metadata only and does not establish future credentials. A missed deadline does not authorize rescheduling or refresh.
+
+Exact ceilings20CLI/40directHTTPS/0SQL/1explicitcache; existing collector12CLI/atmost22directHTTPS/1cache. Reads existing owner/project/billing/API state, build identity/service-agent metadata, exact bucket/repository retention and IAM policy, owner effective permissions, exact prospective source-object/tag absence, and the two fixed public image manifests. SDK refresh/internal authentication retries/cache maintenance, tag pagination and local version probes are included; internal request count UNKNOWN. Direct HTTP has no redirect/retry. No sign-in, browser, API enablement, grants, resource repair/mutation, impersonation token, upload/build/deploy, application authentication, payment or message. USD0 additional allowance is not a hard billing cap; existing liabilities remain. Actual provider/build usability remains UNKNOWN until observed; successful metadata leaves buildPrincipalAccess PENDING_POST_GRANT.
+
+The exact-review JSON contains the complete public plan and prospective five-field decision; no owner decision/final-plan file exists. Approval authorizes recording exactly APPROVE_EXACT_SA1_BUILD_QUALIFY with this operation/scope, committing it, inserting its actual commit/path/hash reference, committing the final plan and invoking the exact operator once. The reviewed operator uses existing contract.local_bytes plus strict_json(raw,1048576), verifies whole scope and decision digest, then existing launch.validate/execute with explicit BUILD_QUALIFY and no injected ports/root/clocks. Its complete current public-plan parser/scope/single-dispatch path passes with explicit inert final dispatch; actual committed-source and878SDK/runtime guards pass with only a synthetic decision seam. No real config/cache/provider reads occurred during preparation. Existing successful/refused/interrupted qualification and purge evidence remains prior evidence on unchanged source.
+
+Normal and independent cleanup follow APP013_P08_SA1_BQ1_OPERATION_REVIEW_20261129.md unchanged. Worker closes transport and owned CLI children; retain only finite result/receipt/count/hash evidence. After worker exit and admission cutoff, verify the exact attempt/root ownership and existing private inventory, call launch.purge with the actual plan/root, then independently verify root absence by7:27 with purge deadline7:28. No BUILD_QUALIFY_CLOSEOUT stage or provider cleanup is invented. SDK credential cache and global release-lock file remain. Hard termination can leave process closure UNKNOWN; an unbound/entry-lock-only root is a residual until exact ownership is established, not permission for fabricated attempt or recursive deletion. Expected result is BUILD_PREREQUISITES_QUALIFIED/PENDING_POST_GRANT or finite UNKNOWN/refusal, with no automatic retry.
+
+Completed: current source/SDK/large-input review, fresh exact scope/window, TR47 coverage binding, actual operator parser and guarded dispatch checks, inherited failure/closeout evidence and concrete cleanup. Remaining: owner confirms fresh no-overlap and reachability through7:28p.m. in the exact external decision; implementer records authority and dispatches only within the fixed window. Prior four-minute TR47 attendance is not carried over. Release DISABLED;AUTH_OUTCOME_UNKNOWN;accepted4/8;3A OPEN;R1newlyclosed0/27. No scope deviation; earlier TR46 preparation failure remains preserved.
+
+AGENTS.md requires: “Planning/implementation approval does not imply external action approval.” This preparation has made no external call and cannot substitute for the owner's exact fresh approval.
+'''
+files['APP013_P08_SA1_BQ2_EXACT_REVIEW_20261129.md']=md
+for name,data in files.items():(T/name).write_text(data)
+(T/'files.json').write_text(json.dumps(list(files)))
+print(json.dumps({'scopeSha256':sha,'operationId':p['operationId'],'window':p['window'],'sdkFiles':record['sdkFilesVerified'],'fullPublicPlanBytes':len(trial_raw),'coverageMarginSeconds':record['coverageMarginSeconds'],'status':'PREPARED_NO_EXTERNAL_AUTHORITY'}))
