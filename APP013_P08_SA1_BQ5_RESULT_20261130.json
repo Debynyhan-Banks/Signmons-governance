@@ -1,0 +1,41 @@
+{
+  "attemptSha256": "7dc9a730bd13a306babc67aa6e2d020246829567243cd18f42e52f7f1a26b671",
+  "finalPlanSha256": "0a484bb7f5bf09f73cf3679a7a5383fb2fb2a0d5d29fefbb10ad0fad1e99c5a8",
+  "reservedCalls": [
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "owner"
+    },
+    {
+      "cleanup": false,
+      "kind": "cache",
+      "name": "cache"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "project"
+    }
+  ],
+  "result": {
+    "calls": 3,
+    "counts": {
+      "cache": 1,
+      "cli": 2,
+      "https": 0,
+      "sql": 0
+    },
+    "execution": "EXTERNAL",
+    "independent": false,
+    "operationId": "272119d2-a66f-4a5c-9dfb-4c7f7a2e5d1a",
+    "receipt": null,
+    "residuals": [
+      "QUALIFICATION_UNCONFIRMED"
+    ],
+    "status": "QUALIFICATION_UNKNOWN"
+  },
+  "scopeSha256": "114f39d4b6a9d7da0966c0979f5567b684936e3465b43aca45e5a3f0434b06af",
+  "sourceCommit": "4d11ca408506239c2661db55485701fc7fa57709",
+  "status": "BQ5_RESULT_RETAINED_PENDING_LOCAL_PURGE"
+}
