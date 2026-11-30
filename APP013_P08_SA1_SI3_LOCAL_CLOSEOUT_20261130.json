@@ -1,0 +1,13 @@
+{
+  "beforeCloseoutEnd": true,
+  "beforePurgeEnd": true,
+  "completedAt": "2026-11-30T12:34:50Z",
+  "independentGroupAbsence": "NOT_MEASURED",
+  "operationId": "fb36aa4e-daa5-47b6-b2a0-2f45dd0da9c6",
+  "providerCleanupCalls": 0,
+  "retry": false,
+  "rootAbsent": true,
+  "sdkCachePreserved": true,
+  "status": "LOCAL_ROOT_PURGED_AND_ABSENCE_VERIFIED",
+  "workerExitConfirmed": true
+}

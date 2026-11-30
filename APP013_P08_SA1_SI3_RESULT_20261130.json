@@ -1,0 +1,37 @@
+{
+  "category": "HTTP_OBSERVED",
+  "cliReservations": 2,
+  "completedAt": "2026-11-30T12:33:12Z",
+  "configurationUnchanged": true,
+  "decisionCommit": "b2b0469c4f9b2678452617bb3a19da6ab556387c",
+  "directCacheReads": 0,
+  "directHttps": 1,
+  "independentGroupAbsence": "NOT_MEASURED",
+  "normalProcessReturn": true,
+  "observation": {
+    "errorCode": 403,
+    "errorInfo": [
+      {
+        "domain": "iam.googleapis.com",
+        "metadataMatches": {
+          "consumer": "UNKNOWN",
+          "permission": "MATCH",
+          "service": "UNKNOWN",
+          "target": "UNKNOWN"
+        },
+        "reason": "IAM_PERMISSION_DENIED"
+      }
+    ],
+    "errorStatus": "PERMISSION_DENIED",
+    "failureCategory": "HTTP",
+    "httpStatus": 403,
+    "identityCategory": "NOT_OBSERVED",
+    "outcome": "REFUSED"
+  },
+  "onTime": true,
+  "operationId": "fb36aa4e-daa5-47b6-b2a0-2f45dd0da9c6",
+  "phase": "HTTP",
+  "scopeSha256": "f468011dcd798632c6660db15782477e63a4558396ad785b03f135b70ad9697b",
+  "sdkInternalRequestCount": "UNKNOWN",
+  "sql": 0
+}
