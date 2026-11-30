@@ -1,0 +1,678 @@
+{
+  "actualInstalledSdkProjectionCases": [
+    {
+      "category": "SDK_ERROR_UNKNOWN",
+      "status": 401,
+      "verbosity": "none"
+    },
+    {
+      "category": "SDK_ERROR_UNKNOWN",
+      "status": 401,
+      "verbosity": "error"
+    },
+    {
+      "category": "SDK_ERROR_UNKNOWN",
+      "status": 403,
+      "verbosity": "none"
+    },
+    {
+      "category": "SDK_PERMISSION_DENIED_TEXT",
+      "status": 403,
+      "verbosity": "error"
+    },
+    {
+      "category": "SDK_ERROR_UNKNOWN",
+      "status": 404,
+      "verbosity": "none"
+    },
+    {
+      "category": "SDK_ERROR_UNKNOWN",
+      "status": 404,
+      "verbosity": "error"
+    },
+    {
+      "category": "SDK_ERROR_UNKNOWN",
+      "status": 408,
+      "verbosity": "none"
+    },
+    {
+      "category": "SDK_ERROR_UNKNOWN",
+      "status": 408,
+      "verbosity": "error"
+    },
+    {
+      "category": "SDK_ERROR_UNKNOWN",
+      "status": 429,
+      "verbosity": "none"
+    },
+    {
+      "category": "SDK_ERROR_UNKNOWN",
+      "status": 429,
+      "verbosity": "error"
+    },
+    {
+      "category": "SDK_ERROR_UNKNOWN",
+      "status": 500,
+      "verbosity": "none"
+    },
+    {
+      "category": "SDK_ERROR_UNKNOWN",
+      "status": 500,
+      "verbosity": "error"
+    },
+    {
+      "category": "SDK_ERROR_UNKNOWN",
+      "status": 503,
+      "verbosity": "none"
+    },
+    {
+      "category": "SDK_ERROR_UNKNOWN",
+      "status": 503,
+      "verbosity": "error"
+    },
+    {
+      "category": "SDK_ERROR_UNKNOWN",
+      "status": 504,
+      "verbosity": "none"
+    },
+    {
+      "category": "SDK_ERROR_UNKNOWN",
+      "status": 504,
+      "verbosity": "error"
+    }
+  ],
+  "actualPrivateReads": 0,
+  "additionalCases": [
+    {
+      "case": "exact_combined_limit",
+      "category": "SUCCESS",
+      "children": 1,
+      "leaderReapedAndStreamsClosed": true
+    },
+    {
+      "case": "combined_overflow",
+      "category": "PROCESS_OUTPUT_LIMIT",
+      "children": 1,
+      "leaderReapedAndStreamsClosed": true
+    },
+    {
+      "case": "cleanup_failure_overrides_classification",
+      "category": "PROCESS_CLOSEOUT_UNCONFIRMED",
+      "children": 1,
+      "leaderReapedAndStreamsClosed": true
+    },
+    {
+      "case": "lingering_child",
+      "category": "PROCESS_TIMEOUT",
+      "children": 1,
+      "leaderReapedAndStreamsClosed": true
+    },
+    {
+      "case": "wrong_vector_refused",
+      "category": "SERVICE_AGENT_VECTOR",
+      "children": 0,
+      "leaderReapedAndStreamsClosed": true
+    },
+    {
+      "case": "wrong_hash_refused",
+      "category": "SERVICE_AGENT_VECTOR",
+      "children": 0,
+      "leaderReapedAndStreamsClosed": true
+    },
+    {
+      "case": "closed_pipes_live_leader",
+      "category": "PROCESS_TIMEOUT",
+      "children": 1,
+      "leaderReapedAndStreamsClosed": true
+    },
+    {
+      "case": "expired_process_deadline",
+      "category": "PROCESS_DEADLINE",
+      "children": 0,
+      "leaderReapedAndStreamsClosed": true
+    },
+    {
+      "case": "crlf",
+      "category": "SDK_HTTP_401"
+    },
+    {
+      "case": "bare_code",
+      "category": "SDK_HTTP_503"
+    },
+    {
+      "case": "permission_empty",
+      "category": "SDK_ERROR_UNKNOWN"
+    },
+    {
+      "case": "unlisted_code",
+      "category": "SDK_ERROR_UNKNOWN"
+    },
+    {
+      "case": "pending_authority",
+      "category": "RECEIPT_UNAVAILABLE",
+      "externalCalls": 0
+    },
+    {
+      "case": "missing_authority",
+      "category": "RECEIPT_UNAVAILABLE",
+      "externalCalls": 0
+    },
+    {
+      "case": "local_only_not_external",
+      "category": "SI2_AUTHORITY",
+      "externalCalls": 0
+    },
+    {
+      "case": "wrong_owner",
+      "category": "SI2_AUTHORITY",
+      "externalCalls": 0
+    },
+    {
+      "case": "no_overlap_missing",
+      "category": "SI2_AUTHORITY",
+      "externalCalls": 0
+    },
+    {
+      "case": "admission_closed",
+      "category": "SI2_WINDOW",
+      "externalCalls": 0
+    },
+    {
+      "case": "clock_before_start",
+      "category": "SI2_WINDOW",
+      "externalCalls": 0
+    },
+    {
+      "case": "approval_too_old",
+      "category": "SI2_WINDOW",
+      "externalCalls": 0
+    },
+    {
+      "case": "scope_binding_wrong",
+      "category": "SI2_AUTHORITY",
+      "externalCalls": 0
+    },
+    {
+      "case": "vector_drift",
+      "category": "SI2_VECTOR",
+      "externalCalls": 0
+    },
+    {
+      "case": "source_drift",
+      "category": "SI2_SOURCE_DRIFT",
+      "externalCalls": 0
+    },
+    {
+      "case": "sdk_drift",
+      "category": "SI2_SDK_DRIFT",
+      "externalCalls": 0
+    },
+    {
+      "case": "concurrent_atomic_root",
+      "outcomes": [
+        "refused",
+        "winner"
+      ]
+    },
+    {
+      "bytes": 160048,
+      "case": "actual_scope_parser_boundary"
+    }
+  ],
+  "cases": [
+    {
+      "case": "enabled",
+      "category": "EXPLICIT_ENABLED",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "disabled",
+      "category": "EXPLICIT_DISABLED",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "omitted",
+      "category": "DISABLED_FIELD_OMITTED",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "null",
+      "category": "DISABLED_FIELD_UNSUPPORTED",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "number",
+      "category": "DISABLED_FIELD_UNSUPPORTED",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "foreign",
+      "category": "IDENTITY_MISMATCH_OR_MISSING",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "extra",
+      "category": "OUTPUT_UNSUPPORTED",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "duplicate",
+      "category": "OUTPUT_UNSUPPORTED",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "nonzero",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "timeout",
+      "category": "PROCESS_TIMEOUT",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "interruption",
+      "category": "CHECK_UNCONFIRMED",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "config_refusal",
+      "category": "CHECK_UNCONFIRMED",
+      "cliInvocations": 0,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "override_refusal",
+      "category": "CHECK_UNCONFIRMED",
+      "cliInvocations": 0,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "oversize",
+      "category": "PROCESS_OUTPUT_LIMIT",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "project_wrong",
+      "category": "PROJECT_UNCONFIRMED",
+      "cliInvocations": 1,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "sdk_401_none",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "sdk_401_error",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "sdk_403_none",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "sdk_403_error",
+      "category": "SDK_PERMISSION_DENIED_TEXT",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "sdk_404_none",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "sdk_404_error",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "sdk_408_none",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "sdk_408_error",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "sdk_429_none",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "sdk_429_error",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "sdk_500_none",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "sdk_500_error",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "sdk_503_none",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "sdk_503_error",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "sdk_504_none",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "sdk_504_error",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_401",
+      "category": "SDK_HTTP_401",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_403",
+      "category": "SDK_HTTP_403",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_404",
+      "category": "SDK_HTTP_404",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_408",
+      "category": "SDK_HTTP_408",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_429",
+      "category": "SDK_HTTP_429",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_500",
+      "category": "SDK_HTTP_500",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_503",
+      "category": "SDK_HTTP_503",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_504",
+      "category": "SDK_HTTP_504",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "error_multiline",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "error_spoof",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "error_duplicate_error",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "error_control",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "error_empty",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "error_invalid_utf8",
+      "category": "SDK_ERROR_UNKNOWN",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "zero_error",
+      "category": "EXPLICIT_ENABLED",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "combined_limit",
+      "category": "PROCESS_OUTPUT_LIMIT",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "config_changed",
+      "category": "EXPLICIT_ENABLED",
+      "cliInvocations": 2,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    }
+  ],
+  "cleanupLimitations": [
+    "Missing result or ownership uncertainty refuses purge; no recursive deletion or guessed PID",
+    "Independent descendant absence not measured"
+  ],
+  "initialFailures": [],
+  "providerCalls": 0,
+  "responsibleRole": "Implementer prepares and verifies; owner grants exact read, SDK handling and attendance authority",
+  "scopeSha256": "b1c9ccbb44a103be9ab62fad687ad33df1095e7b5fc58142639315e6e6147910",
+  "sdkFiles": 881,
+  "sdkInvocations": 0,
+  "seams": [
+    "synthetic committed owner receipt",
+    "synthetic config root",
+    "exact SDK command replaced by inert local process",
+    "shortened timeout fixture only",
+    "synthetic closeout clock only"
+  ],
+  "serializedScopeBytes": 165968,
+  "sourceCommit": "a46a25f9cb98051fc13bd4890886f747a00c4b11",
+  "sourceFiles": 25,
+  "status": "LOCAL_FULL_ENTRY_AND_SDK_BOUNDARY_VALIDATED",
+  "verifiedAt": "2026-11-30T11:33:43Z"
+}

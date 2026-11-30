@@ -1,0 +1,176 @@
+"""SI2 exact service-agent error observation. Pending committed owner authority."""
+import re,selectors,unicodedata
+import datetime,fcntl,json,os,pathlib,signal,stat,subprocess,sys,time
+B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c,transport as t
+G=c.GOVERNANCE
+COMMIT='PENDING_EXACT_SI2_APPROVAL'
+DECISION_SHA256='PENDING_EXACT_SI2_APPROVAL'
+PROJECT_ARGV=[t.GCLOUD,'projects','describe','signmons','--format=json(projectId,projectNumber,lifecycleState)','--quiet','--verbosity=none']
+ARGV=[t.GCLOUD,'iam','service-accounts','describe','service-<OBSERVED_PROJECT_NUMBER>@gcp-sa-cloudbuild.iam.gserviceaccount.com','--project=signmons','--format=json(email,disabled)','--quiet','--verbosity=error']
+PREFIX='APP013_P08_SA1_SI2_'
+def classify_error(raw):
+    if type(raw) is not bytes or len(raw)>65536:return 'SDK_ERROR_UNKNOWN'
+    try:text=raw.decode('utf-8','strict')
+    except UnicodeError:return 'SDK_ERROR_UNKNOWN'
+    if text.endswith('\r\n'):text=text[:-2]
+    elif text.endswith('\n'):text=text[:-1]
+    if any(unicodedata.category(x).startswith('C') or not x.isprintable() for x in text):return 'SDK_ERROR_UNKNOWN'
+    prefix='ERROR: (gcloud.iam.service-accounts.describe) '
+    if not text.startswith(prefix) or text.count('ERROR:')!=1:return 'SDK_ERROR_UNKNOWN'
+    tail=text[len(prefix):]
+    match=re.fullmatch(r'HTTPError (401|403|404|408|429|500|503|504)(?:: .*)?',tail)
+    if match:return 'SDK_HTTP_'+match.group(1)
+    if tail.startswith('PERMISSION_DENIED: ') and len(tail)>len('PERMISSION_DENIED: '):return 'SDK_PERMISSION_DENIED_TEXT'
+    return 'SDK_ERROR_UNKNOWN'
+
+def owned_service_agent(argv, deadline, env, number, number_hash):
+    c.need(c.matches(r"[1-9][0-9]{5,24}",number) and c.digest(number)==number_hash,"SERVICE_AGENT_VECTOR")
+    c.need(argv==[x.replace("<OBSERVED_PROJECT_NUMBER>",number) for x in ARGV],"SERVICE_AGENT_VECTOR")
+    limit=65536;input_bytes=None
+    """Bound stdout+stderr while reaping only the process group we just created."""
+    c.need(isinstance(argv, list) and argv and all(type(x) is str for x in argv), 'PROCESS_VECTOR')
+    c.need(type(limit) is int and 1 <= limit <= 1048576 and time.monotonic() < deadline, 'PROCESS_DEADLINE')
+    started = time.monotonic()
+    reserve = min(2.0, max(0, (deadline - started) / 2))
+    run_end = deadline - reserve
+    c.need(started < run_end, 'PROCESS_DEADLINE')
+    c.need(input_bytes is None or type(input_bytes) is bytes and len(input_bytes) <= 1048576, "PROCESS_INPUT")
+    proc = subprocess.Popen(argv, stdin=subprocess.PIPE if input_bytes is not None else subprocess.DEVNULL, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, env=env, start_new_session=True)
+    pending = memoryview(input_bytes or b"")
+    errors = bytearray(); chunks = bytearray(); total = 0; selector = selectors.DefaultSelector()
+    try:
+        if proc.stdin is not None:
+            os.set_blocking(proc.stdin.fileno(), False)
+            if pending: selector.register(proc.stdin, selectors.EVENT_WRITE)
+            else: proc.stdin.close()
+        for pipe in (proc.stdout, proc.stderr):
+            os.set_blocking(pipe.fileno(), False); selector.register(pipe, selectors.EVENT_READ)
+        while selector.get_map():
+            remaining = run_end - time.monotonic(); c.need(remaining > 0, 'PROCESS_TIMEOUT')
+            for key, _ in selector.select(min(.05, remaining)):
+                if key.fileobj is proc.stdin:
+                    try: pending = pending[os.write(proc.stdin.fileno(), pending[:65536]):]
+                    except BrokenPipeError: pending = memoryview(b"")
+                    if not pending: selector.unregister(proc.stdin); proc.stdin.close()
+                    continue
+                data = os.read(key.fileobj.fileno(), 65536)
+                if not data:
+                    selector.unregister(key.fileobj); continue
+                total += len(data); c.need(total <= limit, 'PROCESS_OUTPUT_LIMIT')
+                if key.fileobj is proc.stdout:
+                    chunks.extend(data)
+                else:errors.extend(data)
+        proc.wait(timeout=max(.001, run_end - time.monotonic()))
+        c.need(time.monotonic() <= deadline,'PROCESS_TIMEOUT')
+        if proc.returncode!=0:raise c.Stop(classify_error(bytes(errors)))
+        return bytes(chunks)
+    except subprocess.TimeoutExpired:
+        raise c.Stop('PROCESS_TIMEOUT')
+    finally:
+        # Kill a lingering descendant even if the leader has already exited.
+        cleanup_failed=False
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        except BaseException:
+            cleanup_failed=True
+        try:
+            proc.wait(timeout=max(.001, deadline - time.monotonic()))
+            c.need(not cleanup_failed and time.monotonic() <= deadline, 'PROCESS_CLOSEOUT_UNCONFIRMED')
+        except BaseException:
+            raise c.Stop('PROCESS_CLOSEOUT_UNCONFIRMED')
+        finally:
+            errors.clear();chunks.clear()
+            selector.close(); proc.stdout.close(); proc.stderr.close()
+            if proc.stdin is not None: proc.stdin.close()
+
+
+def classify(raw,expected):
+    try:value=c.strict_json(raw,65536)
+    except c.Stop:return 'OUTPUT_UNSUPPORTED'
+    if type(value) is not dict or not set(value)<= {'email','disabled'}:return 'OUTPUT_UNSUPPORTED'
+    if value.get('email')!=expected:return 'IDENTITY_MISMATCH_OR_MISSING'
+    if 'disabled' not in value:return 'DISABLED_FIELD_OMITTED'
+    if value['disabled'] is False:return 'EXPLICIT_ENABLED'
+    if value['disabled'] is True:return 'EXPLICIT_DISABLED'
+    return 'DISABLED_FIELD_UNSUPPORTED'
+def preflight():
+    scope=c.strict_json(c.local_bytes(G/(PREFIX+'SCOPE_20261130.json')),1048576)
+    raw=c.read_receipt({'commit':COMMIT,'path':PREFIX+'DECISION_20261130.json','sha256':DECISION_SHA256})
+    d=c.strict_json(raw)
+    c.need(c.digest(raw)==DECISION_SHA256 and d['owner']=='Debynyhan Banks' and
+           d['decision']=='APPROVE_EXACT_SI2_READ_ONCE' and d['externalActionAuthorized'] is True and
+           d['noOverlapConfirmed'] is True and d['reachableFourMinutes'] is True and
+           d['scopeSha256']==c.digest(scope) and d['operationId']==scope['operationId'],'SI2_AUTHORITY')
+    S=c.timestamp(d['start']);approved=c.timestamp(d['approvedAt'])
+    c.need(approved<=S<=approved+600 and S<=time.time()<S+60,'SI2_WINDOW')
+    template=c.local_bytes(G/(PREFIX+'OPERATOR_TEMPLATE_20261130.py.txt'))
+    expected=template.replace(b'PENDING_EXACT_SI2_APPROVAL',COMMIT.encode(),1).replace(b'PENDING_EXACT_SI2_APPROVAL',DECISION_SHA256.encode(),1)
+    c.need(c.local_bytes(__file__)==expected and c.digest(template)==scope['operatorTemplateSha256'],'SI2_OPERATOR')
+    c.need(ARGV==scope['argv'] and PROJECT_ARGV==scope['projectArgv'],'SI2_VECTOR')
+    for name,h in scope['sourceFiles'].items():
+        c.need(c.digest(c.local_bytes(B/name))==h,'SI2_SOURCE_DRIFT')
+        c.need(c.digest(subprocess.check_output(['/usr/bin/git','show',scope['sourceCommit']+':'+name],cwd=B,timeout=5))==h,'SI2_COMMITTED_SOURCE')
+    for name,h in scope['sdkFiles'].items():c.need(c.digest(pathlib.Path(name).read_bytes())==h,'SI2_SDK_DRIFT')
+    c.need(sys.platform=='darwin' and sys.version_info[:3]==(3,14,2),'SI2_RUNTIME')
+    c.need(S<=time.time()<S+60,'SI2_WINDOW')
+    return scope,d,S
+def main():
+    c.need(sys.argv[1:]==[],'SI2_ARGUMENT');scope,d,S=preflight()
+    root=pathlib.Path('/private/tmp/signmons-si2-'+scope['operationId']);os.umask(0o077)
+    root.mkdir(mode=0o700)
+    disk=t.load('p08-key-correction-20261110/correction.py','si2_storage')
+    acl=t.load('p08-narrow-access-check-local-20261101/source/access_check.py','si2_config')
+    fd=os.open(root/'entry.lock',os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)
+    fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    proof={'operationId':scope['operationId'],'scopeSha256':c.digest(scope),'decisionCommit':COMMIT}
+    disk.reserve(root/'attempt.json',proof)
+    result={**proof,'phase':'CONFIGURATION','category':'CHECK_UNCONFIRMED','cliReservations':0,
+            'directHttps':0,'directCacheReads':0,'sql':0,'sdkInternalRequestCount':'UNKNOWN',
+            'configurationUnchanged':False,'normalProcessReturn':False,'independentGroupAbsence':'NOT_MEASURED'}
+    before=None;raw=None;cleaning=False
+    def interrupted(*args):
+        if not cleaning:raise KeyboardInterrupt()
+    handlers={sig:signal.signal(sig,interrupted) for sig in (signal.SIGINT,signal.SIGTERM)}
+    try:
+        with acl.http_deadline(8):
+            c.need(os.environ.get('HOME')=='/Users/debynyhanbanks','SI2_HOME')
+            before=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)
+        env={'HOME':'/Users/debynyhanbanks','PATH':'/usr/bin:/bin:/opt/homebrew/bin','LANG':'en_US.UTF-8',
+             'PYTHONDONTWRITEBYTECODE':'1','CLOUDSDK_PYTHON':t.PYTHON,
+             'CLOUDSDK_CORE_DISABLE_FILE_LOGGING':'true','CLOUDSDK_CORE_MAX_LOG_DAYS':'0',
+             'CLOUDSDK_CORE_DISABLE_USAGE_REPORTING':'true','CLOUDSDK_CORE_DISABLE_PROMPTS':'true','CLOUDSDK_CORE_LOG_HTTP':'false'}
+        c.need(S<=time.time()<S+60,'SI2_WINDOW')
+        result['phase']='PROJECT';result['cliReservations']=1
+        disk.reserve(root/'cli-reservation.json',proof)
+        raw=t.owned_process(PROJECT_ARGV,time.monotonic()+30,env,limit=65536)
+        project=c.strict_json(raw,65536)
+        c.need(type(project) is dict and project.get('projectId')=='signmons' and project.get('lifecycleState')=='ACTIVE' and c.matches(r'[1-9][0-9]{5,24}',project.get('projectNumber')) and c.digest(project['projectNumber'])==scope['projectNumberSha256'],'PROJECT_UNCONFIRMED')
+        number=project['projectNumber'];expected='service-'+number+'@gcp-sa-cloudbuild.iam.gserviceaccount.com';project=None;raw=None
+        c.need(S<=time.time()<S+60,'SI2_WINDOW')
+        result['phase']='CLI';result['cliReservations']=2
+        raw=owned_service_agent([x.replace('<OBSERVED_PROJECT_NUMBER>',number) for x in ARGV],time.monotonic()+30,env,number,scope['projectNumberSha256'])
+        number=None
+        result['normalProcessReturn']=True;result['phase']='OUTPUT';result['category']=classify(raw,expected);expected=None
+    except BaseException as error:
+        code=error.args[0] if type(error) is c.Stop and len(error.args)==1 else None
+        result['category']=code if type(code) is str and code in scope['processCategories'] else 'CHECK_UNCONFIRMED'
+    finally:
+        cleaning=True;raw=None
+        if before is not None:
+            try:
+                with acl.http_deadline(8):result['configurationUnchanged']=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)==before
+            except BaseException:pass
+        result['completedAt']=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        result['onTime']=time.time()<S+120
+        disk.reserve(root/'result.json',result)
+        for sig,handler in handlers.items():signal.signal(sig,handler)
+        os.close(fd)
+    print(c.canonical(result))
+if __name__=='__main__':
+    try:main()
+    except BaseException:print('{"phase":"ENTRY","category":"CHECK_UNCONFIRMED"}')
