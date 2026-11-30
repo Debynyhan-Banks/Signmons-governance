@@ -1,0 +1,106 @@
+{
+  "attemptSha256": "db8a795aca0307c3e6f42bfad25929007a14934c7bfa7aad61bcd7e1ec73ded0",
+  "finalPlanSha256": "6f88fd8359f835d85eedc97a89f3dd22e54cfdc0fcfcf7440a79a85ee0c9533b",
+  "reservedCalls": [
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "owner"
+    },
+    {
+      "cleanup": false,
+      "kind": "cache",
+      "name": "cache"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "project"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "billing"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "billing_account"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "identity"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "bucket_policy"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "repository_policy"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "project_policy"
+    }
+  ],
+  "result": {
+    "calls": 16,
+    "counts": {
+      "cache": 1,
+      "cli": 8,
+      "https": 7,
+      "sql": 0
+    },
+    "execution": "EXTERNAL",
+    "independent": false,
+    "operationId": "a2c4978c-1b73-4793-a681-6d5c917a8076",
+    "receipt": null,
+    "residuals": [
+      "QUALIFICATION_UNCONFIRMED"
+    ],
+    "status": "QUALIFICATION_UNKNOWN"
+  },
+  "scopeSha256": "738ecf07f8040671f6e8f79d458bca05ddcd47754d77d4bb4065125bf053a6ac",
+  "sourceCommit": "2073ff2b3a78ee2ee3d705d521f80692c3cec635",
+  "status": "BQ6_RESULT_RETAINED_PENDING_LOCAL_PURGE"
+}
