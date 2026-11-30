@@ -1,0 +1,91 @@
+"""TR50 exact existing-owner renewal procedure; no reusable launch interface."""
+import datetime,fcntl,json,os,pathlib,signal,subprocess,sys,time
+B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-connected-packet-20261110'))
+import packet as p
+sys.path.insert(0,str(B/"evidence/APP-013/p08-sa1-release-local-20261129"))
+import contract as review_contract
+q=p.q;m=q.model;acl=q.current_module('acl');authority=q.current_module('authority')
+G=p.G
+COMMIT='5d7143403c3663bf9f625bb51a480f31252765ea'
+DECISION_SHA256='2f6d3b88d39cad1a6087035328f6ac0c77bf9f61614b810d20ee7ec097e6226f'
+ARGV=['/opt/homebrew/bin/gcloud','auth','print-access-token','debynyhan@signmons.com','--quiet','--verbosity=none']
+def preflight():
+    scope=review_contract.strict_json(review_contract.local_bytes(G/'APP013_P08_TR50_SCOPE_20261130.json'),1048576)
+    ref={'commit':COMMIT,'path':'APP013_P08_TR50_DECISION_20261130.json','sha256':DECISION_SHA256}
+    raw=authority.committed(G,COMMIT,ref['path']);d=q.strict_json(raw)
+    m.need(m.digest(raw)==DECISION_SHA256 and d['scopeSha256']==m.digest(scope) and d['reservation']==scope['reservation'],'TR50_AUTHORITY')
+    start=m.timestamp(d['start']);approved=m.timestamp(d['approvedAt'])
+    m.need(start>=m.timestamp(scope['earliestStart']) and approved<=start<=approved+600 and start<=time.time()<start+60,'TR50_WINDOW')
+    m.need(tuple(m.timestamp(d[k])-start for k in ('cutoff','closeoutEnd','purgeEnd','validThrough'))==(60,180,240,2400),'TR50_OFFSETS')
+    template=(G/'APP013_P08_TR50_OPERATOR_TEMPLATE_20261130.py.txt').read_bytes()
+    expected=template.replace(b'PENDING_EXACT_TR50_APPROVAL',COMMIT.encode(),1).replace(b'PENDING_EXACT_TR50_APPROVAL',DECISION_SHA256.encode(),1)
+    m.need(pathlib.Path(__file__).read_bytes()==expected and m.digest(template)==scope['operatorTemplateSha256'],'TR50_OPERATOR')
+    m.need(ARGV==scope['argv'],'TR50_ARGV')
+    for name,h in scope['sdkFiles'].items():m.need(m.digest(pathlib.Path(name).read_bytes())==h,'TR50_SDK_DRIFT')
+    p.renewal_preflight(scope['sourceCommit'],ref,d)
+    config=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)
+    root=pathlib.Path('/private/tmp/signmons-tr50-'+scope['operationId'])
+    m.need(not os.path.lexists(root),'TR50_CONSUMED')
+    env=q.sdk_environment(os.environ);env['CLOUDSDK_CORE_LOG_HTTP']='false'
+    return scope,d,config,root,env
+def main():
+    m.need(sys.argv[1:]==[],'TR50_ARGUMENT');scope,d,config,root,env=preflight()
+    start=m.timestamp(d['start']);close=m.timestamp(d['closeoutEnd']);cutoff=m.timestamp(d['cutoff'])
+    m.need(start<=time.time()<cutoff,'TR50_WINDOW')
+    os.umask(0o077);root.mkdir(mode=0o700)
+    fd=os.open(root/'entry.lock',os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600);fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    proof={'operationId':scope['operationId'],'scopeSha256':m.digest(scope),'decisionCommit':COMMIT}
+    m.reserve(root/'attempt.json',proof)
+    result={**proof,'status':'RENEWAL_UNCONFIRMED','cliReserved':1,'cacheReserved':0,'exitCode':None,'leaderReaped':False,'groupAbsent':False,'configurationUnchanged':False,'sdkInternalRequestCount':'UNKNOWN','outputDisposition':'OS_DEVNULL','validThrough':d['validThrough']}
+    io=q.NativeIO(time.time,scope['operationId']);process=None;cleaning=False;spawning=False;pending=False
+    def interrupt(*args):
+        nonlocal pending
+        if spawning:pending=True
+        elif not cleaning:raise KeyboardInterrupt()
+    handlers={sig:signal.signal(sig,interrupt) for sig in (signal.SIGINT,signal.SIGTERM)}
+    try:
+        m.need(time.time()<cutoff,'TR50_CUTOFF');hard=time.monotonic()+60
+        spawning=True
+        try:
+            process=subprocess.Popen(ARGV,cwd=B,env=env,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
+            io.children.add(process)
+        finally:spawning=False
+        if pending:raise KeyboardInterrupt()
+        last=time.time()
+        while process.poll() is None:
+            now=time.time();m.need(now>=last and now<close-12 and time.monotonic()<hard,'TR50_TIMEOUT');last=now;time.sleep(.1)
+        result['exitCode']=process.returncode
+    except BaseException:pass
+    finally:
+        cleaning=True
+        try:closed=io.close(min(close-8,time.time()+3)) is True
+        except BaseException:closed=False
+        result['leaderReaped']=process is None or process.poll() is not None
+        if process is None:result['groupAbsent']=True
+        else:
+            try:os.killpg(process.pid,0)
+            except ProcessLookupError:result['groupAbsent']=True
+            except PermissionError:pass
+        try:result['configurationUnchanged']=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)==config
+        except BaseException:pass
+        if closed and result['leaderReaped'] and result['groupAbsent'] and result['configurationUnchanged'] and result['exitCode']==0 and time.time()<close-8:
+            m.reserve(root/'cache-reservation.json',proof);result['cacheReserved']=1;token=None
+            try:
+                with acl.http_deadline(8):token=acl.read_cached_token(acl.CONFIG_ROOT,m.timestamp(d['validThrough']))
+                token=None;result['status']='VALID_THROUGH_CUTOFF'
+            except BaseException as error:
+                code=error.args[0] if type(error) is acl.Stop and len(error.args)==1 else None
+                result['status']=code if type(code) is str and code in scope['cacheCategories'] else 'CACHE_VALIDITY_UNCONFIRMED'
+            finally:token=None
+        try:result['configurationUnchanged']=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)==config
+        except BaseException:result['configurationUnchanged']=False
+        result['completedAt']=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ');result['onTime']=time.time()<close
+        result['localResiduals']=[] if closed and result['leaderReaped'] and result['groupAbsent'] and result['configurationUnchanged'] and result['onTime'] else ['LOCAL_CLOSEOUT_UNCONFIRMED']
+        m.reserve(root/'result.json',result)
+        for sig,handler in handlers.items():signal.signal(sig,handler)
+        os.close(fd)
+    print(json.dumps(result,sort_keys=True))
+if __name__=='__main__':
+    try:main()
+    except BaseException:print('{"status":"TR50_REFUSED_OR_UNCONFIRMED"}')
