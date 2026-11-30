@@ -1,0 +1,190 @@
+{
+  "actualInstalledSdkProjectionCases": [
+    {
+      "bq2PredicateWouldPass": true,
+      "case": "explicit_false",
+      "disabled": false,
+      "emailMatches": true,
+      "projectedFields": [
+        "disabled",
+        "email"
+      ]
+    },
+    {
+      "bq2PredicateWouldPass": false,
+      "case": "omitted",
+      "disabled": "OMITTED",
+      "emailMatches": true,
+      "projectedFields": [
+        "email"
+      ]
+    },
+    {
+      "bq2PredicateWouldPass": false,
+      "case": "explicit_true",
+      "disabled": true,
+      "emailMatches": true,
+      "projectedFields": [
+        "disabled",
+        "email"
+      ]
+    }
+  ],
+  "actualPrivateReads": 0,
+  "cases": [
+    {
+      "case": "enabled",
+      "category": "EXPLICIT_ENABLED",
+      "cliInvocations": 1,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "disabled",
+      "category": "EXPLICIT_DISABLED",
+      "cliInvocations": 1,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "omitted",
+      "category": "DISABLED_FIELD_OMITTED",
+      "cliInvocations": 1,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "null",
+      "category": "DISABLED_FIELD_UNSUPPORTED",
+      "cliInvocations": 1,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "number",
+      "category": "DISABLED_FIELD_UNSUPPORTED",
+      "cliInvocations": 1,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "foreign",
+      "category": "IDENTITY_MISMATCH_OR_MISSING",
+      "cliInvocations": 1,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "extra",
+      "category": "OUTPUT_UNSUPPORTED",
+      "cliInvocations": 1,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "duplicate",
+      "category": "OUTPUT_UNSUPPORTED",
+      "cliInvocations": 1,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "nonzero",
+      "category": "PROCESS_UNCONFIRMED",
+      "cliInvocations": 1,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "timeout",
+      "category": "PROCESS_TIMEOUT",
+      "cliInvocations": 1,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "interruption",
+      "category": "CHECK_UNCONFIRMED",
+      "cliInvocations": 1,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "config_refusal",
+      "category": "CHECK_UNCONFIRMED",
+      "cliInvocations": 0,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "override_refusal",
+      "category": "CHECK_UNCONFIRMED",
+      "cliInvocations": 0,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    },
+    {
+      "case": "oversize",
+      "category": "PROCESS_OUTPUT_LIMIT",
+      "cliInvocations": 1,
+      "foreignResidueRefused": true,
+      "liveLockRefused": true,
+      "replayRefused": true,
+      "rootPurged": true
+    }
+  ],
+  "providerCalls": 0,
+  "repositoryChecks": {
+    "backendArchitecture": "PASS",
+    "backendGovernanceBaseline": "PASS",
+    "bothDiffCheck": "PASS",
+    "docsConsistency": "PASS_BEFORE_AND_AFTER",
+    "governanceFrozenBaseline": "PASS_BEFORE_AND_AFTER",
+    "governanceTests": {
+      "failed": 0,
+      "passed": 25
+    }
+  },
+  "responsibleRole": "Implementer prepares and verifies; owner grants exact read, SDK handling and attendance authority",
+  "scopeSha256": "2b88362d7d39c895ef5cafa2e8f8099bdba7b86958b178101ae221a51eca5701",
+  "sdkFiles": 881,
+  "sdkInvocations": 0,
+  "seams": [
+    "synthetic committed owner receipt",
+    "synthetic config root",
+    "exact SDK command replaced by inert local process",
+    "shortened timeout fixture only",
+    "synthetic closeout clock only"
+  ],
+  "serializedScopeBytes": 165070,
+  "sourceCommit": "8b40ad6d6049bc4487ec167b7b366aac948cc5ef",
+  "sourceFiles": 25,
+  "status": "LOCAL_FULL_ENTRY_AND_SDK_BOUNDARY_VALIDATED",
+  "verifiedAt": "2026-11-30T00:21:05Z"
+}

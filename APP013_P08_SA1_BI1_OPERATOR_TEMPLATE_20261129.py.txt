@@ -1,0 +1,88 @@
+"""BI1 single exact build-identity observation. Pending committed owner authority."""
+import datetime,fcntl,json,os,pathlib,signal,stat,subprocess,sys,time
+B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c,transport as t
+G=c.GOVERNANCE
+COMMIT='PENDING_EXACT_BI1_APPROVAL'
+DECISION_SHA256='PENDING_EXACT_BI1_APPROVAL'
+ARGV=[t.GCLOUD,'iam','service-accounts','describe',t.IDENTITY,'--project=signmons','--format=json(email,disabled)','--quiet','--verbosity=none']
+PREFIX='APP013_P08_SA1_BI1_'
+def classify(raw):
+    try:value=c.strict_json(raw,65536)
+    except c.Stop:return 'OUTPUT_UNSUPPORTED'
+    if type(value) is not dict or not set(value)<= {'email','disabled'}:return 'OUTPUT_UNSUPPORTED'
+    if value.get('email')!=t.IDENTITY:return 'IDENTITY_MISMATCH_OR_MISSING'
+    if 'disabled' not in value:return 'DISABLED_FIELD_OMITTED'
+    if value['disabled'] is False:return 'EXPLICIT_ENABLED'
+    if value['disabled'] is True:return 'EXPLICIT_DISABLED'
+    return 'DISABLED_FIELD_UNSUPPORTED'
+def preflight():
+    scope=c.strict_json(c.local_bytes(G/(PREFIX+'SCOPE_20261129.json')),1048576)
+    raw=c.read_receipt({'commit':COMMIT,'path':PREFIX+'DECISION_20261129.json','sha256':DECISION_SHA256})
+    d=c.strict_json(raw)
+    c.need(c.digest(raw)==DECISION_SHA256 and d['owner']=='Debynyhan Banks' and
+           d['decision']=='APPROVE_EXACT_BI1_READ_ONCE' and d['externalActionAuthorized'] is True and
+           d['noOverlapConfirmed'] is True and d['reachableFourMinutes'] is True and
+           d['scopeSha256']==c.digest(scope) and d['operationId']==scope['operationId'],'BI1_AUTHORITY')
+    S=c.timestamp(d['start']);approved=c.timestamp(d['approvedAt'])
+    c.need(approved<=S<=approved+600 and S<=time.time()<S+60,'BI1_WINDOW')
+    template=c.local_bytes(G/(PREFIX+'OPERATOR_TEMPLATE_20261129.py.txt'))
+    expected=template.replace(b'PENDING_EXACT_BI1_APPROVAL',COMMIT.encode(),1).replace(b'PENDING_EXACT_BI1_APPROVAL',DECISION_SHA256.encode(),1)
+    c.need(c.local_bytes(__file__)==expected and c.digest(template)==scope['operatorTemplateSha256'],'BI1_OPERATOR')
+    c.need(ARGV==scope['argv'],'BI1_VECTOR')
+    for name,h in scope['sourceFiles'].items():
+        c.need(c.digest(c.local_bytes(B/name))==h,'BI1_SOURCE_DRIFT')
+        c.need(c.digest(subprocess.check_output(['/usr/bin/git','show',scope['sourceCommit']+':'+name],cwd=B,timeout=5))==h,'BI1_COMMITTED_SOURCE')
+    for name,h in scope['sdkFiles'].items():c.need(c.digest(pathlib.Path(name).read_bytes())==h,'BI1_SDK_DRIFT')
+    c.need(sys.platform=='darwin' and sys.version_info[:3]==(3,14,2),'BI1_RUNTIME')
+    c.need(S<=time.time()<S+60,'BI1_WINDOW')
+    return scope,d,S
+def main():
+    c.need(sys.argv[1:]==[],'BI1_ARGUMENT');scope,d,S=preflight()
+    root=pathlib.Path('/private/tmp/signmons-bi1-'+scope['operationId']);os.umask(0o077)
+    root.mkdir(mode=0o700)
+    disk=t.load('p08-key-correction-20261110/correction.py','bi1_storage')
+    acl=t.load('p08-narrow-access-check-local-20261101/source/access_check.py','bi1_config')
+    fd=os.open(root/'entry.lock',os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)
+    fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    proof={'operationId':scope['operationId'],'scopeSha256':c.digest(scope),'decisionCommit':COMMIT}
+    disk.reserve(root/'attempt.json',proof)
+    result={**proof,'phase':'CONFIGURATION','category':'CHECK_UNCONFIRMED','cliReservations':0,
+            'directHttps':0,'directCacheReads':0,'sql':0,'sdkInternalRequestCount':'UNKNOWN',
+            'configurationUnchanged':False,'normalProcessReturn':False,'independentGroupAbsence':'NOT_MEASURED'}
+    before=None;raw=None;cleaning=False
+    def interrupted(*args):
+        if not cleaning:raise KeyboardInterrupt()
+    handlers={sig:signal.signal(sig,interrupted) for sig in (signal.SIGINT,signal.SIGTERM)}
+    try:
+        with acl.http_deadline(8):
+            c.need(os.environ.get('HOME')=='/Users/debynyhanbanks','BI1_HOME')
+            before=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)
+        env={'HOME':'/Users/debynyhanbanks','PATH':'/usr/bin:/bin:/opt/homebrew/bin','LANG':'en_US.UTF-8',
+             'PYTHONDONTWRITEBYTECODE':'1','CLOUDSDK_PYTHON':t.PYTHON,
+             'CLOUDSDK_CORE_DISABLE_FILE_LOGGING':'true','CLOUDSDK_CORE_MAX_LOG_DAYS':'0',
+             'CLOUDSDK_CORE_DISABLE_USAGE_REPORTING':'true','CLOUDSDK_CORE_DISABLE_PROMPTS':'true','CLOUDSDK_CORE_LOG_HTTP':'false'}
+        c.need(S<=time.time()<S+60,'BI1_WINDOW')
+        result['phase']='CLI';result['cliReservations']=1
+        disk.reserve(root/'cli-reservation.json',proof)
+        raw=t.owned_process(ARGV,time.monotonic()+30,env,limit=65536)
+        result['normalProcessReturn']=True;result['phase']='OUTPUT';result['category']=classify(raw)
+    except BaseException as error:
+        code=error.args[0] if type(error) is c.Stop and len(error.args)==1 else None
+        result['category']=code if type(code) is str and code in scope['processCategories'] else 'CHECK_UNCONFIRMED'
+    finally:
+        cleaning=True;raw=None
+        if before is not None:
+            try:
+                with acl.http_deadline(8):result['configurationUnchanged']=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)==before
+            except BaseException:pass
+        result['completedAt']=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        result['onTime']=time.time()<S+120
+        disk.reserve(root/'result.json',result)
+        for sig,handler in handlers.items():signal.signal(sig,handler)
+        os.close(fd)
+    print(c.canonical(result))
+if __name__=='__main__':
+    try:main()
+    except BaseException:print('{"phase":"ENTRY","category":"CHECK_UNCONFIRMED"}')

@@ -1,0 +1,30 @@
+import hashlib,io,json,os,pathlib,sys
+from types import SimpleNamespace
+from unittest.mock import Mock,patch
+T=pathlib.Path('/private/tmp/signmons-bi1-preparation');SDK=pathlib.Path('/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk')
+def audit(event,args):
+    if event in ('socket.connect','socket.getaddrinfo','subprocess.Popen','os.system'):raise AssertionError('EXTERNAL_FORBIDDEN')
+    if event=='open' and isinstance(args[0],(str,bytes)) and any(x in os.fsdecode(args[0]) for x in ('/.config/gcloud/','/.aws/','/.netrc')):raise AssertionError('PRIVATE_PATH_FORBIDDEN')
+sys.addaudithook(audit);sys.path[:0]=[str(SDK/'lib'),str(SDK/'lib/third_party')]
+os.environ.update(CLOUDSDK_CONFIG=str(T/'synthetic-sdk-config'),CLOUDSDK_CORE_DISABLE_PROMPTS='true',CLOUDSDK_CORE_DISABLE_FILE_LOGGING='true');pathlib.Path(os.environ['CLOUDSDK_CONFIG']).mkdir(mode=0o700,exist_ok=True)
+from surface.iam.service_accounts.describe import Describe
+from googlecloudsdk.api_lib.iam import util
+from googlecloudsdk.generated_clients.apis.iam.v1 import iam_v1_messages as messages
+from googlecloudsdk.core.resource import resource_printer
+from apitools.base.py import encoding
+identity='signmons-build@signmons.iam.gserviceaccount.com';rows=[]
+for case,raw in [('explicit_false',{'email':identity,'disabled':False}),('omitted',{'email':identity}),('explicit_true',{'email':identity,'disabled':True})]:
+    message=encoding.DictToMessage(raw,messages.ServiceAccount);get=Mock(return_value=message);client=SimpleNamespace(projects_serviceAccounts=SimpleNamespace(Get=get))
+    with patch.object(util,'GetClientAndMessages',return_value=(client,messages)):
+        result=Describe.Run(None,SimpleNamespace(service_account=identity))
+    stream=io.StringIO();resource_printer.Print(result,'json(email,disabled)',out=stream,single=True);value=json.loads(stream.getvalue())
+    assert get.call_count==1 and get.call_args.args[0].name=='projects/-/serviceAccounts/'+identity
+    rows.append({'case':case,'projectedFields':sorted(value),'emailMatches':value.get('email')==identity,'disabled':value.get('disabled','OMITTED'),'bq2PredicateWouldPass':value=={'email':identity,'disabled':False} and value.get('disabled') is False})
+files={}
+for module in tuple(sys.modules.values()):
+    name=getattr(module,'__file__',None)
+    if name:
+        path=pathlib.Path(name)
+        if path.is_file() and str(path).startswith(str(SDK)) and path.suffix in ('.py','.so'):files[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
+record={'status':'LOCAL_ACTUAL_SDK_PROJECTION_OBSERVED','cases':rows,'requestName':'projects/-/serviceAccounts/'+identity,'realCredentialReads':0,'providerCalls':0,'sdkInvocations':0,'sdkFiles':files}
+(T/'sdk-projection.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n');print(json.dumps({k:v for k,v in record.items() if k!='sdkFiles'},indent=2))
