@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "actualFullInstantiatedMain": true,
+      "actualSourceAndSdkGuards": true,
+      "actualSyntheticCacheHelper": true,
+      "case": "success",
+      "publicScopeBytes": 162893,
+      "realProviderSdkReplacedByInertOwnedPythonOnly": true,
+      "replayRefusedBeforeChild": true,
+      "status": "VALID_THROUGH_CUTOFF",
+      "syntheticRootPurged": true
+    },
+    {
+      "actualFullInstantiatedMain": true,
+      "actualSourceAndSdkGuards": true,
+      "actualSyntheticCacheHelper": true,
+      "case": "insufficient_horizon",
+      "publicScopeBytes": 162893,
+      "realProviderSdkReplacedByInertOwnedPythonOnly": true,
+      "replayRefusedBeforeChild": true,
+      "status": "CACHED_TOKEN_EXPIRED",
+      "syntheticRootPurged": true
+    },
+    {
+      "actualFullInstantiatedMain": true,
+      "actualSourceAndSdkGuards": true,
+      "actualSyntheticCacheHelper": true,
+      "case": "sdk_nonzero",
+      "publicScopeBytes": 162893,
+      "realProviderSdkReplacedByInertOwnedPythonOnly": true,
+      "replayRefusedBeforeChild": true,
+      "status": "RENEWAL_UNCONFIRMED",
+      "syntheticRootPurged": true
+    }
+  ],
+  "historicalFailure": "TR46 legacy public-scope parser CURRENT_OUTPUT at65536bytes; unchanged and consumed",
+  "implementationChange": "Fresh TR48 identifiers and current a46a25f source binding; corrected TR47 operator body and limits unchanged",
+  "initialPreparationFailure": "Broad date substitution changed unchanged backend source-directory suffix; import refused before any private/provider action. Restored exact existing20261129source directory; full-entry rerun passed. Failed log preserved.",
+  "observedAt": "2026-11-30T10:33:13Z",
+  "parser": "Existing contract.local_bytes then contract.strict_json(raw,1048576)",
+  "parserMaximumBytes": 1048576,
+  "priorTimeoutAndInstalledSdkEvidence": "APP013_P08_TR46_READINESS_20261129.json; unchanged pinned SDK/process body, historical evidence only",
+  "providerCalls": 0,
+  "realConfigurationReads": 0,
+  "realCredentialReads": 0,
+  "realSdkInvocations": 0,
+  "scopeBytes": 162893,
+  "scopeSha256": "918fe535e995cd4463bfd80fb0ba598335938245e5b33dd8a3bc41d2ff1a23b4",
+  "sdkFilesVerified": 887,
+  "sourceCommit": "a46a25f9cb98051fc13bd4890886f747a00c4b11",
+  "status": "FULL_ENTRY_LOCAL_READINESS_PASS"
+}

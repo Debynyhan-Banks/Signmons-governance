@@ -1,0 +1,63 @@
+import copy,datetime,json,os,pathlib,subprocess,sys,tempfile,time,uuid
+from unittest.mock import patch
+T=pathlib.Path('/private/tmp/signmons-tr48-preparation');B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');G=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-connected-packet-20261110'));import packet as p
+q=p.q;m=q.model
+old=(G/'APP013_P08_TR47_OPERATOR_TEMPLATE_20261129.py.txt').read_text()
+template=old.replace('TR47','TR48').replace('tr47','tr48').replace('20261129','20261130').replace('p08-sa1-release-local-20261130','p08-sa1-release-local-20261129')
+scope=json.loads((G/'APP013_P08_TR47_SCOPE_20261129.json').read_text());scope['operationId']=str(uuid.uuid4());scope['reservation']='owner-renewal-20261130-tr48';scope['operatorTemplateSha256']=m.digest(template.encode())
+scope['sourceCommit']='a46a25f9cb98051fc13bd4890886f747a00c4b11'
+scope['earliestStart']='2026-11-30T10:32:46Z'
+scope['earliestStartBasis']='Fresh owner readiness recorded November30; no inference of actual cached expiry. Existing SDK refresh decision and conditional coverage check remain authoritative.'
+assert not pathlib.Path('/private/tmp/signmons-tr48-'+scope['operationId']).exists()
+for name,h in scope['sdkFiles'].items():assert m.digest(pathlib.Path(name).read_bytes())==h
+encoded=json.dumps(scope,sort_keys=True,indent=2)+'\n'
+assert len(encoded.encode())>65536
+sys.path.insert(0,str(B/'evidence/APP-013/p08-narrow-access-check-local-20261101/source'))
+from test_access_check import make_cache
+actual_preflight=p.renewal_preflight;actual_read=q.current_module('authority').committed;real_popen=subprocess.Popen
+cases=[]
+for case in ('success','insufficient_horizon','sdk_nonzero'):
+    with tempfile.TemporaryDirectory(dir=T) as name:
+        area=pathlib.Path(name);g=area/'governance';g.mkdir();config=area/'synthetic-config';config.mkdir(mode=0o700)
+        now=int(time.time());iso=lambda n:datetime.datetime.fromtimestamp(n,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        make_cache(config,now+(3600 if case!='insufficient_horizon' else 100))
+        one=copy.deepcopy(scope);one['operationId']=str(uuid.uuid4());onebytes=(json.dumps(one,sort_keys=True,indent=2)+'\n').encode()
+        (g/'APP013_P08_TR48_SCOPE_20261130.json').write_bytes(onebytes);(g/'APP013_P08_TR48_OPERATOR_TEMPLATE_20261130.py.txt').write_text(template)
+        d={'owner':'Debynyhan Banks','decision':one['authority'],'externalActionAuthorized':True,'sourceCommit':one['sourceCommit'],'scopeSha256':m.digest(one),'reservation':one['reservation'],'approvedAt':iso(now),'start':iso(now),'cutoff':iso(now+60),'closeoutEnd':iso(now+180),'purgeEnd':iso(now+240),'validThrough':iso(now+1800)}
+        raw=json.dumps(d,sort_keys=True,separators=(',',':')).encode();digest=m.digest(raw)
+        code=template.replace('PENDING_EXACT_TR48_APPROVAL','1'*40,1).replace('PENDING_EXACT_TR48_APPROVAL',digest,1);operator=g/'operator.py';operator.write_text(code)
+        ns={'__name__':'TR48_EXPLICIT_FULL_ENTRY_INERT','__file__':str(operator)};exec(compile(code,str(operator),'exec'),ns);ns['G']=g
+        def committed(repo,commit,path):
+            if commit=='1'*40 and path=='APP013_P08_TR48_DECISION_20261130.json':return raw
+            return actual_read(repo,commit,path)
+        def aligned(source,ref,expected):
+            return actual_preflight(source,ref,expected,config_root=config,environment={'HOME':'/Users/debynyhanbanks'},read_commit=committed)
+        launches=[]
+        def popen(argv,**kwargs):
+            if argv==one['argv']:
+                assert kwargs['stdin']==kwargs['stdout']==kwargs['stderr']==subprocess.DEVNULL and kwargs['start_new_session'] is True
+                launches.append(argv)
+                return real_popen([q.SDK_ENV['CLOUDSDK_PYTHON'],'-I','-B','-c','import sys;print("SYNTHETIC_TOKEN_DEVNULL");sys.exit('+('1' if case=='sdk_nonzero' else '0')+')'],**kwargs)
+            assert argv[0]=='/usr/bin/git',argv
+            return real_popen(argv,**kwargs)
+        with patch.dict(os.environ,{'HOME':'/Users/debynyhanbanks','PATH':'/usr/bin:/bin'},clear=True),patch.object(sys,'argv',[str(operator)]),patch.object(ns['authority'],'committed',side_effect=committed),patch.object(p,'renewal_preflight',side_effect=aligned),patch.object(ns['acl'],'CONFIG_ROOT',config),patch.object(subprocess,'Popen',side_effect=popen):
+            ns['main']()
+            assert len(launches)==1
+            try:ns['main']()
+            except BaseException as error:assert str(error)=='TR48_CONSUMED'
+            else:raise AssertionError('replay')
+            assert len(launches)==1
+        root=pathlib.Path('/private/tmp/signmons-tr48-'+one['operationId']);result=json.loads((root/'result.json').read_text())
+        expected={'success':'VALID_THROUGH_CUTOFF','insufficient_horizon':'CACHED_TOKEN_EXPIRED','sdk_nonzero':'RENEWAL_UNCONFIRMED'}[case]
+        assert result['status']==expected and result['cacheReserved']==(0 if case=='sdk_nonzero' else 1)
+        assert result['groupAbsent'] and result['leaderReaped'] and result['configurationUnchanged'] and not result['localResiduals']
+        assert 'SYNTHETIC_TOKEN' not in ''.join(x.read_text() for x in root.glob('*.json'))
+        for path in root.iterdir():path.unlink()
+        root.rmdir();assert not root.exists()
+        cases.append({'case':case,'status':expected,'actualFullInstantiatedMain':True,'publicScopeBytes':len(onebytes),'actualSourceAndSdkGuards':True,'actualSyntheticCacheHelper':True,'realProviderSdkReplacedByInertOwnedPythonOnly':True,'replayRefusedBeforeChild':True,'syntheticRootPurged':True})
+record={'status':'FULL_ENTRY_LOCAL_READINESS_PASS','observedAt':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'sourceCommit':scope['sourceCommit'],'scopeSha256':m.digest(scope),'scopeBytes':len(encoded.encode()),'parserMaximumBytes':1048576,'parser':'Existing contract.local_bytes then contract.strict_json(raw,1048576)','historicalFailure':'TR46 legacy public-scope parser CURRENT_OUTPUT at65536bytes; unchanged and consumed','implementationChange':'Fresh TR48 identifiers and current a46a25f source binding; corrected TR47 operator body and limits unchanged','sdkFilesVerified':len(scope['sdkFiles']),'cases':cases,'priorTimeoutAndInstalledSdkEvidence':'APP013_P08_TR46_READINESS_20261130.json; unchanged owned-process body/SDK paths','realCredentialReads':0,'realConfigurationReads':0,'realSdkInvocations':0,'providerCalls':0}
+files={'APP013_P08_TR48_OPERATOR_TEMPLATE_20261130.py.txt':template,'APP013_P08_TR48_SCOPE_20261130.json':encoded,'APP013_P08_TR48_READINESS_20261130.json':json.dumps(record,sort_keys=True,indent=2)+'\n','APP013_P08_TR48_PREPARATION_20261130.py.txt':pathlib.Path(__file__).read_text()}
+for name,data in files.items():(T/name).write_text(data)
+(T/'files.json').write_text(json.dumps(list(files)))
+print(json.dumps({'status':record['status'],'scopeSha256':m.digest(scope),'scopeBytes':record['scopeBytes'],'sdkFiles':len(scope['sdkFiles']),'fullEntryCases':len(cases),'noExternalAction':True}))

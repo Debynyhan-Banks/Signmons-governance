@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/private/tmp/signmons-tr48-preparation/prepare.py", line 30, in <module>
+    ns={'__name__':'TR48_EXPLICIT_FULL_ENTRY_INERT','__file__':str(operator)};exec(compile(code,str(operator),'exec'),ns);ns['G']=g
+                                                                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/signmons-tr48-preparation/tmpumsmjcag/governance/operator.py", line 7, in <module>
+ModuleNotFoundError: No module named 'contract'
