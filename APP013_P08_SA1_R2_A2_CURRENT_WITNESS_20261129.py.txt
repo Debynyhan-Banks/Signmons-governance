@@ -1,0 +1,56 @@
+import datetime,hashlib,io,json,os,pathlib,sys
+from types import SimpleNamespace
+from unittest.mock import Mock,patch
+T=pathlib.Path('/private/tmp/signmons-bi2-proposal');B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');SDK=pathlib.Path('/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk')
+def audit(event,args):
+    if event in ('socket.connect','socket.getaddrinfo','subprocess.Popen','os.system'):raise AssertionError('EXTERNAL_FORBIDDEN')
+    if event=='open' and isinstance(args[0],(str,bytes)) and any(x in os.fsdecode(args[0]) for x in ('/.config/gcloud/','/.aws/','/.netrc')):raise AssertionError('PRIVATE_PATH_FORBIDDEN')
+sys.addaudithook(audit)
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import test_qualification as test
+collector=[]
+for name,email in [('identity',test.t.IDENTITY),('service_agent','service-123456789012@gcp-sa-cloudbuild.iam.gserviceaccount.com')]:
+    for kind,value in [('false',{'email':email,'disabled':False}),('omitted',{'email':email}),('true',{'email':email,'disabled':True}),('null',{'email':email,'disabled':None}),('zero',{'email':email,'disabled':0})]:
+        result,ports=test.CollectorTests().run_case({name:value})
+        assert result['status']==('BUILD_PREREQUISITES_QUALIFIED' if kind=='false' else 'QUALIFICATION_UNKNOWN')
+        collector.append({'boundary':name,'case':kind,'status':result['status'],'lastReservedCall':ports.calls[-1][0],'portsClosed':ports.closed})
+os.environ.update(CLOUDSDK_CONFIG=str(T/'synthetic-sdk-config'),CLOUDSDK_CORE_DISABLE_PROMPTS='true',CLOUDSDK_CORE_DISABLE_FILE_LOGGING='true');pathlib.Path(os.environ['CLOUDSDK_CONFIG']).mkdir(mode=0o700,exist_ok=True)
+sys.path[:0]=[str(SDK/'lib'),str(SDK/'lib/third_party')]
+from surface.iam.service_accounts.describe import Describe
+from googlecloudsdk.api_lib.iam import util
+from googlecloudsdk.generated_clients.apis.iam.v1 import iam_v1_messages as messages
+from googlecloudsdk.core.resource import resource_printer
+from apitools.base.py import encoding
+projection=[]
+for name,email in [('identity',test.t.IDENTITY),('service_agent','service-123456789012@gcp-sa-cloudbuild.iam.gserviceaccount.com')]:
+    for kind,value in [('false',False),('true',True),('omitted','OMITTED'),('null',None),('zero',0),('string','false')]:
+        raw={'email':email}
+        if kind!='omitted':raw['disabled']=value
+        try:message=encoding.DictToMessage(raw,messages.ServiceAccount)
+        except Exception as error:
+            projection.append({'boundary':name,'case':kind,'status':'DECODE_REFUSED','exceptionClass':type(error).__name__});continue
+        get=Mock(return_value=message);client=SimpleNamespace(projects_serviceAccounts=SimpleNamespace(Get=get))
+        with patch.object(util,'GetClientAndMessages',return_value=(client,messages)):result=Describe.Run(None,SimpleNamespace(service_account=email))
+        out=io.StringIO();resource_printer.Print(result,'json(email,disabled)',out=out,single=True);parsed=json.loads(out.getvalue())
+        assert get.call_count==1 and get.call_args.args[0].name=='projects/-/serviceAccounts/'+email
+        projection.append({'boundary':name,'case':kind,'status':'PROJECTED','emailMatches':parsed.get('email')==email,'disabled':parsed.get('disabled','OMITTED')})
+root='evidence/APP-013/p08-sa1-release-local-20261129/'
+source=[root+'qualification.py',root+'test_qualification.py']
+manifests=[root+'source-manifest.json']+['evidence/APP-013/'+n for n in ('p08-https-output-category-local-20261029/source/source-manifest.json','p08-native-entry-local-20261101/source/source-manifest.json','p08-native-entry-local-20261101/source/test-manifest.json','p08-key-correction-20261110/source-manifest.json','p08-connected-packet-20261110/iq1-source-manifest.json','p08-connected-packet-20261110/sq1-source-manifest.json','p08-connected-packet-20261110/account-containment-source-manifest.json','p08-connected-packet-20261110/account-containment-read-source-manifest.json','p08-connected-packet-20261110/vm2-source-manifest.json')]
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+known={sha(B/n):n for n in source};edges=[];affected=[]
+def walk(value,pointer=''):
+    if isinstance(value,dict):
+        for k,v in value.items():yield from walk(v,pointer+'/'+k)
+    elif isinstance(value,list):
+        for k,v in enumerate(value):yield from walk(v,pointer+'/'+str(k))
+    elif isinstance(value,str) and value in known:yield {'jsonPointer':pointer,'dependency':known[value]}
+for name in manifests:
+    hits=list(walk(json.loads((B/name).read_text())))
+    if hits:
+        affected.append(name);edges.extend({'manifest':name,**h} for h in hits);known[sha(B/name)]=name
+files={n:sha(B/n) for n in source+affected}
+sdkfiles={str(path):sha(path) for path in (SDK/'lib/surface/iam/service_accounts/describe.py',SDK/'lib/googlecloudsdk/generated_clients/apis/iam/v1/iam_v1_messages.py',SDK/'lib/googlecloudsdk/core/resource/resource_printer.py')}
+record={'status':'PROPOSAL_ONLY_CURRENT_BEHAVIOR_WITNESSED','verifiedAt':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'backendBase':'8b40ad6d6049bc4487ec167b7b366aac948cc5ef','collectorCases':collector,'installedSdkCases':projection,'paths':files,'manifestEdges':edges,'sdkSourcePins':sdkfiles,'providerCalls':0,'realPrivateReads':0,'backendChanges':0,'proposedBehaviorImplemented':False}
+(T/'witness.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+print(json.dumps({'collectorCases':len(collector),'sdkCases':projection,'affectedManifests':affected,'paths':len(files),'edges':len(edges)},indent=2))
