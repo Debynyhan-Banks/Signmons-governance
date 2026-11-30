@@ -1,0 +1,38 @@
+import hashlib,json,sys,datetime
+from pathlib import Path
+T=Path('/private/tmp/sa1-bq6-preparation');B=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');APP=B/'evidence/APP-013';SDK=Path('/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk')
+sys.path.insert(0,str(APP/'p08-sa1-release-local-20261129'))
+import contract as c,transport as t,launch
+from test_release import plan
+files=json.loads((Path('/private/tmp/sa1-r2-a1-implementation/next-sdk-loaded-files.json')).read_text())
+existing=json.loads((APP/c.DEPENDENCY_MANIFESTS[0]).read_text())['sdkReview']['files'];files.update(existing)
+extras=['lib/surface/artifacts/repositories/describe.yaml','lib/surface/artifacts/repositories/get_iam_policy.yaml','lib/surface/artifacts/docker/tags/list.py','lib/googlecloudsdk/command_lib/artifacts/resources.yaml','lib/googlecloudsdk/core/universe_descriptor/default-universe-descriptor.json','lib/googlecloudsdk/generated_clients/apis/iam/v1/iam_v1_client.py','lib/googlecloudsdk/generated_clients/apis/iam/v1/iam_v1_messages.py','lib/googlecloudsdk/generated_clients/apis/cloudresourcemanager/v1/cloudresourcemanager_v1_client.py','lib/googlecloudsdk/generated_clients/apis/cloudresourcemanager/v1/cloudresourcemanager_v1_messages.py']
+for name in extras:
+ p=SDK/name;files[str(p)]=hashlib.sha256(p.read_bytes()).hexdigest()
+for name,h in files.items():assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==h
+sdk={'files':dict(sorted(files.items())),'exception':'EXACT_REVIEWED_SDK_REFRESH_CACHE_INTERNAL_RETRIES_ONLY'}
+p=plan('BUILD_QUALIFY');p['toolCommit']='2073ff2b3a78ee2ee3d705d521f80692c3cec635';p['sdkReview']=sdk
+p['resources'].update(projectNumberSha256='37d4aa0f46ca5b8f0b81b1148bda235a0f4a9a424b6b4638ec993d889563be54',billingAccountSha256='df8c89e72b72b59ac6b06c0a20fa7d5f85a15b5d6d7450ff57a72722be172935')
+assert 'service_agent' not in t.vectors(p)
+assert 'identity' in t.vectors(p) and 'project_policy' in t.vectors(p)
+encoded=c.canonical(p).encode();assert len(encoded)<1048576
+launch.validate(c.strict_json(encoded,1048576),'BUILD_QUALIFY')
+try:t.NativeTransport(p)
+except c.Stop as e:assert str(e)=='BUILD_NATIVE_AUTHORITY'
+else:raise AssertionError('PROOF_NATIVE_ACCEPTED')
+record={'status':'SOURCE_BOUND_LOCAL_PREPARATION_NOT_EXECUTABLE_OR_APPROVED','section':'APP-013/3A/P08','stage':'BUILD_QUALIFY','backendCommit':p['toolCommit'],'observedAt':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+ 'sourceManifestSha256':p['sourceManifestSha256'],'dependencyManifests':p['dependencyManifests'],'sdkReview':sdk,'sdkFileCount':len(files),'sdkReviewScope':'Imported installed SDK files plus exact command/YAML/API assets and prior credential/retry pins. Behavior reviewed along the specified qualification paths; this is not a claim that every imported SDK function was exercised.',
+ 'inventoryDescriptors':t.vectors(p),'ceilings':p['limits'],'relativeSeconds':dict(zip(c.WINDOW_KEYS,c.OFFSETS['BUILD_QUALIFY'])),
+ 'pins':{k:p['resources'][k] for k in ('projectNumberSha256','billingAccountSha256')},'billingEncoding':'SHA256_UTF8_RESOURCE_NAME','projectEncoding':'SHA256_CANONICAL_JSON_STRING',
+ 'credentialCoverage':'Strictly after this qualification purgeEnd; metadata qualifiedUntil may extend at most7200seconds and cannot authorize or prove downstream credentials',
+ 'fixturePlanSerialization':{'maximumReadBytes':1048576,'fixtureCanonicalBytes':len(encoded),'actualStrictParserAndLaunchValidator':'PASS','nativeProofRefused':True,'realOperationAllocated':False},
+ 'calls':{'actualCollectorCli':11,'maximumDirectHttps':22,'credentialCache':1,'maximumDispatchSeconds':324,'readWindowSeconds':900,'directHttpRetries':0,'sdkInternalRequestCount':'UNKNOWN'},
+ 'sdkBehavior':['Owner account enumeration reads SDK credential metadata; no auth refresh call is added to collector','Existing-owner SDK refresh/retry/cache handling and tag pagination must be explicit in later approval','Fixed gs:// bucket chooses JSON API with current SDK defaults after strict cache configuration gate','Missing API with prompts disabled declines enablement; inert installed-SDK witness verifies zero enable call','Storage import reads local SDK configuration/log metadata and probes git --version / ssh -V; probe stubs only those local version subprocesses, retaining current SDK code and no provider/credential reads','Default universe descriptor uses bundled data and may maintain the SDK config cache','Repository describe hooks remove sizeBytes and add registryUri; required retention/encryption fields survive','Tags use exact DockerImage path, repository validation and paginated tag list; CLI count does not count internal requests'],
+ 'operationId':None,'targetBuildOperationId':None,'window':None,'decision':None,'externalActionAuthorized':False,
+ 'remainingBeforeExternalApproval':['Fresh owner readiness/no-overlap/reachability','Exact separately reviewed credential opening if needed; no implicit sign-in or refresh','Fresh distinct qualification/build IDs, fixed window, metadata validity and committed exact owner decision','Bind and review the actual invocation including bounded1MiB strict plan input and normal/independent local closeout/purge','Recheck all current source/SDK pins immediately before launch'],
+ 'unknowns':['Current owner cached credential/configuration/horizon','Current billing/API/resource/retention/effective-permission state','Usable future build-principal access remains PENDING_POST_GRANT even on qualification success'],
+ 'noProviderOrCredentialAction':True,'authenticationOutcome':'AUTH_OUTCOME_UNKNOWN','accepted':'4/8;3A OPEN;R1 newly closed0/27'}
+record['projectFailureRetention']={'field':'residuals','prefix':'PROJECT_CHECK_','categories':['PROCESS_TIMEOUT','PROCESS_UNCONFIRMED','PROCESS_OUTPUT_LIMIT','PROCESS_CLOSEOUT_UNCONFIRMED','PROCESS_DEADLINE','PROJECT_NUMBER','JSON_INVALID','CLOCK_OR_DEADLINE','INTERRUPTED','UNKNOWN'],'rawExceptionTextRetained':False,'rawStderrRetained':False,'qualificationFailureStillUnknown':True,'nonprojectFailuresUnchanged':True}
+record['priorCoverage']={'receipt':'TR50','verifiedBeyond':'2026-11-30T14:12:44Z','actualExpiryRetained':False,'sufficientForNewReviewAnd18MinuteLifecycle':False}
+(T/'next-qualification.json').write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+print(json.dumps({'sdkFiles':len(files),'fixtureCanonicalBytes':len(encoded),'strictInputLimit':1048576,'validation':'PASS','operationId':None,'externalActionAuthorized':False}))
