@@ -1,0 +1,17 @@
+{
+  "category": "SDK_ERROR_UNKNOWN",
+  "cliReservations": 2,
+  "completedAt": "2026-11-30T11:36:17Z",
+  "configurationUnchanged": true,
+  "decisionCommit": "eec5adfcb2e21cdcd1b48fb88c7744268b15f06d",
+  "directCacheReads": 0,
+  "directHttps": 0,
+  "independentGroupAbsence": "NOT_MEASURED",
+  "normalProcessReturn": false,
+  "onTime": true,
+  "operationId": "af048801-1dd0-4aee-8f32-8270241c28b4",
+  "phase": "CLI",
+  "scopeSha256": "b1c9ccbb44a103be9ab62fad687ad33df1095e7b5fc58142639315e6e6147910",
+  "sdkInternalRequestCount": "UNKNOWN",
+  "sql": 0
+}
