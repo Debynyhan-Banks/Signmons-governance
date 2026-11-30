@@ -1,0 +1,15 @@
+import sys,json,hashlib
+from pathlib import Path
+B=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c,transport as t
+from test_qualification import CollectorTests
+from test_release import plan
+cases=[]
+for category in ('PROCESS_TIMEOUT','PROCESS_UNCONFIRMED','PROCESS_OUTPUT_LIMIT','PROCESS_CLOSEOUT_UNCONFIRMED','PROJECT_NUMBER','JSON_INVALID'):
+ result,ports=CollectorTests().run_case({'project':c.Stop(category)})
+ assert result['status']=='QUALIFICATION_UNKNOWN' and result['receipt'] is None and ports.calls[-1][0]=='project'
+ assert category not in c.canonical(result)
+ cases.append({'injectedFailure':category,'retainedStatus':result['status'],'retainedCause':False,'stoppedAt':'project','portsClosed':ports.closed})
+p=plan('BUILD_QUALIFY');seconds=t.call_seconds('project',p['inventory']['project']);assert seconds==8
+r={'sourceCommit':'4d11ca408506239c2661db55485701fc7fa57709','inspection':'LOCAL_SYNTHETIC_ONLY','providerCalls':0,'realCredentialReads':0,'projectBudgetSeconds':seconds,'cleanupReserveSeconds':2,'normalChildRunBudgetSeconds':6,'causeCollapseCases':cases,'limitation':'Injected causes demonstrate loss of classification, not the cause of BQ5. No claim that any source predicate failed live.'}
+Path('/private/tmp/signmons-bq5-project-inspection/result.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r))

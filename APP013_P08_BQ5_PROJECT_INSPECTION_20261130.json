@@ -1,0 +1,54 @@
+{
+  "sourceCommit": "4d11ca408506239c2661db55485701fc7fa57709",
+  "inspection": "LOCAL_SYNTHETIC_ONLY",
+  "providerCalls": 0,
+  "realCredentialReads": 0,
+  "projectBudgetSeconds": 8,
+  "cleanupReserveSeconds": 2,
+  "normalChildRunBudgetSeconds": 6,
+  "causeCollapseCases": [
+    {
+      "injectedFailure": "PROCESS_TIMEOUT",
+      "retainedStatus": "QUALIFICATION_UNKNOWN",
+      "retainedCause": false,
+      "stoppedAt": "project",
+      "portsClosed": true
+    },
+    {
+      "injectedFailure": "PROCESS_UNCONFIRMED",
+      "retainedStatus": "QUALIFICATION_UNKNOWN",
+      "retainedCause": false,
+      "stoppedAt": "project",
+      "portsClosed": true
+    },
+    {
+      "injectedFailure": "PROCESS_OUTPUT_LIMIT",
+      "retainedStatus": "QUALIFICATION_UNKNOWN",
+      "retainedCause": false,
+      "stoppedAt": "project",
+      "portsClosed": true
+    },
+    {
+      "injectedFailure": "PROCESS_CLOSEOUT_UNCONFIRMED",
+      "retainedStatus": "QUALIFICATION_UNKNOWN",
+      "retainedCause": false,
+      "stoppedAt": "project",
+      "portsClosed": true
+    },
+    {
+      "injectedFailure": "PROJECT_NUMBER",
+      "retainedStatus": "QUALIFICATION_UNKNOWN",
+      "retainedCause": false,
+      "stoppedAt": "project",
+      "portsClosed": true
+    },
+    {
+      "injectedFailure": "JSON_INVALID",
+      "retainedStatus": "QUALIFICATION_UNKNOWN",
+      "retainedCause": false,
+      "stoppedAt": "project",
+      "portsClosed": true
+    }
+  ],
+  "limitation": "Injected causes demonstrate loss of classification, not the cause of BQ5. No claim that any source predicate failed live."
+}
