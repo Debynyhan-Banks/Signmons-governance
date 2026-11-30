@@ -1,0 +1,42 @@
+import pathlib,sys,copy,json
+T=pathlib.Path('/private/tmp/signmons-agent-provision-preparation');sys.path.insert(0,str(T))
+ns={'__name__':'INERT'};exec(compile((T/'operator.py').read_text(),'PROVISION_TEMPLATE','exec'),ns)
+c=ns['c'];number='123456789012';ns['HASH']=c.digest(number);email='service-'+number+'@gcp-sa-cloudbuild.iam.gserviceaccount.com';member='serviceAccount:'+email
+base=[{'role':'roles/owner','members':['user:'+ns['OWNER']]},{'role':'roles/editor','members':['user:'+ns['PERSONAL']]}]
+class Fake:
+ def __init__(self,case):self.case=case;self.exists=case in ('already_ready','grant_only','denied_before');self.role=case=='already_ready';self.actions=[]
+ def cli(self,name,args,mutation=False):
+  self.actions.append(name)
+  if name=='project':return {'projectId':'other' if self.case=='wrong_project' else 'signmons','projectNumber':number,'lifecycleState':'ACTIVE'}
+  if name.startswith('policy'):
+   rows=copy.deepcopy(base)
+   if self.role:rows.append({'role':ns['ROLE'],'members':[member]})
+   if self.case=='unrelated_change' and name!='policy_before':rows.append({'role':'roles/viewer','members':['user:other@example.invalid']})
+   return {'bindings':rows}
+  if name=='create':
+   if self.case!='create_unconfirmed':self.exists=True
+   return {'email':email} if self.exists else None
+  if name=='add_role':
+   if self.case!='role_unconfirmed':self.role=True
+   return None
+  if name=='original_qualifier_read':return {'email':email} if self.case!='qualifier_failed' else {'email':'other'}
+  raise AssertionError(name)
+ def obtain_token(self):self.actions.append('token')
+ def get(self,name,url):
+  self.actions.append(name)
+  if name=='api_state':return (200,{'state':'DISABLED' if self.case=='api_disabled' else 'ENABLED'})
+  if self.case=='denied_before':return 403,{'error':{}}
+  return (200,{'email':email}) if self.exists else (404,{'error':{}})
+ def pause(self,n):pass
+cases=[]
+for name,expected in [('new','CORRECTION_VERIFIED'),('already_ready','CORRECTION_VERIFIED'),('grant_only','CORRECTION_VERIFIED'),('wrong_project','PROJECT_PIN'),('api_disabled','CLOUD_BUILD_API_NOT_VERIFIED'),('denied_before','IDENTITY_NOT_VERIFIED'),('create_unconfirmed','IDENTITY_NOT_VERIFIED'),('unrelated_change','UNRELATED_POLICY_DRIFT'),('role_unconfirmed','ROLE_READBACK_NOT_VERIFIED'),('qualifier_failed','QUALIFIER_READ_NOT_VERIFIED')]:
+ io=Fake(name);r={}
+ try:ns['workflow'](io,r);out=r['status']
+ except c.Stop as e:out=e.args[0]
+ assert out==expected,(name,out)
+ assert io.actions.count('create')<=1 and io.actions.count('add_role')<=1
+ if name=='already_ready':assert 'create' not in io.actions and 'add_role' not in io.actions
+ if name in ('wrong_project','api_disabled','denied_before'):assert 'create' not in io.actions and 'add_role' not in io.actions
+ if name in ('create_unconfirmed','unrelated_change'):assert 'add_role' not in io.actions
+ cases.append({'case':name,'outcome':out,'creationCalls':io.actions.count('create'),'roleAddCalls':io.actions.count('add_role')})
+(T/'local-tests.json').write_text(json.dumps({'status':'PASS','cases':cases,'externalCalls':0},indent=2)+'\n');print('10 local workflow cases passed; zero external calls')

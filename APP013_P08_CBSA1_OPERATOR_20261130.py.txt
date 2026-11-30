@@ -1,0 +1,110 @@
+import datetime,fcntl,json,os,pathlib,sys,time
+B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c,transport as t
+OWNER='debynyhan@signmons.com';PERSONAL='debynyhan@gmail.com';ROLE='roles/cloudbuild.serviceAgent';HASH='37d4aa0f46ca5b8f0b81b1148bda235a0f4a9a424b6b4638ec993d889563be54'
+T=pathlib.Path('/private/tmp/signmons-agent-provision-preparation')
+def bindings(p):
+    c.need(type(p) is dict and type(p.get('bindings')) is list,'POLICY_SHAPE')
+    rows=set()
+    for b in p['bindings']:
+        c.need(type(b) is dict and type(b.get('role')) is str and type(b.get('members')) is list,'POLICY_SHAPE')
+        condition=c.canonical(b.get('condition'))
+        for member in b['members']:
+            c.need(type(member) is str,'POLICY_SHAPE');rows.add((b['role'],condition,member))
+    return rows
+def valid_account(code,value,email):
+    return code==200 and type(value) is dict and set(value)<={'email','disabled'} and value.get('email')==email and value.get('disabled',False) is False
+
+def workflow(io,r):
+    project=io.cli('project',['projects','describe','signmons','--format=json(projectId,projectNumber,lifecycleState)'])
+    c.need(project.get('projectId')=='signmons' and project.get('lifecycleState')=='ACTIVE' and c.matches(r'[1-9][0-9]{5,24}',project.get('projectNumber')) and c.digest(project['projectNumber'])==HASH,'PROJECT_PIN')
+    number=project['projectNumber'];email='service-'+number+'@gcp-sa-cloudbuild.iam.gserviceaccount.com';member='serviceAccount:'+email
+    desired=(ROLE,c.canonical(None),member)
+    before=bindings(io.cli('policy_before',['projects','get-iam-policy','signmons','--format=json(bindings)']))
+    c.need(('roles/owner',c.canonical(None),'user:'+OWNER) in before and ('roles/editor',c.canonical(None),'user:'+PERSONAL) in before,'HUMAN_ROLE_DRIFT')
+    r['projectPinMatched']=True;r['humanRolesBeforeMatched']=True
+    io.obtain_token()
+    code,service=io.get('api_state','https://serviceusage.googleapis.com/v1/projects/'+number+'/services/cloudbuild.googleapis.com?fields=state')
+    c.need(code==200 and type(service) is dict and service.get('state')=='ENABLED','CLOUD_BUILD_API_NOT_VERIFIED')
+    r['cloudBuildApiEnabled']=True
+    url='https://iam.googleapis.com/v1/projects/signmons/serviceAccounts/'+email+'?fields=email,disabled'
+    code,value=io.get('identity_before',url);r['identityBeforeHttpStatus']=code
+    if code==404:
+        r['creationAttempted']=True
+        result=io.cli('create',['beta','services','identity','create','--service=cloudbuild.googleapis.com','--project=signmons','--format=json(email,uniqueId)'],mutation=True)
+        r['creationCommandConfirmed']=type(result) is dict and result.get('email')==email
+        for attempt in range(3):
+            if attempt:io.pause((2,5)[attempt-1])
+            code,value=io.get('identity_after_create',url)
+            if valid_account(code,value,email):break
+            if code!=404:break
+    c.need(valid_account(code,value,email),'IDENTITY_NOT_VERIFIED')
+    r['identityReadbackVerified']=True
+    current=bindings(io.cli('policy_after_identity',['projects','get-iam-policy','signmons','--format=json(bindings)']))
+    c.need(current-desired_set(desired)==before-desired_set(desired),'UNRELATED_POLICY_DRIFT')
+    if desired not in current:
+        r['roleAddAttempted']=True
+        io.cli('add_role',['projects','add-iam-policy-binding','signmons','--member='+member,'--role='+ROLE,'--condition=None','--format=json(bindings)'],mutation=True)
+    final=bindings(io.cli('policy_readback',['projects','get-iam-policy','signmons','--format=json(bindings)']))
+    c.need(desired in final and final-desired_set(desired)==before-desired_set(desired),'ROLE_READBACK_NOT_VERIFIED')
+    r['roleBindingVerified']=True;r['unrelatedPolicyBindingsPreserved']=True;r['humanRolesPreserved']=True
+    code,value=io.get('identity_final',url);c.need(valid_account(code,value,email),'FINAL_IDENTITY_NOT_VERIFIED')
+    # Verify the same read vector that previously blocked qualification.
+    value=io.cli('original_qualifier_read',['iam','service-accounts','describe',email,'--project=signmons','--format=json(email,disabled)'])
+    c.need(valid_account(200,value,email),'QUALIFIER_READ_NOT_VERIFIED')
+    r['originalQualifierReadPassed']=True;r['status']='CORRECTION_VERIFIED'
+def desired_set(row):return {row}
+
+class Native:
+    def __init__(self,r):
+        self.r=r;self.end=time.monotonic()+300;self.token=None
+        self.env={'HOME':'/Users/debynyhanbanks','PATH':'/usr/bin:/bin:/opt/homebrew/bin','LANG':'en_US.UTF-8','PYTHONDONTWRITEBYTECODE':'1','CLOUDSDK_PYTHON':t.PYTHON,'CLOUDSDK_CORE_DISABLE_FILE_LOGGING':'true','CLOUDSDK_CORE_MAX_LOG_DAYS':'0','CLOUDSDK_CORE_DISABLE_USAGE_REPORTING':'true','CLOUDSDK_CORE_DISABLE_PROMPTS':'true','CLOUDSDK_CORE_LOG_HTTP':'false'}
+    def deadline(self,seconds=30):c.need(time.monotonic()<self.end,'RUN_DEADLINE');return min(self.end,time.monotonic()+seconds)
+    def cli(self,name,args,mutation=False):
+        c.need(self.r['cliCalls']<8,'CLI_LIMIT');self.r['cliCalls']+=1;self.r['stage']=name
+        raw=None
+        try:
+            raw=t.owned_process([t.GCLOUD,*args,'--account='+OWNER,'--quiet','--verbosity=none'],self.deadline(60 if name=='create' else 30),self.env,limit=1048576)
+            return c.strict_json(raw,1048576)
+        except c.Stop as error:
+            if mutation and error.args and error.args[0] in ('PROCESS_UNCONFIRMED','PROCESS_TIMEOUT','PROCESS_OUTPUT_LIMIT'):return None
+            raise
+        finally:raw=None
+    def obtain_token(self):
+        c.need(self.r['cliCalls']<8,'CLI_LIMIT');self.r['cliCalls']+=1;self.r['stage']='owner_token';raw=None
+        try:
+            raw=t.owned_process([t.GCLOUD,'auth','print-access-token','--account='+OWNER,'--quiet','--verbosity=none'],self.deadline(),self.env,limit=65536)
+            self.token=raw.decode('utf-8','strict').strip();c.need(c.matches(r'[A-Za-z0-9._~+/=-]{20,4096}',self.token),'TOKEN_SHAPE')
+        finally:raw=None
+    def get(self,name,url):
+        c.need(self.r['httpsCalls']<6 and self.token,'HTTPS_LIMIT');self.r['httpsCalls']+=1;self.r['stage']=name
+        raw=None;headers=None
+        try:
+            code,headers,raw=t.bounded_http('GET',url,None,{'Authorization':'Bearer '+self.token},self.deadline(),limit=65536)
+            return code,c.strict_json(raw,65536)
+        finally:raw=None;headers=None
+    def pause(self,seconds):c.need(time.monotonic()+seconds<self.end,'RUN_DEADLINE');time.sleep(seconds)
+
+def main():
+    c.need(sys.argv[1:]==['--execute-approved-correction'],'ARGUMENT')
+    os.umask(0o077);lock=T/'execution.lock';fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    r={'status':'UNCONFIRMED','stage':'CONFIGURATION','cliCalls':0,'httpsCalls':0,'creationAttempted':False,'roleAddAttempted':False,'sdkInternalRequestCount':'UNKNOWN','independentDescendantAbsence':'NOT_MEASURED','startedAt':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    acl=t.load('p08-narrow-access-check-local-20261101/source/access_check.py','agent_provision_config');before=None;io=None
+    try:
+        with acl.http_deadline(8):before=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)
+        io=Native(r);workflow(io,r)
+    except BaseException as error:
+        safe={'PROJECT_PIN','HUMAN_ROLE_DRIFT','CLOUD_BUILD_API_NOT_VERIFIED','IDENTITY_NOT_VERIFIED','UNRELATED_POLICY_DRIFT','ROLE_READBACK_NOT_VERIFIED','FINAL_IDENTITY_NOT_VERIFIED','QUALIFIER_READ_NOT_VERIFIED','RUN_DEADLINE','CLI_LIMIT','HTTPS_LIMIT','TOKEN_SHAPE','POLICY_SHAPE'}
+        r['failureCategory']=error.args[0] if type(error) is c.Stop and len(error.args)==1 and error.args[0] in safe else 'UNCONFIRMED'
+    finally:
+        if io:io.token=None
+        r['configurationUnchanged']=False
+        if before is not None:
+            try:
+                with acl.http_deadline(8):r['configurationUnchanged']=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)==before
+            except BaseException:pass
+        r['completedAt']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+        with (T/'result.json').open('x') as f:json.dump(r,f,sort_keys=True,indent=2)
+        os.close(fd)
+    print(json.dumps(r,sort_keys=True))
+if __name__=='__main__':main()
