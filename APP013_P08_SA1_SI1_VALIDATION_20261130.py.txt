@@ -1,0 +1,96 @@
+import contextlib,copy,datetime,fcntl,io,json,os,pathlib,subprocess,sys,tempfile,time,uuid
+from unittest.mock import patch
+T=pathlib.Path('/private/tmp/signmons-si1-preparation');B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');G=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c,transport as t
+PREFIX='APP013_P08_SA1_SI1_';template=(T/'operator.py').read_text();closeout=(T/'closeout.py').read_text()
+ns={'__name__':'PREPARATION','__file__':str(T/'operator.py')};exec(compile(template,str(T/'operator.py'),'exec'),ns)
+old=json.loads((G/'APP013_P08_SA1_CV9_SCOPE_20261129.json').read_text());bq=json.loads((G/'APP013_P08_SA1_BQ4_EXACT_REVIEW_20261130.json').read_text())['planWithUnboundDecision']
+projection=json.loads((pathlib.Path('/private/tmp/signmons-bi1-preparation')/'sdk-projection.json').read_text());sdk={**bq['sdkReview']['files'],**projection['sdkFiles']}
+process=['PROJECT_UNCONFIRMED','PROCESS_TIMEOUT','PROCESS_OUTPUT_LIMIT','PROCESS_UNCONFIRMED','PROCESS_CLOSEOUT_UNCONFIRMED','PROCESS_DEADLINE']
+categories=process+['CHECK_UNCONFIRMED','OUTPUT_UNSUPPORTED','IDENTITY_MISMATCH_OR_MISSING','DISABLED_FIELD_OMITTED','EXPLICIT_ENABLED','EXPLICIT_DISABLED','DISABLED_FIELD_UNSUPPORTED']
+scope={'version':1,'operationId':str(uuid.uuid4()),'owner':'Debynyhan Banks','action':'READ_EXACT_PROJECT_AND_SERVICE_AGENT_ONCE',
+       'sourceCommit':'a46a25f9cb98051fc13bd4890886f747a00c4b11','sourceFiles':{n:c.digest(c.local_bytes(B/n)) for n in old['sourceFiles']},'sdkFiles':sdk,'argv':ns['ARGV'],'projectArgv':ns['PROJECT_ARGV'],'projectNumberSha256':bq['resources']['projectNumberSha256'],
+       'operatorTemplateSha256':c.digest(template.encode()),'closeoutSha256':c.digest(closeout.encode()),
+       'processCategories':process,'categories':categories,'relativeSeconds':{'cutoff':60,'lastProcessExit':90,'closeoutEnd':120,'purgeEnd':240},
+       'limits':{'cli':2,'processSeconds':30,'combinedOutputBytes':65536,'directHttps':0,'directCacheReads':0,'sql':0,'retry':0},
+       'sdkException':'EXACT_REVIEWED_SDK_REFRESH_CACHE_INTERNAL_RETRIES_ONLY','sdkInternalRequestCount':'UNKNOWN',
+       'account':'debynyhan@signmons.com','project':'signmons','configRoot':'/Users/debynyhanbanks/.config/gcloud',
+       'binding':'Bind S once within 10 minutes of exact approval; launch before S+60; no automatic reschedule.',
+       'retention':'Only fixed phase/category/count/timing/binding fields; bounded stdout/stderr transiently; stderr discarded without classification; no raw response, error, credentials or actual expiry retained.',
+       'allowanceUsd':0,'hardBillingCap':False,'automaticRetryAllowed':False,'release':'DISABLED'}
+for name,h in scope['sourceFiles'].items():
+    assert c.digest(c.local_bytes(B/name))==h
+    assert c.digest(subprocess.check_output(['/usr/bin/git','show',scope['sourceCommit']+':'+name],cwd=B))==h
+for name,h in sdk.items():assert c.digest(pathlib.Path(name).read_bytes())==h
+assert len(c.canonical(scope))>65536
+acl=t.load('p08-narrow-access-check-local-20261101/source/access_check.py','si1_test_config')
+actual_load=t.load;actual_receipt=c.read_receipt;actual_popen=subprocess.Popen;actual_owned=t.owned_process
+cleanup={};exec(compile(closeout,'SI1_CLOSEOUT','exec'),cleanup)
+cases=[];identity='service-123456789012@gcp-sa-cloudbuild.iam.gserviceaccount.com'
+fixtures=[('enabled',{'email':identity,'disabled':False},'EXPLICIT_ENABLED'),('disabled',{'email':identity,'disabled':True},'EXPLICIT_DISABLED'),('omitted',{'email':identity},'DISABLED_FIELD_OMITTED'),('null',{'email':identity,'disabled':None},'DISABLED_FIELD_UNSUPPORTED'),('number',{'email':identity,'disabled':0},'DISABLED_FIELD_UNSUPPORTED'),('foreign',{'email':'synthetic-other'},'IDENTITY_MISMATCH_OR_MISSING'),('extra',{'email':identity,'x':1},'OUTPUT_UNSUPPORTED'),('duplicate',None,'OUTPUT_UNSUPPORTED'),('nonzero',None,'PROCESS_UNCONFIRMED'),('timeout',None,'PROCESS_TIMEOUT'),('interruption',None,'CHECK_UNCONFIRMED'),('config_refusal',None,'CHECK_UNCONFIRMED'),('override_refusal',None,'CHECK_UNCONFIRMED')]
+fixtures.append(('oversize',None,'PROCESS_OUTPUT_LIMIT'));fixtures.append(('project_wrong',None,'PROJECT_UNCONFIRMED'))
+for case,payload,expected in fixtures:
+    with tempfile.TemporaryDirectory(dir=T) as area:
+        area=pathlib.Path(area);g=area/'governance';g.mkdir();config=area/'config';config.mkdir(mode=0o700);(config/'configurations').mkdir(mode=0o700)
+        (config/'active_config').write_text('default\n');(config/'configurations/config_default').write_text('[core]\naccount=debynyhan@signmons.com\nproject=signmons\n'+('unsupported=true\n' if case=='config_refusal' else ''))
+        one=copy.deepcopy(scope);one['operationId']=str(uuid.uuid4());one['projectNumberSha256']=c.digest('123456789012');now=int(time.time());iso=lambda n:datetime.datetime.fromtimestamp(n,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        d={'owner':'Debynyhan Banks','decision':'APPROVE_EXACT_SI1_READ_ONCE','externalActionAuthorized':True,'noOverlapConfirmed':True,'reachableFourMinutes':True,'scopeSha256':c.digest(one),'operationId':one['operationId'],'start':iso(now),'approvedAt':iso(now)}
+        raw=c.canonical(d).encode();code=template.replace('PENDING_EXACT_SI1_APPROVAL','1'*40,1).replace('PENDING_EXACT_SI1_APPROVAL',c.digest(raw),1)
+        operator=g/'operator.py';operator.write_text(code);(g/(PREFIX+'OPERATOR_TEMPLATE_20261130.py.txt')).write_text(template);(g/(PREFIX+'SCOPE_20261130.json')).write_text(json.dumps(one,sort_keys=True,indent=2))
+        n={'__name__':'FULL_INERT_ENTRY','__file__':str(operator)};exec(compile(code,str(operator),'exec'),n);n['G']=g
+        launches=[]
+        def load(relative,name):return acl if relative.endswith('/access_check.py') else actual_load(relative,name)
+        def popen(argv,**kwargs):
+            if argv==one['projectArgv'] or argv==[x.replace('<OBSERVED_PROJECT_NUMBER>','123456789012') for x in one['argv']]:
+                launches.append(argv);assert kwargs['start_new_session'] is True and kwargs['stdin']==subprocess.DEVNULL
+                assert kwargs['env']['CLOUDSDK_CORE_DISABLE_FILE_LOGGING']=='true' and kwargs['env']['CLOUDSDK_CORE_LOG_HTTP']=='false'
+                program='import sys;print('+repr(json.dumps(payload))+')'
+                if case=='duplicate':program='print(\'{"email":"x","email":"y"}\')'
+                if case=='nonzero':program='import sys;print("SYNTHETIC_ERROR",file=sys.stderr);sys.exit(1)'
+                if case=='timeout':program='import time;time.sleep(3)'
+                if case=='interruption':program='import os,signal,time;os.kill(os.getppid(),signal.SIGTERM);time.sleep(3)'
+                if case=='oversize':program='print("x"*65537)'
+                if argv==one['projectArgv']:
+                    program='print('+repr(json.dumps({'projectId':'signmons','projectNumber':'123456789012','lifecycleState':'ACTIVE'}))+')'
+                    if case=='project_wrong':program='print('+repr(json.dumps({'projectId':'signmons','projectNumber':'999999999999','lifecycleState':'ACTIVE'}))+')'
+                return actual_popen([t.PYTHON,'-I','-B','-c',program],**kwargs)
+            assert argv[0]=='/usr/bin/git';return actual_popen(argv,**kwargs)
+        def owned(argv,deadline,env,**kw):return actual_owned(argv,min(deadline,time.monotonic()+.2) if case=='timeout' and argv!=one['projectArgv'] else deadline,env,**kw)
+        env={'HOME':'/Users/debynyhanbanks','PATH':'/usr/bin:/bin'}
+        if case=='override_refusal':env['HTTPS_PROXY']='https://synthetic.invalid'
+        with patch.dict(os.environ,env,clear=True),patch.object(sys,'argv',[str(operator)]),patch.object(c,'read_receipt',return_value=raw),patch.object(t,'load',side_effect=load),patch.object(acl,'CONFIG_ROOT',config),patch.object(subprocess,'Popen',side_effect=popen),patch.object(t,'owned_process',side_effect=owned),contextlib.redirect_stdout(io.StringIO()):
+            n['main']()
+            try:n['main']()
+            except FileExistsError:pass
+            else:raise AssertionError('REPLAY_NOT_REFUSED')
+        root=pathlib.Path('/private/tmp/signmons-si1-'+one['operationId']);result=c.strict_json(c.local_bytes(root/'result.json'))
+        assert result['category']==expected,(case,result)
+        assert len(launches)==(0 if case.endswith('refusal') else 1 if case=='project_wrong' else 2)
+        assert result['cliReservations']==len(launches)
+        assert 'SYNTHETIC_ERROR' not in ''.join(p.read_text() for p in root.glob('*.json'))
+        if not case.endswith('refusal'):assert result['configurationUnchanged'] is True
+        with patch.object(time,'time',return_value=now+61):
+            lock=os.open(root/'entry.lock',os.O_WRONLY);fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            try:
+                try:cleanup['purge'](c,one,d,'1'*40,True)
+                except BlockingIOError:pass
+                else:raise AssertionError('LIVE_LOCK_NOT_REFUSED')
+            finally:os.close(lock)
+            # Foreign residue must refuse without removing any files.
+            foreign=root/'foreign';foreign.write_text('fixture')
+            try:cleanup['purge'](c,one,d,'1'*40,True)
+            except AssertionError:pass
+            else:raise AssertionError('FOREIGN_NOT_REFUSED')
+            assert root.exists();foreign.unlink()
+            exported=cleanup['purge'](c,one,d,'1'*40,True)
+        assert exported['result']==result and not root.exists()
+        cases.append({'case':case,'category':expected,'cliInvocations':len(launches),'replayRefused':True,'liveLockRefused':True,'foreignResidueRefused':True,'rootPurged':True})
+record={'status':'LOCAL_FULL_ENTRY_AND_SDK_BOUNDARY_VALIDATED','scopeSha256':c.digest(scope),'sourceCommit':scope['sourceCommit'],'sourceFiles':len(scope['sourceFiles']),'sdkFiles':len(sdk),'serializedScopeBytes':len(json.dumps(scope,indent=2).encode()),'cases':cases,'actualInstalledSdkProjectionCases':projection['cases'],'actualPrivateReads':0,'providerCalls':0,'sdkInvocations':0,'seams':['synthetic committed owner receipt','synthetic config root','exact SDK command replaced by inert local process','shortened timeout fixture only','synthetic closeout clock only']}
+record['verifiedAt']=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+record['responsibleRole']='Implementer prepares and verifies; owner grants exact read, SDK handling and attendance authority'
+for suffix,value in [('SCOPE',scope),('READINESS',record),('SDK_PROJECTION',projection)]:
+    (T/(PREFIX+suffix+'_20261130.json')).write_text(json.dumps(value,sort_keys=True,indent=2)+'\n')
+for suffix,path in [('OPERATOR_TEMPLATE','operator.py'),('CLOSEOUT','closeout.py'),('VALIDATION','prepare.py')]:
+    (T/(PREFIX+suffix+'_20261130.py.txt')).write_bytes((T/path).read_bytes())
+print(json.dumps({k:v for k,v in record.items() if k!='actualInstalledSdkProjectionCases'},indent=2))
