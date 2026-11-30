@@ -1,0 +1,11 @@
+{
+  "answer": "Approve exact BQ6 read-only qualification, review68289c7, scope738ecf07",
+  "approvalDeadline": "2026-11-30T14:16:00Z",
+  "externalActionAuthorized": true,
+  "operationId": "a2c4978c-1b73-4793-a681-6d5c917a8076",
+  "owner": "Debynyhan Banks",
+  "recordedAt": "2026-11-30T14:11:48Z",
+  "reviewCommit": "68289c7889446e87e58dbf81ec841188773c5853",
+  "scope": "Exact BQ6 only, including safe project-failure category retention, stated SDK handling, finite limits, timing, local cleanup/purge and disclosed UNKNOWN limitations",
+  "scopeSha256": "738ecf07f8040671f6e8f79d458bca05ddcd47754d77d4bb4065125bf053a6ac"
+}
