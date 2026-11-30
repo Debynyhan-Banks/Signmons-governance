@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "actualFullInstantiatedMain": true,
+      "actualSourceAndSdkGuards": true,
+      "actualSyntheticCacheHelper": true,
+      "case": "success",
+      "publicScopeBytes": 162893,
+      "realProviderSdkReplacedByInertOwnedPythonOnly": true,
+      "replayRefusedBeforeChild": true,
+      "status": "VALID_THROUGH_CUTOFF",
+      "syntheticRootPurged": true
+    },
+    {
+      "actualFullInstantiatedMain": true,
+      "actualSourceAndSdkGuards": true,
+      "actualSyntheticCacheHelper": true,
+      "case": "insufficient_horizon",
+      "publicScopeBytes": 162893,
+      "realProviderSdkReplacedByInertOwnedPythonOnly": true,
+      "replayRefusedBeforeChild": true,
+      "status": "CACHED_TOKEN_EXPIRED",
+      "syntheticRootPurged": true
+    },
+    {
+      "actualFullInstantiatedMain": true,
+      "actualSourceAndSdkGuards": true,
+      "actualSyntheticCacheHelper": true,
+      "case": "sdk_nonzero",
+      "publicScopeBytes": 162893,
+      "realProviderSdkReplacedByInertOwnedPythonOnly": true,
+      "replayRefusedBeforeChild": true,
+      "status": "RENEWAL_UNCONFIRMED",
+      "syntheticRootPurged": true
+    }
+  ],
+  "historicalFailure": "TR46 legacy public-scope parser CURRENT_OUTPUT at65536bytes; unchanged and consumed",
+  "implementationChange": "Fresh TR49 authority/IDs; sourcea46a25f; conditional cache horizon40minutes instead of30. No backend change, new call or cleanup-time change.",
+  "observedAt": "2026-11-30T10:57:36Z",
+  "parser": "Existing contract.local_bytes then contract.strict_json(raw,1048576)",
+  "parserMaximumBytes": 1048576,
+  "priorTimeoutAndInstalledSdkEvidence": "APP013_P08_TR46_READINESS_20261129.json; historical unchanged pinned SDK/process evidence",
+  "providerCalls": 0,
+  "realConfigurationReads": 0,
+  "realCredentialReads": 0,
+  "realSdkInvocations": 0,
+  "scopeBytes": 162893,
+  "scopeSha256": "5b347a7a29e50f675b2f99814721f1d76f5fd0af4214d22aa9a587ebd5a3a157",
+  "sdkFilesVerified": 887,
+  "sourceCommit": "a46a25f9cb98051fc13bd4890886f747a00c4b11",
+  "status": "FULL_ENTRY_LOCAL_READINESS_PASS"
+}
