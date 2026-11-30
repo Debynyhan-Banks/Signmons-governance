@@ -1,0 +1,14 @@
+{
+  "approvalContext": "Exact SI2 read/error-verbosity/transient-stderr-classification/SDK/cleanup scope with no overlap and four-minute reachability; approval request call in preceding assistant turn",
+  "approvedAt": "2026-11-30T11:36:05Z",
+  "decision": "APPROVE_EXACT_SI2_READ_ONCE",
+  "externalActionAuthorized": true,
+  "noOverlapConfirmed": true,
+  "operationId": "af048801-1dd0-4aee-8f32-8270241c28b4",
+  "owner": "Debynyhan Banks",
+  "ownerReply": "Approve exact SI2; no overlap; reachable four minutes",
+  "reachableFourMinutes": true,
+  "reviewCommit": "aa5affc1e0e008c7d6deaa72f042924d312e16c1",
+  "scopeSha256": "b1c9ccbb44a103be9ab62fad687ad33df1095e7b5fc58142639315e6e6147910",
+  "start": "2026-11-30T11:36:06Z"
+}
