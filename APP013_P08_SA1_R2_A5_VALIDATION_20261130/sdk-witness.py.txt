@@ -1,0 +1,28 @@
+import sys,os,json,io,tempfile
+from pathlib import Path
+from unittest.mock import patch
+B=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');T=Path('/private/tmp/sa1-r2-a5-implementation');SDK=Path('/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c,build
+from test_qualification import CollectorTests
+with tempfile.TemporaryDirectory(dir=T) as root,patch.dict(os.environ,{'CLOUDSDK_CONFIG':root,'CLOUDSDK_CORE_DISABLE_FILE_LOGGING':'true'},clear=True),patch('socket.socket.connect',side_effect=AssertionError('NO_NETWORK')),patch('socket.getaddrinfo',side_effect=AssertionError('NO_NETWORK')),patch('subprocess.Popen',side_effect=AssertionError('NO_PROCESS')):
+ sys.path[:0]=[str(SDK/'lib'),str(SDK/'lib/third_party')]
+ from apitools.base.py import encoding
+ from googlecloudsdk.generated_clients.apis.cloudresourcemanager.v1 import cloudresourcemanager_v1_messages as messages
+ from googlecloudsdk.core.resource import resource_printer
+ base={'bindings':[{'role':'roles/cloudbuild.serviceAgent','members':['serviceAccount:service-123456789012@gcp-sa-cloudbuild.iam.gserviceaccount.com']}],'version':1}
+ cases=[]
+ for name,extra in [('ordinary',{}),('documented_audit_config',{'auditConfigs':[{'service':'allServices','auditLogConfigs':[{'logType':'ADMIN_READ'}]}]})]:
+  msg=encoding.DictToMessage(base|extra,messages.Policy);out=io.StringIO();resource_printer.Print(msg,'json',out=out,single=True);value=c.strict_json(out.getvalue())
+  try:membership=build.policy_membership(value,'roles/logging.logWriter');category=None
+  except c.Stop as e:membership=None;category=e.args[0]
+  # SDK serialization above is inert; collector below uses existing synthetic Ports.
+  cases.append((name,value,membership,category))
+results=[]
+for name,value,membership,category in cases:
+ result,ports=CollectorTests().run_case({'project_policy':value})
+ results.append({'case':name,'serializedKeys':sorted(value),'validatorCategory':category,'targetMembership':membership,'collectorStatus':result['status'],'lastCall':ports.calls[-1][0],'calls':len(ports.calls),'receiptPresent':result['receipt'] is not None})
+assert results[0]['collectorStatus']=='BUILD_PREREQUISITES_QUALIFIED'
+assert results[1]['validatorCategory'] is None and results[1]['collectorStatus']=='BUILD_PREREQUISITES_QUALIFIED' and results[1]['calls']==26 and results[1]['receiptPresent']
+r={'sourceState':'SA1-R2-A5 working source','providerCalls':0,'realCredentialReads':0,'cases':results,'finding':'Documented project auditConfigs survives actual installed SDK json serialization and is accepted by corrected shared policy validator. Synthetic collector qualifies. Live presence of auditConfigs and actual BQ6 cause remain UNKNOWN.','storageFinding':'Installed gcs_json/client.py get_bucket_iam_policy requests fields=bindings,etag; API kind/resourceId presence is not sufficient evidence of a CLI mismatch.'}
+(T/'sdk-witness.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r))

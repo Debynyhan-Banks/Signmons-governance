@@ -1,0 +1,36 @@
+{
+  "sourceState": "SA1-R2-A5 working source",
+  "providerCalls": 0,
+  "realCredentialReads": 0,
+  "cases": [
+    {
+      "case": "ordinary",
+      "serializedKeys": [
+        "bindings",
+        "version"
+      ],
+      "validatorCategory": null,
+      "targetMembership": "ABSENT",
+      "collectorStatus": "BUILD_PREREQUISITES_QUALIFIED",
+      "lastCall": "registry_metadata",
+      "calls": 26,
+      "receiptPresent": true
+    },
+    {
+      "case": "documented_audit_config",
+      "serializedKeys": [
+        "auditConfigs",
+        "bindings",
+        "version"
+      ],
+      "validatorCategory": null,
+      "targetMembership": "ABSENT",
+      "collectorStatus": "BUILD_PREREQUISITES_QUALIFIED",
+      "lastCall": "registry_metadata",
+      "calls": 26,
+      "receiptPresent": true
+    }
+  ],
+  "finding": "Documented project auditConfigs survives actual installed SDK json serialization and is accepted by corrected shared policy validator. Synthetic collector qualifies. Live presence of auditConfigs and actual BQ6 cause remain UNKNOWN.",
+  "storageFinding": "Installed gcs_json/client.py get_bucket_iam_policy requests fields=bindings,etag; API kind/resourceId presence is not sufficient evidence of a CLI mismatch."
+}
