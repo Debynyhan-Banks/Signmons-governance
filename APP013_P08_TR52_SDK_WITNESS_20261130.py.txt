@@ -1,0 +1,33 @@
+import os,sys,tempfile,json,datetime,hashlib
+from pathlib import Path
+from unittest.mock import patch,Mock
+from types import SimpleNamespace
+SDK=Path('/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk');T=Path('/private/tmp/signmons-credential-horizon-review')
+with tempfile.TemporaryDirectory(dir=T) as root,patch.dict(os.environ,{'CLOUDSDK_CONFIG':root,'CLOUDSDK_CORE_DISABLE_FILE_LOGGING':'true','CLOUDSDK_CORE_DISABLE_PROMPTS':'true'},clear=True),patch('socket.socket.connect',side_effect=AssertionError('NO_NETWORK')),patch('socket.getaddrinfo',side_effect=AssertionError('NO_NETWORK')),patch('subprocess.Popen',side_effect=AssertionError('NO_PROCESS')):
+ sys.path[:0]=[str(SDK/'lib'),str(SDK/'lib/third_party')]
+ from surface.config import config_helper as cmd
+ from googlecloudsdk.core.credentials import store
+ from googlecloudsdk.command_lib.auth import auth_util
+ fake=SimpleNamespace(token='INERT_TOKEN',expiry=datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(minutes=20))
+ load=Mock(return_value=fake)
+ with patch.object(auth_util,'LoadCredentialsWithScopes',load),patch.object(cmd.named_configs.ConfigurationStore,'ActiveConfig',return_value=SimpleNamespace(name='default')),patch.object(cmd.properties.VALUES,'AllValues',return_value={}),patch.object(cmd.config_helper,'ConfigHelperResult',return_value='INERT_RESULT'):
+  assert cmd.ConfigurationHelper.Run(None,SimpleNamespace(scopes=None,force_auth_refresh=False,min_expiry='2700s'))=='INERT_RESULT'
+  assert load.call_args.kwargs['min_expiry']=='2700s' and load.call_args.kwargs['force_refresh'] is False and load.call_args.kwargs['scopes'] is None
+ cases=[]
+ for within in (True,False):
+  refresh=Mock()
+  with patch.object(store,'_TokenExpiresWithinWindow',return_value=within) as expiry,patch.object(store,'Refresh',refresh):
+   store.RefreshIfExpireWithinWindow(fake,'2700s');assert refresh.call_count==int(within)
+   expiry.assert_called_once_with('2700s',fake.expiry)
+  cases.append({'within45MinuteWindow':within,'refreshCalls':refresh.call_count})
+ # Actual auth helper forwards min-expiry without forcing refresh or changing scopes.
+ with patch.object(store,'Load',return_value=fake),patch.object(auth_util.c_creds,'IsImpersonatedAccountCredentials',return_value=False),patch.object(store,'RefreshIfExpireWithinWindow') as window,patch.object(store,'Refresh') as force:
+  assert auth_util.LoadCredentialsWithScopes('debynyhan@signmons.com',None,[],force_refresh=False,min_expiry='2700s') is fake
+  window.assert_called_once_with(fake,'2700s');force.assert_not_called()
+ files={}
+ for m in list(sys.modules.values()):
+  f=getattr(m,'__file__',None)
+  if f and Path(f).is_file() and str(Path(f).resolve()).startswith(str(SDK.resolve())):
+   p=Path(f).resolve();files[str(p)]=hashlib.sha256(p.read_bytes()).hexdigest()
+r={'status':'INERT_INSTALLED_SDK_PATH_PASS','commandForwardsMinExpiry':True,'authHelperUsesConditionalRefresh':True,'cases':cases,'noRealCredentialsOrConfig':True,'providerCalls':0,'sdkSubprocesses':0,'loadedSdkFiles':len(files),'limitations':['Command is hidden in installed SDK; no public reference page verified','Inert tests prove routing, not live refresh success or resulting token lifetime','config_helper also reads configuration properties and has optional regional-access-boundary credential hooks; exact SDK closure must be reviewed before execution']}
+(T/'witness.json').write_text(json.dumps(r,indent=2)+'\n');(T/'sdk-files.json').write_text(json.dumps(files,sort_keys=True,indent=2)+'\n');print(json.dumps(r))

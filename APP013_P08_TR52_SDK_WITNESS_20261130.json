@@ -1,0 +1,24 @@
+{
+  "status": "INERT_INSTALLED_SDK_PATH_PASS",
+  "commandForwardsMinExpiry": true,
+  "authHelperUsesConditionalRefresh": true,
+  "cases": [
+    {
+      "within45MinuteWindow": true,
+      "refreshCalls": 1
+    },
+    {
+      "within45MinuteWindow": false,
+      "refreshCalls": 0
+    }
+  ],
+  "noRealCredentialsOrConfig": true,
+  "providerCalls": 0,
+  "sdkSubprocesses": 0,
+  "loadedSdkFiles": 439,
+  "limitations": [
+    "Command is hidden in installed SDK; no public reference page verified",
+    "Inert tests prove routing, not live refresh success or resulting token lifetime",
+    "config_helper also reads configuration properties and has optional regional-access-boundary credential hooks; exact SDK closure must be reviewed before execution"
+  ]
+}
