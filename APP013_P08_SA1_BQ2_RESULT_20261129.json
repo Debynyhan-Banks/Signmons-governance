@@ -1,0 +1,91 @@
+{
+  "attemptSha256": "5034ffa5ccabe3f692a90a58189528aaa7a4e96f6fef0690380dd7e2afb661f9",
+  "finalPlanSha256": "b8a1f393801cd80736dd829841aaa4929fa8824b36e40ccbaffd4686f6d694eb",
+  "reservedCalls": [
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "owner"
+    },
+    {
+      "cleanup": false,
+      "kind": "cache",
+      "name": "cache"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "project"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "billing"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "billing_account"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "identity"
+    }
+  ],
+  "result": {
+    "calls": 13,
+    "counts": {
+      "cache": 1,
+      "cli": 5,
+      "https": 7,
+      "sql": 0
+    },
+    "execution": "EXTERNAL",
+    "independent": false,
+    "operationId": "04f5e156-a93a-40ab-900a-eea052d5ed2c",
+    "receipt": null,
+    "residuals": [
+      "QUALIFICATION_UNCONFIRMED"
+    ],
+    "status": "QUALIFICATION_UNKNOWN"
+  },
+  "scopeSha256": "0879f94ff6ca3ffaa562e8e65667fa521fcfe355a6e3aba038a71d42b0f0e4a7",
+  "sourceCommit": "8b40ad6d6049bc4487ec167b7b366aac948cc5ef",
+  "status": "BQ2_RESULT_RETAINED_PENDING_LOCAL_PURGE"
+}
