@@ -1,0 +1,25 @@
+{
+  "section": "APP-013/3A/P08",
+  "amendment": "SA1-R2-A5",
+  "ownerReply": "proceed",
+  "approvalContext": "Direct reply to confirmed local auditConfigs compatibility defect and proposed correction, regressions and safe policy failure categories.",
+  "implementationAuthorized": true,
+  "externalActionAuthorized": false,
+  "sourceCommit": "2073ff2b3a78ee2ee3d705d521f80692c3cec635",
+  "paths": {
+    "evidence/APP-013/p08-sa1-release-local-20261129/qualification.py": "dee4aff2107f01f3a3b1fda6d5f08c5a28d532e40fc61dd299ec731d94ae2013",
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py": "945af4f35befe702f11530504619c660dd65674ce2a2061d2b83e6a7c688da65",
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json": "811e2c3af5739b4ce9c7e4824a35244244d935817ffabaff032b38ed579f5800",
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json": "9d988b3fafabdf96bcfd58cbe84cbc7984f4357ed61781bf971f0458075040f2",
+    "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json": "f1700df85adeffc11e5b23a4d0fa2b699c953b4dce7f9e09423bdf542ae77424",
+    "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json": "0966c3fff892bc9e7ca6bde49e6919796eb8a672598fe31d175fc6792c62f3d9",
+    "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json": "457fe90982b39dee282a2ae9cb4b41f0f8f2d51420adf253a7712791296d6d91",
+    "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json": "3f9b417d0259ae32387837450e6c1428c647d1c4b6bc342ca21ce90ff0f7dcf6",
+    "evidence/APP-013/p08-key-correction-20261110/source-manifest.json": "708d493d30eb59800c17e061e4607b92bef5977cbbbde6ca113499d8fa5154ea",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json": "0816ff39d6fcc78407956a32f0e048dd4f5484208300c037a8388195cd93f60e",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json": "ab9d173ba8cc01b310b172c541f9632dce4a21846da0bd4654881fbccc098365",
+    "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": "ab27a0c6cc2832ac67dbc6b6ca101c041fb2f93c00ba8a21433e6a49da679614",
+    "evidence/APP-013/p08-sa1-release-local-20261129/build.py": "6c2a3751f096d3b5c62260d6f9a9a00f7f4424bb2ea66484d2a5b565e668b79c",
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py": "073f26024f9a03a5e844aec46d006eceea4d371f37890282bb3201f365487746"
+  }
+}
