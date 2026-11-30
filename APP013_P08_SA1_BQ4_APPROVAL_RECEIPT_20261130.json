@@ -1,0 +1,11 @@
+{
+  "answer": "i approve proceed; exact BQ4 limits and existing confirmed availability through6:42:17a.m.",
+  "approvalDeadline": "2026-11-30T11:09:00Z",
+  "externalActionAuthorized": true,
+  "operationId": "7c1b54b3-d797-4839-b720-4332e3aca8fe",
+  "owner": "Debynyhan Banks",
+  "recordedAt": "2026-11-30T11:04:30Z",
+  "reviewCommit": "ac760da4d6265ae11da5de9758814c7151b4657a",
+  "scope": "Exact BQ4 only, including stated SDK handling, finite limits, timing, local cleanup/purge and disclosed UNKNOWN limitations",
+  "scopeSha256": "3f80fe713dcc322da8bcf1c02cb64d4e0521e80ec47cf1eddbfff2dbdb663bce"
+}
