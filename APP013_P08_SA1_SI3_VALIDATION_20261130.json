@@ -1,0 +1,812 @@
+{
+  "actualCredentialOrCacheReads": 0,
+  "actualProviderCalls": 0,
+  "additionalCases": [
+    {
+      "case": "pending_authority",
+      "category": "RECEIPT_UNAVAILABLE",
+      "externalCalls": 0
+    },
+    {
+      "case": "missing_authority",
+      "category": "RECEIPT_UNAVAILABLE",
+      "externalCalls": 0
+    },
+    {
+      "case": "local_only_not_external",
+      "category": "SI3_AUTHORITY",
+      "externalCalls": 0
+    },
+    {
+      "case": "wrong_owner",
+      "category": "SI3_AUTHORITY",
+      "externalCalls": 0
+    },
+    {
+      "case": "no_overlap_missing",
+      "category": "SI3_AUTHORITY",
+      "externalCalls": 0
+    },
+    {
+      "case": "admission_closed",
+      "category": "SI3_WINDOW",
+      "externalCalls": 0
+    },
+    {
+      "case": "clock_before_start",
+      "category": "SI3_WINDOW",
+      "externalCalls": 0
+    },
+    {
+      "case": "approval_too_old",
+      "category": "SI3_WINDOW",
+      "externalCalls": 0
+    },
+    {
+      "case": "scope_binding_wrong",
+      "category": "SI3_AUTHORITY",
+      "externalCalls": 0
+    },
+    {
+      "case": "vector_drift",
+      "category": "SI3_VECTOR",
+      "externalCalls": 0
+    },
+    {
+      "case": "source_drift",
+      "category": "SI3_SOURCE_DRIFT",
+      "externalCalls": 0
+    },
+    {
+      "case": "sdk_drift",
+      "category": "SI3_SDK_DRIFT",
+      "externalCalls": 0
+    },
+    {
+      "case": "concurrent_atomic_root",
+      "outcomes": [
+        "refused",
+        "winner"
+      ]
+    },
+    {
+      "bytes": 161323,
+      "case": "actual_scope_parser_boundary"
+    },
+    {
+      "case": "descriptor_host",
+      "dispatches": 0
+    },
+    {
+      "case": "descriptor_query",
+      "dispatches": 0
+    },
+    {
+      "case": "descriptor_method",
+      "dispatches": 0
+    },
+    {
+      "case": "descriptor_body",
+      "dispatches": 0
+    },
+    {
+      "case": "token_boundary_short",
+      "dispatches": 0
+    },
+    {
+      "case": "token_boundary_newline",
+      "dispatches": 0
+    },
+    {
+      "case": "unchanged_redirect_handler_refuses_follow"
+    },
+    {
+      "case": "no_signing_branch_200"
+    },
+    {
+      "case": "no_signing_branch_201"
+    },
+    {
+      "case": "no_signing_branch_204"
+    },
+    {
+      "case": "no_signing_branch_299"
+    },
+    {
+      "case": "no_signing_branch_300"
+    },
+    {
+      "case": "no_signing_branch_302"
+    },
+    {
+      "case": "no_signing_branch_399"
+    },
+    {
+      "case": "token_and_body_refs_cleared_on_success_exception_interrupt",
+      "verified": true
+    }
+  ],
+  "command": "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -I -B /private/tmp/signmons-si3-preparation/validation.py",
+  "existingFocusedTests": {
+    "classes": [
+      "SafeProjection",
+      "HttpBoundary",
+      "ProcessTests"
+    ],
+    "errors": 0,
+    "failed": 0,
+    "testsRun": 17
+  },
+  "fullEntryCases": [
+    {
+      "case": "enabled",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": null,
+        "httpStatus": 200,
+        "identityCategory": "EXPLICIT_ENABLED",
+        "outcome": "METADATA_OBSERVED"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "disabled",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": null,
+        "httpStatus": 200,
+        "identityCategory": "EXPLICIT_DISABLED",
+        "outcome": "METADATA_OBSERVED"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "omitted",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": null,
+        "httpStatus": 200,
+        "identityCategory": "DISABLED_FIELD_OMITTED",
+        "outcome": "METADATA_OBSERVED"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "null",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "RESPONSE_VALIDATION",
+        "httpStatus": 200,
+        "identityCategory": "DISABLED_FIELD_UNSUPPORTED",
+        "outcome": "UNKNOWN"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "foreign",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "RESPONSE_VALIDATION",
+        "httpStatus": 200,
+        "identityCategory": "IDENTITY_MISMATCH_OR_MISSING",
+        "outcome": "UNKNOWN"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "extra",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "RESPONSE_VALIDATION",
+        "httpStatus": 200,
+        "identityCategory": "OUTPUT_UNSUPPORTED",
+        "outcome": "UNKNOWN"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "duplicate",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "RESPONSE_VALIDATION",
+        "httpStatus": 200,
+        "identityCategory": "OUTPUT_UNSUPPORTED",
+        "outcome": "UNKNOWN"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_401",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": 401,
+        "errorInfo": [
+          {
+            "domain": "iam.googleapis.com",
+            "metadataMatches": {
+              "consumer": "MATCH",
+              "permission": "MATCH",
+              "service": "MATCH",
+              "target": "MATCH"
+            },
+            "reason": "IAM_PERMISSION_DENIED"
+          }
+        ],
+        "errorStatus": "UNAUTHENTICATED",
+        "failureCategory": "HTTP",
+        "httpStatus": 401,
+        "identityCategory": "NOT_OBSERVED",
+        "outcome": "REFUSED"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_403",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": 403,
+        "errorInfo": [
+          {
+            "domain": "iam.googleapis.com",
+            "metadataMatches": {
+              "consumer": "MATCH",
+              "permission": "MATCH",
+              "service": "MATCH",
+              "target": "MATCH"
+            },
+            "reason": "IAM_PERMISSION_DENIED"
+          }
+        ],
+        "errorStatus": "PERMISSION_DENIED",
+        "failureCategory": "HTTP",
+        "httpStatus": 403,
+        "identityCategory": "NOT_OBSERVED",
+        "outcome": "REFUSED"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_404",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": 404,
+        "errorInfo": [
+          {
+            "domain": "iam.googleapis.com",
+            "metadataMatches": {
+              "consumer": "MATCH",
+              "permission": "MATCH",
+              "service": "MATCH",
+              "target": "MATCH"
+            },
+            "reason": "IAM_PERMISSION_DENIED"
+          }
+        ],
+        "errorStatus": "NOT_FOUND",
+        "failureCategory": "HTTP",
+        "httpStatus": 404,
+        "identityCategory": "NOT_OBSERVED",
+        "outcome": "REFUSED"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_429",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": 429,
+        "errorInfo": [
+          {
+            "domain": "iam.googleapis.com",
+            "metadataMatches": {
+              "consumer": "MATCH",
+              "permission": "MATCH",
+              "service": "MATCH",
+              "target": "MATCH"
+            },
+            "reason": "IAM_PERMISSION_DENIED"
+          }
+        ],
+        "errorStatus": "RESOURCE_EXHAUSTED",
+        "failureCategory": "HTTP",
+        "httpStatus": 429,
+        "identityCategory": "NOT_OBSERVED",
+        "outcome": "REFUSED"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_500",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": 500,
+        "errorInfo": [
+          {
+            "domain": "iam.googleapis.com",
+            "metadataMatches": {
+              "consumer": "MATCH",
+              "permission": "MATCH",
+              "service": "MATCH",
+              "target": "MATCH"
+            },
+            "reason": "IAM_PERMISSION_DENIED"
+          }
+        ],
+        "errorStatus": "INTERNAL",
+        "failureCategory": "HTTP",
+        "httpStatus": 500,
+        "identityCategory": "NOT_OBSERVED",
+        "outcome": "REFUSED"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_503",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": 503,
+        "errorInfo": [
+          {
+            "domain": "iam.googleapis.com",
+            "metadataMatches": {
+              "consumer": "MATCH",
+              "permission": "MATCH",
+              "service": "MATCH",
+              "target": "MATCH"
+            },
+            "reason": "IAM_PERMISSION_DENIED"
+          }
+        ],
+        "errorStatus": "UNAVAILABLE",
+        "failureCategory": "HTTP",
+        "httpStatus": 503,
+        "identityCategory": "NOT_OBSERVED",
+        "outcome": "REFUSED"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "malformed",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "RESPONSE_VALIDATION",
+        "httpStatus": 403,
+        "identityCategory": "NOT_OBSERVED",
+        "outcome": "UNKNOWN"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "empty",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "RESPONSE_VALIDATION",
+        "httpStatus": 403,
+        "identityCategory": "NOT_OBSERVED",
+        "outcome": "UNKNOWN"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "unknown_reason",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": 403,
+        "errorInfo": [
+          {
+            "domain": "iam.googleapis.com",
+            "metadataMatches": {
+              "consumer": "MATCH",
+              "permission": "MATCH",
+              "service": "MATCH",
+              "target": "MATCH"
+            },
+            "reason": "UNKNOWN"
+          }
+        ],
+        "errorStatus": "PERMISSION_DENIED",
+        "failureCategory": "HTTP",
+        "httpStatus": 403,
+        "identityCategory": "NOT_OBSERVED",
+        "outcome": "UNKNOWN"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "conflict",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": 403,
+        "errorInfo": [
+          {
+            "domain": "UNKNOWN",
+            "metadataMatches": {
+              "consumer": "UNKNOWN",
+              "permission": "UNKNOWN",
+              "service": "UNKNOWN",
+              "target": "UNKNOWN"
+            },
+            "reason": "UNKNOWN"
+          }
+        ],
+        "errorStatus": "PERMISSION_DENIED",
+        "failureCategory": "HTTP",
+        "httpStatus": 403,
+        "identityCategory": "NOT_OBSERVED",
+        "outcome": "UNKNOWN"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "bad_code",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "HTTP",
+        "httpStatus": 403,
+        "identityCategory": "NOT_OBSERVED",
+        "outcome": "UNKNOWN"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "bad_status",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "HTTP",
+        "httpStatus": 403,
+        "identityCategory": "NOT_OBSERVED",
+        "outcome": "UNKNOWN"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "bad_detail",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": 403,
+        "errorInfo": [],
+        "errorStatus": "PERMISSION_DENIED",
+        "failureCategory": "HTTP",
+        "httpStatus": 403,
+        "identityCategory": "NOT_OBSERVED",
+        "outcome": "UNKNOWN"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "other_success",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "RESPONSE_VALIDATION",
+        "httpStatus": 204,
+        "identityCategory": "NOT_OBSERVED",
+        "outcome": "UNKNOWN"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "redirect",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "RESPONSE_VALIDATION",
+        "httpStatus": 302,
+        "identityCategory": "NOT_OBSERVED",
+        "outcome": "UNKNOWN"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "project_wrong",
+      "category": "PROJECT_UNCONFIRMED",
+      "cliCalls": 1,
+      "httpCalls": 0,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "project_malformed",
+      "category": "PROJECT_UNCONFIRMED",
+      "cliCalls": 1,
+      "httpCalls": 0,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "token_bad",
+      "category": "TOKEN_SHAPE",
+      "cliCalls": 2,
+      "httpCalls": 0,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "token_control",
+      "category": "TOKEN_SHAPE",
+      "cliCalls": 2,
+      "httpCalls": 0,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "token_fail",
+      "category": "PROCESS_UNCONFIRMED",
+      "cliCalls": 2,
+      "httpCalls": 0,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "cli_overflow",
+      "category": "PROCESS_OUTPUT_LIMIT",
+      "cliCalls": 2,
+      "httpCalls": 0,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_overflow",
+      "category": "HTTP_UNCONFIRMED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "slow_read",
+      "category": "CHECK_UNCONFIRMED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "slow_close",
+      "category": "CHECK_UNCONFIRMED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "interrupt",
+      "category": "CHECK_UNCONFIRMED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "config_refusal",
+      "category": "CHECK_UNCONFIRMED",
+      "cliCalls": 0,
+      "httpCalls": 0,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "proxy_refusal",
+      "category": "CHECK_UNCONFIRMED",
+      "cliCalls": 0,
+      "httpCalls": 0,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "config_changed",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": null,
+        "httpStatus": 200,
+        "identityCategory": "EXPLICIT_ENABLED",
+        "outcome": "METADATA_OBSERVED"
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    }
+  ],
+  "initialFailures": [
+    {
+      "failure": "PROJECT_ARGV missing because generator matched substring",
+      "resolution": "Exact line selection; corrected before any diagnostic stage",
+      "stage": "template generation"
+    },
+    {
+      "failure": "Expected generic UNKNOWN but guard returned PROJECT_UNCONFIRMED",
+      "resolution": "Fixture expects the existing stronger refusal; source guard unchanged; known synthetic root removed by exact inventory after worker completed",
+      "stage": "malformed project fixture"
+    },
+    {
+      "failure": "Expected HTTP_OUTPUT_LIMIT but existing bounded_http maps its ValueError-derived Stop to HTTP_UNCONFIRMED",
+      "resolution": "Existing transport unchanged; assert no observation and closed response with actual category",
+      "stage": "HTTP overflow fixture"
+    },
+    {
+      "failure": "Expected HTTP_UNCONFIRMED but existing deadline guard raises its own Stop, mapped to CHECK_UNCONFIRMED",
+      "resolution": "Existing deadline guard unchanged; assert timely stop, no observation and closed response",
+      "stage": "slow response fixture"
+    },
+    {
+      "failure": "Audit blocked sys.executable symlink alias",
+      "resolution": "Run existing test with pinned sys.executable; audit allowlist unchanged",
+      "stage": "existing focused process test"
+    }
+  ],
+  "limitations": [
+    "Transport overflow reports HTTP_UNCONFIRMED; deadline guard failures may report CHECK_UNCONFIRMED",
+    "Missing result or uncertain root/process ownership can leave cleanup UNKNOWN",
+    "Independent descendant absence is not separately measured",
+    "403 does not distinguish absent from inaccessible; body may be unsupported",
+    "Token/body reference clearing is not a memory-forensics erasure guarantee"
+  ],
+  "realSdkCliCalls": 0,
+  "scopeSha256": "f468011dcd798632c6660db15782477e63a4558396ad785b03f135b70ad9697b",
+  "sdkDescriptorWitness": {
+    "method": "GET",
+    "providerCalls": 0,
+    "relativePath": "v1/{+name}",
+    "resourceMappingVerified": true
+  },
+  "sdkFiles": 882,
+  "serializedScopeBytes": 167429,
+  "sourceCommit": "a46a25f9cb98051fc13bd4890886f747a00c4b11",
+  "sourceFiles": 31,
+  "status": "LOCAL_INERT_VALIDATION_PASSED",
+  "verifiedAt": "2026-11-30T12:03:41Z"
+}

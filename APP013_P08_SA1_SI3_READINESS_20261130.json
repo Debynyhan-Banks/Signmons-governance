@@ -1,0 +1,103 @@
+{
+  "status": "LOCAL_PROOF_COMPLETE_EXTERNAL_APPROVAL_PENDING",
+  "localReviewCommit": "92ea264",
+  "localDecisionCommit": "f5e617b",
+  "sourceCommit": "a46a25f9cb98051fc13bd4890886f747a00c4b11",
+  "scopeSha256": "f468011dcd798632c6660db15782477e63a4558396ad785b03f135b70ad9697b",
+  "verifiedAt": "2026-11-30T12:03:41Z",
+  "externalActionAuthorized": false,
+  "attendanceRequiredNow": false,
+  "command": "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -I -B /private/tmp/signmons-si3-preparation/validation.py",
+  "matrix": [
+    {
+      "prerequisite": "Existing process/HTTP/error interfaces",
+      "evidence": "APP013_P08_SA1_SI3_VALIDATION_20261130.json",
+      "result": "35 full-entry and29additional cases;17existing inert tests passed. Actual owned_process and bounded_http used with inert Python children and injected opener. No generic transport/classifier changes.",
+      "owner": "Implementer"
+    },
+    {
+      "prerequisite": "Actual IAM output/resource contract",
+      "evidence": "SDK Get.method_config and EmailToAccountResourceName isolated witness; strict success/error fixtures",
+      "result": "GET v1/{+name}, projects/-/serviceAccounts/<email> confirmed locally. HTTP200 uses exact email/disabled classifier; other2xx/3xx never enter SQ1 signing branch. Non-success pure SQ1 projection unchanged; unknown reasons remain UNKNOWN.",
+      "owner": "Implementer"
+    },
+    {
+      "prerequisite": "Source/runtime closure",
+      "evidence": "APP013_P08_SA1_SI3_SCOPE_20261130.json",
+      "result": "31 current/committed backend files,882SDK files verified; six existing imported source files added to observation pins, no backend files/manifests changed. Actual scope 167429 bytes passes strict1MiB parser.",
+      "owner": "Implementer"
+    },
+    {
+      "prerequisite": "Identity, token and request custody",
+      "evidence": "APP013_P08_SA1_SI3_OPERATOR_TEMPLATE_20261130.py.txt and VALIDATION",
+      "result": "Exact project/hash gate precedes explicit existing-owner token. Existing token grammar/config guard, exact GET descriptor/host before bearer attachment, no proxy/redirect/retry. Synthetic token/body markers absent from receipts; refs cleared on success/error/interruption. Actual credential validity/access remains UNKNOWN.",
+      "owner": "Implementer; owner external authority"
+    },
+    {
+      "prerequisite": "Deadlines, attempt and cleanup",
+      "evidence": "APP013_P08_SA1_SI3_VALIDATION_20261130.json and CLOSEOUT",
+      "result": "Pending/local-only/expired/drift authority refusal, cutoff/clock/replay/atomic-root concurrency tested. Missing result/live worker/lock/foreign files/mode/binding refuse cleanup. Synthetic roots absent after successful purge. Independent descendant absence NOT_MEASURED.",
+      "owner": "Implementer"
+    },
+    {
+      "prerequisite": "Safe failure boundaries",
+      "evidence": "APP013_P08_SA1_SI3_VALIDATION_20261130.json initialFailures and limitations",
+      "result": "Template naming and fixture expectations corrected with disclosure. Existing bounded_http maps overflow to HTTP_UNCONFIRMED; deadline Stop can map to CHECK_UNCONFIRMED. Both retain no observation. Slow close cannot become success. Existing test Python alias replaced with pinned executable; guard unchanged.",
+      "owner": "Implementer"
+    },
+    {
+      "prerequisite": "Current provider/configuration/permissions/API state",
+      "evidence": "No live observation under local approval",
+      "result": "UNKNOWN. Local proof is qualification-only; no account-existence, access, authentication, payment or release readiness asserted.",
+      "owner": "Owner exact external decision; implementer finite execution"
+    }
+  ],
+  "prospectiveLimits": {
+    "cli": 2,
+    "combinedCliOutputBytes": 65536,
+    "directCacheReads": 0,
+    "directHttps": 1,
+    "httpBodyBytes": 65536,
+    "httpSeconds": 30,
+    "processSeconds": 30,
+    "retry": 0,
+    "sql": 0
+  },
+  "prospectiveRelativeSeconds": {
+    "closeoutEnd": 180,
+    "cutoff": 90,
+    "lastRequestExit": 120,
+    "purgeEnd": 240
+  },
+  "sdkException": "Future exact approval must cover refresh/internal retries/cache maintenance; internal count UNKNOWN",
+  "tokenCustody": "Token stdout is transient memory-only for one exact authenticated metadata GET; no export or persistence",
+  "exclusions": [
+    "backend/manifest changes",
+    "real SDK or provider calls during local proof",
+    "credential/cache reads during local proof",
+    "SQL",
+    "signing",
+    "resource/IAM changes",
+    "build/deploy",
+    "application authentication",
+    "payment",
+    "messages"
+  ],
+  "nextObservableResult": "Owner exact2CLI+1GET/token/SDK/cleanup/no-overlap/four-minute approval, then bounded finite status/labels or UNKNOWN; no automatic repair",
+  "release": "DISABLED",
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "accepted": "4/8",
+  "section": "3A OPEN",
+  "r1NewlyClosed": "0/27",
+  "repositoryChecks": {
+    "frozenBaseline": "PASS",
+    "docsConsistency": "PASS",
+    "governanceTests": {
+      "passed": 25,
+      "failed": 0
+    },
+    "backendGovernanceWrapper": "PASS",
+    "architecture": "PASS",
+    "whitespaceBothRepositories": "PASS"
+  }
+}
