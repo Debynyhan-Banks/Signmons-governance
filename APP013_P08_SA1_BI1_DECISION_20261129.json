@@ -1,0 +1,14 @@
+{
+  "approvalContext": "Exact BI1 read/SDK/cleanup scope with no overlap and four-minute reachability; approval request call in preceding assistant turn",
+  "approvedAt": "2026-11-30T00:27:09Z",
+  "decision": "APPROVE_EXACT_BI1_READ_ONCE",
+  "externalActionAuthorized": true,
+  "noOverlapConfirmed": true,
+  "operationId": "89c0dd28-33f9-4a19-a311-0b104235f25b",
+  "owner": "Debynyhan Banks",
+  "ownerReply": "i approve",
+  "reachableFourMinutes": true,
+  "reviewCommit": "a4e3093793c19dd78ab91ae88a6d01f0237a9f2b",
+  "scopeSha256": "2b88362d7d39c895ef5cafa2e8f8099bdba7b86958b178101ae221a51eca5701",
+  "start": "2026-11-30T00:27:45Z"
+}
