@@ -1,0 +1,54 @@
+{
+  "recordedAt": "2026-11-30T12:44:02.331231+00:00",
+  "authority": "Current owner instruction: debynyhan@signmons.com and debynyhan@gmail.com have Google Cloud accounts; ensure correct permissions and avoid conflating them. Read-only identity/access reconciliation under this new task; not a replay or extension of consumed SI3.",
+  "project": "signmons",
+  "projectNumberPinMatched": true,
+  "accounts": {
+    "debynyhan@signmons.com": {
+      "credentialListed": true,
+      "active": true,
+      "directProjectRole": "roles/owner",
+      "conditional": false,
+      "projectIamPolicyRead": "SUCCESS",
+      "explicitProjectServiceAgentGet": {
+        "httpStatus": 404,
+        "errorStatus": "NOT_FOUND",
+        "errorInfo": []
+      }
+    },
+    "debynyhan@gmail.com": {
+      "credentialListed": true,
+      "active": false,
+      "directProjectRole": "roles/editor",
+      "conditional": false,
+      "projectIamPolicyRead": "SUCCESS",
+      "explicitProjectServiceAgentGet": {
+        "httpStatus": 404,
+        "errorStatus": "NOT_FOUND",
+        "errorInfo": []
+      }
+    }
+  },
+  "policyResultsAgreed": true,
+  "configurationUnchanged": true,
+  "cliCalls": 6,
+  "directHttpsCalls": 2,
+  "directSqlCalls": 0,
+  "signIns": 0,
+  "accountSwitches": 0,
+  "resourceChanges": 0,
+  "tokenHandling": "Existing-owner SDK tokens transient for two exact account-specific metadata GETs; no export/persistence",
+  "sdkInternalRequestCount": "UNKNOWN",
+  "processesReturned": true,
+  "independentDescendantAbsence": "NOT_MEASURED",
+  "scope": "Auth-list metadata; project IAM policy read once per named account retaining only their direct bindings; pinned project describe; one token command and one exact IAM GET per account using projects/signmons addressing.",
+  "limitations": [
+    "Direct project bindings do not enumerate inherited grants/deny/PAB or prove every future workflow permission",
+    "No account-creation, IAM grant or qualification replay performed",
+    "SI3 wildcard403 remains historical; current explicit-project404 observations support missing agent, not historic causation"
+  ],
+  "scriptSha256": {
+    "signmons-two-account-read.py": "60feb3960f083c18972a826357d9d4717844c15d05e00828bdeb97c0ec6af02b",
+    "signmons-two-account-access.py": "5d757fb8b57a6c69fba505adae44c2a46fdf6b4dcf6a7311d8b72480063abab2"
+  }
+}
