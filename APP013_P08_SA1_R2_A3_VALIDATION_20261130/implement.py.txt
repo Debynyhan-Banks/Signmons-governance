@@ -1,0 +1,80 @@
+import ast,json,hashlib,subprocess
+from pathlib import Path
+B=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');G=Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery');T=Path('/private/tmp/sa1-r2-a3-implementation')
+r=json.loads((G/'APP013_P08_SA1_R2_A3_REVIEW_20261130.json').read_text());pins=r['sourcePreimages'];sha=lambda b:hashlib.sha256(b).hexdigest()
+for n,h in pins.items():assert sha((B/n).read_bytes())==h,n
+assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=B,text=True).strip()==r['sourceCommit']
+d={'amendment':'SA1-R2-A3','reviewCommit':'cef2b9d','ownerReply':'i approve, but first answer this question. what type of coding are me and you doing, vibe coding or agentic coding?','resumeReply':'proceed','implementationAuthorized':True,'externalActionAuthorized':False,'scopePaths':list(pins)}
+assert json.loads((G/'APP013_P08_SA1_R2_A3_OWNER_DECISION_20261130.json').read_text())==d
+root='evidence/APP-013/p08-sa1-release-local-20261129/'
+q=(B/(root+'qualification.py')).read_text();lines=q.splitlines(True)
+q=''.join(x for x in lines if "identity=self.call('service_agent')" not in x and "'QUALIFY_SERVICE_AGENT')" not in x)
+assert len(lines)-len(q.splitlines(True))==2
+tr=(B/(root+'transport.py')).read_text();lines=tr.splitlines(True)
+tr=''.join(x for x in lines if "'service_agent':{'kind':'cli'" not in x)
+tr=tr.replace("'--format=json(tag,version)']},","'--format=json(tag,version)']}})")
+tr=tr.replace("need(not ('<OBSERVED_' in ''.join(args)) and (name!='billing_account' or self.context.get('billing')) and\n                 (name!='service_agent' or self.context.get('number')),'CLI_CONTEXT')","need(not ('<OBSERVED_' in ''.join(args)) and (name!='billing_account' or self.context.get('billing')),'CLI_CONTEXT')")
+assert 'service_agent' not in tr
+s=(B/(root+'test_qualification.py')).read_text()
+s=''.join(x for x in s.splitlines(True) if "'service_agent':{'email'" not in x)
+a=s.index('    def test_identity_default_false_combinations');b=s.index('    def test_identity_default_does_not_accept',a)
+s=s[:a]+'''    def test_identity_default_false_keeps_receipt_and_call_counts(self):
+        baseline,_=self.run_case()
+        for value in ({'email':t.IDENTITY},{'email':t.IDENTITY,'disabled':False}):
+            with self.subTest(value=value):
+                result,ports=self.run_case({'identity':value})
+                self.assertEqual(result['status'],'BUILD_PREREQUISITES_QUALIFIED')
+                self.assertEqual(result['receipt'],baseline['receipt'])
+                self.assertEqual(result['counts'],{'cli':11,'https':14,'sql':0,'cache':1})
+                self.assertTrue(ports.closed)
+
+    def test_managed_agent_metadata_is_never_requested(self):
+        result,ports=self.run_case({'service_agent':AssertionError('UNSUPPORTED_METADATA')})
+        self.assertEqual(result['status'],'BUILD_PREREQUISITES_QUALIFIED')
+        self.assertNotIn('service_agent',[name for name,_,_ in ports.calls])
+        for stage in ('BUILD_QUALIFY','BUILD'):
+            p=plan(stage)
+            self.assertNotIn('service_agent',p['inventory'])
+            p['inventory']['service_agent']={'kind':'cli','args':[]}
+            with self.assertRaises(c.Stop):t.validate_plan(p)
+
+    def test_managed_agent_exact_unconditional_role_is_required(self):
+        member='serviceAccount:service-123456789012@gcp-sa-cloudbuild.iam.gserviceaccount.com'
+        valid={'role':'roles/cloudbuild.serviceAgent','members':[member]}
+        cases=[[],[dict(valid,members=['serviceAccount:foreign'])],
+               [dict(valid,role='roles/viewer')],[dict(valid,condition={})],
+               [dict(valid,condition=None)],[valid,copy.deepcopy(valid)]]
+        for bindings in cases:
+            with self.subTest(bindings=bindings):
+                result,ports=self.run_case({'project_policy':{'bindings':bindings}})
+                self.assertEqual(result['status'],'QUALIFICATION_UNKNOWN')
+                self.assertIsNone(result['receipt'])
+                self.assertNotIn('bucket',[name for name,_,_ in ports.calls])
+                self.assertTrue(ports.closed)
+
+'''+s[b:]
+s=s.replace("[('identity',t.IDENTITY),('service_agent','service-123456789012@gcp-sa-cloudbuild.iam.gserviceaccount.com')]","[('identity',t.IDENTITY)]")
+s=s.replace("('identity','service_agent')","('identity',)")
+s=s.replace("('owner_permissions',{'permissions':[]}),('service_agent',{'email':t.IDENTITY,'disabled':False}),","('owner_permissions',{'permissions':[]}),('identity',{'email':'foreign','disabled':False}),")
+s=s.replace("{'cli':12,'https':14,'sql':0,'cache':1}","{'cli':11,'https':14,'sql':0,'cache':1}")
+staged={root+'qualification.py':q.encode(),root+'transport.py':tr.encode(),root+'test_qualification.py':s.encode()}
+for v in staged.values():ast.parse(v)
+# Preserve established topological manifest refresh order; only existing digest leaves change.
+old=json.loads((G/'APP013_P08_SA1_R2_A2_READINESS_20261129.json').read_text());order=list(dict.fromkeys(e['manifest'] for e in old['manifestEdges']))
+changes=[]
+for n in order:
+ obj=json.loads((B/n).read_text());updates={pins[k]:(k,sha(v)) for k,v in staged.items()}
+ def walk(o,p=''):
+  if isinstance(o,dict):
+   for k,v in o.items():
+    if isinstance(v,str) and v in updates:
+     dep,h=updates[v];o[k]=h;changes.append({'manifest':n,'pointer':p+'/'+k,'dependency':dep,'before':v,'after':h})
+    elif isinstance(v,(dict,list)):walk(v,p+'/'+k)
+  elif isinstance(o,list):
+   for k,v in enumerate(o):walk(v,p+'/'+str(k))
+ walk(obj);staged[n]=(json.dumps(obj,sort_keys=True,indent=2)+'\n').encode()
+assert set(staged)==set(pins)
+for n,v in staged.items():(B/n).write_bytes(v)
+(T/'manifest-changes.json').write_text(json.dumps(changes,indent=2)+'\n')
+(T/'staged-hashes.json').write_text(json.dumps({n:sha(v) for n,v in staged.items()},indent=2)+'\n')
+print(json.dumps({'changedPaths':len(staged),'digestLeaves':len(changes)}))

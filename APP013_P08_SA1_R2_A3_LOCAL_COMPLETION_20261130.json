@@ -1,0 +1,159 @@
+{
+  "section": "APP-013/3A/P08",
+  "amendment": "SA1-R2-A3",
+  "backendCommit": "4d11ca408506239c2661db55485701fc7fa57709",
+  "ownerDecisionCommit": "b7f6e6f",
+  "reviewCommit": "cef2b9d",
+  "pythonMethods": 981,
+  "pythonSuites": {
+    "bound-regression-1.log": {
+      "methods": 23,
+      "seconds": 1.23,
+      "status": "PASS",
+      "sha256": "63a76cde0e79c47e82d653214450d9734c72ca8d40fba39b0ba42f566251e9eb"
+    },
+    "containment-regression-1.log": {
+      "methods": 26,
+      "seconds": 0.011,
+      "status": "PASS",
+      "sha256": "efbdc67504e4fb17267fe7895718c20f4bbe92eb0a650675e711730f53b2e351"
+    },
+    "containment_read-regression-2.log": {
+      "methods": 59,
+      "seconds": 4.902,
+      "status": "PASS",
+      "sha256": "91e9a16148cef91dbd4382515bb4b6962bb44acc3d9040844c4db1122f0676d3"
+    },
+    "correction-regression-1.log": {
+      "methods": 28,
+      "seconds": 0.117,
+      "status": "PASS",
+      "sha256": "d85c1ea61af250b2883159e738a411e2e1d09012303ddc57bb4195da4491b023"
+    },
+    "entry-regression-2.log": {
+      "methods": 161,
+      "seconds": 237.902,
+      "status": "PASS",
+      "sha256": "9accb760087680e0924dec129056274291defc4a325e4aa008997ab6ad21c9f1"
+    },
+    "integration-regression-1.log": {
+      "methods": 10,
+      "seconds": 0.827,
+      "status": "PASS",
+      "sha256": "cba4e19fe1b00d64817764c62b12bddec54eb46729f68c00432f4725bc4be6af"
+    },
+    "iq1-regression-2.log": {
+      "methods": 80,
+      "seconds": 3.087,
+      "status": "PASS",
+      "sha256": "b03187e5631984bf4b677837a140aa5df6386980e48e9b7d941f71a59c93c9d8"
+    },
+    "launch-regression-1.log": {
+      "methods": 9,
+      "seconds": 0.214,
+      "status": "PASS",
+      "sha256": "a811cbcb7ccc8be0946ea14c801f316e4863c44c9c39a4feda611eaea44cf3c4"
+    },
+    "lifecycle-regression-1.log": {
+      "methods": 16,
+      "seconds": 7.694,
+      "status": "PASS",
+      "sha256": "9cb5a3b71690eb2b39282a15b3c9ac1910eaec52911dc64d5b971902712f5d3d"
+    },
+    "packet-regression-1.log": {
+      "methods": 27,
+      "seconds": 2.731,
+      "status": "PASS",
+      "sha256": "ae64ca0aa872a453f41f85e09a89b2aa2495ae5223a2770ee19ae3b80fc4a6c9"
+    },
+    "ports-regression-1.log": {
+      "methods": 15,
+      "seconds": 0.098,
+      "status": "PASS",
+      "sha256": "ca0753c5f3cfb06c949ba4f4d53ff4fff02451929378e1e4050165c7bc6f7a6c"
+    },
+    "qualification-regression-1.log": {
+      "methods": 20,
+      "seconds": 46.096,
+      "status": "PASS",
+      "sha256": "9db4a3a62418bbdb6359637eab557be0ad62580cccc761413621877d665f123b"
+    },
+    "qualifier-regression-1.log": {
+      "methods": 309,
+      "seconds": 194.536,
+      "status": "PASS",
+      "sha256": "93ad589dfb471bb6982e84e175963ac7aca04f8a6909a9b5bd087e5cf3d06bf5"
+    },
+    "release-regression-1.log": {
+      "methods": 37,
+      "seconds": 33.69,
+      "status": "PASS",
+      "sha256": "57b68e4312209e258bf8612825eb2878b5c01ffab3982588cb36905c23561513"
+    },
+    "sq1-regression-2.log": {
+      "methods": 100,
+      "seconds": 20.963,
+      "status": "PASS",
+      "sha256": "b766f35ad68f70a4c423f7be514cb2586960f099c318293a7b621721d9ec7cd0"
+    },
+    "vm2-regression-1.log": {
+      "methods": 61,
+      "seconds": 1.79,
+      "status": "PASS",
+      "sha256": "35c4811d2218c45eab6dc0e0acb35413b3b5fb576e921e74860205e7d855fa0a"
+    }
+  },
+  "governanceTests": 25,
+  "manifestDigestLeaves": 45,
+  "backendPaths": 13,
+  "externalCalls": 0,
+  "releaseDisabled": true,
+  "scopeDeviation": false,
+  "sourceAudit": {
+    "backendCommit": "4d11ca408506239c2661db55485701fc7fa57709",
+    "candidateUnchanged": true,
+    "committedSourcesVerified": true,
+    "currentSourcesVerified": true,
+    "guards": [
+      "release",
+      "qualifier",
+      "native",
+      "IQ1",
+      "SQ1",
+      "VM2",
+      "CT2",
+      "CT1_manifest_current_and_committed"
+    ],
+    "historicalAudits": {
+      "evidence/APP-013/p08-connected-packet-20261110/ec1-local-20261124/source-audit.json": "371176f1185c43f841296c7950c6387463f76ea0ffa77436f9b73d5fcd63886e",
+      "evidence/APP-013/p08-connected-packet-20261110/rv1-local-20261124/source-audit.json": "516631f17c35504d053bd6d18074f418efdc937bbe4dc8003752e5604b69e48f"
+    },
+    "historicalReceipts": {
+      "APP013_P08_R72_FINAL_CLOSEOUT_20261129.json": "d9140d3b39d8fe51f39f4bf7fbf1edf7b5aa6176cbbe17c4d58e4faf454b6d68",
+      "APP013_P08_RL1_FINAL_CLOSEOUT_20261129.json": "979d10019978b0afbe8e4e0c39ec50024439af7c23ee264921c9004bad5bf502",
+      "APP013_P08_RL2_FINAL_CLOSEOUT_20261129.json": "f3fa67fcbd259793ffc3c2debcb12eb9a597587f052631cb80d3df286cb9a9fd",
+      "APP013_P08_RL3_FINAL_CLOSEOUT_20261129.json": "31a1b4fba26bbb614baf9bed77408e5dfadc77b07c570267d66f38e12ef64704"
+    },
+    "imageInputsUnchanged": 416,
+    "releaseDisabled": true,
+    "scopePaths": {
+      "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json": "5d0e9eee68694848aa3cfa0ca607c94251f95a872435a1e9736fc759c6d3bfa0",
+      "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json": "b2f90fe7bb44d5ffd6f0bd9df8c397a925a6436da80d88410163528279344126",
+      "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json": "c8b12a9b457c11d487f5b6d474656a60997d3528cac146d1d092f6bd934d55e2",
+      "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json": "9a23e32feee703483bf639bda4b843e07e2cfaec7e3e6d8e8d1b27a62db58573",
+      "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json": "b9ae600473a72392bb8dd0a05634ce5be01c0dab086d42dc32c6aca12d30c917",
+      "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json": "1c71fcbcd3b8a1a5b749d1cb4ff63f9569feda0e817456d0b122dd78fb44a665",
+      "evidence/APP-013/p08-key-correction-20261110/source-manifest.json": "f5020112b3956eff8ce6ab32a71f68bbe1395568e96a85412e300b02bd7a7b6b",
+      "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json": "973094acacf131c87764aa062896cea4cbb0ce94ee4e18793bd6bdb6f2b58903",
+      "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json": "34157a0297ebbb11bc28866cddb8e2caf7ead3b7cd9b55d96b734065f7c10968",
+      "evidence/APP-013/p08-sa1-release-local-20261129/qualification.py": "36f3016d6e9dfbeaab03a51e0821077bfb6b52995426df7e86a95fd3fdc5f4bd",
+      "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": "d9b1e5fe9168d442d8dc81615cc77f02db3d8164a3a3bbeabb3e09e2f83b3002",
+      "evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py": "99a17896c12959581e28a00522963f575ae1038844d700a3229a0b897935101e",
+      "evidence/APP-013/p08-sa1-release-local-20261129/transport.py": "df5d2f09c1cc910e0da8b7cf47e7ccbd349c4f93bfeb1cec4a0408b693757906"
+    },
+    "unrelatedAgentsSha256": "26d9e44fa5af183f80f35b2110424448a0e0326d7ae107af68d3388089797ddc"
+  },
+  "stagingIncident": "Initial temporary patch syntax check caught missing closing delimiter before backend writes. Corrected staging script; no failing code installed.",
+  "testEnvironmentIncident": "Initial outer sandbox denied nested sandbox, loopback socket and disposable PostgreSQL fixtures. Original logs retained; unchanged affected suites rerun with local execution permissions.",
+  "remaining": "Fresh source-bound qualification preparation and separate external authority; live effective build access UNKNOWN; prior creation outcome UNCONFIRMED."
+}

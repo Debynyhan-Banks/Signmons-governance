@@ -1,0 +1,15 @@
+{
+  "evidence/APP-013/p08-sa1-release-local-20261129/qualification.py": "36f3016d6e9dfbeaab03a51e0821077bfb6b52995426df7e86a95fd3fdc5f4bd",
+  "evidence/APP-013/p08-sa1-release-local-20261129/transport.py": "df5d2f09c1cc910e0da8b7cf47e7ccbd349c4f93bfeb1cec4a0408b693757906",
+  "evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py": "99a17896c12959581e28a00522963f575ae1038844d700a3229a0b897935101e",
+  "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": "d9b1e5fe9168d442d8dc81615cc77f02db3d8164a3a3bbeabb3e09e2f83b3002",
+  "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json": "1c71fcbcd3b8a1a5b749d1cb4ff63f9569feda0e817456d0b122dd78fb44a665",
+  "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json": "973094acacf131c87764aa062896cea4cbb0ce94ee4e18793bd6bdb6f2b58903",
+  "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json": "34157a0297ebbb11bc28866cddb8e2caf7ead3b7cd9b55d96b734065f7c10968",
+  "evidence/APP-013/p08-key-correction-20261110/source-manifest.json": "f5020112b3956eff8ce6ab32a71f68bbe1395568e96a85412e300b02bd7a7b6b",
+  "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json": "c8b12a9b457c11d487f5b6d474656a60997d3528cac146d1d092f6bd934d55e2",
+  "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json": "9a23e32feee703483bf639bda4b843e07e2cfaec7e3e6d8e8d1b27a62db58573",
+  "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json": "b2f90fe7bb44d5ffd6f0bd9df8c397a925a6436da80d88410163528279344126",
+  "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json": "5d0e9eee68694848aa3cfa0ca607c94251f95a872435a1e9736fc759c6d3bfa0",
+  "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json": "b9ae600473a72392bb8dd0a05634ce5be01c0dab086d42dc32c6aca12d30c917"
+}
