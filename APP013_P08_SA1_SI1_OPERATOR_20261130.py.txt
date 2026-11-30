@@ -1,0 +1,96 @@
+"""SI1 single exact build-identity observation. Pending committed owner authority."""
+import datetime,fcntl,json,os,pathlib,signal,stat,subprocess,sys,time
+B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c,transport as t
+G=c.GOVERNANCE
+COMMIT='107ceb057ec7d0d1158ab07e29e23b89ded17d60'
+DECISION_SHA256='a231bbcc6848fce8fbc157719f78efeb282c500e3788a6852da2e37ad38e51af'
+PROJECT_ARGV=[t.GCLOUD,'projects','describe','signmons','--format=json(projectId,projectNumber,lifecycleState)','--quiet','--verbosity=none']
+ARGV=[t.GCLOUD,'iam','service-accounts','describe','service-<OBSERVED_PROJECT_NUMBER>@gcp-sa-cloudbuild.iam.gserviceaccount.com','--project=signmons','--format=json(email,disabled)','--quiet','--verbosity=none']
+PREFIX='APP013_P08_SA1_SI1_'
+def classify(raw,expected):
+    try:value=c.strict_json(raw,65536)
+    except c.Stop:return 'OUTPUT_UNSUPPORTED'
+    if type(value) is not dict or not set(value)<= {'email','disabled'}:return 'OUTPUT_UNSUPPORTED'
+    if value.get('email')!=expected:return 'IDENTITY_MISMATCH_OR_MISSING'
+    if 'disabled' not in value:return 'DISABLED_FIELD_OMITTED'
+    if value['disabled'] is False:return 'EXPLICIT_ENABLED'
+    if value['disabled'] is True:return 'EXPLICIT_DISABLED'
+    return 'DISABLED_FIELD_UNSUPPORTED'
+def preflight():
+    scope=c.strict_json(c.local_bytes(G/(PREFIX+'SCOPE_20261130.json')),1048576)
+    raw=c.read_receipt({'commit':COMMIT,'path':PREFIX+'DECISION_20261130.json','sha256':DECISION_SHA256})
+    d=c.strict_json(raw)
+    c.need(c.digest(raw)==DECISION_SHA256 and d['owner']=='Debynyhan Banks' and
+           d['decision']=='APPROVE_EXACT_SI1_READ_ONCE' and d['externalActionAuthorized'] is True and
+           d['noOverlapConfirmed'] is True and d['reachableFourMinutes'] is True and
+           d['scopeSha256']==c.digest(scope) and d['operationId']==scope['operationId'],'SI1_AUTHORITY')
+    S=c.timestamp(d['start']);approved=c.timestamp(d['approvedAt'])
+    c.need(approved<=S<=approved+600 and S<=time.time()<S+60,'SI1_WINDOW')
+    template=c.local_bytes(G/(PREFIX+'OPERATOR_TEMPLATE_20261130.py.txt'))
+    expected=template.replace(b'PENDING_EXACT_SI1_APPROVAL',COMMIT.encode(),1).replace(b'PENDING_EXACT_SI1_APPROVAL',DECISION_SHA256.encode(),1)
+    c.need(c.local_bytes(__file__)==expected and c.digest(template)==scope['operatorTemplateSha256'],'SI1_OPERATOR')
+    c.need(ARGV==scope['argv'] and PROJECT_ARGV==scope['projectArgv'],'SI1_VECTOR')
+    for name,h in scope['sourceFiles'].items():
+        c.need(c.digest(c.local_bytes(B/name))==h,'SI1_SOURCE_DRIFT')
+        c.need(c.digest(subprocess.check_output(['/usr/bin/git','show',scope['sourceCommit']+':'+name],cwd=B,timeout=5))==h,'SI1_COMMITTED_SOURCE')
+    for name,h in scope['sdkFiles'].items():c.need(c.digest(pathlib.Path(name).read_bytes())==h,'SI1_SDK_DRIFT')
+    c.need(sys.platform=='darwin' and sys.version_info[:3]==(3,14,2),'SI1_RUNTIME')
+    c.need(S<=time.time()<S+60,'SI1_WINDOW')
+    return scope,d,S
+def main():
+    c.need(sys.argv[1:]==[],'SI1_ARGUMENT');scope,d,S=preflight()
+    root=pathlib.Path('/private/tmp/signmons-si1-'+scope['operationId']);os.umask(0o077)
+    root.mkdir(mode=0o700)
+    disk=t.load('p08-key-correction-20261110/correction.py','si1_storage')
+    acl=t.load('p08-narrow-access-check-local-20261101/source/access_check.py','si1_config')
+    fd=os.open(root/'entry.lock',os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)
+    fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    proof={'operationId':scope['operationId'],'scopeSha256':c.digest(scope),'decisionCommit':COMMIT}
+    disk.reserve(root/'attempt.json',proof)
+    result={**proof,'phase':'CONFIGURATION','category':'CHECK_UNCONFIRMED','cliReservations':0,
+            'directHttps':0,'directCacheReads':0,'sql':0,'sdkInternalRequestCount':'UNKNOWN',
+            'configurationUnchanged':False,'normalProcessReturn':False,'independentGroupAbsence':'NOT_MEASURED'}
+    before=None;raw=None;cleaning=False
+    def interrupted(*args):
+        if not cleaning:raise KeyboardInterrupt()
+    handlers={sig:signal.signal(sig,interrupted) for sig in (signal.SIGINT,signal.SIGTERM)}
+    try:
+        with acl.http_deadline(8):
+            c.need(os.environ.get('HOME')=='/Users/debynyhanbanks','SI1_HOME')
+            before=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)
+        env={'HOME':'/Users/debynyhanbanks','PATH':'/usr/bin:/bin:/opt/homebrew/bin','LANG':'en_US.UTF-8',
+             'PYTHONDONTWRITEBYTECODE':'1','CLOUDSDK_PYTHON':t.PYTHON,
+             'CLOUDSDK_CORE_DISABLE_FILE_LOGGING':'true','CLOUDSDK_CORE_MAX_LOG_DAYS':'0',
+             'CLOUDSDK_CORE_DISABLE_USAGE_REPORTING':'true','CLOUDSDK_CORE_DISABLE_PROMPTS':'true','CLOUDSDK_CORE_LOG_HTTP':'false'}
+        c.need(S<=time.time()<S+60,'SI1_WINDOW')
+        result['phase']='PROJECT';result['cliReservations']=1
+        disk.reserve(root/'cli-reservation.json',proof)
+        raw=t.owned_process(PROJECT_ARGV,time.monotonic()+30,env,limit=65536)
+        project=c.strict_json(raw,65536)
+        c.need(type(project) is dict and project.get('projectId')=='signmons' and project.get('lifecycleState')=='ACTIVE' and c.matches(r'[1-9][0-9]{5,24}',project.get('projectNumber')) and c.digest(project['projectNumber'])==scope['projectNumberSha256'],'PROJECT_UNCONFIRMED')
+        number=project['projectNumber'];expected='service-'+number+'@gcp-sa-cloudbuild.iam.gserviceaccount.com';project=None;raw=None
+        c.need(S<=time.time()<S+60,'SI1_WINDOW')
+        result['phase']='CLI';result['cliReservations']=2
+        raw=t.owned_process([x.replace('<OBSERVED_PROJECT_NUMBER>',number) for x in ARGV],time.monotonic()+30,env,limit=65536)
+        number=None
+        result['normalProcessReturn']=True;result['phase']='OUTPUT';result['category']=classify(raw,expected);expected=None
+    except BaseException as error:
+        code=error.args[0] if type(error) is c.Stop and len(error.args)==1 else None
+        result['category']=code if type(code) is str and code in scope['processCategories'] else 'CHECK_UNCONFIRMED'
+    finally:
+        cleaning=True;raw=None
+        if before is not None:
+            try:
+                with acl.http_deadline(8):result['configurationUnchanged']=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)==before
+            except BaseException:pass
+        result['completedAt']=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        result['onTime']=time.time()<S+120
+        disk.reserve(root/'result.json',result)
+        for sig,handler in handlers.items():signal.signal(sig,handler)
+        os.close(fd)
+    print(c.canonical(result))
+if __name__=='__main__':
+    try:main()
+    except BaseException:print('{"phase":"ENTRY","category":"CHECK_UNCONFIRMED"}')
