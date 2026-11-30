@@ -1,0 +1,104 @@
+from pathlib import Path
+import ast,json,hashlib
+B=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');G=Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery');T=Path('/private/tmp/sa1-r2-a4-implementation');sha=lambda x:hashlib.sha256(x).hexdigest()
+r=json.loads((G/'APP013_P08_SA1_R2_A4_CARD_20261130.json').read_text());pins=r['paths'];assert r['implementationAuthorized'] and not r['externalActionAuthorized']
+for n,h in pins.items():assert sha((B/n).read_bytes())==h
+root='evidence/APP-013/p08-sa1-release-local-20261129/'
+s=(B/(root+'qualification.py')).read_text();marker='class Qualification(Operation):\n'
+helper='''def project_failure_category(error):
+    """Project-only fixed diagnostics; never format arbitrary exception text."""
+    if isinstance(error,KeyboardInterrupt):return 'INTERRUPTED'
+    if type(error) is not c.Stop or len(error.args)!=1 or type(error.args[0]) is not str:return 'UNKNOWN'
+    code=error.args[0]
+    if code in ('PROCESS_TIMEOUT','PROCESS_UNCONFIRMED','PROCESS_OUTPUT_LIMIT',
+                'PROCESS_CLOSEOUT_UNCONFIRMED','PROCESS_DEADLINE','PROJECT_NUMBER'):return code
+    if code in ('JSON_INVALID','JSON_SIZE','JSON_DUPLICATE','JSON_NONFINITE','JSON_DEPTH'):return 'JSON_INVALID'
+    if code in ('BUILD_CLOCK','NATIVE_CLOCK','BUILD_DEADLINE'):return 'CLOCK_OR_DEADLINE'
+    return 'UNKNOWN'
+
+
+'''
+assert s.count(marker)==1;s=s.replace(marker,helper+marker)
+old="        project=self.call('project');billing=self.call('billing');account=self.call('billing_account')"
+new="""        try:project=self.call('project')
+        except (KeyboardInterrupt,Exception) as error:
+            if self.p['stage']=='BUILD_QUALIFY':self.project_failure=project_failure_category(error)
+            raise
+        billing=self.call('billing');account=self.call('billing_account')"""
+assert s.count(old)==1;s=s.replace(old,new)
+old="            return self.finish({'status':'QUALIFICATION_UNKNOWN','receipt':None,'residuals':['QUALIFICATION_UNCONFIRMED']})"
+new="""            residuals=['QUALIFICATION_UNCONFIRMED']
+            if hasattr(self,'project_failure'):residuals.append('PROJECT_CHECK_'+self.project_failure)
+            return self.finish({'status':'QUALIFICATION_UNKNOWN','receipt':None,'residuals':residuals})"""
+assert s.count(old)==1;s=s.replace(old,new)
+t=(B/(root+'test_qualification.py')).read_text();marker='class CollectorTests(unittest.TestCase):\n'
+newtests='''    def test_project_failure_categories_are_fixed_and_retained(self):
+        direct=('PROCESS_TIMEOUT','PROCESS_UNCONFIRMED','PROCESS_OUTPUT_LIMIT',
+                'PROCESS_CLOSEOUT_UNCONFIRMED','PROCESS_DEADLINE','PROJECT_NUMBER')
+        cases=[(c.Stop(code),code) for code in direct]
+        cases += [(c.Stop(code),'JSON_INVALID') for code in ('JSON_INVALID','JSON_SIZE','JSON_DUPLICATE','JSON_NONFINITE','JSON_DEPTH')]
+        cases += [(c.Stop(code),'CLOCK_OR_DEADLINE') for code in ('BUILD_CLOCK','NATIVE_CLOCK','BUILD_DEADLINE')]
+        cases += [(KeyboardInterrupt(),'INTERRUPTED')]
+        for error,category in cases:
+            with self.subTest(category=category):
+                result,ports=self.run_case({'project':error})
+                self.assertEqual(result['status'],'QUALIFICATION_UNKNOWN');self.assertIsNone(result['receipt'])
+                self.assertEqual(result['residuals'],['QUALIFICATION_UNCONFIRMED','PROJECT_CHECK_'+category])
+                self.assertEqual([n for n,_,_ in ports.calls],['owner','cache','project'])
+                self.assertTrue(ports.closed)
+
+    def test_project_failure_never_formats_untrusted_exception(self):
+        class Hostile(Exception):
+            def __str__(self):raise AssertionError('DO_NOT_FORMAT_PRIVATE_SENTINEL')
+        class ForeignStop(c.Stop):pass
+        for error in (Hostile(),RuntimeError('PRIVATE_SENTINEL'),c.Stop('PRIVATE_SENTINEL'),
+                      c.Stop(),c.Stop(123),c.Stop('PROCESS_TIMEOUT','PRIVATE_SENTINEL'),ForeignStop('PROCESS_TIMEOUT')):
+            result,_=self.run_case({'project':error})
+            self.assertEqual(result['residuals'],['QUALIFICATION_UNCONFIRMED','PROJECT_CHECK_UNKNOWN'])
+            self.assertNotIn('PRIVATE_SENTINEL',c.canonical(result))
+
+    def test_project_diagnostic_does_not_leak_to_other_failures_or_success(self):
+        result,_=self.run_case();self.assertEqual(result['residuals'],[])
+        for name in ('owner','cache','billing','identity','project_policy'):
+            result,_=self.run_case({name:c.Stop('PROCESS_TIMEOUT')})
+            self.assertEqual(result['residuals'],['QUALIFICATION_UNCONFIRMED'])
+        with tempfile.TemporaryDirectory() as root:
+            p=plan('DEPLOY_QUALIFY');ports=Ports(p);ports.overrides={'project':c.Stop('PROCESS_TIMEOUT')}
+            obj=q.Qualification(p,ports,Path(root).resolve(),clock=lambda:NOW,monotonic=lambda:0,pause=lambda _:None)
+            result=obj.run();self.assertEqual(result['residuals'],['QUALIFICATION_UNCONFIRMED']);self.assertTrue(ports.closed)
+
+    def test_actual_project_process_and_json_failures_keep_safe_categories(self):
+        original=Ports.call
+        for kind,expected in (('nonzero','PROCESS_UNCONFIRMED'),('json','JSON_INVALID')):
+            def boundary(ports,name,variables,end,cleanup):
+                if name!='project':return original(ports,name,variables,end,cleanup)
+                ports.calls.append((name,variables,cleanup))
+                if kind=='nonzero':
+                    t.owned_process([t.PYTHON,'-I','-B','-c','import sys;sys.stderr.write("PRIVATE_SENTINEL");sys.exit(1)'],time.monotonic()+8,{'PATH':'/usr/bin:/bin'})
+                return c.strict_json(b'{PRIVATE_SENTINEL')
+            with patch.object(Ports,'call',new=boundary):
+                result,_=self.run_case()
+                self.assertEqual(result['residuals'],['QUALIFICATION_UNCONFIRMED','PROJECT_CHECK_'+expected])
+
+'''
+t=t.replace(marker,marker+newtests,1)
+# KeyboardInterrupt is a BaseException, so use the fixture's existing error route for both types.
+t=t.replace('if isinstance(value,BaseException):raise value','if isinstance(value,BaseException):raise value')
+staged={root+'qualification.py':s.encode(),root+'test_qualification.py':t.encode()}
+for raw in staged.values():ast.parse(raw)
+old=json.loads((G/'APP013_P08_SA1_R2_A2_READINESS_20261129.json').read_text());order=list(dict.fromkeys(x['manifest'] for x in old['manifestEdges']));changes=[]
+for name in order:
+ o=json.loads((B/name).read_text());updates={pins[n]:(n,sha(raw)) for n,raw in staged.items()}
+ def walk(v,p=''):
+  if isinstance(v,dict):
+   for k,x in v.items():
+    if isinstance(x,str) and x in updates:
+     dep,h=updates[x];v[k]=h;changes.append({'manifest':name,'pointer':p+'/'+k,'dependency':dep,'before':x,'after':h})
+    elif isinstance(x,(dict,list)):walk(x,p+'/'+k)
+  elif isinstance(v,list):
+   for i,x in enumerate(v):walk(x,p+'/'+str(i))
+ walk(o);staged[name]=(json.dumps(o,sort_keys=True,indent=2)+'\n').encode()
+assert set(staged)==set(pins)
+for n,raw in staged.items():(B/n).write_bytes(raw)
+(T/'manifest-changes.json').write_text(json.dumps(changes,indent=2)+'\n');(T/'staged-hashes.json').write_text(json.dumps({n:sha(raw) for n,raw in staged.items()},indent=2)+'\n')
+print(json.dumps({'paths':len(staged),'digestLeaves':len(changes)}))
