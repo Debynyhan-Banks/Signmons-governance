@@ -1,0 +1,8 @@
+import hashlib,json,pathlib
+T=pathlib.Path('/private/tmp/sa1-r2-a2-implementation');B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');G=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+r=json.loads((G/'APP013_P08_SA1_R2_A2_READINESS_20261129.json').read_text());d=json.loads((G/'APP013_P08_SA1_R2_A2_OWNER_DECISION_20261130.json').read_text());staged=json.loads((T/'staged-hashes.json').read_text())
+assert d['implementationAuthorized'] and not d['externalActionAuthorized'] and set(staged)==set(d['scopePaths'])==set(r['paths'])
+for n,h in r['paths'].items():assert hashlib.sha256((B/n).read_bytes()).hexdigest()==h
+for n,h in staged.items():assert hashlib.sha256((T/'stage'/n).read_bytes()).hexdigest()==h
+for n in staged:(B/n).write_bytes((T/'stage'/n).read_bytes())
+print('Installed only12approved backend paths; source now frozen for tests')

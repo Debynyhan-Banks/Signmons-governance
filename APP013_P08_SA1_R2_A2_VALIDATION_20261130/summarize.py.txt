@@ -1,0 +1,16 @@
+import json,pathlib,re
+T=pathlib.Path('/private/tmp/sa1-r2-a2-implementation');source=(T/'run_modules.py').read_text();ns={'__name__':'INSPECT_ONLY'}
+# Only parse the fixed mapping, without running the module runner.
+import ast
+tree=ast.parse(source);mapping=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(x,ast.Name) and x.id=='modules' for x in n.targets))
+rows=[]
+for key in mapping:
+    tag='committed' if key=='vm2' else '1';p=T/'logs'/(key+'-regression-'+tag+'.log');text=p.read_text()
+    matches=re.findall(r'^Ran (\d+) tests? in ([0-9.]+)s$',text,re.M)
+    assert matches and re.search(r'^OK$',text,re.M) and not re.search(r'^(?:FAILED|ERROR:|FAIL:)',text,re.M),(key,'NOT_PASSED')
+    count,seconds=matches[-1];rows.append({'suite':key,'methods':int(count),'seconds':float(seconds),'log':str(p.relative_to(T)),'status':'PASS'})
+node=(T/'logs/node-regression-1.log').read_text();assert 'ℹ tests 139' in node and 'ℹ pass 139' in node and 'ℹ fail 0' in node
+gates=json.loads((T/'safeguards-after-install.json').read_text());assert len(gates)==7 and all(x['exitCode']==0 for x in gates)
+initial=(T/'logs/vm2-regression-1.log').read_text();assert 'FAILED (errors=1)' in initial and 'test_repository_manifest_exact_owning_set_and_committed_admission' in initial and 'VM2_SOURCE' in initial
+result={'pythonSuites':rows,'pythonMethods':sum(r['methods'] for r in rows),'nodeTests':139,'governanceTests':25,'initialFailure':{'suite':'vm2','category':'VM2_SOURCE','cause':'Guard compared refreshed worktree manifest to old HEAD before coherent commit','resolution':'Committed exact approved source/manifest bytes; unchanged full61method suite and all committed guards passed','sourceOrTestChangedToResolve':False},'realPrivateReads':0,'providerCalls':0,'liveQualification':'NOT_RUN','release':'DISABLED'}
+(T/'tests.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n');print(json.dumps(result,indent=2))

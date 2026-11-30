@@ -1,0 +1,40 @@
+import ast,hashlib,json,pathlib,subprocess
+T=pathlib.Path('/private/tmp/sa1-r2-a2-implementation');B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');G=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+r=json.loads((G/'APP013_P08_SA1_R2_A2_READINESS_20261129.json').read_text());d=json.loads((G/'APP013_P08_SA1_R2_A2_OWNER_DECISION_20261130.json').read_text())
+assert d['implementationAuthorized'] is True and d['externalActionAuthorized'] is False and set(d['scopePaths'])==set(r['paths'])
+sha=lambda raw:hashlib.sha256(raw).hexdigest()
+for n,h in r['paths'].items():assert sha((B/n).read_bytes())==h
+root='evidence/APP-013/p08-sa1-release-local-20261129/';source=(B/(root+'qualification.py')).read_text()
+for email,code in [('t.IDENTITY','QUALIFY_BUILD_IDENTITY'),('agent','QUALIFY_SERVICE_AGENT')]:
+    before="c.need(identity=={'email':"+email+",'disabled':False} and identity['disabled'] is False,'"+code+"')"
+    after="c.need(type(identity) is dict and set(identity) in ({'email'},{'email','disabled'}) and identity.get('email')=="+email+" and identity.get('disabled',False) is False,'"+code+"')"
+    assert source.count(before)==1;source=source.replace(before,after)
+assert sha(source.encode())==r['proposedSourceSha256']
+tests=(B/(root+'test_qualification.py')).read_text();marker='class CollectorTests(unittest.TestCase):\n'
+assert tests.count(marker)==1;tests=tests.replace(marker,marker+(T/'new_tests.txt').read_text(),1)
+staged={root+'qualification.py':source.encode(),root+'test_qualification.py':tests.encode()}
+for raw in staged.values():ast.parse(raw)
+order=[]
+for edge in r['manifestEdges']:
+    if edge['manifest'] not in order:order.append(edge['manifest'])
+assert len(order)==10
+changes=[]
+for name in order:
+    value=json.loads((B/name).read_text());updates={r['paths'][n]:(n,sha(raw)) for n,raw in staged.items()}
+    def refresh(obj,pointer=''):
+        if isinstance(obj,dict):
+            for key,v in obj.items():
+                if isinstance(v,str) and v in updates:
+                    dep,h=updates[v];obj[key]=h;changes.append({'manifest':name,'pointer':pointer+'/'+key,'dependency':dep,'before':v,'after':h})
+                elif isinstance(v,(dict,list)):refresh(v,pointer+'/'+key)
+        elif isinstance(obj,list):
+            for key,v in enumerate(obj):
+                if isinstance(v,(dict,list)):refresh(v,pointer+'/'+str(key))
+    refresh(value);staged[name]=(json.dumps(value,sort_keys=True,indent=2)+'\n').encode()
+assert set(staged)==set(r['paths']) and len(changes)==39
+assert len(json.loads(staged[order[-1]])['files'])==2
+for n,raw in staged.items():
+    p=T/'stage'/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
+(T/'manifest-changes.json').write_text(json.dumps(changes,indent=2)+'\n')
+(T/'staged-hashes.json').write_text(json.dumps({n:sha(raw) for n,raw in staged.items()},sort_keys=True,indent=2)+'\n')
+print('Staged exact source patch, four regression methods and39digest-only manifest updates across12paths')

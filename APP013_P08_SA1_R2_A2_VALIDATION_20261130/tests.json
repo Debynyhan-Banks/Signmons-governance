@@ -1,0 +1,130 @@
+{
+  "governanceTests": 25,
+  "initialFailure": {
+    "category": "VM2_SOURCE",
+    "cause": "Guard compared refreshed worktree manifest to old HEAD before coherent commit",
+    "resolution": "Committed exact approved source/manifest bytes; unchanged full61method suite and all committed guards passed",
+    "sourceOrTestChangedToResolve": false,
+    "suite": "vm2"
+  },
+  "liveQualification": "NOT_RUN",
+  "nodeTests": 139,
+  "providerCalls": 0,
+  "pythonMethods": 979,
+  "pythonSuites": [
+    {
+      "log": "logs/qualification-regression-1.log",
+      "methods": 18,
+      "seconds": 58.329,
+      "status": "PASS",
+      "suite": "qualification"
+    },
+    {
+      "log": "logs/lifecycle-regression-1.log",
+      "methods": 16,
+      "seconds": 11.033,
+      "status": "PASS",
+      "suite": "lifecycle"
+    },
+    {
+      "log": "logs/bound-regression-1.log",
+      "methods": 23,
+      "seconds": 1.376,
+      "status": "PASS",
+      "suite": "bound"
+    },
+    {
+      "log": "logs/entry-regression-1.log",
+      "methods": 161,
+      "seconds": 259.864,
+      "status": "PASS",
+      "suite": "entry"
+    },
+    {
+      "log": "logs/correction-regression-1.log",
+      "methods": 28,
+      "seconds": 0.127,
+      "status": "PASS",
+      "suite": "correction"
+    },
+    {
+      "log": "logs/ports-regression-1.log",
+      "methods": 15,
+      "seconds": 0.099,
+      "status": "PASS",
+      "suite": "ports"
+    },
+    {
+      "log": "logs/launch-regression-1.log",
+      "methods": 9,
+      "seconds": 0.227,
+      "status": "PASS",
+      "suite": "launch"
+    },
+    {
+      "log": "logs/iq1-regression-1.log",
+      "methods": 80,
+      "seconds": 3.372,
+      "status": "PASS",
+      "suite": "iq1"
+    },
+    {
+      "log": "logs/sq1-regression-1.log",
+      "methods": 100,
+      "seconds": 24.058,
+      "status": "PASS",
+      "suite": "sq1"
+    },
+    {
+      "log": "logs/containment-regression-1.log",
+      "methods": 26,
+      "seconds": 0.015,
+      "status": "PASS",
+      "suite": "containment"
+    },
+    {
+      "log": "logs/containment_read-regression-1.log",
+      "methods": 59,
+      "seconds": 6.155,
+      "status": "PASS",
+      "suite": "containment_read"
+    },
+    {
+      "log": "logs/vm2-regression-committed.log",
+      "methods": 61,
+      "seconds": 1.925,
+      "status": "PASS",
+      "suite": "vm2"
+    },
+    {
+      "log": "logs/packet-regression-1.log",
+      "methods": 27,
+      "seconds": 3.381,
+      "status": "PASS",
+      "suite": "packet"
+    },
+    {
+      "log": "logs/qualifier-regression-1.log",
+      "methods": 309,
+      "seconds": 207.255,
+      "status": "PASS",
+      "suite": "qualifier"
+    },
+    {
+      "log": "logs/release-regression-1.log",
+      "methods": 37,
+      "seconds": 43.683,
+      "status": "PASS",
+      "suite": "release"
+    },
+    {
+      "log": "logs/integration-regression-1.log",
+      "methods": 10,
+      "seconds": 0.851,
+      "status": "PASS",
+      "suite": "integration"
+    }
+  ],
+  "realPrivateReads": 0,
+  "release": "DISABLED"
+}
