@@ -1,0 +1,27 @@
+{
+  "attendanceRequired": false,
+  "backendBase": "8b40ad6d6049bc4487ec167b7b366aac948cc5ef",
+  "decision": "APPROVE_EXACT_SA1_R2_A2_LOCAL_IDENTITY_DEFAULT_CORRECTION",
+  "externalActionAuthorized": false,
+  "implementationAuthorized": true,
+  "owner": "Debynyhan Banks",
+  "ownerReply": "i approve proceed",
+  "recordedAt": "2026-11-30T10:21:04Z",
+  "reviewCommit": "0b5cd47eb1df7a4e011558326b776b9b8ca6cab0",
+  "scope": "Two exact identity predicates, existing test regressions, ten hash-only dependent manifests; SDK normalized null/omission limitation accepted as reviewed; no external operation",
+  "scopePaths": [
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json",
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json",
+    "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json",
+    "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json",
+    "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json",
+    "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json",
+    "evidence/APP-013/p08-key-correction-20261110/source-manifest.json",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json",
+    "evidence/APP-013/p08-sa1-release-local-20261129/qualification.py",
+    "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json",
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py"
+  ],
+  "sourcePatchSha256": "525c1373f153e6a5621965d406db9d627f2e5a00b89b69bd1934a1c0016501fc"
+}
