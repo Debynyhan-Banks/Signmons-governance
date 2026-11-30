@@ -1,0 +1,17 @@
+{
+  "category": "PROCESS_UNCONFIRMED",
+  "cliReservations": 2,
+  "completedAt": "2026-11-30T11:18:03Z",
+  "configurationUnchanged": true,
+  "decisionCommit": "107ceb057ec7d0d1158ab07e29e23b89ded17d60",
+  "directCacheReads": 0,
+  "directHttps": 0,
+  "independentGroupAbsence": "NOT_MEASURED",
+  "normalProcessReturn": false,
+  "onTime": true,
+  "operationId": "8fb3df8b-ae63-421c-9990-00bbbce98b4c",
+  "phase": "CLI",
+  "scopeSha256": "86f3c5ecdbf565f7204f7f889f13bc70bf85beb58d864c2cb7d7c64b7a853994",
+  "sdkInternalRequestCount": "UNKNOWN",
+  "sql": 0
+}
