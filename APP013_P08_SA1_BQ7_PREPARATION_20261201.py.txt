@@ -1,0 +1,134 @@
+import datetime
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+B = Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+G = Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+APP = B / 'evidence/APP-013'
+sys.path.insert(0, str(APP / 'p08-sa1-release-local-20261129'))
+
+import contract as c
+import launch
+import transport as t
+from test_release import plan
+
+previous = json.loads((G / 'APP013_P08_SA1_BQ6_PREPARATION_20261130.json').read_text())
+completion = json.loads((G / 'APP013_P08_SA1_R2_A5_COMPLETION_20261130.json').read_text())
+sdk = previous['sdkReview']
+for name, expected in sdk['files'].items():
+    assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == expected, name
+
+p = plan('BUILD_QUALIFY')
+p['toolCommit'] = '639645e8060c9a32d45369b59df6822d1e432f69'
+p['sdkReview'] = sdk
+p['resources'].update(previous['pins'])
+vectors = t.vectors(p)
+assert 'service_agent' not in vectors
+assert 'identity' in vectors and 'project_policy' in vectors
+encoded = c.canonical(p).encode()
+assert len(encoded) < 1048576
+launch.validate(c.strict_json(encoded, 1048576), 'BUILD_QUALIFY')
+try:
+    t.NativeTransport(p)
+except c.Stop as error:
+    assert str(error) == 'BUILD_NATIVE_AUTHORITY'
+else:
+    raise AssertionError('PROOF_NATIVE_ACCEPTED')
+
+observed = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+record = {
+    'status': 'SOURCE_BOUND_LOCAL_PREPARATION_NOT_EXECUTABLE_OR_APPROVED',
+    'section': 'APP-013/3A/P08',
+    'stage': 'BUILD_QUALIFY',
+    'preparationId': 'BQ7',
+    'backendCommit': p['toolCommit'],
+    'observedAt': observed,
+    'sourceManifestSha256': p['sourceManifestSha256'],
+    'dependencyManifests': p['dependencyManifests'],
+    'sdkReview': sdk,
+    'sdkFileCount': len(sdk['files']),
+    'sdkReviewScope': previous['sdkReviewScope'],
+    'inventoryDescriptors': vectors,
+    'ceilings': p['limits'],
+    'relativeSeconds': dict(zip(c.WINDOW_KEYS, c.OFFSETS['BUILD_QUALIFY'])),
+    'pins': previous['pins'],
+    'billingEncoding': previous['billingEncoding'],
+    'projectEncoding': previous['projectEncoding'],
+    'credentialCoverage': previous['credentialCoverage'],
+    'fixturePlanSerialization': {
+        'maximumReadBytes': 1048576,
+        'fixtureCanonicalBytes': len(encoded),
+        'actualStrictParserAndLaunchValidator': 'PASS',
+        'nativeProofRefused': True,
+        'realOperationAllocated': False,
+    },
+    'calls': previous['calls'],
+    'sdkBehavior': previous['sdkBehavior'],
+    'operationId': None,
+    'targetBuildOperationId': None,
+    'window': None,
+    'decision': None,
+    'externalActionAuthorized': False,
+    'remainingBeforeExternalApproval': [
+        'Fresh owner readiness/no-overlap/reachability',
+        'Exact separately reviewed credential opening if needed; no implicit sign-in or refresh',
+        'Fresh distinct qualification/build IDs, fixed window, metadata validity and committed exact owner decision',
+        'Bind and review the actual invocation including bounded 1 MiB strict plan input and normal/independent local closeout/purge',
+        'Recheck all current source/SDK pins immediately before launch',
+    ],
+    'unknowns': [
+        'Historical BQ6 policy read/validation cause and live auditConfigs presence',
+        'Current owner cached credential/configuration/horizon',
+        'Current billing/API/resource/retention/effective-permission state',
+        'Usable future build-principal access remains PENDING_POST_GRANT even on qualification success',
+    ],
+    'noProviderOrCredentialAction': True,
+    'authenticationOutcome': 'AUTH_OUTCOME_UNKNOWN',
+    'accepted': '4/8;3A OPEN;R1 newly closed0/27',
+    'projectFailureRetention': previous['projectFailureRetention'],
+    'policyFailureRetention': {
+        'field': 'residuals',
+        'prefix': 'POLICY_CHECK_<RESOURCE>_<PHASE>_',
+        'resources': ['BUCKET', 'REPOSITORY', 'PROJECT', 'SERVICE_AGENT'],
+        'phases': ['READ', 'VALIDATE'],
+        'categories': [
+            'PROCESS_TIMEOUT', 'PROCESS_UNCONFIRMED', 'PROCESS_OUTPUT_LIMIT',
+            'PROCESS_CLOSEOUT_UNCONFIRMED', 'PROCESS_DEADLINE', 'JSON_INVALID',
+            'CLOCK_OR_DEADLINE', 'INTERRUPTED', 'POLICY_OUTPUT', 'POLICY_DUPLICATE',
+            'QUALIFY_GRANT_EXISTS', 'QUALIFY_SERVICE_AGENT_POLICY', 'UNKNOWN',
+        ],
+        'resourcePhaseCombinationsAreSourceBound': True,
+        'rawExceptionTextRetained': False,
+        'rawStderrRetained': False,
+        'policyBodyRetained': False,
+        'auditConfigsRetained': False,
+        'qualificationFailureStillUnknown': True,
+        'historicalBQ6ReclassificationAllowed': False,
+    },
+    'priorCoverage': {
+        'receipt': 'TR52',
+        'verifiedBeyond': '2026-11-30T14:48:52Z',
+        'actualExpiryRetained': False,
+        'currentOn2026-12-01': False,
+        'sufficientForNewReviewAnd18MinuteLifecycle': False,
+    },
+    'sourceAudit': completion['sourceAudit'],
+}
+
+(G / 'APP013_P08_SA1_BQ7_PREPARATION_20261201.json').write_text(
+    json.dumps(record, sort_keys=True, indent=2) + '\n'
+)
+(G / 'APP013_P08_SA1_BQ7_SOURCE_AUDIT_20261201.json').write_text(
+    json.dumps(completion['sourceAudit'], sort_keys=True, indent=2) + '\n'
+)
+print(json.dumps({
+    'sdkFiles': len(sdk['files']),
+    'fixtureCanonicalBytes': len(encoded),
+    'strictInputLimit': 1048576,
+    'validation': 'PASS',
+    'operationId': None,
+    'externalActionAuthorized': False,
+    'backendCommit': p['toolCommit'],
+}))
