@@ -1,0 +1,27 @@
+import subprocess,sys,json,os
+from pathlib import Path
+B=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');T=Path('/private/tmp/sa1-r2-a6/logs');tag=os.environ.get('SA1_TEST_RUN','1')
+modules={
+ 'qualification':('p08-sa1-release-local-20261129','test_qualification'),
+ 'lifecycle':('p08-sa1-release-local-20261129','test_lifecycle'),
+ 'bound':('p08-real-client-binding-local-20261031/source','test_bound'),
+ 'entry':('p08-native-entry-local-20261101/source','test_entry'),
+ 'correction':('p08-key-correction-20261110','test_correction'),
+ 'ports':('p08-key-correction-20261110','test_ports'),
+ 'launch':('p08-key-correction-20261110','test_launch'),
+ 'iq1':('p08-connected-packet-20261110','test_iq1_identity_boundary'),
+ 'sq1':('p08-connected-packet-20261110','test_sq1_signing_boundary'),
+ 'containment':('p08-connected-packet-20261110','test_account_containment'),
+ 'containment_read':('p08-connected-packet-20261110','test_account_containment_read'),
+ 'vm2':('p08-connected-packet-20261110','test_vm2_metadata_read'),
+ 'packet':('p08-connected-packet-20261110','test_packet'),
+ 'qualifier':('p08-https-output-category-local-20261029/source','test_qualification_launch'),
+ 'release':('p08-sa1-release-local-20261129','test_release'),
+ 'integration':('p08-sa1-release-local-20261129','test_integration'),
+}
+for key in sys.argv[1:]:
+ folder,module=modules[key]
+ code='import sys,unittest;sys.path.insert(0,'+repr(str(B/'evidence/APP-013'/folder))+');import '+module+';r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule('+module+'));sys.exit(not r.wasSuccessful())'
+ with (T/(key+'-regression-'+tag+'.log')).open('x') as log:
+  r=subprocess.run([sys.executable,'-I','-B','-c',code],cwd=B,stdout=log,stderr=subprocess.STDOUT,timeout=600)
+ print(json.dumps({'module':key,'exitCode':r.returncode,'log':key+'-regression-'+tag+'.log'}),flush=True)

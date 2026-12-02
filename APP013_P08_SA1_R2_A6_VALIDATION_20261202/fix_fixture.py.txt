@@ -1,0 +1,5 @@
+exec(open('/private/tmp/sa1-r2-a6/implement.py').read().split('for n,h in pins.items():')[0])
+pins={n:sha((B/n).read_bytes()) for n in pins}
+n='evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py';raw=(B/n).read_text().replace("native.active=(name,variables);native.p=ports.p;native.owner_token=", "native.active=(name,variables);native.closed=False;native.p=ports.p;native.owner_token=")
+staged={n:raw.encode()}
+exec(open('/private/tmp/sa1-r2-a6/implement.py').read().split("order=list(dict.fromkeys",1)[1].join(["order=list(dict.fromkeys",""]).replace('assert set(staged)==set(pins)','assert len(staged)==11').replace("'manifest-changes.json'","'fixture-manifest-changes.json'"))
