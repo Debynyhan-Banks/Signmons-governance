@@ -1,0 +1,18 @@
+{
+  "answer": "i approve",
+  "approvalContext": "Direct reply to exact TR53 external credential operation review04797bf/scopeaec4cfe9",
+  "fixedWindow": {
+    "closeoutEnd": "2026-12-02T12:06:44Z",
+    "cutoff": "2026-12-02T12:04:44Z",
+    "purgeEnd": "2026-12-02T12:07:44Z",
+    "start": "2026-12-02T12:03:44Z",
+    "validThrough": "2026-12-02T12:43:44Z"
+  },
+  "noOverlapConfirmed": true,
+  "operationId": "c23dd78b-86bd-479f-8879-c22b5675a091",
+  "owner": "Debynyhan Banks",
+  "reachabilityFromLaunchSeconds": 240,
+  "recordedAt": "2026-12-02T12:03:44Z",
+  "reviewCommit": "04797bf",
+  "scopeSha256": "aec4cfe970a815ddec465429602d02b332adbf964c38e9693b3f8b5bd670f129"
+}
