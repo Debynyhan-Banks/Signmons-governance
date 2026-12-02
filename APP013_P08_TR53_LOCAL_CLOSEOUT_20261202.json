@@ -1,0 +1,19 @@
+{
+  "afterAdmissionCutoff": true,
+  "beforeCloseoutEnd": true,
+  "beforePurgeEnd": true,
+  "completedAt": "2026-12-02T12:05:14Z",
+  "configurationUnchanged": true,
+  "credentialCachePurged": false,
+  "leaderReapedAndGroupAbsentFromOwnedCloseout": true,
+  "newSdkOrProviderCleanupCalls": 0,
+  "operationId": "c23dd78b-86bd-479f-8879-c22b5675a091",
+  "renewalAccepted": true,
+  "retry": false,
+  "rootAbsent": true,
+  "scopeSha256": "aec4cfe970a815ddec465429602d02b332adbf964c38e9693b3f8b5bd670f129",
+  "sdkCredentialCacheMaintenanceRetained": true,
+  "status": "LOCAL_ROOT_PURGED_AND_ABSENCE_VERIFIED",
+  "validThrough": "2026-12-02T12:43:44Z",
+  "workerExitConfirmedByTool": true
+}
