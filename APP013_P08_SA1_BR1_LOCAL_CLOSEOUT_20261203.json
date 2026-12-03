@@ -1,0 +1,16 @@
+{
+  "beforeCleanupEnd": true,
+  "beforePurgeEnd": true,
+  "completedAt": "2026-12-03T22:00:32Z",
+  "decisionCommit": "52a8d659a0ac48c0b1c32ee4ca3a32bf2f4e1ac6",
+  "independentGroupAbsence": "NOT_MEASURED",
+  "operationId": "0a0ae779-5b3c-4348-9039-b0d6ce5b7e70",
+  "operatorCommit": "b8c6087f62bfac9314af672155265fdcb080d981",
+  "providerCleanupCalls": 0,
+  "rootAbsent": true,
+  "scopeSha256": "b8b3334e197651e8a1b0a0d9c0a2539fb8358e8b1aa5cfb96c796268f9c9dfd4",
+  "sdkCachePreserved": true,
+  "workerExitCode": 0,
+  "workerExitConfirmed": true,
+  "workerSession": 31107
+}

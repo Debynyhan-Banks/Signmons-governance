@@ -1,0 +1,32 @@
+{
+  "category": "REPAIR_VERIFIED",
+  "cliReservations": 2,
+  "completedAt": "2026-12-03T21:55:11Z",
+  "configurationUnchanged": true,
+  "decisionCommit": "52a8d659a0ac48c0b1c32ee4ca3a32bf2f4e1ac6",
+  "directCacheReads": 0,
+  "directHttps": 7,
+  "independentGroupAbsence": "NOT_MEASURED",
+  "normalProcessReturn": true,
+  "observation": {
+    "outcome": "REPAIR_VERIFIED",
+    "permissions": {
+      "storage.buckets.get": true,
+      "storage.buckets.getIamPolicy": true,
+      "storage.buckets.setIamPolicy": true,
+      "storage.objects.create": true,
+      "storage.objects.get": true
+    },
+    "policyDeltaVerified": true,
+    "reason": null,
+    "stage": "POSTCHECK",
+    "writeState": "ACKNOWLEDGED"
+  },
+  "onTime": true,
+  "operationId": "0a0ae779-5b3c-4348-9039-b0d6ce5b7e70",
+  "phase": "HTTP",
+  "scopeSha256": "b8b3334e197651e8a1b0a0d9c0a2539fb8358e8b1aa5cfb96c796268f9c9dfd4",
+  "sdkInternalRequestCount": "UNKNOWN",
+  "sql": 0,
+  "writes": 1
+}
