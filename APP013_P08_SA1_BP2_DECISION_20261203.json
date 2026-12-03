@@ -1,0 +1,14 @@
+{
+  "approvalContext": "Exact BP2 two-CLI/one-HTTPS/transient-token/structured-response/SDK/cleanup scope with no overlap and four-minute reachability; approval request call in preceding assistant turn",
+  "approvedAt": "2026-12-03T19:34:13Z",
+  "decision": "APPROVE_EXACT_BP2_READ_ONCE",
+  "externalActionAuthorized": true,
+  "noOverlapConfirmed": true,
+  "operationId": "a9df3829-7d13-477b-89e9-4ad6a9951da8",
+  "owner": "Debynyhan Banks",
+  "ownerReply": "i iapprove",
+  "reachableFourMinutes": true,
+  "reviewCommit": "83e4fb4",
+  "scopeSha256": "6ff8673d2775d4975e2c98d300d2acc52b051e0fb0fd5700384a1d6b9cf1b04d",
+  "start": "2026-12-03T19:34:35Z"
+}
