@@ -1,0 +1,59 @@
+{
+  "category": "OBSERVATION_COMPLETE",
+  "cliReservations": 2,
+  "completedAt": "2026-12-03T22:54:55Z",
+  "configurationUnchanged": true,
+  "decisionCommit": "4e42a9b0a56ef4f53ab92a711a3ef9deb3b20e44",
+  "directCacheReads": 0,
+  "directHttps": 5,
+  "independentGroupAbsence": "NOT_MEASURED",
+  "normalProcessReturn": true,
+  "observation": {
+    "accountIdSha256": "b5b458d1f327360fc7582a069f7c7e0cd37bd60a1706269ddf30945d602a0b5c",
+    "accountPermissions": {
+      "iam.serviceAccounts.actAs": true,
+      "iam.serviceAccounts.get": true,
+      "iam.serviceAccounts.getAccessToken": false,
+      "iam.serviceAccounts.getIamPolicy": true,
+      "iam.serviceAccounts.setIamPolicy": true
+    },
+    "outcome": "READY_FOR_REPAIR_REVIEW",
+    "projectPermissions": {
+      "iam.roles.create": true,
+      "iam.roles.get": true
+    },
+    "reads": [
+      {
+        "category": "VERIFIED",
+        "httpStatus": 200,
+        "step": "SERVICE_ACCOUNT"
+      },
+      {
+        "category": "VERIFIED",
+        "httpStatus": 200,
+        "step": "PROJECT_PERMISSIONS"
+      },
+      {
+        "category": "ROLE_NOT_FOUND_RESPONSE",
+        "httpStatus": 404,
+        "step": "ROLE"
+      },
+      {
+        "category": "VERIFIED",
+        "httpStatus": 200,
+        "step": "ACCOUNT_PERMISSIONS"
+      },
+      {
+        "category": "POLICY_TARGET_CLEAR",
+        "httpStatus": 200,
+        "step": "ACCOUNT_POLICY"
+      }
+    ]
+  },
+  "onTime": true,
+  "operationId": "b090d1bd-4aec-4e27-97b7-5fae75d1a3ea",
+  "phase": "HTTP",
+  "scopeSha256": "deb48ad46b915535bfcdcbf947af4ad35ac4bf31b0b4c502ee2baa0d2f063de2",
+  "sdkInternalRequestCount": "UNKNOWN",
+  "sql": 0
+}
