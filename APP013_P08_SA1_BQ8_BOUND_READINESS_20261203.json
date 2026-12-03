@@ -1,0 +1,25 @@
+{
+  "actualFullParserAndSingleDispatchInert": "PASS",
+  "approvalDeadline": "2026-12-03T22:31:58Z",
+  "availabilityAlreadyConfirmed": true,
+  "committedSourceAndSdkGuardSyntheticAuthorityOnly": "PASS",
+  "coverageMarginSeconds": 600,
+  "credentialCoverageBeyond": "2026-12-03T23:00:58Z",
+  "priorReadinessEnds": "2026-12-03T23:05:58Z",
+  "privateReads": 0,
+  "providerCalls": 0,
+  "reachabilityRequiredThrough": "2026-12-03T22:50:58Z",
+  "scopeSha256": "06a8e84cfe06477a48a1d7d2506d7fc7bf2a9b00284ab023c5c7d87630b0c061",
+  "sdkPinsVerified": 878,
+  "serializedPlanBytes": 157204,
+  "sourceCommit": "e01ef47a39204acd8c232053b97d0a5e73fc2710",
+  "status": "EXACT_REVIEW_PENDING_APPROVAL",
+  "window": {
+    "cleanupEnd": "2026-12-03T22:49:58Z",
+    "cutoff": "2026-12-03T22:33:58Z",
+    "normalEnd": "2026-12-03T22:49:58Z",
+    "purgeEnd": "2026-12-03T22:50:58Z",
+    "start": "2026-12-03T22:32:58Z",
+    "workEnd": "2026-12-03T22:47:58Z"
+  }
+}
