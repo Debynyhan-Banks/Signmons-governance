@@ -1,0 +1,15 @@
+{
+  "approvedAt": "2026-12-03T22:40:36Z",
+  "decision": "APPROVE_EXACT_IP1_READ_ONCE",
+  "externalActionAuthorized": true,
+  "noOverlapConfirmed": true,
+  "operationId": "a2cb3ddc-5805-468f-97ce-beb43b655cd5",
+  "owner": "Debynyhan Banks",
+  "ownerReply": "Approve exact IP1, no overlap, reachable four minutes",
+  "reachableFourMinutes": true,
+  "reachableFrom": "2026-12-03T22:40:36Z",
+  "reachableUntil": "2026-12-03T22:45:02Z",
+  "reviewCommit": "dde0b32",
+  "scopeSha256": "a243c79a462908967491ebaf3b2863b482d05eb978e82ba973ce43ca0a417767",
+  "start": "2026-12-03T22:41:02Z"
+}
