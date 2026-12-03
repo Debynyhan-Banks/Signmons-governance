@@ -1,0 +1,48 @@
+{
+  "actualIamWrites": 0,
+  "actualPrivateReads": 0,
+  "actualProviderCalls": 0,
+  "additionalCases": [
+    "actual_role_get",
+    "actual_v3_empty_body_post",
+    "cutoff",
+    "purge_window",
+    "near_cutoff_no_second_dispatch"
+  ],
+  "fullEntryCases": [
+    "success",
+    "wrong_project",
+    "missing_attendance",
+    "interrupted_policy"
+  ],
+  "observedAt": "2026-12-03T22:52:49Z",
+  "policyQueryContractWitnessSha256": "304f81531be1e0f8bb05c726aec9a6053f80a11cec1867245231f6276ad0ebcf",
+  "projectionCases": [
+    "verified_prerequisites",
+    "matching_role_unproven",
+    "broad_role_collision",
+    "deleted_role",
+    "role_inaccessible",
+    "wrong_project_sa",
+    "invalid_uid",
+    "disabled_sa",
+    "role_create_missing",
+    "no_condition_policy_version_omitted",
+    "read_policy_missing",
+    "already_sufficient",
+    "policy_binding_collision",
+    "target_condition_collision",
+    "policy_condition_stripped",
+    "policy_without_etag",
+    "duplicate_policy_binding",
+    "empty_permission_object",
+    "timeout",
+    "redirect"
+  ],
+  "reusedProcessAndDeadlineTests": 2,
+  "scopeSha256": "deb48ad46b915535bfcdcbf947af4ad35ac4bf31b0b4c502ee2baa0d2f063de2",
+  "sdkPinsVerified": 882,
+  "sourceCommit": "e01ef47a39204acd8c232053b97d0a5e73fc2710",
+  "sourcePinsVerified": 31,
+  "status": "LOCALLY_TESTED_PENDING_EXACT_AUTHORITY"
+}

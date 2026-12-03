@@ -1,6 +1,6 @@
 # IT1 proposed correction for the build account token permission
 
-APP-013 / 3A / P08 / SA1. Backend e01ef47a39204acd8c232053b97d0a5e73fc2710. Governance starting point 7ea15c57c5d5e0c5a86f4e2570458b24185292e4. The owner said “i approve proceed” after the IP1 handoff identified review of the narrowest correction as the next step. This is the review of a material IAM prerequisite. Local operator implementation and cloud action are outside that review approval.
+APP-013 / 3A / P08 / SA1. Backend e01ef47a39204acd8c232053b97d0a5e73fc2710. Governance starting point 7ea15c57c5d5e0c5a86f4e2570458b24185292e4. The owner said “i approve proceed” after the IP1 handoff identified review of the narrowest correction as the next step. This is the review of a material IAM prerequisite. At review 9728269 the owner subsequently approved the design and local preparation of the prerequisite read. This approval authorizes local implementation and testing only.
 
 The IP1 receipt records a valid HTTP 200 at 5:41:07 p.m. Eastern on December 3 for debynyhan@signmons.com on signmons-build@signmons.iam.gserviceaccount.com. The provider returned get and actAs and omitted getAccessToken. Cleanup was verified at 5:42:32 p.m. Eastern. BQ8 reached the same permission-check interval and left its result unknown. Its previous HTTP response is unavailable.
 
@@ -48,3 +48,9 @@ Review finish here is this written option and exact boundaries. Qualification fi
 - https://docs.cloud.google.com/iam/docs/conditions-attribute-reference
 - https://docs.cloud.google.com/iam/docs/access-change-propagation
 - https://docs.cloud.google.com/iam/docs/reference/rest/v1/projects.roles/create
+
+## Approved local prerequisite preparation
+
+Owner's December 3 answer “Approve IT1 design and local preparation” applies to this review. The exact read package will reuse IP1's SDK configuration and command vectors, reviewed source closure, exclusive attempt and cleanup rules. For the five read vectors, use the pinned company token, literal Signmons project and role names, and the numeric ID from the verified exact service-account metadata response. Constrain the numeric ID and never accept one from the caller. Retain HTTP statuses, finite labels, fixed permission booleans and the service account identity digest. Role matching and role provenance are distinct. An absent/error role response, partial permissions, a mismatched or disabled service account and unusual policy shape remain classified independently. No arbitrary request paths or general IAM administration.
+
+The proposed clock starts once after exact review and confirmed no overlap. Dispatch ends S+150, the ten-second read bound ends by S+160, local closeout S+220 and purge by S+300, within five-minute owner reachability. This enables two bounded CLI and five bounded HTTPS reads while preserving local cleanup time. Produce an inert full-entry test using the actual transport boundaries, command and environment refusal, same-project and numeric-ID checks, role/no-permission/non-200 cases, policy version and conditional/duplicate role checks, acknowledgement limits, replay and exact purge. Scope and template remain non-executable until separate owner authority.

@@ -1,0 +1,61 @@
+"""IT1 exact local closeout, invoked only with committed authority and observed worker exit."""
+import datetime,fcntl,os,pathlib,stat,time
+def observation(v,scope,c,n):
+    if v is None:
+        assert n==0
+        return
+    assert type(v) is dict and set(v)=={'outcome','reads','accountIdSha256','projectPermissions','accountPermissions'}
+    assert v['outcome'] in scope['outcomes']
+    assert v['accountIdSha256'] is None or c.matches(c.DIGEST,v['accountIdSha256'])
+    assert type(v['reads']) is list and len(v['reads'])<=n
+    for index,row in enumerate(v['reads']):
+        assert type(row) is dict and set(row)=={'step','httpStatus','category'}
+        assert row['step']==scope['descriptors'][index]['step'] and row['category'] in scope['readCategories']
+        assert row['httpStatus'] is None or type(row['httpStatus']) is int and 100<=row['httpStatus']<=599
+    for key in ('projectPermissions','accountPermissions'):
+        assert type(v[key]) is dict and set(v[key])==set(scope[key])
+        assert all(x is None or type(x) is bool for x in v[key].values())
+
+def purge(c,scope,decision,commit,worker_exited):
+    assert worker_exited is True and decision['scopeSha256']==c.digest(scope)
+    assert decision['externalActionAuthorized'] is True and decision['operationId']==scope['operationId']
+    S=c.timestamp(decision['start']);assert S+150<time.time()<S+300
+    root=pathlib.Path('/private/tmp/signmons-it1-'+scope['operationId']);s=root.lstat()
+    assert stat.S_ISDIR(s.st_mode) and root.resolve()==root and not root.is_symlink() and s.st_uid==os.getuid() and stat.S_IMODE(s.st_mode)==0o700
+    fd=os.open(root/'entry.lock',os.O_WRONLY|os.O_NOFOLLOW)
+    try:
+        fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        files={p.name for p in root.iterdir()}
+        minimum={'attempt.json','entry.lock','result.json'}
+        assert minimum <= files <= minimum|{'cli-reservation.json'}|{'http-'+str(i)+'.json' for i in range(5)}
+        for name in files:
+            p=root/name;s=p.lstat()
+            assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_uid==os.getuid() and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o600
+        proof={'operationId':scope['operationId'],'scopeSha256':c.digest(scope),'decisionCommit':commit}
+        assert c.strict_json(c.local_bytes(root/'attempt.json'))==proof
+        result=c.strict_json(c.local_bytes(root/'result.json'))
+        assert set(result)==set(proof)|{'phase','category','cliReservations','directHttps','directCacheReads','sql','sdkInternalRequestCount','configurationUnchanged','normalProcessReturn','independentGroupAbsence','completedAt','onTime','observation'}
+        assert all(result[k]==v for k,v in proof.items())
+        assert result['phase'] in ('CONFIGURATION','PROJECT','TOKEN','HTTP') and result['category'] in scope['categories']
+        assert type(result['cliReservations']) is int and result['cliReservations'] in (0,1,2)
+        assert result['directCacheReads']==result['sql']==0
+        n=result['directHttps']
+        assert type(n) is int and 0<=n<=5 and (not n or result['cliReservations']==2)
+        calls={'http-'+str(i)+'.json' for i in range(n)}
+        assert files==minimum|calls|({'cli-reservation.json'} if result['cliReservations'] else set())
+        for name in calls:assert c.strict_json(c.local_bytes(root/name))==proof
+        observation(result['observation'],scope,c,n)
+        assert result['sdkInternalRequestCount']=='UNKNOWN' and result['independentGroupAbsence']=='NOT_MEASURED'
+        assert all(type(result[k]) is bool for k in ('configurationUnchanged','normalProcessReturn','onTime'))
+        c.timestamp(result['completedAt'])
+        assert ('cli-reservation.json' in files)==(result['cliReservations']>=1)
+        if 'cli-reservation.json' in files:assert c.strict_json(c.local_bytes(root/'cli-reservation.json'))==proof
+        # Only fixed fields/categories are returned; no raw provider data is retained.
+        for name in sorted(files):(root/name).unlink()
+        root.rmdir();assert not os.path.lexists(root)
+    finally:os.close(fd)
+    now=time.time()
+    return {'result':result,'closeout':{'status':'LOCAL_ROOT_PURGED_AND_ABSENCE_VERIFIED','operationId':scope['operationId'],
+        'workerExitConfirmed':True,'rootAbsent':True,'completedAt':datetime.datetime.fromtimestamp(now,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'beforeCloseoutEnd':now<S+220,'beforePurgeEnd':now<S+300,'sdkCachePreserved':True,'providerCleanupCalls':0,
+        'independentGroupAbsence':'NOT_MEASURED','retry':False}}

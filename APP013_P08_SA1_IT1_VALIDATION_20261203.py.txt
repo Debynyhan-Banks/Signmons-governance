@@ -1,0 +1,300 @@
+"""Build and prove the IT1 read-only package through the inherited IP1 entry and closeout."""
+from contextlib import redirect_stdout
+from datetime import datetime, timezone
+from io import BytesIO, StringIO
+from pathlib import Path
+from unittest.mock import patch
+import copy
+import fcntl
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+import uuid
+
+B=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+G=Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+T=Path('/private/tmp/signmons-it1-preparation')
+P='APP013_P08_SA1_IT1_'
+DATE='20261203'
+PY='/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14'
+
+def audit(event,args):
+    if event in ('socket.connect','socket.getaddrinfo','socket.bind','os.system'):
+        raise AssertionError('NETWORK_FORBIDDEN')
+    if event=='subprocess.Popen' and args[0] not in (PY,'/usr/bin/git'):
+        raise AssertionError('NONLOCAL_PROCESS_FORBIDDEN')
+    if event=='open' and isinstance(args[0],(str,bytes)) and any(s in os.fsdecode(args[0]) for s in ('/.config/gcloud','/.aws/','/.netrc')):
+        raise AssertionError('PRIVATE_PATH_FORBIDDEN')
+sys.addaudithook(audit)
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c
+import transport as t
+from test_release import ProcessTests
+
+def stamp(seconds):
+    return datetime.fromtimestamp(seconds,timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+layer=(T/'read_layer.py.txt').read_text()
+layer+='''def scope_vectors():
+    sample='123456789012345678901'
+    result=[]
+    for step in READS:
+        method,url,body=descriptor(step,sample)
+        result.append({'step':step,'method':method,'url':url.replace(sample,'<verified-numeric-id>'),'body':body})
+    return result
+
+
+'''
+source=G/'APP013_P08_SA1_IP1_OPERATOR_TEMPLATE_20261203.py.txt'
+text=source.read_text().replace('IP1','IT1').replace('ip1','it1')
+text=text.replace('exact owner permissions on the build service account','read-only prerequisites for the proposed build token permission')
+text=text.replace('import urllib.parse\n','')
+begin=text.index('PERMISSIONS=');end=text.index('def preflight():',begin)
+text=text[:begin]+layer+text[end:]
+text=text.replace('APPROVE_EXACT_IT1_READ_ONCE','APPROVE_EXACT_IT1_PREREQUISITE_READ_ONCE')
+text=text.replace('reachableFourMinutes','reachableFiveMinutes').replace('S+90','S+150').replace('S+180','S+220').replace('S+240','S+300')
+begin=text.index('    c.need(list(PERMISSIONS)');end=text.index('    c.need(TOKEN_ARGV',begin)
+text=text[:begin]+'''    c.need(scope['limits']==LIMITS and scope['relativeSeconds']==TIMES and scope['descriptors']==scope_vectors() and
+           scope['target']==TARGET and scope['role']==ROLE,'IT1_VECTOR')
+'''+text[end:]
+begin=text.index("        result['phase']='HTTP';");end=text.index('        token=None;number=None',begin)
+text=text[:begin]+'''        result['phase']='HTTP'
+        observe(result,token,S,disk.reserve,root,proof)
+'''+text[end:]
+assert text.count('PENDING_EXACT_IT1_APPROVAL')==4 and 'observe_http' not in text
+
+closeout=(G/'APP013_P08_SA1_IP1_CLOSEOUT_20261203.py.txt').read_text().replace('IP1','IT1').replace('ip1','it1')
+closeout=closeout.replace('S+90','S+150').replace('S+180','S+220').replace('S+240','S+300')
+begin=closeout.index('def observation(');end=closeout.index('def purge(',begin)
+closeout=closeout[:begin]+'''def observation(v,scope,c,n):
+    if v is None:
+        assert n==0
+        return
+    assert type(v) is dict and set(v)=={'outcome','reads','accountIdSha256','projectPermissions','accountPermissions'}
+    assert v['outcome'] in scope['outcomes']
+    assert v['accountIdSha256'] is None or c.matches(c.DIGEST,v['accountIdSha256'])
+    assert type(v['reads']) is list and len(v['reads'])<=n
+    for index,row in enumerate(v['reads']):
+        assert type(row) is dict and set(row)=={'step','httpStatus','category'}
+        assert row['step']==scope['descriptors'][index]['step'] and row['category'] in scope['readCategories']
+        assert row['httpStatus'] is None or type(row['httpStatus']) is int and 100<=row['httpStatus']<=599
+    for key in ('projectPermissions','accountPermissions'):
+        assert type(v[key]) is dict and set(v[key])==set(scope[key])
+        assert all(x is None or type(x) is bool for x in v[key].values())
+
+'''+closeout[end:]
+closeout=closeout.replace("        assert files in ({'attempt.json','entry.lock','result.json'},{'attempt.json','entry.lock','result.json','cli-reservation.json'},{'attempt.json','entry.lock','result.json','cli-reservation.json','http-reservation.json'})",
+'''        minimum={'attempt.json','entry.lock','result.json'}
+        assert minimum <= files <= minimum|{'cli-reservation.json'}|{'http-'+str(i)+'.json' for i in range(5)}''')
+begin=closeout.index("        assert type(result['directHttps'])");end=closeout.index("        assert result['sdkInternalRequestCount']",begin)
+closeout=closeout[:begin]+'''        n=result['directHttps']
+        assert type(n) is int and 0<=n<=5 and (not n or result['cliReservations']==2)
+        calls={'http-'+str(i)+'.json' for i in range(n)}
+        assert files==minimum|calls|({'cli-reservation.json'} if result['cliReservations'] else set())
+        for name in calls:assert c.strict_json(c.local_bytes(root/name))==proof
+        observation(result['observation'],scope,c,n)
+'''+closeout[end:]
+
+ns={'__name__':'INERT'};exec(compile(text,'IT1_TEMPLATE','exec'),ns)
+purger={};exec(compile(closeout,'IT1_CLOSEOUT','exec'),purger)
+base=c.strict_json(c.local_bytes(G/'APP013_P08_SA1_IP1_SCOPE_20261203.json'),1048576)
+scope=copy.deepcopy(base)
+for key in ('descriptor','permissions','observationFailures'):
+    scope.pop(key)
+scope.update(action='QUALIFY_EXISTING_AUTHORITY_AND_ROLE_STATE_FOR_IT1_ONLY',operationId=str(uuid.uuid4()),
+             operatorTemplateSha256=c.digest(text.encode()),closeoutSha256=c.digest(closeout.encode()),
+             role=ns['ROLE'],descriptors=ns['scope_vectors'](),limits=ns['LIMITS'],relativeSeconds=ns['TIMES'],
+             projectPermissions=list(ns['PROJECT_PERMISSIONS']),accountPermissions=list(ns['ACCOUNT_PERMISSIONS']),
+             outcomes=list(ns['OUTCOMES']),readCategories=list(ns['READ_CATEGORIES']),
+             approvalBinding='Bind S once within 10 minutes after exact approval and confirmed no overlap and five-minute reachability.',
+             retention='Fixed status/HTTP categories, fixed permission flags, service-account unique-ID digest, and binding/count/timing/cleanup metadata. Raw policies and credentials transient.')
+scope['categories']=[v.replace('IP1','IT1') for v in base['categories']]
+scope['processCategories']=[v.replace('IP1','IT1') for v in base['processCategories']]
+template_vectors=scope['descriptors']
+sdk_client=Path('/opt/homebrew/Caskroom/gcloud-cli/583.0.0/google-cloud-sdk/lib/googlecloudsdk/generated_clients/apis/iam/v1/iam_v1_client.py')
+client=sdk_client.read_text()
+assert "query_params=['options_requestedPolicyVersion']" in client and "relative_path='v1/{+resource}:getIamPolicy'" in client
+assert template_vectors[-1]['url'].endswith(':getIamPolicy?options.requestedPolicyVersion=3') and template_vectors[-1]['body'] is None
+assert scope['projectArgv']==ns['PROJECT_ARGV'] and scope['tokenArgv']==ns['TOKEN_ARGV']
+for path,h in scope['sourceFiles'].items():
+    assert c.digest(c.local_bytes(B/path))==h
+    assert c.digest(subprocess.check_output(['/usr/bin/git','show',scope['sourceCommit']+':'+path],cwd=B,timeout=5))==h
+for path,h in scope['sdkFiles'].items():assert c.digest(Path(path).read_bytes())==h
+
+uid='123456789012345678901'
+number='123456789012'
+token='SYNTHETIC_SECRET_DO_NOT_RETAIN_123456789'
+pflags=list(scope['projectPermissions'])
+aflags=list(scope['accountPermissions'])
+role={'name':scope['role'],'title':'Signmons Build Access Token','stage':'GA','includedPermissions':['iam.serviceAccounts.getAccessToken']}
+account={'name':'projects/signmons/serviceAccounts/'+scope['target'],'projectId':'signmons','email':scope['target'],'uniqueId':uid}
+policy={'version':3,'etag':'synthetic-private-etag','bindings':[{'role':'roles/iam.serviceAccountUser','members':['user:other@example.test'],
+        'condition':{'title':'Unrelated','expression':'true'}}]}
+payloads={'SERVICE_ACCOUNT':(200,account),'PROJECT_PERMISSIONS':(200,{'permissions':pflags}),
+          'ROLE':(404,{'error':'SYNTHETIC_PRIVATE_DETAIL'}),
+          'ACCOUNT_PERMISSIONS':(200,{'permissions':[x for x in aflags if x!='iam.serviceAccounts.getAccessToken']}),
+          'ACCOUNT_POLICY':(200,policy)}
+
+cases=[('verified_prerequisites',{},'READY_FOR_REPAIR_REVIEW',5),('matching_role_unproven',{'ROLE':(200,role)},'ROLE_PROVENANCE_REQUIRED',5),
+       ('broad_role_collision',{'ROLE':(200,{**role,'includedPermissions':['iam.serviceAccounts.getAccessToken','iam.serviceAccounts.signBlob']})},'PREFLIGHT_UNCONFIRMED',5),
+       ('deleted_role',{'ROLE':(200,{**role,'deleted':True})},'PREFLIGHT_UNCONFIRMED',5),
+       ('role_inaccessible',{'ROLE':(403,{})},'PREFLIGHT_UNCONFIRMED',3),
+       ('wrong_project_sa',{'SERVICE_ACCOUNT':(200,{**account,'projectId':'wrong'})},'PREFLIGHT_UNCONFIRMED',1),
+       ('invalid_uid',{'SERVICE_ACCOUNT':(200,{**account,'uniqueId':'1234/other'})},'PREFLIGHT_UNCONFIRMED',1),
+       ('disabled_sa',{'SERVICE_ACCOUNT':(200,{**account,'disabled':True})},'PREFLIGHT_UNCONFIRMED',1),
+       ('role_create_missing',{'PROJECT_PERMISSIONS':(200,{'permissions':pflags[:1]})},'PREFLIGHT_UNCONFIRMED',5),
+       ('no_condition_policy_version_omitted',{'ACCOUNT_POLICY':(200,{'etag':'synthetic-private-etag'})},'READY_FOR_REPAIR_REVIEW',5),
+       ('read_policy_missing',{'ACCOUNT_PERMISSIONS':(200,{'permissions':['iam.serviceAccounts.get','iam.serviceAccounts.actAs']})},'PREFLIGHT_UNCONFIRMED',4),
+       ('already_sufficient',{'ACCOUNT_PERMISSIONS':(200,{'permissions':list(t.PERMISSIONS['identity'])})},'ACCESS_ALREADY_SUFFICIENT',4),
+       ('policy_binding_collision',{'ACCOUNT_POLICY':(200,{**policy,'bindings':[{'role':scope['role'],'members':['user:other@example.test']}]})},'PREFLIGHT_UNCONFIRMED',5),
+       ('target_condition_collision',{'ACCOUNT_POLICY':(200,{**policy,'bindings':[{'role':'roles/iam.serviceAccountUser','members':['user:'+c.OWNER],'condition':{'title':'existing','expression':'true'}}]})},'PREFLIGHT_UNCONFIRMED',5),
+       ('policy_condition_stripped',{'ACCOUNT_POLICY':(200,{**policy,'version':1})},'PREFLIGHT_UNCONFIRMED',5),
+       ('policy_without_etag',{'ACCOUNT_POLICY':(200,{'bindings':[]})},'PREFLIGHT_UNCONFIRMED',5),
+       ('duplicate_policy_binding',{'ACCOUNT_POLICY':(200,{**policy,'bindings':policy['bindings']*2})},'PREFLIGHT_UNCONFIRMED',5),
+       ('empty_permission_object',{'PROJECT_PERMISSIONS':(200,{})},'PREFLIGHT_UNCONFIRMED',2),
+       ('timeout',{'ACCOUNT_POLICY':c.Stop('HTTP_CLOSEOUT_UNKNOWN')},'PREFLIGHT_UNCONFIRMED',5),
+       ('redirect',{'PROJECT_PERMISSIONS':(302,{})},'PREFLIGHT_UNCONFIRMED',2)]
+
+class Response(BytesIO):
+    headers={}
+
+
+def wired(overrides, requests, root=None):
+    def send(method,url,body,headers,deadline,limit):
+        step=ns['READS'][len(requests)]
+        want,expected,payload=ns['descriptor'](step,uid)
+        assert (method,url)==(want,expected) and limit==65536 and 0<deadline-time.monotonic()<=10
+        assert body==(None if payload is None else c.canonical(payload).encode())
+        assert headers['Authorization']=='Bearer '+token and headers['x-goog-user-project']=='signmons'
+        if payload is not None:assert headers['Content-Type']=='application/json'
+        if root is not None:assert (root/('http-'+str(len(requests))+'.json')).exists()
+        requests.append(step)
+        result=overrides.get(step,payloads[step])
+        if isinstance(result,BaseException):raise result
+        status,value=result
+        return status,{},c.canonical(value).encode()
+    return send
+
+
+for label,overrides,outcome,count in cases:
+    result={'directHttps':0};requests=[];reservation=[]
+    with patch.object(t,'bounded_http',side_effect=wired(overrides,requests)):
+        ns['observe'](result,token,int(time.time()),lambda p,v:reservation.append(p.name),T,{})
+    o=result['observation']
+    assert o['outcome']==outcome and result['directHttps']==count==len(requests)==len(reservation), (label,o)
+    purger['observation'](o,scope,c,count)
+    assert all(x not in c.canonical(result) for x in (token,uid,'SYNTHETIC_PRIVATE_DETAIL','synthetic-private-etag','other@example.test'))
+
+for step in ('ROLE','ACCOUNT_POLICY'):
+    status,value=(404,{}) if step=='ROLE' else (200,policy)
+    response=Response(c.canonical(value).encode());response.code=status
+    with patch.object(t.urllib.request,'build_opener') as opener:
+        opener.return_value.open.return_value=response
+        ns['one_read'](step,uid,token,time.monotonic()+10)
+        request=opener.return_value.open.call_args.args[0]
+        assert request.data is None and request.get_method()==('GET' if step=='ROLE' else 'POST')
+    assert response.closed
+
+for elapsed in (150,300):
+    result={'directHttps':0}
+    with patch.object(time,'time',return_value=1000+elapsed),patch.object(t,'bounded_http') as http:
+        try:ns['observe'](result,token,1000,lambda *a:None,T,{})
+        except c.Stop as e:assert str(e)=='IT1_WINDOW'
+        else:raise AssertionError('late admission')
+        assert http.call_count==0
+
+# A call admitted just before cutoff shares the fixed HTTP deadline; a later call is refused.
+result={'directHttps':0};reservations=[]
+clock=iter((1149.5,1149.5,1149.5,1150.0))
+with patch.object(time,'time',side_effect=lambda:next(clock)),patch.object(time,'monotonic',return_value=500), \
+     patch.object(t,'bounded_http',return_value=(200,{},c.canonical(account).encode())) as http:
+    try:ns['observe'](result,token,1000,lambda p,v:reservations.append(p.name),T,{})
+    except c.Stop as e:assert str(e)=='IT1_WINDOW'
+    else:raise AssertionError('dispatch past cutoff')
+    assert http.call_count==1 and http.call_args.args[4]==510 and reservations==['http-0.json']
+
+real_popen=subprocess.Popen
+real_load=t.load
+entry_cases=[]
+for case in ('success','wrong_project','missing_attendance','interrupted_policy'):
+    with tempfile.TemporaryDirectory(dir=T) as tmp:
+        area=Path(tmp);g=area/'governance';g.mkdir()
+        one=copy.deepcopy(scope);one['operationId']=str(uuid.uuid4());one['projectNumberSha256']=c.digest(number)
+        S=int(time.time());commit='1'*40
+        decision={'owner':'Debynyhan Banks','decision':'APPROVE_EXACT_IT1_PREREQUISITE_READ_ONCE','externalActionAuthorized':True,
+                  'noOverlapConfirmed':True,'reachableFiveMinutes':case!='missing_attendance','scopeSha256':c.digest(one),
+                  'operationId':one['operationId'],'approvedAt':stamp(S),'start':stamp(S),
+                  'reachableFrom':stamp(S),'reachableUntil':stamp(S+300)}
+        raw=c.canonical(decision).encode()
+        (g/(P+'SCOPE_'+DATE+'.json')).write_text(json.dumps(one))
+        (g/(P+'OPERATOR_TEMPLATE_'+DATE+'.py.txt')).write_text(text)
+        bound=text.replace('PENDING_EXACT_IT1_APPROVAL',commit,1).replace('PENDING_EXACT_IT1_APPROVAL',c.digest(raw),1)
+        bp=g/'bound.py';bp.write_text(bound)
+        entry={'__name__':'INERT','__file__':str(bp)};exec(compile(bound,str(bp),'exec'),entry);entry['G']=g
+        acl=t.load('p08-narrow-access-check-local-20261101/source/access_check.py','it1_fixture_config')
+        restore=t.load('p08-restoration-local-20261028/source/restore.py','it1_fixture_env')
+        invocations=[];requests=[]
+        def load(path,name):
+            if name=='it1_config':return acl
+            if name=='it1_environment':return restore
+            return real_load(path,name)
+        def popen(argv,**kwargs):
+            if argv in (one['projectArgv'],one['tokenArgv']):
+                invocations.append(argv)
+                data=(json.dumps({'projectId':'signmons','projectNumber':'999999999999' if case=='wrong_project' else number,'lifecycleState':'ACTIVE'})
+                      if argv==one['projectArgv'] else token)
+                return real_popen([PY,'-I','-B','-c','print('+repr(data)+')'],**kwargs)
+            assert argv[0]=='/usr/bin/git'
+            return real_popen(argv,**kwargs)
+        stream=StringIO();root=Path('/private/tmp/signmons-it1-'+one['operationId'])
+        overrides={'ACCOUNT_POLICY':KeyboardInterrupt()} if case=='interrupted_policy' else {}
+        with patch.object(c,'read_receipt',return_value=raw),patch.object(t,'load',side_effect=load), \
+             patch.object(acl,'config_snapshot',return_value='synthetic-config'),patch.object(restore,'local_environment_gate',return_value=None), \
+             patch.object(subprocess,'Popen',side_effect=popen),patch.object(sys,'argv',[str(bp)]), \
+             patch.object(t,'bounded_http',side_effect=wired(overrides,requests,root)),redirect_stdout(stream):
+            if case=='missing_attendance':
+                try:entry['main']()
+                except c.Stop as e:assert str(e)=='IT1_AUTHORITY'
+                else:raise AssertionError('readiness bypass')
+                assert not root.exists() and not invocations and not requests
+                entry_cases.append(case);continue
+            entry['main']()
+            try:entry['main']()
+            except FileExistsError:pass
+            else:raise AssertionError('replay bypass')
+        result=json.loads(stream.getvalue())
+        assert token not in stream.getvalue() and uid not in stream.getvalue()
+        assert len(invocations)==(1 if case=='wrong_project' else 2) and len(requests)==(0 if case=='wrong_project' else 5)
+        if case=='success':assert result['observation']['outcome']=='READY_FOR_REPAIR_REVIEW'
+        if case=='interrupted_policy':assert result['observation']['outcome']=='PREFLIGHT_UNCONFIRMED' and len(result['observation']['reads'])==4
+        with patch.object(time,'time',return_value=S+160):
+            fd=os.open(root/'entry.lock',os.O_WRONLY)
+            try:
+                fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                try:purger['purge'](c,one,decision,commit,True)
+                except BlockingIOError:pass
+                else:raise AssertionError('held lock bypass')
+            finally:os.close(fd)
+            complete=purger['purge'](c,one,decision,commit,True)
+        assert complete['result']==result and complete['closeout']['rootAbsent'] and not root.exists()
+        entry_cases.append(case)
+
+suite=unittest.defaultTestLoader.loadTestsFromTestCase(ProcessTests)
+log=StringIO()
+with patch.object(sys,'executable',PY):shared=unittest.TextTestRunner(stream=log).run(suite)
+assert shared.wasSuccessful(),log.getvalue()
+record={'status':'LOCALLY_TESTED_PENDING_EXACT_AUTHORITY','scopeSha256':c.digest(scope),'sourceCommit':scope['sourceCommit'],
+        'observedAt':stamp(time.time()),'sourcePinsVerified':len(scope['sourceFiles']),'sdkPinsVerified':len(scope['sdkFiles']),
+        'fullEntryCases':entry_cases,'projectionCases':[x[0] for x in cases],'additionalCases':['actual_role_get','actual_v3_empty_body_post','cutoff','purge_window','near_cutoff_no_second_dispatch'],
+        'policyQueryContractWitnessSha256':c.digest(client.encode()),
+        'reusedProcessAndDeadlineTests':shared.testsRun,'actualProviderCalls':0,'actualPrivateReads':0,'actualIamWrites':0}
+for suffix,content in [('SCOPE',scope),('VALIDATION',record)]:
+    (T/(P+suffix+'_'+DATE+'.json')).write_text(json.dumps(content,sort_keys=True,indent=2)+'\n')
+for suffix,content in [('OPERATOR_TEMPLATE',text),('CLOSEOUT',closeout),('READ_LAYER',(T/'read_layer.py.txt').read_text()),('VALIDATION',Path(__file__).read_text())]:
+    (T/(P+suffix+'_'+DATE+'.py.txt')).write_text(content)
+print(json.dumps(record,sort_keys=True))
