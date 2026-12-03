@@ -1,0 +1,17 @@
+{
+  "approvedAt": "2026-12-03T21:54:43Z",
+  "decision": "APPROVE_EXACT_BR1_REPAIR_ONCE",
+  "externalActionAuthorized": true,
+  "latestStart": "2026-12-03T21:55:02Z",
+  "noOverlapConfirmed": true,
+  "operationId": "0a0ae779-5b3c-4348-9039-b0d6ce5b7e70",
+  "owner": "Debynyhan Banks",
+  "ownerGoAhead": "i Approve BR1 now, no overlap",
+  "ownerReadinessReply": "ill be reachable",
+  "packageSha256": "0ddd2721c56b106b72a82cd5aab7695ef87582c3bcd30d6d028e6e61c89be45c",
+  "reachableFrom": "2026-12-03T21:53:24Z",
+  "reachableUntil": "2026-12-03T22:03:02Z",
+  "reviewCommit": "9b13f3bb2b18785aa2c6a061c0ca1f266d87260f",
+  "scopeSha256": "b8b3334e197651e8a1b0a0d9c0a2539fb8358e8b1aa5cfb96c796268f9c9dfd4",
+  "start": "2026-12-03T21:55:02Z"
+}
