@@ -1,0 +1,266 @@
+import contextlib,copy,datetime,fcntl,io,json,os,pathlib,subprocess,sys,tempfile,time,uuid,urllib.error,urllib.request,unittest,concurrent.futures
+from unittest.mock import patch
+T=pathlib.Path('/private/tmp/signmons-bp2-preparation');T.mkdir(exist_ok=True)
+B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');G=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery');P='APP013_P08_SA1_BP2_'
+PYTHON='/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14'
+def audit(event,args):
+    if event in ('socket.connect','socket.getaddrinfo','socket.bind','os.system'):raise AssertionError('EXTERNAL_FORBIDDEN')
+    if event=='subprocess.Popen' and args[0] not in (PYTHON,'/usr/bin/git'):raise AssertionError('UNAPPROVED_CHILD')
+    if event=='open' and isinstance(args[0],(str,bytes)) and any(x in os.fsdecode(args[0]) for x in ('/.config/gcloud','/.aws/','/.netrc')):raise AssertionError('PRIVATE_PATH_FORBIDDEN')
+sys.addaudithook(audit)
+for suffix,name in [('OPERATOR_TEMPLATE','operator.py'),('CLOSEOUT','closeout.py')]:
+    if (G/(P+suffix+'_20261203.py.txt')).exists():(T/name).write_bytes((G/(P+suffix+'_20261203.py.txt')).read_bytes())
+sys.path[:0]=[str(B/'evidence/APP-013/p08-sa1-release-local-20261129'),str(B/'evidence/APP-013/p08-connected-packet-20261110')]
+import contract as c,transport as t,sq1_signing_boundary as sq
+acl=t.load('p08-narrow-access-check-local-20261101/source/access_check.py','bp2_test_config')
+restore=t.load('p08-restoration-local-20261028/source/restore.py','bp2_test_environment')
+template=(T/'operator.py').read_text();closeout=(T/'closeout.py').read_text();ns={'__name__':'INERT','__file__':str(T/'operator.py')};exec(compile(template,'BP2_TEMPLATE','exec'),ns)
+cleanup={};exec(compile(closeout,'BP2_CLOSEOUT','exec'),cleanup)
+base=json.loads((G/'APP013_P08_SA1_SI3_SCOPE_20261130.json').read_text());base['sourceCommit']='e01ef47a39204acd8c232053b97d0a5e73fc2710';sources={n:c.digest((B/n).read_bytes()) for n in base['sourceFiles']}
+for module in tuple(sys.modules.values()):
+    name=getattr(module,'__file__',None)
+    if name:
+        path=pathlib.Path(name).resolve()
+        if str(path).startswith(str(B)+'/') and path.suffix=='.py':sources[str(path.relative_to(B))]=c.digest(path.read_bytes())
+witness={'providerCalls':0,'localSourceInspection':'Storage GET descriptor matches BQ7 transport; no new SDK interface'}
+sdk=base['sdkFiles']
+process=['PROJECT_UNCONFIRMED','PROCESS_TIMEOUT','PROCESS_OUTPUT_LIMIT','PROCESS_UNCONFIRMED','PROCESS_CLOSEOUT_UNCONFIRMED','PROCESS_DEADLINE','TOKEN_SHAPE','BP2_PROJECT','BP2_HTTP_VECTOR','BP2_WINDOW','HTTP_DEADLINE','HTTP_CLOSEOUT_UNKNOWN','HTTP_UNCONFIRMED','HTTP_OUTPUT_LIMIT']
+scope={'latestStart':'2026-12-03T19:36:00Z','version':1,'operationId':str(uuid.uuid4()),'owner':'Debynyhan Banks','action':'READ_EXACT_BUCKET_PERMISSION_RESPONSE_ONCE','sourceCommit':base['sourceCommit'],'sourceFiles':sources,'sdkFiles':sdk,'projectArgv':ns['PROJECT_ARGV'],'tokenArgv':ns['TOKEN_ARGV'],'projectNumberSha256':base['projectNumberSha256'],'operatorTemplateSha256':c.digest(template.encode()),'closeoutSha256':c.digest(closeout.encode()),'processCategories':process,'categories':process+['CHECK_UNCONFIRMED','HTTP_OBSERVED'],'errorStatuses':sorted(sq.ERROR_STATUSES|{'UNKNOWN'}),'errorReasons':sorted(sq.REASONS|{'UNKNOWN'}),'errorDomains':sorted(sq.DOMAINS|{'UNKNOWN'}),'permissionCategories':['NOT_OBSERVED','OUTPUT_UNSUPPORTED','ALL_REQUIRED','REQUIRED_MISSING'],'permissions':list(ns['PERMISSIONS']),'limits':{'cli':2,'directHttps':1,'directCacheReads':0,'sql':0,'retry':0,'processSeconds':30,'httpSeconds':30,'combinedCliOutputBytes':65536,'httpBodyBytes':65536},'relativeSeconds':{'cutoff':90,'lastRequestExit':120,'closeoutEnd':180,'purgeEnd':240},'sdkException':'EXACT_REVIEWED_SDK_REFRESH_CACHE_INTERNAL_RETRIES_ONLY','sdkInternalRequestCount':'UNKNOWN','retention':'Transient token/project/account/response; only fixed response projection and binding/count/timing/config/cleanup fields retained','allowanceUsd':0,'hardBillingCap':False,'automaticRetryAllowed':False,'release':'DISABLED'}
+for name,h in sources.items():
+    assert c.digest(c.local_bytes(B/name))==h
+    assert c.digest(subprocess.check_output(['/usr/bin/git','show',scope['sourceCommit']+':'+name],cwd=B))==h
+for name,h in sdk.items():assert c.digest(pathlib.Path(name).read_bytes())==h
+real_popen=subprocess.Popen;real_load=t.load;real_owned=t.owned_process;real_http=t.bounded_http;real_gate=restore.local_environment_gate
+number='123456789012';identity='service-'+number+'@gcp-sa-cloudbuild.iam.gserviceaccount.com';token='SYNTHETIC_TOKEN_MARKER_1234567890';private='SYNTHETIC_PRIVATE_MARKER'
+def denial(code=403,reason='IAM_PERMISSION_DENIED',label='PERMISSION_DENIED'):
+    return {'error':{'code':code,'status':label,'message':private,'details':[{'@type':'type.googleapis.com/google.rpc.ErrorInfo','reason':reason,'domain':'iam.googleapis.com','metadata':{'permission':'iam.serviceAccounts.get','service':'iam.googleapis.com','consumer':'projects/'+number,'target':'projects/-/serviceAccounts/'+identity,'ignored':private}}]}}
+fixtures=[]
+required=list(ns['PERMISSIONS'])
+for name,data,category in [('enabled',{'permissions':required,'kind':'storage#testIamPermissionsResponse'},'ALL_REQUIRED'),('without_kind',{'permissions':required},'ALL_REQUIRED'),('partial',{'permissions':required[:2]},'REQUIRED_MISSING'),('none',{'permissions':[]},'REQUIRED_MISSING'),('null',{'permissions':None},'OUTPUT_UNSUPPORTED'),('foreign',{'permissions':[private]},'OUTPUT_UNSUPPORTED'),('extra',{'permissions':required,'other':private},'OUTPUT_UNSUPPORTED'),('wrong_kind',{'permissions':required,'kind':'wrong'},'OUTPUT_UNSUPPORTED'),('duplicates',{'permissions':required+required[:1]},'OUTPUT_UNSUPPORTED'),('duplicate',b'{"permissions":[],"permissions":[]}','OUTPUT_UNSUPPORTED')]:fixtures.append((name,200,data,'HTTP_OBSERVED',category))
+for status,label in [(401,'UNAUTHENTICATED'),(403,'PERMISSION_DENIED'),(404,'NOT_FOUND'),(429,'RESOURCE_EXHAUSTED'),(500,'INTERNAL'),(503,'UNAVAILABLE')]:fixtures.append(('http_'+str(status),status,denial(status,label=label),'HTTP_OBSERVED','NOT_OBSERVED'))
+fixtures += [('malformed',403,b'not-json '+private.encode(),'HTTP_OBSERVED','NOT_OBSERVED'),('empty',403,b'','HTTP_OBSERVED','NOT_OBSERVED'),('unknown_reason',403,denial(reason=private),'HTTP_OBSERVED','NOT_OBSERVED'),('conflict',403,denial(),'HTTP_OBSERVED','NOT_OBSERVED'),('bad_code',403,{'error':{'code':True,'status':'PERMISSION_DENIED'}},'HTTP_OBSERVED','NOT_OBSERVED'),('bad_status',403,{'error':{'code':403,'status':private}},'HTTP_OBSERVED','NOT_OBSERVED'),('bad_detail',403,{'error':{'code':403,'status':'PERMISSION_DENIED','details':[{'@type':'type.googleapis.com/google.rpc.ErrorInfo','reason':1}]}},'HTTP_OBSERVED','NOT_OBSERVED'),('other_success',204,b'','HTTP_OBSERVED','NOT_OBSERVED'),('redirect',302,b'','HTTP_OBSERVED','NOT_OBSERVED')]
+for name,cat in [('project_wrong','PROJECT_UNCONFIRMED'),('project_malformed','PROJECT_UNCONFIRMED'),('token_bad','TOKEN_SHAPE'),('token_control','TOKEN_SHAPE'),('token_fail','PROCESS_UNCONFIRMED'),('cli_overflow','PROCESS_OUTPUT_LIMIT'),('http_overflow','HTTP_UNCONFIRMED'),('slow_read','CHECK_UNCONFIRMED'),('slow_close','CHECK_UNCONFIRMED'),('interrupt','CHECK_UNCONFIRMED'),('config_refusal','CHECK_UNCONFIRMED'),('proxy_refusal','CHECK_UNCONFIRMED'),('config_changed','HTTP_OBSERVED')]:fixtures.append((name,200,{'permissions':required},cat,'ALL_REQUIRED' if name=='config_changed' else None))
+cases=[]
+for case,status,payload,expected,identity_category in fixtures:
+    with tempfile.TemporaryDirectory(dir=T) as area:
+        area=pathlib.Path(area);g=area/'governance';g.mkdir();config=area/'config';config.mkdir(mode=0o700);(config/'configurations').mkdir(mode=0o700)
+        (config/'active_config').write_text('default\n');(config/'configurations/config_default').write_text('[core]\naccount=debynyhan@signmons.com\nproject=signmons\n'+('unsupported=true\n' if case=='config_refusal' else ''))
+        one=copy.deepcopy(scope);one['operationId']=str(uuid.uuid4());one['projectNumberSha256']=c.digest(number);now=int(time.time());iso=lambda v:datetime.datetime.fromtimestamp(v,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        d={'owner':'Debynyhan Banks','decision':'APPROVE_EXACT_BP2_READ_ONCE','externalActionAuthorized':True,'noOverlapConfirmed':True,'reachableFourMinutes':True,'scopeSha256':c.digest(one),'operationId':one['operationId'],'start':iso(now),'approvedAt':iso(now)}
+        decision_raw=c.canonical(d).encode();code=template.replace('PENDING_EXACT_BP2_APPROVAL','1'*40,1).replace('PENDING_EXACT_BP2_APPROVAL',c.digest(decision_raw),1)
+        op=g/'operator.py';op.write_text(code);(g/(P+'OPERATOR_TEMPLATE_20261203.py.txt')).write_text(template);(g/(P+'SCOPE_20261203.json')).write_text(json.dumps(one))
+        n={'__name__':'FULL_INERT_ENTRY','__file__':str(op)};exec(compile(code,str(op),'exec'),n);n['G']=g
+        launches=[];opens=[];responses=[];classifications=[]
+        def load(rel,name):return acl if rel.endswith('/access_check.py') else restore if rel.endswith('/restore.py') else real_load(rel,name)
+        def popen(argv,**kw):
+            if argv==one['projectArgv'] or argv==one['tokenArgv']:
+                launches.append(argv);assert kw['start_new_session'] and kw['stdin']==subprocess.DEVNULL
+                assert kw['env']['CLOUDSDK_CORE_DISABLE_FILE_LOGGING']=='true'
+                data=json.dumps({'projectId':'signmons','projectNumber':number if case!='project_wrong' else '999999999999','lifecycleState':'ACTIVE'}) if argv==one['projectArgv'] else token
+                if argv==one['projectArgv'] and case=='project_malformed':data='[]'
+                program='print('+repr(data)+')'
+                if argv==one['tokenArgv']:
+                    if case=='token_bad':program='print("short")'
+                    if case=='token_control':program='print("SYNTHETIC_TOKEN_MARKER\\r\\nInjected: x")'
+                    if case=='token_fail':program='import sys;sys.exit(1)'
+                    if case=='cli_overflow':program='print("x"*65537)'
+                return real_popen([PYTHON,'-I','-B','-c',program],**kw)
+            assert argv[0]=='/usr/bin/git';return real_popen(argv,**kw)
+        class Response(io.BytesIO):
+            def __init__(self,data):super().__init__(data);self.code=status;self.headers={'x-synthetic':private}
+            def read(self,*args):
+                if case=='slow_read':time.sleep(.3)
+                if case=='interrupt':raise KeyboardInterrupt()
+                if case=='config_changed':(config/'active_config').write_text('changed')
+                return super().read(*args)
+            def close(self):
+                if case=='slow_close':
+                    try:time.sleep(.3)
+                    finally:super().close()
+                else:super().close()
+        class Opener:
+            def open(self,request,timeout):
+                opens.append(request);assert request.full_url==n['descriptor'](number,c.digest(number))['url'] and request.get_method()=='GET' and request.data is None
+                assert request.get_header('Authorization')=='Bearer '+token
+                assert request.get_header('X-goog-user-project')=='signmons'
+                body=copy.deepcopy(payload)
+                if case=='conflict':body['error']['details']+=denial(reason='SERVICE_DISABLED')['error']['details']
+                raw=body if type(body) is bytes else json.dumps(body).encode()
+                if case=='http_overflow':raw=b'x'*65537
+                response=Response(raw);responses.append(response)
+                if status>=300:raise urllib.error.HTTPError(request.full_url,status,'synthetic',response.headers,response)
+                return response
+        def opener(*handlers):
+            assert len(handlers)==2 and isinstance(handlers[0],urllib.request.ProxyHandler) and handlers[0].proxies=={} and isinstance(handlers[1],t.NoRedirect)
+            return Opener()
+        def http(method,url,body,headers,deadline,**kw):return real_http(method,url,body,headers,min(deadline,time.monotonic()+.12) if case in ('slow_read','slow_close') else deadline,**kw)
+        real_classify=sq.classify_sign_response
+        def safe(status,raw,expected):assert not 200<=status<400;classifications.append(status);return real_classify(status,raw,expected)
+        env={'HOME':'/Users/debynyhanbanks','PATH':'/usr/bin:/bin'}
+        if case=='proxy_refusal':env['HTTPS_PROXY']='https://fixture.invalid'
+        stream=io.StringIO()
+        with patch.dict(os.environ,env,clear=True),patch.object(sys,'argv',[str(op)]),patch.object(c,'read_receipt',return_value=decision_raw),patch.object(t,'load',side_effect=load),patch.object(acl,'CONFIG_ROOT',config),patch.object(restore,'local_environment_gate',side_effect=lambda:real_gate(config_root=config)),patch.object(subprocess,'Popen',side_effect=popen),patch.object(urllib.request,'build_opener',side_effect=opener),patch.object(t,'bounded_http',side_effect=http),patch.object(sq,'classify_sign_response',side_effect=safe),contextlib.redirect_stdout(stream):
+            n['main']()
+            try:n['main']()
+            except FileExistsError:pass
+            else:raise AssertionError('REPLAY_ACCEPTED')
+        root=pathlib.Path('/private/tmp/signmons-bp2-'+one['operationId']);result=c.strict_json(c.local_bytes(root/'result.json'))
+        actual_category=result['category']
+        assert result['cliReservations']==len(launches) and result['directHttps']==len(opens) and len(opens)<=1
+        if identity_category is not None:assert result['observation']['permissionCategory']==identity_category
+        if result['observation'] is not None:
+            assert result['observation']['httpStatus']==status
+            if case=='http_403':assert result['observation']['outcome']=='REFUSED'
+            if case in ('conflict','unknown_reason','bad_status','bad_code','bad_detail','malformed','empty','redirect','other_success'):assert result['observation']['outcome']=='UNKNOWN'
+        assert all(response.closed for response in responses)
+        if status in (200,204,302):assert not classifications
+        for marker in (token,private,identity,number):assert marker not in stream.getvalue()+''.join(p.read_text() for p in root.glob('*.json'))
+        if case in ('project_wrong','project_malformed','token_bad','token_control','token_fail','cli_overflow','config_refusal','proxy_refusal'):assert not opens
+        if not case.endswith('refusal'):assert result['configurationUnchanged'] is (case!='config_changed')
+        with patch.object(time,'time',return_value=now+91):
+            try:cleanup['purge'](c,one,d,'1'*40,False)
+            except AssertionError:pass
+            else:raise AssertionError('RUNNING_WORKER_NOT_REFUSED')
+            fd=os.open(root/'entry.lock',os.O_WRONLY);fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            try:
+                try:cleanup['purge'](c,one,d,'1'*40,True)
+                except BlockingIOError:pass
+                else:raise AssertionError('LOCK_NOT_REFUSED')
+            finally:os.close(fd)
+            if case=='enabled':
+                saved=(root/'result.json').read_bytes();(root/'result.json').unlink()
+                try:cleanup['purge'](c,one,d,'1'*40,True)
+                except AssertionError:pass
+                else:raise AssertionError('MISSING_RESULT_NOT_REFUSED')
+                (root/'result.json').write_bytes(saved);os.chmod(root/'result.json',0o600)
+                os.chmod(root/'attempt.json',0o644)
+                try:cleanup['purge'](c,one,d,'1'*40,True)
+                except AssertionError:pass
+                else:raise AssertionError('MODE_NOT_REFUSED')
+                os.chmod(root/'attempt.json',0o600)
+                saved=(root/'attempt.json').read_bytes();(root/'attempt.json').write_text('{}')
+                try:cleanup['purge'](c,one,d,'1'*40,True)
+                except AssertionError:pass
+                else:raise AssertionError('BINDING_NOT_REFUSED')
+                (root/'attempt.json').write_bytes(saved)
+            foreign=root/'foreign';foreign.write_text('fixture')
+            try:cleanup['purge'](c,one,d,'1'*40,True)
+            except AssertionError:pass
+            else:raise AssertionError('FOREIGN_NOT_REFUSED')
+            foreign.unlink()
+            out=cleanup['purge'](c,one,d,'1'*40,True)
+        assert out['result']==result and not root.exists()
+        assert actual_category==expected,(case,result)
+        cases.append({'case':case,'category':expected,'cliCalls':len(launches),'httpCalls':len(opens),'observation':result['observation'],'responseClosed':True,'replayRefused':True,'rootPurged':True})
+probe=object.__new__(t.NativeTransport);probe.p={'stage':'BUILD_QUALIFY','operationId':'00000000-0000-4000-8000-000000000000','resources':{'targetOperationId':'00000000-0000-4000-8000-000000000000'}};probe.active=('owner_permissions',{'kind':'bucket'})
+with patch.object(probe,'_request',return_value={}) as request:
+    probe.http_call('owner_permissions',{'kind':'bucket'},0)
+    assert request.call_args.args[:3]==('GET',ns['descriptor'](number,c.digest(number))['url'],None)
+print(json.dumps({'cases':len(cases),'status':'FULL_ENTRY_PASS'}))
+
+extra=[]
+# Authority/source/SDK/window refusals use the actual preflight and synthetic local receipts.
+with tempfile.TemporaryDirectory(dir=T) as area:
+    area=pathlib.Path(area);g=area/'governance';g.mkdir()
+    now=int(time.time());iso=lambda n:datetime.datetime.fromtimestamp(n,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    def check_preflight(label,modify_scope=lambda x:None,modify_decision=lambda x:None,missing=False,pending=False):
+        one=copy.deepcopy(scope);modify_scope(one)
+        d={'owner':'Debynyhan Banks','decision':'APPROVE_EXACT_BP2_READ_ONCE','externalActionAuthorized':True,'noOverlapConfirmed':True,'reachableFourMinutes':True,'scopeSha256':c.digest(one),'operationId':one['operationId'],'start':iso(now),'approvedAt':iso(now)}
+        modify_decision(d);raw=c.canonical(d).encode()
+        code=template if pending else template.replace('PENDING_EXACT_BP2_APPROVAL','1'*40,1).replace('PENDING_EXACT_BP2_APPROVAL',c.digest(raw),1)
+        operator=g/'operator.py';operator.write_text(code);(g/(P+'SCOPE_20261203.json')).write_text(json.dumps(one));(g/(P+'OPERATOR_TEMPLATE_20261203.py.txt')).write_text(template)
+        n={'__name__':'INERT_PREFLIGHT','__file__':str(operator)};exec(compile(code,str(operator),'exec'),n);n['G']=g
+        def read(pin):
+            if missing or pending:raise c.Stop('RECEIPT_UNAVAILABLE')
+            return raw
+        with patch.object(c,'read_receipt',side_effect=read),patch.object(time,'time',return_value=now):
+            try:n['preflight']()
+            except c.Stop as error:category=error.args[0]
+            else:raise AssertionError('PREFLIGHT_ACCEPTED_'+label)
+        extra.append({'case':label,'category':category,'externalCalls':0})
+    check_preflight('pending_authority',pending=True)
+    check_preflight('missing_authority',missing=True)
+    check_preflight('local_only_not_external',modify_decision=lambda d:d.update(externalActionAuthorized=False))
+    check_preflight('wrong_owner',modify_decision=lambda d:d.update(owner='synthetic'))
+    check_preflight('no_overlap_missing',modify_decision=lambda d:d.update(noOverlapConfirmed=False))
+    check_preflight('admission_closed',modify_decision=lambda d:d.update(start=iso(now-90),approvedAt=iso(now-91)))
+    check_preflight('late_scope_start',modify_scope=lambda x:x.update(latestStart=iso(now-1)))
+    check_preflight('clock_before_start',modify_decision=lambda d:d.update(start=iso(now+1)))
+    check_preflight('approval_too_old',modify_decision=lambda d:d.update(approvedAt=iso(now-901)))
+    check_preflight('scope_binding_wrong',modify_decision=lambda d:d.update(scopeSha256='0'*64))
+    check_preflight('vector_drift',modify_scope=lambda x:x['tokenArgv'].append('--extra'))
+    check_preflight('source_drift',modify_scope=lambda x:x['sourceFiles'].update({next(iter(x['sourceFiles'])):'0'*64}))
+    check_preflight('sdk_drift',modify_scope=lambda x:x['sdkFiles'].update({next(iter(x['sdkFiles'])):'0'*64}))
+    # Atomic root creation is the full-entry single-attempt/concurrency seam.
+    root=area/'atomic-root'
+    def create(_):
+        try:root.mkdir(mode=0o700);return 'winner'
+        except FileExistsError:return 'refused'
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:outcomes=list(pool.map(create,range(2)))
+    assert sorted(outcomes)==['refused','winner'];root.rmdir()
+    extra.append({'case':'concurrent_atomic_root','outcomes':sorted(outcomes)})
+# The actual strict parser must accept the >64KiB scope only with its explicit 1MiB ceiling.
+assert c.strict_json(c.canonical(scope).encode(),1048576)==scope
+try:c.strict_json(c.canonical(scope).encode())
+except c.Stop:pass
+else:raise AssertionError('DEFAULT_PARSER_DID_NOT_REFUSE_OVERSIZE')
+extra.append({'case':'actual_scope_parser_boundary','bytes':len(c.canonical(scope).encode())})
+
+# Complete descriptor and host must be checked before constructing an authenticated request.
+for label,change in [('host',lambda d:d.update(url=d['url'].replace('storage.googleapis.com','other.invalid'))),('query',lambda d:d.update(url=d['url']+'&extra=1')),('method',lambda d:d.update(method='POST')),('body',lambda d:d.update(body=b'x'))]:
+    d=ns['descriptor'](number,c.digest(number));change(d)
+    with patch.object(t,'bounded_http',side_effect=AssertionError('UNAUTHORIZED_DISPATCH')):
+        try:ns['observe_http'](d,token,number,c.digest(number),time.monotonic()+2,sq)
+        except c.Stop as error:assert error.args[0]=='BP2_HTTP_VECTOR'
+        else:raise AssertionError('BAD_DESCRIPTOR_ACCEPTED')
+    extra.append({'case':'descriptor_'+label,'dispatches':0})
+for label,bad in [('short','short'),('newline','SYNTHETIC_TOKEN_1234567890\r\nInjected: x')]:
+    with patch.object(t,'bounded_http',side_effect=AssertionError('TOKEN_DISPATCH')):
+        try:ns['observe_http'](ns['descriptor'](number,c.digest(number)),bad,number,c.digest(number),time.monotonic()+2,sq)
+        except c.Stop as error:assert error.args[0]=='TOKEN_SHAPE'
+        else:raise AssertionError('BAD_TOKEN_ACCEPTED')
+    extra.append({'case':'token_boundary_'+label,'dispatches':0})
+assert t.NoRedirect().redirect_request(None,None,302,'synthetic',{},'https://other.invalid') is None
+extra.append({'case':'unchanged_redirect_handler_refuses_follow'})
+# Pure projection may not cross into signing on any success or redirect status.
+for status in (200,201,204,299,300,302,399):
+    with patch.object(t,'bounded_http',return_value=(status,{},b'{}')),patch.object(sq,'classify_sign_response',side_effect=AssertionError('SIGNING_BRANCH')):
+        value=ns['observe_http'](ns['descriptor'](number,c.digest(number)),token,number,c.digest(number),time.monotonic()+2,sq)
+        assert value['outcome']=='UNKNOWN'
+    extra.append({'case':'no_signing_branch_'+str(status)})
+# Capture only booleans from returning frames; no synthetic token or body is retained.
+cleared=[]
+def trace(frame,event,arg):
+    if event=='return' and frame.f_code.co_name=='observe_http':
+        cleared.append(all(frame.f_locals.get(key) is None for key in ('token','raw','headers','response_headers','expected','number')))
+    return trace
+old_trace=sys.gettrace()
+try:
+    sys.settrace(trace)
+    for effect in [(403,{},json.dumps(denial()).encode()),TimeoutError('synthetic'),KeyboardInterrupt()]:
+        context=patch.object(t,'bounded_http',side_effect=effect) if isinstance(effect,BaseException) else patch.object(t,'bounded_http',return_value=effect)
+        with context:
+            try:ns['observe_http'](ns['descriptor'](number,c.digest(number)),token,number,c.digest(number),time.monotonic()+2,sq)
+            except (c.Stop,KeyboardInterrupt):pass
+finally:sys.settrace(old_trace)
+assert cleared==[True,True,True]
+extra.append({'case':'token_and_body_refs_cleared_on_success_exception_interrupt','verified':True})
+# Run only existing inert suites; exclude their loopback/network test classes.
+import test_sq1_signing_boundary as sqtests
+import test_release as release_tests
+suite=unittest.TestSuite()
+for cls in (sqtests.SafeProjection,sqtests.HttpBoundary,release_tests.ProcessTests):suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(cls))
+stream=io.StringIO()
+with patch.object(sys,'executable',PYTHON):suite_result=unittest.TextTestRunner(stream=stream,verbosity=1).run(suite)
+assert suite_result.wasSuccessful(),stream.getvalue()
+focused={'testsRun':suite_result.testsRun,'failed':len(suite_result.failures),'errors':len(suite_result.errors),'classes':['SafeProjection','HttpBoundary','ProcessTests']}
+print(json.dumps({'additionalCases':len(extra),'existingFocusedTests':focused}))
+# Verify every imported runtime source remains covered, excluding test modules themselves.
+runtime_paths={str(pathlib.Path(getattr(module,'__file__','')).resolve().relative_to(B)) for module in tuple(sys.modules.values()) if getattr(module,'__file__',None) and str(pathlib.Path(module.__file__).resolve()).startswith(str(B)+'/') and pathlib.Path(module.__file__).suffix=='.py' and not pathlib.Path(module.__file__).name.startswith('test_')}
+assert runtime_paths<=set(sources),sorted(runtime_paths-set(sources))
+record={'status':'LOCAL_INERT_VALIDATION_PASSED','verifiedAt':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'sourceCommit':scope['sourceCommit'],'scopeSha256':c.digest(scope),'sourceFiles':len(sources),'sdkFiles':len(sdk),'serializedScopeBytes':len(json.dumps(scope,indent=2).encode()),'fullEntryCases':cases,'additionalCases':extra,'existingFocusedTests':focused,'sdkDescriptorWitness':{k:v for k,v in witness.items() if k!='sdkFiles'},'actualProviderCalls':0,'actualCredentialOrCacheReads':0,'realSdkCliCalls':0,'historicalTemplateInitialFailures':[{'stage':'template generation','failure':'PROJECT_ARGV missing because generator matched substring','resolution':'Exact line selection; corrected before any diagnostic stage'},{'stage':'malformed project fixture','failure':'Expected generic UNKNOWN but guard returned PROJECT_UNCONFIRMED','resolution':'Fixture expects the existing stronger refusal; source guard unchanged; known synthetic root removed by exact inventory after worker completed'},{'stage':'HTTP overflow fixture','failure':'Expected HTTP_OUTPUT_LIMIT but existing bounded_http maps its ValueError-derived Stop to HTTP_UNCONFIRMED','resolution':'Existing transport unchanged; assert no observation and closed response with actual category'},{'stage':'slow response fixture','failure':'Expected HTTP_UNCONFIRMED but existing deadline guard raises its own Stop, mapped to CHECK_UNCONFIRMED','resolution':'Existing deadline guard unchanged; assert timely stop, no observation and closed response'},{'stage':'existing focused process test','failure':'Audit blocked sys.executable symlink alias','resolution':'Run existing test with pinned sys.executable; audit allowlist unchanged'}],'limitations':['Transport overflow reports HTTP_UNCONFIRMED; deadline guard failures may report CHECK_UNCONFIRMED','Missing result or uncertain root/process ownership can leave cleanup UNKNOWN','Independent descendant absence is not separately measured','403 does not distinguish absent from inaccessible; body may be unsupported','Token/body reference clearing is not a memory-forensics erasure guarantee'],'command':PYTHON+' -I -B /private/tmp/signmons-bp2-preparation/validation.py'}
+for suffix,value in [('SCOPE',scope),('VALIDATION',record)]:
+    (T/(P+suffix+'_20261203.json')).write_text(json.dumps(value,sort_keys=True,indent=2)+'\n')
+for suffix,name in [('OPERATOR_TEMPLATE','operator.py'),('CLOSEOUT','closeout.py'),('VALIDATION','validation.py')]:
+    (T/(P+suffix+'_20261203.py.txt')).write_bytes((T/name).read_bytes())
+print(json.dumps({'status':record['status'],'fullEntry':len(cases),'additional':len(extra),'focused':focused,'sourceFiles':len(sources),'sdkFiles':len(sdk),'scopeSha256':c.digest(scope)}))

@@ -1,0 +1,963 @@
+{
+  "actualCredentialOrCacheReads": 0,
+  "actualProviderCalls": 0,
+  "additionalCases": [
+    {
+      "case": "pending_authority",
+      "category": "RECEIPT_UNAVAILABLE",
+      "externalCalls": 0
+    },
+    {
+      "case": "missing_authority",
+      "category": "RECEIPT_UNAVAILABLE",
+      "externalCalls": 0
+    },
+    {
+      "case": "local_only_not_external",
+      "category": "BP2_AUTHORITY",
+      "externalCalls": 0
+    },
+    {
+      "case": "wrong_owner",
+      "category": "BP2_AUTHORITY",
+      "externalCalls": 0
+    },
+    {
+      "case": "no_overlap_missing",
+      "category": "BP2_AUTHORITY",
+      "externalCalls": 0
+    },
+    {
+      "case": "admission_closed",
+      "category": "BP2_WINDOW",
+      "externalCalls": 0
+    },
+    {
+      "case": "late_scope_start",
+      "category": "BP2_WINDOW",
+      "externalCalls": 0
+    },
+    {
+      "case": "clock_before_start",
+      "category": "BP2_WINDOW",
+      "externalCalls": 0
+    },
+    {
+      "case": "approval_too_old",
+      "category": "BP2_WINDOW",
+      "externalCalls": 0
+    },
+    {
+      "case": "scope_binding_wrong",
+      "category": "BP2_AUTHORITY",
+      "externalCalls": 0
+    },
+    {
+      "case": "vector_drift",
+      "category": "BP2_VECTOR",
+      "externalCalls": 0
+    },
+    {
+      "case": "source_drift",
+      "category": "BP2_SOURCE_DRIFT",
+      "externalCalls": 0
+    },
+    {
+      "case": "sdk_drift",
+      "category": "BP2_SDK_DRIFT",
+      "externalCalls": 0
+    },
+    {
+      "case": "concurrent_atomic_root",
+      "outcomes": [
+        "refused",
+        "winner"
+      ]
+    },
+    {
+      "bytes": 161412,
+      "case": "actual_scope_parser_boundary"
+    },
+    {
+      "case": "descriptor_host",
+      "dispatches": 0
+    },
+    {
+      "case": "descriptor_query",
+      "dispatches": 0
+    },
+    {
+      "case": "descriptor_method",
+      "dispatches": 0
+    },
+    {
+      "case": "descriptor_body",
+      "dispatches": 0
+    },
+    {
+      "case": "token_boundary_short",
+      "dispatches": 0
+    },
+    {
+      "case": "token_boundary_newline",
+      "dispatches": 0
+    },
+    {
+      "case": "unchanged_redirect_handler_refuses_follow"
+    },
+    {
+      "case": "no_signing_branch_200"
+    },
+    {
+      "case": "no_signing_branch_201"
+    },
+    {
+      "case": "no_signing_branch_204"
+    },
+    {
+      "case": "no_signing_branch_299"
+    },
+    {
+      "case": "no_signing_branch_300"
+    },
+    {
+      "case": "no_signing_branch_302"
+    },
+    {
+      "case": "no_signing_branch_399"
+    },
+    {
+      "case": "token_and_body_refs_cleared_on_success_exception_interrupt",
+      "verified": true
+    }
+  ],
+  "command": "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -I -B /private/tmp/signmons-bp2-preparation/validation.py",
+  "existingFocusedTests": {
+    "classes": [
+      "SafeProjection",
+      "HttpBoundary",
+      "ProcessTests"
+    ],
+    "errors": 0,
+    "failed": 0,
+    "testsRun": 17
+  },
+  "fullEntryCases": [
+    {
+      "case": "enabled",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": null,
+        "httpStatus": 200,
+        "outcome": "PERMISSIONS_OBSERVED",
+        "permissionCategory": "ALL_REQUIRED",
+        "permissions": {
+          "storage.buckets.get": true,
+          "storage.buckets.getIamPolicy": true,
+          "storage.buckets.setIamPolicy": true,
+          "storage.objects.create": true,
+          "storage.objects.get": true
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "without_kind",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": null,
+        "httpStatus": 200,
+        "outcome": "PERMISSIONS_OBSERVED",
+        "permissionCategory": "ALL_REQUIRED",
+        "permissions": {
+          "storage.buckets.get": true,
+          "storage.buckets.getIamPolicy": true,
+          "storage.buckets.setIamPolicy": true,
+          "storage.objects.create": true,
+          "storage.objects.get": true
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "partial",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": null,
+        "httpStatus": 200,
+        "outcome": "PERMISSIONS_OBSERVED",
+        "permissionCategory": "REQUIRED_MISSING",
+        "permissions": {
+          "storage.buckets.get": true,
+          "storage.buckets.getIamPolicy": true,
+          "storage.buckets.setIamPolicy": false,
+          "storage.objects.create": false,
+          "storage.objects.get": false
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "none",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": null,
+        "httpStatus": 200,
+        "outcome": "PERMISSIONS_OBSERVED",
+        "permissionCategory": "REQUIRED_MISSING",
+        "permissions": {
+          "storage.buckets.get": false,
+          "storage.buckets.getIamPolicy": false,
+          "storage.buckets.setIamPolicy": false,
+          "storage.objects.create": false,
+          "storage.objects.get": false
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "null",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "RESPONSE_VALIDATION",
+        "httpStatus": 200,
+        "outcome": "UNKNOWN",
+        "permissionCategory": "OUTPUT_UNSUPPORTED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "foreign",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "RESPONSE_VALIDATION",
+        "httpStatus": 200,
+        "outcome": "UNKNOWN",
+        "permissionCategory": "OUTPUT_UNSUPPORTED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "extra",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "RESPONSE_VALIDATION",
+        "httpStatus": 200,
+        "outcome": "UNKNOWN",
+        "permissionCategory": "OUTPUT_UNSUPPORTED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "wrong_kind",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "RESPONSE_VALIDATION",
+        "httpStatus": 200,
+        "outcome": "UNKNOWN",
+        "permissionCategory": "OUTPUT_UNSUPPORTED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "duplicates",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "RESPONSE_VALIDATION",
+        "httpStatus": 200,
+        "outcome": "UNKNOWN",
+        "permissionCategory": "OUTPUT_UNSUPPORTED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "duplicate",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "RESPONSE_VALIDATION",
+        "httpStatus": 200,
+        "outcome": "UNKNOWN",
+        "permissionCategory": "OUTPUT_UNSUPPORTED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_401",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": 401,
+        "errorInfo": [],
+        "errorStatus": "UNAUTHENTICATED",
+        "failureCategory": "HTTP",
+        "httpStatus": 401,
+        "outcome": "REFUSED",
+        "permissionCategory": "NOT_OBSERVED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_403",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": 403,
+        "errorInfo": [],
+        "errorStatus": "PERMISSION_DENIED",
+        "failureCategory": "HTTP",
+        "httpStatus": 403,
+        "outcome": "REFUSED",
+        "permissionCategory": "NOT_OBSERVED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_404",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": 404,
+        "errorInfo": [],
+        "errorStatus": "NOT_FOUND",
+        "failureCategory": "HTTP",
+        "httpStatus": 404,
+        "outcome": "REFUSED",
+        "permissionCategory": "NOT_OBSERVED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_429",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": 429,
+        "errorInfo": [],
+        "errorStatus": "RESOURCE_EXHAUSTED",
+        "failureCategory": "HTTP",
+        "httpStatus": 429,
+        "outcome": "REFUSED",
+        "permissionCategory": "NOT_OBSERVED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_500",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": 500,
+        "errorInfo": [],
+        "errorStatus": "INTERNAL",
+        "failureCategory": "HTTP",
+        "httpStatus": 500,
+        "outcome": "REFUSED",
+        "permissionCategory": "NOT_OBSERVED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_503",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": 503,
+        "errorInfo": [],
+        "errorStatus": "UNAVAILABLE",
+        "failureCategory": "HTTP",
+        "httpStatus": 503,
+        "outcome": "REFUSED",
+        "permissionCategory": "NOT_OBSERVED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "malformed",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "RESPONSE_VALIDATION",
+        "httpStatus": 403,
+        "outcome": "UNKNOWN",
+        "permissionCategory": "NOT_OBSERVED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "empty",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "RESPONSE_VALIDATION",
+        "httpStatus": 403,
+        "outcome": "UNKNOWN",
+        "permissionCategory": "NOT_OBSERVED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "unknown_reason",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": 403,
+        "errorInfo": [],
+        "errorStatus": "PERMISSION_DENIED",
+        "failureCategory": "HTTP",
+        "httpStatus": 403,
+        "outcome": "UNKNOWN",
+        "permissionCategory": "NOT_OBSERVED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "conflict",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": 403,
+        "errorInfo": [],
+        "errorStatus": "PERMISSION_DENIED",
+        "failureCategory": "HTTP",
+        "httpStatus": 403,
+        "outcome": "UNKNOWN",
+        "permissionCategory": "NOT_OBSERVED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "bad_code",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "HTTP",
+        "httpStatus": 403,
+        "outcome": "UNKNOWN",
+        "permissionCategory": "NOT_OBSERVED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "bad_status",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "HTTP",
+        "httpStatus": 403,
+        "outcome": "UNKNOWN",
+        "permissionCategory": "NOT_OBSERVED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "bad_detail",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": 403,
+        "errorInfo": [],
+        "errorStatus": "PERMISSION_DENIED",
+        "failureCategory": "HTTP",
+        "httpStatus": 403,
+        "outcome": "UNKNOWN",
+        "permissionCategory": "NOT_OBSERVED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "other_success",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "RESPONSE_VALIDATION",
+        "httpStatus": 204,
+        "outcome": "UNKNOWN",
+        "permissionCategory": "NOT_OBSERVED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "redirect",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": "RESPONSE_VALIDATION",
+        "httpStatus": 302,
+        "outcome": "UNKNOWN",
+        "permissionCategory": "NOT_OBSERVED",
+        "permissions": {
+          "storage.buckets.get": null,
+          "storage.buckets.getIamPolicy": null,
+          "storage.buckets.setIamPolicy": null,
+          "storage.objects.create": null,
+          "storage.objects.get": null
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "project_wrong",
+      "category": "PROJECT_UNCONFIRMED",
+      "cliCalls": 1,
+      "httpCalls": 0,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "project_malformed",
+      "category": "PROJECT_UNCONFIRMED",
+      "cliCalls": 1,
+      "httpCalls": 0,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "token_bad",
+      "category": "TOKEN_SHAPE",
+      "cliCalls": 2,
+      "httpCalls": 0,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "token_control",
+      "category": "TOKEN_SHAPE",
+      "cliCalls": 2,
+      "httpCalls": 0,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "token_fail",
+      "category": "PROCESS_UNCONFIRMED",
+      "cliCalls": 2,
+      "httpCalls": 0,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "cli_overflow",
+      "category": "PROCESS_OUTPUT_LIMIT",
+      "cliCalls": 2,
+      "httpCalls": 0,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "http_overflow",
+      "category": "HTTP_UNCONFIRMED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "slow_read",
+      "category": "CHECK_UNCONFIRMED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "slow_close",
+      "category": "CHECK_UNCONFIRMED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "interrupt",
+      "category": "CHECK_UNCONFIRMED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "config_refusal",
+      "category": "CHECK_UNCONFIRMED",
+      "cliCalls": 0,
+      "httpCalls": 0,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "proxy_refusal",
+      "category": "CHECK_UNCONFIRMED",
+      "cliCalls": 0,
+      "httpCalls": 0,
+      "observation": null,
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    },
+    {
+      "case": "config_changed",
+      "category": "HTTP_OBSERVED",
+      "cliCalls": 2,
+      "httpCalls": 1,
+      "observation": {
+        "errorCode": "UNKNOWN",
+        "errorInfo": [],
+        "errorStatus": "UNKNOWN",
+        "failureCategory": null,
+        "httpStatus": 200,
+        "outcome": "PERMISSIONS_OBSERVED",
+        "permissionCategory": "ALL_REQUIRED",
+        "permissions": {
+          "storage.buckets.get": true,
+          "storage.buckets.getIamPolicy": true,
+          "storage.buckets.setIamPolicy": true,
+          "storage.objects.create": true,
+          "storage.objects.get": true
+        }
+      },
+      "replayRefused": true,
+      "responseClosed": true,
+      "rootPurged": true
+    }
+  ],
+  "historicalTemplateInitialFailures": [
+    {
+      "failure": "PROJECT_ARGV missing because generator matched substring",
+      "resolution": "Exact line selection; corrected before any diagnostic stage",
+      "stage": "template generation"
+    },
+    {
+      "failure": "Expected generic UNKNOWN but guard returned PROJECT_UNCONFIRMED",
+      "resolution": "Fixture expects the existing stronger refusal; source guard unchanged; known synthetic root removed by exact inventory after worker completed",
+      "stage": "malformed project fixture"
+    },
+    {
+      "failure": "Expected HTTP_OUTPUT_LIMIT but existing bounded_http maps its ValueError-derived Stop to HTTP_UNCONFIRMED",
+      "resolution": "Existing transport unchanged; assert no observation and closed response with actual category",
+      "stage": "HTTP overflow fixture"
+    },
+    {
+      "failure": "Expected HTTP_UNCONFIRMED but existing deadline guard raises its own Stop, mapped to CHECK_UNCONFIRMED",
+      "resolution": "Existing deadline guard unchanged; assert timely stop, no observation and closed response",
+      "stage": "slow response fixture"
+    },
+    {
+      "failure": "Audit blocked sys.executable symlink alias",
+      "resolution": "Run existing test with pinned sys.executable; audit allowlist unchanged",
+      "stage": "existing focused process test"
+    }
+  ],
+  "limitations": [
+    "Transport overflow reports HTTP_UNCONFIRMED; deadline guard failures may report CHECK_UNCONFIRMED",
+    "Missing result or uncertain root/process ownership can leave cleanup UNKNOWN",
+    "Independent descendant absence is not separately measured",
+    "403 does not distinguish absent from inaccessible; body may be unsupported",
+    "Token/body reference clearing is not a memory-forensics erasure guarantee"
+  ],
+  "realSdkCliCalls": 0,
+  "scopeSha256": "6ff8673d2775d4975e2c98d300d2acc52b051e0fb0fd5700384a1d6b9cf1b04d",
+  "sdkDescriptorWitness": {
+    "localSourceInspection": "Storage GET descriptor matches BQ7 transport; no new SDK interface",
+    "providerCalls": 0
+  },
+  "sdkFiles": 882,
+  "serializedScopeBytes": 167539,
+  "sourceCommit": "e01ef47a39204acd8c232053b97d0a5e73fc2710",
+  "sourceFiles": 31,
+  "status": "LOCAL_INERT_VALIDATION_PASSED",
+  "verifiedAt": "2026-12-03T19:27:03Z"
+}
