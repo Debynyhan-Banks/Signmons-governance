@@ -1,0 +1,18 @@
+{
+  "answer": "Approve TR54, no overlap, reachable 45 minutes.",
+  "approvalContext": "Direct reply to exact TR54 external credential operation reviewed2b63a/scopee256accc",
+  "fixedWindow": {
+    "closeoutEnd": "2026-12-03T22:23:58Z",
+    "cutoff": "2026-12-03T22:21:58Z",
+    "purgeEnd": "2026-12-03T22:24:58Z",
+    "start": "2026-12-03T22:20:58Z",
+    "validThrough": "2026-12-03T23:00:58Z"
+  },
+  "noOverlapConfirmed": true,
+  "operationId": "0808d04c-90bb-4504-aef2-4f00b57b0bc4",
+  "owner": "Debynyhan Banks",
+  "reachabilityFromLaunchSeconds": 2700,
+  "recordedAt": "2026-12-03T22:20:58Z",
+  "reviewCommit": "ed2b63a",
+  "scopeSha256": "e256acccf8dd68d3a0dfa43b9c13ce5a4da6f1087d37141d02007bfa020ed5fa"
+}
