@@ -1,0 +1,27 @@
+{
+  "category": "OBSERVATION_COMPLETE",
+  "cliReservations": 2,
+  "completedAt": "2026-12-03T22:41:07Z",
+  "configurationUnchanged": true,
+  "decisionCommit": "bcc23fcad8b636f4f10c80c20fa9a80fb9e649d9",
+  "directCacheReads": 0,
+  "directHttps": 1,
+  "independentGroupAbsence": "NOT_MEASURED",
+  "normalProcessReturn": true,
+  "observation": {
+    "failureCategory": null,
+    "httpStatus": 200,
+    "outcome": "REQUIRED_MISSING",
+    "permissions": {
+      "iam.serviceAccounts.actAs": true,
+      "iam.serviceAccounts.get": true,
+      "iam.serviceAccounts.getAccessToken": false
+    }
+  },
+  "onTime": true,
+  "operationId": "a2cb3ddc-5805-468f-97ce-beb43b655cd5",
+  "phase": "HTTP",
+  "scopeSha256": "a243c79a462908967491ebaf3b2863b482d05eb978e82ba973ce43ca0a417767",
+  "sdkInternalRequestCount": "UNKNOWN",
+  "sql": 0
+}
