@@ -1,0 +1,156 @@
+"""Prepare evidence using existing SA1 entry points and synthetic authority only."""
+from contextlib import redirect_stdout
+from copy import deepcopy
+from datetime import datetime, timezone
+from io import StringIO
+from pathlib import Path
+import json
+import os
+import subprocess
+import sys
+import time
+import uuid
+from unittest.mock import patch
+
+B = Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+G = Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+T = Path('/private/tmp/signmons-bq8-preparation')
+SOURCE = 'e01ef47a39204acd8c232053b97d0a5e73fc2710'
+PREFIX = 'APP013_P08_SA1_BQ8_'
+PYTHON = '/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14'
+
+
+def audit(event, args):
+    if event in ('socket.connect', 'socket.getaddrinfo', 'socket.bind', 'os.system'):
+        raise AssertionError('NETWORK_FORBIDDEN')
+    if event == 'subprocess.Popen' and args[0] not in (PYTHON, '/usr/bin/git'):
+        raise AssertionError('NONLOCAL_PROCESS_FORBIDDEN')
+    if event == 'open' and isinstance(args[0], (str, bytes)):
+        path = os.fsdecode(args[0])
+        if any(part in path for part in ('/.config/gcloud', '/.aws/', '/.netrc')):
+            raise AssertionError('PRIVATE_PATH_FORBIDDEN')
+
+
+sys.addaudithook(audit)
+sys.path.insert(0, str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c
+import launch
+import transport as t
+from test_qualification import CollectorTests, Ports
+from test_release import plan
+
+assert subprocess.check_output(['/usr/bin/git', 'rev-parse', 'HEAD'], cwd=B, text=True).strip() == SOURCE
+repair_raw = c.local_bytes(G/'APP013_P08_SA1_BR1_RESULT_20261203.json')
+repair = c.strict_json(repair_raw)
+closeout_raw = c.local_bytes(G/'APP013_P08_SA1_BR1_LOCAL_CLOSEOUT_20261203.json')
+closeout = c.strict_json(closeout_raw)
+assert repair['category'] == 'REPAIR_VERIFIED' and repair['observation']['policyDeltaVerified'] is True
+assert repair['observation']['permissions'] == dict.fromkeys(t.PERMISSIONS['bucket'], True)
+assert closeout['rootAbsent'] is True and closeout['beforePurgeEnd'] is True
+assert closeout['operationId'] == repair['operationId'] and repair['scopeSha256'] == closeout['scopeSha256']
+prior = c.strict_json(c.local_bytes(G/'APP013_P08_SA1_BQ7_EXACT_REVIEW_20261202.json'), 1048576)
+old_plan = prior['planWithUnboundDecision']
+assert old_plan['toolCommit'] == SOURCE and old_plan['limits'] == {'cli': 20, 'https': 40, 'sql': 0, 'cache': 1}
+base = plan('BUILD_QUALIFY')
+assert all(old_plan[k] == base[k] for k in ('sourceManifestSha256', 'dependencyManifests'))
+sdk_client = next(Path(p) for p in old_plan['sdkReview']['files'] if p.endswith('/gcs_json/client.py'))
+client_source = sdk_client.read_text().split('  def get_bucket_iam_policy(',1)[1].split('\n  def ',1)[0]
+assert "fields='bindings,etag'" in client_source
+
+# Exercise the same collector with the reviewed human role and through the native
+# response parsing boundary. No claim about additional live policy contents.
+original = Ports.call
+policy = {'etag': 'synthetic',
+          'bindings': [{'role': 'roles/storage.legacyObjectReader', 'members': ['user:'+c.OWNER]}]}
+cases = []
+for name, ok in [('repaired_company_membership', True), ('object_read_missing', False), ('temporary_build_grant_already_present', False)]:
+    def boundary(ports, operation, variables, end, cleanup):
+        if operation=='bucket_policy':
+            payload = deepcopy(policy)
+            if name=='temporary_build_grant_already_present':
+                payload['bindings'].append({'role':'roles/storage.objectViewer','members':[t.MEMBER]})
+        elif operation=='owner_permissions' and variables['kind']=='bucket':
+            required = [p for p in t.PERMISSIONS['bucket'] if name!='object_read_missing' or p!='storage.objects.get']
+            payload = {'kind':'storage#testIamPermissionsResponse','permissions':required}
+        else:
+            return original(ports,operation,variables,end,cleanup)
+        ports.calls.append((operation,variables,cleanup))
+        native = object.__new__(t.NativeTransport)
+        native.active = (operation,variables)
+        native.closed = False
+        native.p = ports.p
+        native.owner_token = 'SYNTHETIC_OWNER_TOKEN'
+        native.build_token = ''
+        if operation=='bucket_policy':
+            native.mode = 'run'
+            native.context = {}
+            native.times = {'workEnd':10}
+            native.counts = {'cli':0}
+            native.clock_gate = lambda _end: 1
+            native.environment = lambda: {}
+            with patch.object(t,'owned_process',return_value=c.canonical(payload).encode()) as process:
+                value = native._dispatch(operation,variables,9)
+            assert process.call_count==1 and process.call_args.args[0]==[t.GCLOUD,*ports.p['inventory']['bucket_policy']['args']]
+            return value
+        with patch.object(t,'bounded_http',return_value=(200,{},c.canonical(payload).encode())) as http:
+            value = native.http_call(operation,variables,0)
+        assert http.call_count==1
+        return value
+    with patch.object(Ports,'call',new=boundary):
+        result, ports = CollectorTests().run_case()
+    assert result['status']==('BUILD_PREREQUISITES_QUALIFIED' if ok else 'QUALIFICATION_UNKNOWN'), (name,result['status'],result.get('residuals'))
+    if not ok:
+        assert result['receipt'] is None and not any(x[0]=='registry_metadata' for x in ports.calls)
+    else:
+        assert result['receipt']['observations']['buildPrincipalAccess']=='PENDING_POST_GRANT'
+    cases.append({'case':name, 'status':result['status']})
+
+# Same public parser, source checks and one-dispatch operator used in BQ7, with
+# short-lived synthetic inputs. No genuine IDs, decision or time are persisted.
+trial = deepcopy(old_plan)
+trial['operationId'] = str(uuid.uuid4())
+trial['resources']['targetOperationId'] = str(uuid.uuid4())
+now = int(time.time())
+def stamp(seconds):
+    return datetime.fromtimestamp(seconds,timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+trial['resources']['qualifiedUntil'] = stamp(now+7200)
+trial['window'] = {k:stamp(now+d) for k,d in zip(c.WINDOW_KEYS,c.OFFSETS['BUILD_QUALIFY'])}
+trial['retention']['privatePurge'] = trial['window']['purgeEnd']
+trial['inventory'] = t.vectors(trial)
+sha = c.digest({k:v for k,v in trial.items() if k!='decision'})
+decision = {'owner':'Debynyhan Banks','decision':'APPROVE_EXACT_SA1_BUILD_QUALIFY','externalActionAuthorized':True,
+            'operationId':trial['operationId'],'scopeSha256':sha}
+raw = c.canonical(decision).encode()
+dsha = c.digest(raw)
+trial['decision'] = {'commit':'1'*40,'path':PREFIX+'OWNER_DECISION_20261203.json','sha256':dsha}
+encoded = c.canonical(trial).encode()
+launch.validate(c.strict_json(encoded,1048576),'BUILD_QUALIFY')
+with patch.object(c,'read_receipt',return_value=raw):
+    t.authorize_native(trial,'run')
+operator = (G/'APP013_P08_SA1_BQ7_OPERATOR_20261202.py.txt').read_text().replace('BQ7','BQ8').replace('20261202','20261203')
+operator = operator.replace(prior['scopeSha256'],sha).replace(prior['prospectiveDecisionBytesSha256'],dsha)
+ns = {'__name__':'INERT'}
+exec(compile(operator,'BQ8_INERT_OPERATOR','exec'),ns)
+local = c.local_bytes
+def fake_local(path,*args):
+    if str(path)==str(G/(PREFIX+'FINAL_PLAN_20261203.json')):
+        return encoded
+    return local(path,*args)
+with patch.object(c,'local_bytes',side_effect=fake_local), patch.object(sys,'argv',['inert']), \
+        patch.object(launch,'execute',return_value={'status':'BUILD_PREREQUISITES_QUALIFIED'}) as dispatch, redirect_stdout(StringIO()):
+    assert ns['main']()==0 and dispatch.call_count==1 and dispatch.call_args.args==(trial,'BUILD_QUALIFY')
+
+record = {'status':'LOCAL_REVIEW_PASS_PENDING_READINESS_COVERAGE_AND_EXACT_AUTHORITY',
+          'observedAt':stamp(time.time()),'sourceCommit':SOURCE,'section':'APP-013/3A/P08',
+          'verifiedRepair':{'commit':'eb9a79b','resultSha256':c.digest(repair_raw),'cleanupSha256':c.digest(closeout_raw),
+                            'observationAt':repair['completedAt'],'allFivePermissionsObserved':True},
+          'sourceManifestSha256':trial['sourceManifestSha256'],'dependencyManifests':trial['dependencyManifests'],
+          'sdkPinsVerified':len(trial['sdkReview']['files']),'serializedTrialBytes':len(encoded), 'parserLimitBytes':1048576,
+          'sourceAndSdkGuardsSyntheticAuthority':'PASS','exactOperatorSingleDispatchInert':'PASS',
+          'collectorCases':cases,'ceilings':trial['limits'],'stageRelativeSeconds':dict(zip(c.WINDOW_KEYS,c.OFFSETS['BUILD_QUALIFY'])),
+          'priorConsumedTemplate':'APP013_P08_SA1_BQ7_EXACT_REVIEW_20261202.json',
+          'realOperationId':None,'window':None,'decision':None,'providerCalls':0,'privateReads':0,
+          'externalActionAuthorized':False}
+file=T/(PREFIX+'PREPARATION_20261203.json')
+file.write_text(json.dumps(record,sort_keys=True,indent=2)+'\n')
+print(json.dumps(record,sort_keys=True))

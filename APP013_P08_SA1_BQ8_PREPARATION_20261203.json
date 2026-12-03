@@ -1,0 +1,59 @@
+{
+  "ceilings": {
+    "cache": 1,
+    "cli": 20,
+    "https": 40,
+    "sql": 0
+  },
+  "collectorCases": [
+    {
+      "case": "repaired_company_membership",
+      "status": "BUILD_PREREQUISITES_QUALIFIED"
+    },
+    {
+      "case": "object_read_missing",
+      "status": "QUALIFICATION_UNKNOWN"
+    },
+    {
+      "case": "temporary_build_grant_already_present",
+      "status": "QUALIFICATION_UNKNOWN"
+    }
+  ],
+  "decision": null,
+  "dependencyManifests": {
+    "p08-https-output-category-local-20261029/source/source-manifest.json": "f76a45a873bf9e0e471093d12555c4a4f81f1a14ebed37d71e42fcb567343888",
+    "p08-native-entry-local-20261101/source/source-manifest.json": "0467091d99d6a1194b51031a055ee5c64203a8647e30063e2dfaaa68b942c2ab"
+  },
+  "exactOperatorSingleDispatchInert": "PASS",
+  "externalActionAuthorized": false,
+  "initialFixtureMismatch": "The first fixture used the direct Storage IAM policy shape and attempted the HTTP path. The bucket policy operation uses gcloud JSON output. Corrected fixture to follow the pinned SDK bindings,etag projection and actual CLI parser. Runtime source was unchanged.",
+  "observedAt": "2026-12-03T22:13:19Z",
+  "parserLimitBytes": 1048576,
+  "priorConsumedTemplate": "APP013_P08_SA1_BQ7_EXACT_REVIEW_20261202.json",
+  "privateReads": 0,
+  "providerCalls": 0,
+  "realOperationId": null,
+  "sdkPinsVerified": 878,
+  "section": "APP-013/3A/P08",
+  "serializedTrialBytes": 157204,
+  "sourceAndSdkGuardsSyntheticAuthority": "PASS",
+  "sourceCommit": "e01ef47a39204acd8c232053b97d0a5e73fc2710",
+  "sourceManifestSha256": "a4fbaa98183bafada08873d0c3e0675047d511cbebf157442e0bc5c32a4dc8ce",
+  "stageRelativeSeconds": {
+    "cleanupEnd": 1020,
+    "cutoff": 60,
+    "normalEnd": 1020,
+    "purgeEnd": 1080,
+    "start": 0,
+    "workEnd": 900
+  },
+  "status": "LOCAL_REVIEW_PASS_PENDING_READINESS_COVERAGE_AND_EXACT_AUTHORITY",
+  "verifiedRepair": {
+    "allFivePermissionsObserved": true,
+    "cleanupSha256": "7662948a31bc48e8e4124aed63f5b919d97fd4cd416c6af241d0790becacff37",
+    "commit": "eb9a79b",
+    "observationAt": "2026-12-03T21:55:11Z",
+    "resultSha256": "e8f6fe4e43869b5a5f6eed5edfb3fecfa85c2b577b90e4f4214cbbbfc193520a"
+  },
+  "window": null
+}
