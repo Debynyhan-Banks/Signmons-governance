@@ -1,0 +1,33 @@
+{
+  "category": "HTTP_OBSERVED",
+  "cliReservations": 2,
+  "completedAt": "2026-12-03T19:34:49Z",
+  "configurationUnchanged": true,
+  "decisionCommit": "b5c4fb35cbb983c38c8f193681043ae0d8e6a4bb",
+  "directCacheReads": 0,
+  "directHttps": 1,
+  "independentGroupAbsence": "NOT_MEASURED",
+  "normalProcessReturn": true,
+  "observation": {
+    "errorCode": "UNKNOWN",
+    "errorInfo": [],
+    "errorStatus": "UNKNOWN",
+    "failureCategory": null,
+    "httpStatus": 200,
+    "outcome": "PERMISSIONS_OBSERVED",
+    "permissionCategory": "REQUIRED_MISSING",
+    "permissions": {
+      "storage.buckets.get": true,
+      "storage.buckets.getIamPolicy": true,
+      "storage.buckets.setIamPolicy": true,
+      "storage.objects.create": true,
+      "storage.objects.get": false
+    }
+  },
+  "onTime": true,
+  "operationId": "a9df3829-7d13-477b-89e9-4ad6a9951da8",
+  "phase": "HTTP",
+  "scopeSha256": "6ff8673d2775d4975e2c98d300d2acc52b051e0fb0fd5700384a1d6b9cf1b04d",
+  "sdkInternalRequestCount": "UNKNOWN",
+  "sql": 0
+}
