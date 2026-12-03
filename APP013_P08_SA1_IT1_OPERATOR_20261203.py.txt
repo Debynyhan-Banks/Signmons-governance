@@ -1,0 +1,264 @@
+"""IT1 read-only prerequisites for the proposed build token permission. Pending committed owner authority."""
+import datetime,fcntl,json,os,pathlib,signal,stat,subprocess,sys,time
+B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c,transport as t
+G=c.GOVERNANCE
+COMMIT='4e42a9b0a56ef4f53ab92a711a3ef9deb3b20e44'
+DECISION_SHA256='3a1fc9b97fd0436811c5d4dc882f505aad56d2785edadb4f330f7b71cf2fd742'
+PROJECT_ARGV=[t.GCLOUD,'projects','describe','signmons','--format=json(projectId,projectNumber,lifecycleState)','--quiet','--verbosity=none']
+TOKEN_ARGV=[t.GCLOUD,'auth','print-access-token','--account=debynyhan@signmons.com','--quiet','--verbosity=none']
+PREFIX='APP013_P08_SA1_IT1_'
+TARGET = t.IDENTITY
+ROLE = 'projects/signmons/roles/SignmonsBuildAccessToken'
+BASE = 'https://iam.googleapis.com/v1/'
+PROJECT_PERMISSIONS = ('iam.roles.get', 'iam.roles.create')
+ACCOUNT_PERMISSIONS = tuple(t.PERMISSIONS['identity']) + ('iam.serviceAccounts.getIamPolicy', 'iam.serviceAccounts.setIamPolicy')
+READS = ('SERVICE_ACCOUNT', 'PROJECT_PERMISSIONS', 'ROLE', 'ACCOUNT_PERMISSIONS', 'ACCOUNT_POLICY')
+READ_CATEGORIES = ('VERIFIED', 'ROLE_NOT_FOUND_RESPONSE', 'ROLE_DEFINITION_MATCH', 'ROLE_CONFLICT',
+                   'POLICY_TARGET_CLEAR', 'POLICY_TARGET_CONFLICT', 'RESPONSE_UNSUPPORTED', 'HTTP_STATUS_UNEXPECTED',
+                   'HTTP_TIMEOUT', 'HTTP_DEADLINE', 'HTTP_CLOSEOUT_UNKNOWN', 'HTTP_TIMER_CONFLICT', 'HTTP_UNCONFIRMED',
+                   'TRANSPORT_UNCONFIRMED')
+OUTCOMES = ('PREFLIGHT_UNCONFIRMED', 'ACCESS_ALREADY_SUFFICIENT', 'ROLE_PROVENANCE_REQUIRED', 'READY_FOR_REPAIR_REVIEW')
+TIMES = {'cutoff': 150, 'lastRequestExit': 160, 'closeoutEnd': 220, 'purgeEnd': 300}
+LIMITS = {'cli': 2, 'directHttps': 5, 'directCacheReads': 0, 'sql': 0, 'retry': 0, 'processSeconds': 30,
+          'httpSeconds': 10, 'combinedCliOutputBytes': 65536, 'httpBodyBytes': 65536}
+
+
+def descriptor(step, account_id=None):
+    account = BASE+'projects/signmons/serviceAccounts/'
+    if step == 'SERVICE_ACCOUNT':
+        return ('GET', account+TARGET, None)
+    if step == 'ROLE':
+        return ('GET', BASE+ROLE, None)
+    if step == 'PROJECT_PERMISSIONS':
+        return ('POST','https://cloudresourcemanager.googleapis.com/v1/projects/signmons:testIamPermissions',
+                {'permissions':list(PROJECT_PERMISSIONS)})
+    c.need(c.matches(r'[1-9][0-9]{5,29}',account_id), 'IT1_ACCOUNT_ID')
+    if step == 'ACCOUNT_PERMISSIONS':
+        return ('POST',account+account_id+':testIamPermissions',{'permissions':list(ACCOUNT_PERMISSIONS)})
+    c.need(step == 'ACCOUNT_POLICY', 'IT1_HTTP_VECTOR')
+    return ('POST',account+account_id+':getIamPolicy?options.requestedPolicyVersion=3',None)
+
+
+def permission_flags(value, names):
+    c.need(type(value) is dict and set(value)=={'permissions'}, 'IT1_PERMISSION_SHAPE')
+    rows=value['permissions']
+    c.need(type(rows) is list and all(type(x) is str and x in names for x in rows) and len(rows)==len(set(rows)), 'IT1_PERMISSION_SHAPE')
+    return {name:name in rows for name in names}
+
+
+def account_number(value):
+    c.need(type(value) is dict and value.get('projectId')=='signmons' and value.get('email')==TARGET and
+           value.get('disabled',False) is False and c.matches(r'[1-9][0-9]{5,29}',value.get('uniqueId')), 'IT1_ACCOUNT')
+    ident=value['uniqueId']
+    c.need(value.get('name') in ('projects/signmons/serviceAccounts/'+TARGET,'projects/signmons/serviceAccounts/'+ident), 'IT1_ACCOUNT_NAME')
+    return ident
+
+
+def role_category(value):
+    c.need(type(value) is dict and set(value)<={'name','title','description','includedPermissions','stage','etag','deleted'} and
+           {'name','title','includedPermissions','stage'}<=set(value), 'IT1_ROLE_SHAPE')
+    c.need(all(type(value[k]) is str for k in ('name','title','stage')) and
+           ('description' not in value or type(value['description']) is str) and
+           ('etag' not in value or type(value['etag']) is str) and
+           ('deleted' not in value or type(value['deleted']) is bool) and
+           type(value['includedPermissions']) is list and all(type(x) is str for x in value['includedPermissions']), 'IT1_ROLE_SHAPE')
+    same=(value['name']==ROLE and value['title']=='Signmons Build Access Token' and value['stage']=='GA' and
+          value.get('deleted',False) is False and value['includedPermissions']==['iam.serviceAccounts.getAccessToken'])
+    return 'ROLE_DEFINITION_MATCH' if same else 'ROLE_CONFLICT'
+
+
+def policy_category(value):
+    from build import policy_membership
+    # Reuse the existing typed IAM policy parser, without interpreting a human's inherited access from it.
+    policy_membership(value,ROLE)
+    c.need(type(value.get('etag')) is str and 0<len(value['etag'])<=1024, 'IT1_POLICY_ETAG')
+    seen=set()
+    conflict=False
+    for binding in value.get('bindings',[]):
+        role=binding['role'];members=binding['members'];conditional='condition' in binding
+        c.need('_withcond_' not in role and (not conditional or value.get('version')==3), 'IT1_POLICY_VERSION')
+        key=(role,c.canonical(binding.get('condition')))
+        c.need(key not in seen and len(set(members))==len(members), 'IT1_POLICY_DUPLICATE')
+        seen.add(key)
+        if role==ROLE or (conditional and 'user:'+c.OWNER in members):conflict=True
+    return 'POLICY_TARGET_CONFLICT' if conflict else 'POLICY_TARGET_CLEAR'
+
+
+def one_read(step,account_id,token,deadline):
+    status=None;raw=None;headers=None
+    try:
+        method,url,body=descriptor(step,account_id)
+        c.need(c.matches(r'[A-Za-z0-9._~+/=-]{20,4096}',token), 'TOKEN_SHAPE')
+        headers={'Authorization':'Bearer '+token,'x-goog-user-project':'signmons'}
+        payload=None
+        if body is not None:
+            payload=c.canonical(body).encode()
+            headers['Content-Type']='application/json'
+        try:
+            status,_,raw=t.bounded_http(method,url,payload,headers,deadline,limit=65536)
+        except Exception as error:
+            label=error.args[0] if len(error.args)==1 and type(error.args[0]) is str else None
+            return None,label if label in READ_CATEGORIES[8:] else 'TRANSPORT_UNCONFIRMED',None
+        status=status if type(status) is int and 100<=status<=599 else None
+        if step=='ROLE' and status==404:
+            return status,'ROLE_NOT_FOUND_RESPONSE',None
+        if status!=200:
+            return status,'HTTP_STATUS_UNEXPECTED',None
+        try:value=c.strict_json(raw,65536)
+        except c.Stop:return status,'RESPONSE_UNSUPPORTED',None
+        return status,'VERIFIED',value
+    finally:token=None;raw=None;headers=None
+
+
+def observe(result, token, start, reserve, root, proof):
+    observation={'outcome':'PREFLIGHT_UNCONFIRMED','reads':[],'accountIdSha256':None,
+                 'projectPermissions':dict.fromkeys(PROJECT_PERMISSIONS,None),
+                 'accountPermissions':dict.fromkeys(ACCOUNT_PERMISSIONS,None)}
+    result['observation']=observation
+    account_id=None
+    role_state=None
+    policy_state=None
+    last=time.time();mono=time.monotonic();origin=last
+    try:
+        for index,step in enumerate(READS):
+            now=time.time()
+            c.need(start<=now<start+TIMES['cutoff'] and now>=last and abs((now-origin)-(time.monotonic()-mono))<=2, 'IT1_WINDOW')
+            last=now
+            reserve(root/('http-'+str(index)+'.json'),proof)
+            result['directHttps']+=1
+            deadline=time.monotonic()+min(LIMITS['httpSeconds'],start+TIMES['lastRequestExit']-time.time())
+            status,category,value=one_read(step,account_id,token,deadline)
+            row={'step':step,'httpStatus':status,'category':category}
+            observation['reads'].append(row)
+            try:
+                if step=='ROLE' and category=='ROLE_NOT_FOUND_RESPONSE':
+                    role_state=category
+                    continue
+                if category!='VERIFIED':return
+                if step=='SERVICE_ACCOUNT':
+                    account_id=account_number(value)
+                    observation['accountIdSha256']=c.digest(account_id)
+                elif step=='ROLE':
+                    role_state=role_category(value)
+                    row['category']=role_state
+                elif step=='PROJECT_PERMISSIONS':
+                    observation['projectPermissions']=permission_flags(value,PROJECT_PERMISSIONS)
+                elif step=='ACCOUNT_PERMISSIONS':
+                    observation['accountPermissions']=permission_flags(value,ACCOUNT_PERMISSIONS)
+                    if all(observation['accountPermissions'][p] for p in t.PERMISSIONS['identity']):
+                        observation['outcome']='ACCESS_ALREADY_SUFFICIENT'
+                        return
+                    if not observation['accountPermissions']['iam.serviceAccounts.getIamPolicy']:return
+                else:
+                    policy_state=policy_category(value)
+                    row['category']=policy_state
+            except c.Stop:
+                row['category']='RESPONSE_UNSUPPORTED'
+                return
+            finally:value=None
+        ap=observation['accountPermissions']
+        account_admin=all(ap[p] for p in ACCOUNT_PERMISSIONS if p!='iam.serviceAccounts.getAccessToken') and ap['iam.serviceAccounts.getAccessToken'] is False
+        if role_state=='ROLE_DEFINITION_MATCH' and account_admin and policy_state=='POLICY_TARGET_CLEAR' and observation['projectPermissions']['iam.roles.get']:
+            observation['outcome']='ROLE_PROVENANCE_REQUIRED'
+        elif (role_state=='ROLE_NOT_FOUND_RESPONSE' and policy_state=='POLICY_TARGET_CLEAR' and
+              all(observation['projectPermissions'].values()) and account_admin):
+            observation['outcome']='READY_FOR_REPAIR_REVIEW'
+    finally:token=None;account_id=None
+
+
+def scope_vectors():
+    sample='123456789012345678901'
+    result=[]
+    for step in READS:
+        method,url,body=descriptor(step,sample)
+        result.append({'step':step,'method':method,'url':url.replace(sample,'<verified-numeric-id>'),'body':body})
+    return result
+
+
+def preflight():
+    scope=c.strict_json(c.local_bytes(G/(PREFIX+'SCOPE_20261203.json')),1048576)
+    raw=c.read_receipt({'commit':COMMIT,'path':PREFIX+'DECISION_20261203.json','sha256':DECISION_SHA256})
+    d=c.strict_json(raw)
+    c.need(c.digest(raw)==DECISION_SHA256 and d['owner']=='Debynyhan Banks' and
+           d['decision']=='APPROVE_EXACT_IT1_PREREQUISITE_READ_ONCE' and d['externalActionAuthorized'] is True and
+           d['noOverlapConfirmed'] is True and d['reachableFiveMinutes'] is True and
+           d['scopeSha256']==c.digest(scope) and d['operationId']==scope['operationId'],'IT1_AUTHORITY')
+    S=c.timestamp(d['start']);approved=c.timestamp(d['approvedAt'])
+    c.need(approved<=S<=approved+600 and c.timestamp(d['reachableFrom'])<=S and c.timestamp(d['reachableUntil'])>=S+300 and S<=time.time()<S+150,'IT1_WINDOW')
+    template=c.local_bytes(G/(PREFIX+'OPERATOR_TEMPLATE_20261203.py.txt'))
+    expected=template.replace(b'PENDING_EXACT_IT1_APPROVAL',COMMIT.encode(),1).replace(b'PENDING_EXACT_IT1_APPROVAL',DECISION_SHA256.encode(),1)
+    c.need(c.local_bytes(__file__)==expected and c.digest(template)==scope['operatorTemplateSha256'],'IT1_OPERATOR')
+    c.need(scope['limits']==LIMITS and scope['relativeSeconds']==TIMES and scope['descriptors']==scope_vectors() and
+           scope['target']==TARGET and scope['role']==ROLE,'IT1_VECTOR')
+    c.need(TOKEN_ARGV==scope['tokenArgv'] and PROJECT_ARGV==scope['projectArgv'],'IT1_VECTOR')
+    for name,h in scope['sourceFiles'].items():
+        c.need(c.digest(c.local_bytes(B/name))==h,'IT1_SOURCE_DRIFT')
+        c.need(c.digest(subprocess.check_output(['/usr/bin/git','show',scope['sourceCommit']+':'+name],cwd=B,timeout=5))==h,'IT1_COMMITTED_SOURCE')
+    for name,h in scope['sdkFiles'].items():c.need(c.digest(pathlib.Path(name).read_bytes())==h,'IT1_SDK_DRIFT')
+    c.need(sys.platform=='darwin' and sys.version_info[:3]==(3,14,2),'IT1_RUNTIME')
+    c.need(S<=time.time()<S+150,'IT1_WINDOW')
+    return scope,d,S
+def main():
+    c.need(sys.argv[1:]==[],'IT1_ARGUMENT');scope,d,S=preflight()
+    root=pathlib.Path('/private/tmp/signmons-it1-'+scope['operationId']);os.umask(0o077)
+    root.mkdir(mode=0o700)
+    disk=t.load('p08-key-correction-20261110/correction.py','it1_storage')
+    acl=t.load('p08-narrow-access-check-local-20261101/source/access_check.py','it1_config')
+    fd=os.open(root/'entry.lock',os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)
+    fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    proof={'operationId':scope['operationId'],'scopeSha256':c.digest(scope),'decisionCommit':COMMIT}
+    disk.reserve(root/'attempt.json',proof)
+    result={**proof,'phase':'CONFIGURATION','category':'CHECK_UNCONFIRMED','cliReservations':0,
+            'directHttps':0,'directCacheReads':0,'sql':0,'sdkInternalRequestCount':'UNKNOWN',
+            'observation':None,'configurationUnchanged':False,'normalProcessReturn':False,'independentGroupAbsence':'NOT_MEASURED'}
+    before=None;raw=None;token=None;number=None;expected=None;cleaning=False
+    def interrupted(*args):
+        if not cleaning:raise KeyboardInterrupt()
+    handlers={sig:signal.signal(sig,interrupted) for sig in (signal.SIGINT,signal.SIGTERM)}
+    try:
+        with acl.http_deadline(8):
+            c.need(os.environ.get('HOME')=='/Users/debynyhanbanks','IT1_HOME')
+            before=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)
+        env={'HOME':'/Users/debynyhanbanks','PATH':'/usr/bin:/bin:/opt/homebrew/bin','LANG':'en_US.UTF-8',
+             'PYTHONDONTWRITEBYTECODE':'1','CLOUDSDK_PYTHON':t.PYTHON,
+             'CLOUDSDK_CORE_DISABLE_FILE_LOGGING':'true','CLOUDSDK_CORE_MAX_LOG_DAYS':'0',
+             'CLOUDSDK_CORE_DISABLE_USAGE_REPORTING':'true','CLOUDSDK_CORE_DISABLE_PROMPTS':'true','CLOUDSDK_CORE_LOG_HTTP':'false'}
+        c.need(S<=time.time()<S+150,'IT1_WINDOW')
+        result['phase']='PROJECT';result['cliReservations']=1
+        disk.reserve(root/'cli-reservation.json',proof)
+        raw=t.owned_process(PROJECT_ARGV,time.monotonic()+30,env,limit=65536)
+        project=c.strict_json(raw,65536)
+        c.need(type(project) is dict and project.get('projectId')=='signmons' and project.get('lifecycleState')=='ACTIVE' and c.matches(r'[1-9][0-9]{5,24}',project.get('projectNumber')) and c.digest(project['projectNumber'])==scope['projectNumberSha256'],'PROJECT_UNCONFIRMED')
+        number=project['projectNumber'];project=None;raw=None
+        c.need(S<=time.time()<S+150,'IT1_WINDOW')
+        result['phase']='TOKEN';result['cliReservations']=2
+        restore=t.load('p08-restoration-local-20261028/source/restore.py','it1_environment')
+        with acl.http_deadline(8):restore.local_environment_gate()
+        raw=t.owned_process(TOKEN_ARGV,time.monotonic()+30,env,limit=65536)
+        token=raw.decode('utf-8','strict').strip();raw=None
+        c.need(c.matches(r'[A-Za-z0-9._~+/=-]{20,4096}',token),'TOKEN_SHAPE')
+        c.need(S<=time.time()<S+150,'IT1_WINDOW')
+        result['phase']='HTTP'
+        observe(result,token,S,disk.reserve,root,proof)
+        token=None;number=None
+        result['normalProcessReturn']=True;result['category']='OBSERVATION_COMPLETE'
+    except BaseException as error:
+        code=error.args[0] if type(error) is c.Stop and len(error.args)==1 else None
+        result['category']=code if type(code) is str and code in scope['processCategories'] else 'CHECK_UNCONFIRMED'
+    finally:
+        cleaning=True;raw=None;token=None;number=None;expected=None;project=None
+        if before is not None:
+            try:
+                with acl.http_deadline(8):result['configurationUnchanged']=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)==before
+            except BaseException:pass
+        result['completedAt']=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        result['onTime']=time.time()<S+220
+        disk.reserve(root/'result.json',result)
+        for sig,handler in handlers.items():signal.signal(sig,handler)
+        os.close(fd)
+    print(c.canonical(result))
+if __name__=='__main__':
+    try:main()
+    except BaseException:print('{"phase":"ENTRY","category":"CHECK_UNCONFIRMED"}')
