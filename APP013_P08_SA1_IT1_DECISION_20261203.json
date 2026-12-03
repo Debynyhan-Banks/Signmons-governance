@@ -1,0 +1,15 @@
+{
+  "approvedAt": "2026-12-03T22:54:23Z",
+  "decision": "APPROVE_EXACT_IT1_PREREQUISITE_READ_ONCE",
+  "externalActionAuthorized": true,
+  "noOverlapConfirmed": true,
+  "operationId": "b090d1bd-4aec-4e27-97b7-5fae75d1a3ea",
+  "owner": "Debynyhan Banks",
+  "ownerReply": "Approve exact IT1 read, no overlap, reachable five minutes",
+  "reachableFiveMinutes": true,
+  "reachableFrom": "2026-12-03T22:54:23Z",
+  "reachableUntil": "2026-12-03T22:59:48Z",
+  "reviewCommit": "9c6b92e",
+  "scopeSha256": "deb48ad46b915535bfcdcbf947af4ad35ac4bf31b0b4c502ee2baa0d2f063de2",
+  "start": "2026-12-03T22:54:48Z"
+}
