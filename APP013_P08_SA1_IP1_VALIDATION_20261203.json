@@ -1,0 +1,51 @@
+{
+  "actualIamMutations": 0,
+  "fullEntryCases": [
+    "verified_subset",
+    "wrong_project",
+    "nonzero_token",
+    "missing_readiness",
+    "http_interrupted"
+  ],
+  "initialFixtureCorrections": [
+    "Expected native request includes owner principal argument",
+    "Imported BytesIO for the bounded response double"
+  ],
+  "observedAt": "2026-12-03T22:39:25Z",
+  "privateReads": 0,
+  "projectionAndBoundaryCases": [
+    "all",
+    "partial",
+    "empty_list",
+    "empty_object",
+    "null",
+    "duplicate_value",
+    "wrong_member",
+    "storage_kind",
+    "duplicate_key",
+    "invalid_json",
+    "redirect",
+    "denied",
+    "missing",
+    "server_error",
+    "HTTP_TIMEOUT",
+    "HTTP_DEADLINE",
+    "HTTP_CLOSEOUT_UNKNOWN",
+    "HTTP_UNCONFIRMED",
+    "invalid_vector",
+    "invalid_vector",
+    "invalid_vector",
+    "invalid_token",
+    "bounded_http_actual_success",
+    "bounded_http_rejects_oversize",
+    "actual_redirect_handler_refuses_follow"
+  ],
+  "providerCalls": 0,
+  "reusedProcessAndDeadlineTests": 2,
+  "sameBQ8RequestAndHttpSeconds": true,
+  "scopeSha256": "a243c79a462908967491ebaf3b2863b482d05eb978e82ba973ce43ca0a417767",
+  "sdkPinsVerified": 882,
+  "sourceCommit": "e01ef47a39204acd8c232053b97d0a5e73fc2710",
+  "sourcePinsVerified": 31,
+  "status": "LOCALLY_TESTED_PENDING_EXACT_APPROVAL"
+}

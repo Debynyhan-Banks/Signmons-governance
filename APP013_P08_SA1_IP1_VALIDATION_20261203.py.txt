@@ -1,0 +1,284 @@
+"""Derive the one-resource IP1 diagnostic from reviewed BP2 seams and test it offline."""
+from contextlib import redirect_stdout
+from datetime import datetime, timezone
+from io import BytesIO, StringIO
+from pathlib import Path
+import copy
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+import uuid
+import unittest
+from unittest.mock import patch
+
+B=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+G=Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+T=Path('/private/tmp/signmons-ip1-preparation')
+PREFIX='APP013_P08_SA1_IP1_'
+PY='/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14'
+
+def audit(event,args):
+    if event in ('socket.connect','socket.getaddrinfo','socket.bind','os.system'):
+        raise AssertionError('NETWORK_FORBIDDEN')
+    if event=='subprocess.Popen' and args[0] not in (PY,'/usr/bin/git'):
+        raise AssertionError('NONLOCAL_PROCESS_FORBIDDEN')
+    if event=='open' and isinstance(args[0],(str,bytes)) and any(s in os.fsdecode(args[0]) for s in ('/.config/gcloud','/.aws/','/.netrc')):
+        raise AssertionError('PRIVATE_PATH_FORBIDDEN')
+sys.addaudithook(audit)
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c
+import transport as t
+
+def stamp(seconds):
+    return datetime.fromtimestamp(seconds,timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+source=G/'APP013_P08_SA1_BP2_OPERATOR_TEMPLATE_20261203.py.txt'
+text=source.read_text().replace('BP2','IP1').replace('bp2','ip1')
+text=text.replace('exact structured service-agent observation','exact owner permissions on the build service account')
+text=text.replace("PERMISSIONS=tuple(t.PERMISSIONS['bucket'])","PERMISSIONS=tuple(t.PERMISSIONS['identity'])\nHTTP_SECONDS=10\nTARGET='signmons-build@signmons.iam.gserviceaccount.com'\nCOMBINED_LIMIT=65536")
+begin=text.index('def descriptor(')
+end=text.index('def preflight():',begin)
+text=text[:begin]+'''def descriptor(number,number_hash):
+    c.need(c.matches(r'[1-9][0-9]{5,24}',number) and c.digest(number)==number_hash,'IP1_PROJECT')
+    return {'method':'POST','url':'https://iam.googleapis.com/v1/projects/-/serviceAccounts/'+TARGET+':testIamPermissions','body':{'permissions':list(PERMISSIONS)}}
+
+def observe_http(d,token,number,number_hash,deadline):
+    raw=None; headers=None; response_headers=None; parsed=None
+    value={'httpStatus':None,'outcome':'UNKNOWN','failureCategory':'NOT_OBSERVED','permissions':dict.fromkeys(PERMISSIONS,None)}
+    try:
+        c.need(d==descriptor(number,number_hash) and TARGET==t.IDENTITY and urllib.parse.urlsplit(d['url']).hostname=='iam.googleapis.com','IP1_HTTP_VECTOR')
+        c.need(c.matches(r'[A-Za-z0-9._~+/=-]{20,4096}',token),'TOKEN_SHAPE')
+        headers={'Authorization':'Bearer '+token,'x-goog-user-project':'signmons','Content-Type':'application/json'}
+        try:
+            status,response_headers,raw=t.bounded_http(d['method'],d['url'],c.canonical(d['body']).encode(),headers,deadline,limit=COMBINED_LIMIT)
+        except Exception as error:
+            tag=error.args[0] if len(error.args)==1 and type(error.args[0]) is str else None
+            value['failureCategory']=tag if tag in ('HTTP_TIMEOUT','HTTP_DEADLINE','HTTP_CLOSEOUT_UNKNOWN','HTTP_TIMER_CONFLICT','HTTP_UNCONFIRMED') else 'TRANSPORT_UNCONFIRMED'
+            return value
+        if type(status) is int and 100<=status<=599:value['httpStatus']=status
+        if type(status) is not int or status!=200:
+            value['failureCategory']='HTTP_STATUS_UNEXPECTED'
+            return value
+        value['failureCategory']='RESPONSE_UNSUPPORTED'
+        try:parsed=c.strict_json(raw,COMBINED_LIMIT)
+        except c.Stop:return value
+        if type(parsed) is not dict or set(parsed)!={'permissions'}:return value
+        rows=parsed['permissions']
+        if type(rows) is not list or not all(type(x) is str and x in PERMISSIONS for x in rows) or len(rows)!=len(set(rows)):return value
+        value['permissions']={p:p in rows for p in PERMISSIONS}
+        value['outcome']='ALL_REQUIRED' if all(value['permissions'].values()) else 'REQUIRED_MISSING'
+        value['failureCategory']=None
+        return value
+    finally:token=None;raw=None;headers=None;response_headers=None;parsed=None;number=None
+
+'''+text[end:]
+text=text.replace("S<=c.timestamp(scope['latestStart']) and S<=time.time()<S+90", "c.timestamp(d['reachableFrom'])<=S and c.timestamp(d['reachableUntil'])>=S+240 and S<=time.time()<S+90")
+text=text.replace("c.need(list(PERMISSIONS)==scope['permissions'],'IP1_PERMISSION_VECTOR')", "c.need(list(PERMISSIONS)==scope['permissions'] and TARGET==scope['target'] and scope['limits']['httpSeconds']==HTTP_SECONDS and scope['limits']['httpBodyBytes']==COMBINED_LIMIT,'IP1_PERMISSION_VECTOR')")
+begin=text.index('        # Import only the existing pure classifier')
+end=text.index("        c.need(S<=time.time()<S+90,'IP1_WINDOW')",begin)
+text=text[:begin]+text[end:]
+text=text.replace("time.monotonic()+30,sq)","time.monotonic()+HTTP_SECONDS)")
+text=text.replace("        result['observation']=observe_http(descriptor(number,scope['projectNumberSha256']),token,number,scope['projectNumberSha256'],time.monotonic()+HTTP_SECONDS)","        vector=descriptor(number,scope['projectNumberSha256'])\n        c.need(vector==scope['descriptor'],'IP1_HTTP_VECTOR')\n        result['observation']=observe_http(vector,token,number,scope['projectNumberSha256'],time.monotonic()+HTTP_SECONDS)")
+text=text.replace("result['normalProcessReturn']=True;result['category']='HTTP_OBSERVED'","result['normalProcessReturn']=True;result['category']='OBSERVATION_COMPLETE'")
+
+cleanup=(G/'APP013_P08_SA1_BP2_CLOSEOUT_20261203.py.txt').read_text().replace('BP2','IP1').replace('bp2','ip1')
+begin=cleanup.index('def observation(')
+end=cleanup.index('def purge(',begin)
+cleanup=cleanup[:begin]+'''def observation(v,scope):
+    if v is None:return
+    assert type(v) is dict and set(v)=={'httpStatus','outcome','failureCategory','permissions'}
+    assert v['httpStatus'] is None or type(v['httpStatus']) is int and 100<=v['httpStatus']<=599
+    assert v['outcome'] in ('UNKNOWN','ALL_REQUIRED','REQUIRED_MISSING')
+    assert v['failureCategory'] in scope['observationFailures']
+    assert type(v['permissions']) is dict and set(v['permissions'])==set(scope['permissions'])
+    if v['outcome']=='UNKNOWN':
+        assert v['failureCategory'] is not None and all(x is None for x in v['permissions'].values())
+    else:
+        assert v['httpStatus']==200 and v['failureCategory'] is None and all(type(x) is bool for x in v['permissions'].values())
+        assert (v['outcome']=='ALL_REQUIRED')==all(v['permissions'].values())
+
+'''+cleanup[end:]
+
+# Reuse current source and SDK pins from the exact BP2 CLI vectors.
+base=c.strict_json(c.local_bytes(G/'APP013_P08_SA1_BP2_SCOPE_20261203.json'),1048576)
+scope=copy.deepcopy(base)
+for key in ('latestStart','errorDomains','errorReasons','errorStatuses','permissionCategories'):
+    del scope[key]
+number='123456789012'
+number_hash=c.digest(number)
+template_ns={'__name__':'INERT'}
+exec(compile(text,'IP1_TEMPLATE','exec'),template_ns)
+dsc=template_ns['descriptor'](number,number_hash)
+scope.update(action='READ_EXACT_BUILD_ACCOUNT_EFFECTIVE_PERMISSION_SUBSET_ONCE',operationId=str(uuid.uuid4()),
+             target=t.IDENTITY,descriptor=dsc,permissions=list(t.PERMISSIONS['identity']),
+             operatorTemplateSha256=c.digest(text.encode()),closeoutSha256=c.digest(cleanup.encode()),
+             observationFailures=(None,'NOT_OBSERVED','HTTP_STATUS_UNEXPECTED','RESPONSE_UNSUPPORTED','HTTP_TIMEOUT',
+                                  'HTTP_DEADLINE','HTTP_CLOSEOUT_UNKNOWN','HTTP_TIMER_CONFLICT','HTTP_UNCONFIRMED','TRANSPORT_UNCONFIRMED'),
+             approvalBinding='Choose S once within ten minutes of exact approval and confirmed no overlap/reachability. Dispatch before S+90, local closeout S+180, purge before S+240.')
+scope['limits']['httpSeconds']=10
+scope['relativeSeconds']['lastRequestExit']=100
+scope['processCategories']=[x.replace('BP2','IP1') for x in base['processCategories']]
+scope['categories']=scope['processCategories']+['CHECK_UNCONFIRMED','OBSERVATION_COMPLETE']
+scope['retention']='Transient project number, company token and IAM response. Retain numeric HTTP status, fixed classification and three permission booleans only, plus binding/count/clock/cleanup fields.'
+assert scope['tokenArgv']==template_ns['TOKEN_ARGV'] and scope['projectArgv']==template_ns['PROJECT_ARGV']
+
+# Exercise the actual BQ8 transport descriptor for exact verb, URL, body and deadline.
+from test_release import plan, ProcessTests
+native=object.__new__(t.NativeTransport)
+native.p=plan('BUILD_QUALIFY'); native.active=('owner_permissions',{'kind':'identity'})
+with patch.object(native,'_request',return_value={'permissions':[]}) as req:
+    native.http_call('owner_permissions',{'kind':'identity'},10)
+assert req.call_args.args==(dsc['method'],dsc['url'],dsc['body'],10,'owner'), (req.call_args,dsc)
+assert t.call_seconds('owner_permissions',native.p['inventory']['owner_permissions'])==10
+
+for name,h in scope['sourceFiles'].items():
+    assert c.digest(c.local_bytes(B/name))==h
+    assert c.digest(subprocess.check_output(['/usr/bin/git','show',scope['sourceCommit']+':'+name],cwd=B,timeout=5))==h
+for name,h in scope['sdkFiles'].items():assert c.digest(Path(name).read_bytes())==h
+
+TOKEN='SYNTHETIC_TOKEN_NEVER_RETAIN_1234567890'
+rows=scope['permissions']
+pairs=[('all',200,{'permissions':rows},'ALL_REQUIRED',None),('partial',200,{'permissions':rows[:-1]},'REQUIRED_MISSING',None),
+       ('empty_list',200,{'permissions':[]},'REQUIRED_MISSING',None),('empty_object',200,{},'UNKNOWN','RESPONSE_UNSUPPORTED'),
+       ('null',200,{'permissions':None},'UNKNOWN','RESPONSE_UNSUPPORTED'),('duplicate_value',200,{'permissions':rows+rows[:1]},'UNKNOWN','RESPONSE_UNSUPPORTED'),
+       ('wrong_member',200,{'permissions':['SYNTHETIC_PRIVATE']},'UNKNOWN','RESPONSE_UNSUPPORTED'),
+       ('storage_kind',200,{'kind':'storage#testIamPermissionsResponse','permissions':rows},'UNKNOWN','RESPONSE_UNSUPPORTED'),
+       ('duplicate_key',200,b'{"permissions":[],"permissions":[]}', 'UNKNOWN','RESPONSE_UNSUPPORTED'),
+       ('invalid_json',200,b'not json SYNTHETIC_PRIVATE','UNKNOWN','RESPONSE_UNSUPPORTED'),
+       ('redirect',302,b'', 'UNKNOWN','HTTP_STATUS_UNEXPECTED'),('denied',403,b'SYNTHETIC_PRIVATE','UNKNOWN','HTTP_STATUS_UNEXPECTED'),
+       ('missing',404,b'', 'UNKNOWN','HTTP_STATUS_UNEXPECTED'),('server_error',503,b'', 'UNKNOWN','HTTP_STATUS_UNEXPECTED')]
+results=[]
+for name,status,payload,outcome,category in pairs:
+    raw=payload if type(payload) is bytes else c.canonical(payload).encode()
+    with patch.object(t,'bounded_http',return_value=(status,{},raw)) as mock:
+        answer=template_ns['observe_http'](dsc,TOKEN,number,number_hash,time.monotonic()+10)
+    assert mock.call_count==1 and mock.call_args.args[:3]==(dsc['method'],dsc['url'],c.canonical(dsc['body']).encode())
+    assert answer['httpStatus']==status and answer['outcome']==outcome and answer['failureCategory']==category
+    assert 'SYNTHETIC_' not in c.canonical(answer)
+    results.append(name)
+
+for category in ('HTTP_TIMEOUT','HTTP_DEADLINE','HTTP_CLOSEOUT_UNKNOWN','HTTP_UNCONFIRMED'):
+    with patch.object(t,'bounded_http',side_effect=c.Stop(category)) as http:
+        answer=template_ns['observe_http'](dsc,TOKEN,number,number_hash,time.monotonic()+10)
+    assert http.call_count==1 and answer['failureCategory']==category and answer['outcome']=='UNKNOWN' and answer['httpStatus'] is None
+    results.append(category)
+
+for bad in ({**dsc,'method':'GET'},{**dsc,'url':'https://example.invalid'},{**dsc,'body':{'permissions':rows[:-1]}}):
+    with patch.object(t,'bounded_http') as http:
+        try:template_ns['observe_http'](bad,TOKEN,number,number_hash,time.monotonic()+10)
+        except c.Stop as e:assert str(e)=='IP1_HTTP_VECTOR'
+        else:raise AssertionError('bad vector accepted')
+        assert http.call_count==0
+    results.append('invalid_vector')
+
+with patch.object(t,'bounded_http') as http:
+    try:template_ns['observe_http'](dsc,'invalid',number,number_hash,time.monotonic()+10)
+    except c.Stop as e:assert str(e)=='TOKEN_SHAPE'
+    else:raise AssertionError('bad token accepted')
+    assert http.call_count==0
+results.append('invalid_token')
+
+# Actual bounded reader/POST/close adapter, fed fixture responses in a socket-free opener.
+class Response(BytesIO):
+    code=200
+    headers={}
+for label,raw,outcome in [('bounded_http_actual_success',c.canonical({'permissions':rows}).encode(),'ALL_REQUIRED'),
+                          ('bounded_http_rejects_oversize',b'x'*65537,'UNKNOWN')]:
+    response=Response(raw)
+    with patch.object(t.urllib.request,'build_opener') as opener:
+        opener.return_value.open.return_value=response
+        observed=template_ns['observe_http'](dsc,TOKEN,number,number_hash,time.monotonic()+10)
+        request=opener.return_value.open.call_args.args[0]
+        assert request.get_method()=='POST' and request.full_url==dsc['url'] and request.data==c.canonical(dsc['body']).encode()
+    assert observed['outcome']==outcome and response.closed
+    results.append(label)
+assert t.NoRedirect().redirect_request(None,None,302,'fixture',{},'https://example.invalid') is None
+results.append('actual_redirect_handler_refuses_follow')
+
+real_popen=subprocess.Popen
+real_load=t.load
+entry_cases=[]
+close_ns={}
+exec(compile(cleanup,'IP1_CLOSEOUT','exec'),close_ns)
+for case in ('verified_subset','wrong_project','nonzero_token','missing_readiness','http_interrupted'):
+    with tempfile.TemporaryDirectory(dir=T) as area:
+        area=Path(area)
+        g=area/'governance';g.mkdir()
+        one=copy.deepcopy(scope);one['operationId']=str(uuid.uuid4());one['projectNumberSha256']=number_hash
+        S=int(time.time());commit='1'*40
+        d={'owner':'Debynyhan Banks','decision':'APPROVE_EXACT_IP1_READ_ONCE','externalActionAuthorized':True,
+           'noOverlapConfirmed':True,'reachableFourMinutes':case!='missing_readiness','scopeSha256':c.digest(one),'operationId':one['operationId'],
+           'start':stamp(S),'approvedAt':stamp(S),'reachableFrom':stamp(S),'reachableUntil':stamp(S+240)}
+        raw=c.canonical(d).encode()
+        (g/(PREFIX+'SCOPE_20261203.json')).write_text(json.dumps(one))
+        (g/(PREFIX+'OPERATOR_TEMPLATE_20261203.py.txt')).write_text(text)
+        bound=text.replace('PENDING_EXACT_IP1_APPROVAL',commit,1).replace('PENDING_EXACT_IP1_APPROVAL',c.digest(raw),1)
+        path=g/'bound.py';path.write_text(bound)
+        ns={'__name__':'INERT','__file__':str(path)}
+        exec(compile(bound,str(path),'exec'),ns);ns['G']=g
+        acl=t.load('p08-narrow-access-check-local-20261101/source/access_check.py','ip1_config_fixture')
+        restore=t.load('p08-restoration-local-20261028/source/restore.py','ip1_environment_fixture')
+        calls=[]
+        def load(rel,name):
+            if name=='ip1_config':return acl
+            if name=='ip1_environment':return restore
+            return real_load(rel,name)
+        def popen(argv,**kwargs):
+            if argv in (one['projectArgv'],one['tokenArgv']):
+                calls.append(argv)
+                if argv==one['projectArgv']:
+                    output={'projectId':'signmons','projectNumber':'999999999999' if case=='wrong_project' else number,'lifecycleState':'ACTIVE'}
+                    code='print('+repr(json.dumps(output))+')'
+                else:code='import sys;sys.exit(1)' if case=='nonzero_token' else 'print('+repr(TOKEN)+')'
+                return real_popen([PY,'-I','-B','-c',code],**kwargs)
+            assert argv[0]=='/usr/bin/git'
+            return real_popen(argv,**kwargs)
+        stream=StringIO();root=Path('/private/tmp/signmons-ip1-'+one['operationId'])
+        synthetic_raw=c.canonical({'permissions':rows[:-1]}).encode()
+        effect=KeyboardInterrupt() if case=='http_interrupted' else None
+        with patch.object(c,'read_receipt',return_value=raw),patch.object(t,'load',side_effect=load), \
+             patch.object(acl,'config_snapshot',return_value='synthetic-config'),patch.object(restore,'local_environment_gate',return_value=None), \
+             patch.object(subprocess,'Popen',side_effect=popen),patch.object(sys,'argv',[str(path)]), \
+             patch.object(t,'bounded_http',return_value=(200,{},synthetic_raw),side_effect=effect) as wire,redirect_stdout(stream):
+            if case=='missing_readiness':
+                try:ns['main']()
+                except c.Stop as e:assert str(e)=='IP1_AUTHORITY'
+                else:raise AssertionError('readiness bypass')
+                assert not root.exists() and not calls and wire.call_count==0
+                entry_cases.append(case);continue
+            ns['main']()
+            try:ns['main']()
+            except FileExistsError:pass
+            else:raise AssertionError('replay')
+            assert len(calls)==(1 if case=='wrong_project' else 2)
+            assert wire.call_count==int(case in ('verified_subset','http_interrupted'))
+        assert TOKEN not in stream.getvalue()
+        result=json.loads(stream.getvalue())
+        if case=='verified_subset':assert result['observation']['outcome']=='REQUIRED_MISSING'
+        if case=='http_interrupted':assert result['observation'] is None and result['directHttps']==1
+        if case in ('wrong_project','nonzero_token'):assert result['directHttps']==0
+        with patch.object(time,'time',return_value=S+100):
+            complete=close_ns['purge'](c,one,d,commit,True)
+        assert complete['closeout']['rootAbsent'] and not root.exists()
+        entry_cases.append(case)
+
+suite=unittest.defaultTestLoader.loadTestsFromTestCase(ProcessTests)
+validation_log=StringIO()
+with patch.object(sys,'executable',PY):
+    reused=unittest.TextTestRunner(stream=validation_log).run(suite)
+assert reused.wasSuccessful(),validation_log.getvalue()
+date='20261203'
+record={'status':'LOCALLY_TESTED_PENDING_EXACT_APPROVAL','observedAt':stamp(time.time()),'sourceCommit':scope['sourceCommit'],
+        'scopeSha256':c.digest(scope),'sourcePinsVerified':len(scope['sourceFiles']),'sdkPinsVerified':len(scope['sdkFiles']),
+        'projectionAndBoundaryCases':results,'fullEntryCases':entry_cases,'reusedProcessAndDeadlineTests':reused.testsRun,
+        'initialFixtureCorrections':['Expected native request includes owner principal argument','Imported BytesIO for the bounded response double'],
+        'sameBQ8RequestAndHttpSeconds':True,
+        'providerCalls':0,'privateReads':0,'actualIamMutations':0}
+for suffix,data in [('OPERATOR_TEMPLATE',text),('CLOSEOUT',cleanup),('VALIDATION',Path(__file__).read_text())]:
+    (T/(PREFIX+suffix+'_'+date+'.py.txt')).write_text(data)
+for suffix,data in [('SCOPE',scope),('VALIDATION',record)]:
+    (T/(PREFIX+suffix+'_'+date+'.json')).write_text(json.dumps(data,indent=2,sort_keys=True)+'\n')
+print(json.dumps(record,sort_keys=True))
