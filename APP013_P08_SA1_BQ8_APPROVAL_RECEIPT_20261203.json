@@ -1,0 +1,12 @@
+{
+  "answer": "Approve exact BQ8 read-only qualification",
+  "approvalContext": "Direct reply to exact BQ8 review5df1401 scope06a8e84c",
+  "approvalDeadline": "2026-12-03T22:31:58Z",
+  "externalActionAuthorized": true,
+  "operationId": "b21c1fda-ae05-418b-a31a-5f3ff51c8fa3",
+  "owner": "Debynyhan Banks",
+  "recordedAt": "2026-12-03T22:25:58Z",
+  "reviewCommit": "5df1401",
+  "scope": "Exact BQ8 only, including safe project/policy-failure category retention, stated SDK handling, finite limits, timing, local cleanup/purge and disclosed UNKNOWN limitations",
+  "scopeSha256": "06a8e84cfe06477a48a1d7d2506d7fc7bf2a9b00284ab023c5c7d87630b0c061"
+}
