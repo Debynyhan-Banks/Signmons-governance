@@ -1,0 +1,15 @@
+# BQ8 consumed with QUALIFICATION_UNKNOWN
+
+APP-013 / 3A / P08. Backend e01ef47, exact review 5df1401, scope 06a8e84cfe06477a48a1d7d2506d7fc7bf2a9b00284ab023c5c7d87630b0c061, decision 88f17790f191b846d9a08edc6b87a559ae141dd1, bound plan 15e8819. Worker session 28610 exited 2. Launch 2026-12-03T22:32:58Z, cutoff 2026-12-03T22:33:58Z, work end 2026-12-03T22:47:58Z, cleanup 2026-12-03T22:49:58Z, purge 2026-12-03T22:50:58Z. Prior TR54 coverage and the confirmed attendance covered the full window.
+
+The read-only collector returned QUALIFICATION_UNKNOWN, with fixed residuals QUALIFICATION_UNCONFIRMED. Last reservation owner_permissions. Reservation alone does not establish response or validation success. No usable build prerequisite receipt established. The source runs the four effective-permission checks serially in project, bucket, repository, identity order. Reaching the fourth reservation establishes that the first three comparisons passed, including the repaired bucket. Registry image resolution was not reached. The fourth reservation targets the company's get, actAs and getAccessToken permissions on signmons-build@signmons.iam.gserviceaccount.com. The live result does not distinguish a transport or HTTP failure, unsupported response, interruption, deadline or a missing permission.
+
+The handoff to the Google Cloud IAM administrator is the company principal, the exact build service account and those three permissions. Verify the effective result and record which predicate, if any, is missing before considering a targeted correction. Google documents the IAM test response as the permissions the caller has. The documented role requirements make getAccessToken a hypothesis, with no evidence yet of a specific missing permission. If needed a separately reviewed same-resource read can distinguish HTTP/shape failure from an observed missing permission. No impersonation or access grant is indicated by this result.
+
+References: https://docs.cloud.google.com/iam/docs/reference/rest/v1/projects.serviceAccounts/testIamPermissions and https://docs.cloud.google.com/docs/authentication/rest.
+
+24 reservations: 11 CLI, 12 direct HTTPS, 1 cache, 0 SQL. SDK internal count remains UNKNOWN. Read-only external qualification and local cleanup only.
+
+Independent closeout at 2026-12-03T22:33:58Z verified the actual bound root and receipt/ledger and removed the exact owned artifacts, with absence verified before both deadlines. SDK cache and global lock preserved. Normal process handling completed, independent descendant absence was not separately measured. No provider cleanup calls. BQ8 consumed and attendance released.
+
+Google Cloud IAM administrator owns the exact service-account permission verification. Implementer owns the evidence handoff and any separately reviewed diagnostic if needed. Build stays blocked at this check. Owner retains external and acceptance decisions. Release DISABLED. AUTH_OUTCOME_UNKNOWN. Accepted 4/8, 3A OPEN, R1 newly closed 0/27. No scope deviation.
