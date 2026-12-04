@@ -1,0 +1,171 @@
+{
+  "attemptSha256": "4398b7494810371a4f816a07ce8e0755be249fdf957fdf5cb6e1e3c4af7dc0af",
+  "finalPlanSha256": "aa72f6ab0ab8064ca0c70e070e9fb8aa36d9953e5a04eec7d8073c4b841eaaf0",
+  "reservedCalls": [
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "owner"
+    },
+    {
+      "cleanup": false,
+      "kind": "cache",
+      "name": "cache"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "project"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "billing"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "billing_account"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "services"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "identity"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "bucket_policy"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "repository_policy"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "project_policy"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "bucket"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "repository"
+    },
+    {
+      "cleanup": false,
+      "kind": "cli",
+      "name": "tags"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "object_absence"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "owner_permissions"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "owner_permissions"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "owner_permissions"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "owner_permissions"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "registry_metadata"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "registry_metadata"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "registry_metadata"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "registry_metadata"
+    },
+    {
+      "cleanup": false,
+      "kind": "https",
+      "name": "registry_metadata"
+    }
+  ],
+  "result": {
+    "calls": 29,
+    "counts": {
+      "cache": 1,
+      "cli": 11,
+      "https": 17,
+      "sql": 0
+    },
+    "execution": "EXTERNAL",
+    "independent": false,
+    "operationId": "ead9a86c-1df5-4dbf-85c8-79e6ded9d0e6",
+    "receipt": null,
+    "residuals": [
+      "QUALIFICATION_UNCONFIRMED"
+    ],
+    "status": "QUALIFICATION_UNKNOWN"
+  },
+  "scopeSha256": "cd90202d60f3478be34e555dec914083804fd46972e2dbe11412c6339aabe9d1",
+  "sourceCommit": "64c506e12cbd8f199e431ff0ca6bee45f173f7b7",
+  "status": "BQ9_RESULT_RETAINED_PENDING_LOCAL_PURGE"
+}

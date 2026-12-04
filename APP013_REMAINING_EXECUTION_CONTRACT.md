@@ -1,5 +1,7 @@
 # APP-013 remaining execution contract
 
+BQ9 CONSUMED. QUALIFICATION_UNKNOWN. Review 0e9fcea, decision b607899, plan c918c94, scope cd90202d, backend 64c506e. Root absence verified at 2026-12-04T12:53:21Z. APP013_P08_SA1_BQ9_COMPLETION_20261204.md and LOCAL_CLOSEOUT are authoritative. Owner retains the decision for exact local repository IAM correction e0af6b1. Build held. Release DISABLED, AUTH_OUTCOME_UNKNOWN, accepted 4/8, 3A OPEN, R1 newly closed 0/27. No scope deviation.
+
 BQ9 EXACT READ-ONLY QUALIFICATION APPROVED AND BOUND. Review 0e9fcea, scope cd90202d, decision b607899, final plan c918c94 and backend 64c506e. TR55 coverage and the IT1-R1 effective permission repair both passed with independent local root absence. BQ9 starts 7:52 a.m. Eastern, dispatch before 7:53, reads end 8:07, cleanup by 8:09 and purge before 8:10. Build is pending the Artifact Registry IAM version compatibility proposal d5cbca9. Release DISABLED, AUTH_OUTCOME_UNKNOWN, accepted 4/8, 3A OPEN, R1 newly closed 0/27. No scope deviation.
 
 IT1-R1 CONSUMED. REPAIR_VERIFIED. Review 67a8805, decision 828a86f, scope e076ad48, backend 64c506e. APP013_P08_SA1_IT1_R1_COMPLETION_20261204.md and LOCAL_CLOSEOUT record the independent root absence at 2026-12-04T12:31:18Z. The implementer can present the separately approved Build qualification review. The owner retains the qualification decision. Release DISABLED, AUTH_OUTCOME_UNKNOWN, accepted 4/8, 3A OPEN, R1 newly closed 0/27. No scope deviation.
