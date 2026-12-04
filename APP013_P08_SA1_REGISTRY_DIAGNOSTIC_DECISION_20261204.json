@@ -1,0 +1,9 @@
+{
+  "approvedScope": "Exact local registry diagnostic in review 3a43001",
+  "card": "APP013_P08_SA1_REGISTRY_DIAGNOSTIC_CARD_20261204.json",
+  "externalActionAuthorized": false,
+  "localImplementationAuthorized": true,
+  "ownerResponse": "proceed",
+  "review": "3a43001c93066fff0bbc764140adfbaef93773c5",
+  "sourceCommit": "a8870d574fd19b2957a56e4883fb5826fb80a823"
+}
