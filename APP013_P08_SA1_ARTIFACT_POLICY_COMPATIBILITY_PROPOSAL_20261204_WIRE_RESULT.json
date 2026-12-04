@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "branch": "artifactregistry_actual_mutation_get",
+      "requestPolicyVersion": null,
+      "setterRetainedReturnedCondition": true,
+      "setterWireRetainedEtag": true,
+      "simulatedResponseVersion": 1
+    },
+    {
+      "branch": "declarative_mutation_get_with_explicit_v3",
+      "requestPolicyVersion": "3",
+      "setterRetainedReturnedCondition": true,
+      "setterWireRetainedEtag": true,
+      "simulatedResponseVersion": 1
+    },
+    {
+      "branch": "artifactregistry_actual_mutation_get",
+      "requestPolicyVersion": null,
+      "setterRetainedReturnedCondition": true,
+      "setterWireRetainedEtag": true,
+      "simulatedResponseVersion": 3
+    },
+    {
+      "branch": "declarative_mutation_get_with_explicit_v3",
+      "requestPolicyVersion": "3",
+      "setterRetainedReturnedCondition": true,
+      "setterWireRetainedEtag": true,
+      "simulatedResponseVersion": 3
+    },
+    {
+      "branch": "artifactregistry_get_iam_policy",
+      "requestPolicyVersion": null
+    }
+  ],
+  "externalCalls": 0,
+  "limitations": [
+    "The fake response deliberately returns a v3 conditional policy even for a version-omitting GET in one case to isolate serialization; actual provider behavior remains unknown",
+    "This witnesses actual get logic and typed serializer; it does not execute a gcloud command or real IAM operation"
+  ],
+  "realCredentialReads": 0,
+  "status": "LOCAL_INERT_INSTALLED_WIRE_WITNESS"
+}
