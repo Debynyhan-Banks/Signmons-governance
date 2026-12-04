@@ -1,0 +1,10 @@
+{
+  "card": "APP013_P08_SA1_ARTIFACT_POLICY_CORRECTION_CARD_20261204.json",
+  "externalActionAuthorized": false,
+  "localImplementationAuthorized": true,
+  "owner": "Debynyhan Banks",
+  "ownerResponse": "Approve exact local repository IAM correction",
+  "review": "e0af6b14cc0034df5438d832a3f54ca4fe2c817e",
+  "section": "APP-013 / 3A / P08 / SA1",
+  "sourceCommit": "64c506e12cbd8f199e431ff0ca6bee45f173f7b7"
+}
