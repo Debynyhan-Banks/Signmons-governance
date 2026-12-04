@@ -1,5 +1,7 @@
 # APP-013 remaining execution contract
 
+IT1-R2 RENEWAL PROPOSAL READY. Backend f4df7fc. RG2 passed both public metadata chains. Prior IT1-R1 binding expired at 9:20 Eastern. APP013_P08_SA1_IT1_R2_RENEWAL_PROPOSAL_20261204.md and .json pin the verified historical role provenance and propose one etag-protected replacement of its exact expired condition. Local preparation decision pending. Current live prerequisites UNKNOWN. Build held, release DISABLED, AUTH_OUTCOME_UNKNOWN, accepted 4/8, 3A OPEN, R1 newly closed 0/27. No scope deviation.
+
 RG2 CONSUMED. Both exact public image metadata chains passed. The worker reserved 8 HTTPS requests. Review 7153a5c, decision b601f37, scope fe3e23b7, source f4df7fc. Root absence verified at 2026-12-04T14:39:41Z. APP013_P08_SA1_RG2_COMPLETION_20261204.md is authoritative. The owner retains the decision for any follow-up diagnostic and a fresh qualification on a viable credential and IAM window. Build held, release DISABLED, AUTH_OUTCOME_UNKNOWN, accepted 4/8, 3A OPEN, R1 newly closed 0/27. No scope deviation.
 
 CONTROLLED NODE CONFIG REDIRECT VERIFIED LOCALLY. Backend f4df7fc, review 217dd55, local instruction fc9c179. 112 Python and 25 governance tests passed. APP013_P08_SA1_NODE_CONFIG_REDIRECT_COMPLETION_20261204.md and .json record current and committed guards. The exact CDN match is unverified. Next checkpoint is a separately approved public registry proof. Build held, release DISABLED, AUTH_OUTCOME_UNKNOWN, accepted 4/8, 3A OPEN, R1 newly closed 0/27. No scope deviation.
