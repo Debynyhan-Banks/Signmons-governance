@@ -1,0 +1,49 @@
+{
+  "actualCredentialOrCacheReads": 0,
+  "actualIamMutations": 0,
+  "actualProviderCalls": 0,
+  "actualSql": 0,
+  "actualTokenMints": 0,
+  "backend": {
+    "architecture": "PASS",
+    "governanceBaselineWrapper": "PASS",
+    "runtimeSourceChanged": false,
+    "whitespace": "PASS"
+  },
+  "browserQa": {
+    "applicable": false,
+    "reason": "Governance-only inert IAM repair review; no UI or runtime behavior changed"
+  },
+  "buildLintRuntimeTests": {
+    "applicable": false,
+    "reason": "No backend source, dependency, schema, manifest or executable operator changed"
+  },
+  "completedAt": "2026-12-04T10:09:35Z",
+  "governance": {
+    "documentationConsistency": "PASS",
+    "frozenBaseline": "PASS",
+    "jsonParsing": "PASS",
+    "requiredTests": {
+      "failed": 0,
+      "passed": 25
+    },
+    "whitespace": "PASS"
+  },
+  "reviewSha256": "1fcbad7474b5254aba0e6145ae868afa1aae0fed23c5eb5bae2a2f002015ef05",
+  "scopeSha256": "1315bab701ae794f5868194b615434970b51ba41e615f488ae54fecf91d78e81",
+  "sourceValidation": {
+    "backendCommit": "e01ef47a39204acd8c232053b97d0a5e73fc2710",
+    "committedPinsMatch": true,
+    "currentPinsMatch": true,
+    "files": 5
+  },
+  "status": "LOCAL_REPAIR_REVIEW_READY_EXTERNAL_AUTHORITY_PENDING",
+  "timingValidation": {
+    "bindingMaximumSeconds": 7200,
+    "buildMaximumSeconds": 3480,
+    "buildQualificationMaximumSeconds": 1080,
+    "downstreamTransitionMarginSeconds": 1320,
+    "repairPurgeSeconds": 1320,
+    "sumMatchesBindingMaximum": true
+  }
+}

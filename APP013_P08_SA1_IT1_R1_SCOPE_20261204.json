@@ -1,0 +1,97 @@
+{
+  "action": "PREPARE_EXACT_STAGED_BUILD_TOKEN_PERMISSION_REPAIR_REVIEW",
+  "approval": {
+    "externalActionAuthorized": false,
+    "localImplementationAuthorized": true,
+    "owner": "Debynyhan Banks",
+    "ownerDecision": "Approve IT1 design and local preparation",
+    "sourceReviewCommit": "97282693d0f19864d15c25ba384dc0cd66a76646"
+  },
+  "backendSourceCommit": "e01ef47a39204acd8c232053b97d0a5e73fc2710",
+  "binding": {
+    "condition": "request.time < timestamp('<approved-expiry-UTC>')",
+    "maximumSeconds": 7200,
+    "member": "user:debynyhan@signmons.com",
+    "policyVersion": 3,
+    "target": "projects/signmons/serviceAccounts/signmons-build@signmons.iam.gserviceaccount.com"
+  },
+  "currentExternalDecision": null,
+  "currentOperationId": null,
+  "entryEvidence": {
+    "category": "READY_FOR_REPAIR_REVIEW",
+    "consumedOperationId": "b090d1bd-4aec-4e27-97b7-5fae75d1a3ea",
+    "governanceCheckpoint": "30782b5fc6f3d4bcdd4b0728f317f0d999e5e788",
+    "readOnlyScopeSha256": "deb48ad46b915535bfcdcbf947af4ad35ac4bf31b0b4c502ee2baa0d2f063de2"
+  },
+  "exclusions": [
+    "service-account token minting",
+    "build qualification",
+    "build or deployment",
+    "application authentication",
+    "payment or messaging",
+    "SQL or customer data",
+    "automatic retry or rollback",
+    "automatic role or binding deletion"
+  ],
+  "limits": {
+    "automaticRetryAllowed": false,
+    "bytesPerCall": 65536,
+    "callSeconds": {
+      "cli": 30,
+      "https": 10
+    },
+    "cli": 2,
+    "directCacheReads": 0,
+    "directHttps": 12,
+    "hardBillingCap": false,
+    "incrementalAllowanceUsd": 0,
+    "iamWrites": 2,
+    "sql": 0
+  },
+  "outcomes": [
+    "PREFLIGHT_REFUSED",
+    "ALREADY_SUFFICIENT",
+    "ROLE_CREATE_REJECTED",
+    "ROLE_CREATE_UNKNOWN",
+    "ROLE_VERIFIED",
+    "POLICY_WRITE_REJECTED",
+    "POLICY_WRITE_UNKNOWN",
+    "READBACK_MISMATCH",
+    "PROPAGATION_NOT_VERIFIED",
+    "REPAIR_VERIFIED"
+  ],
+  "relativeSeconds": {
+    "cleanupEnd": 1260,
+    "launchCutoff": 60,
+    "policyWriteDispatchCutoff": 600,
+    "propagationCheckCutoff": 1200,
+    "purgeEnd": 1320,
+    "roleWriteDispatchCutoff": 240
+  },
+  "retention": "Raw credentials, role/policy bodies, etags, unrelated principals and error text transient. Retain fixed categories, exact permission booleans, safe semantic digests, counts, timing and cleanup status only.",
+  "role": {
+    "name": "projects/signmons/roles/SignmonsBuildAccessToken",
+    "permissions": [
+      "iam.serviceAccounts.getAccessToken"
+    ],
+    "persistentAdministrativeObject": true,
+    "stage": "GA",
+    "title": "Signmons Build Access Token"
+  },
+  "sourceFiles": {
+    "evidence/APP-013/p08-sa1-release-local-20261129/build.py": "2a4687d88688286bd5fd3a60d261c9b56f12a406c95cfaf82cd653e894138973",
+    "evidence/APP-013/p08-sa1-release-local-20261129/contract.py": "fb92a755bc1ac80e43fe2718a9c436a06004ee9c66871745054d04b533597075",
+    "evidence/APP-013/p08-sa1-release-local-20261129/launch.py": "bf651499f0034380c185b4792de2664f93e5f380c1f277de39ca500f1db06dc6",
+    "evidence/APP-013/p08-sa1-release-local-20261129/qualification.py": "42da5ee2e4c4b766017a3bfeb4cdb933ec8f941b80807cab8de1606d3d237899",
+    "evidence/APP-013/p08-sa1-release-local-20261129/transport.py": "df5d2f09c1cc910e0da8b7cf47e7ccbd349c4f93bfeb1cec4a0408b693757906"
+  },
+  "stage": "APP-013/3A/P08/SA1/IT1-R1",
+  "status": "LOCAL_REPAIR_REVIEW_READY_EXTERNAL_AUTHORITY_PENDING",
+  "timingFit": {
+    "buildMaximumSeconds": 3480,
+    "buildQualificationMaximumSeconds": 1080,
+    "downstreamTransitionMarginSeconds": 1320,
+    "repairPurgeSeconds": 1320,
+    "totalMaximumSeconds": 7200
+  }
+}
