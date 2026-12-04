@@ -1,0 +1,16 @@
+{
+  "approvedValidThrough": "2026-12-04T13:10:00Z",
+  "beforeCloseoutEnd": true,
+  "beforePurgeEnd": true,
+  "completedAt": "2026-12-04T12:21:12Z",
+  "coverageAccepted": true,
+  "decisionCommit": "11ea7adfc6c21fb60cb6909383f4c3c27760452a",
+  "operationId": "9b7b0502-16f0-43eb-ae02-57c682e0841c",
+  "providerCleanupCalls": 0,
+  "retry": false,
+  "rootAbsent": true,
+  "scopeSha256": "2be8d2f44e575f3d2fb852b40dfd5d3d4de3a6f421ca17e236dfbb9655662cdc",
+  "sdkCachePreserved": true,
+  "status": "LOCAL_ROOT_PURGED_AND_ABSENCE_VERIFIED",
+  "workerExitConfirmed": true
+}

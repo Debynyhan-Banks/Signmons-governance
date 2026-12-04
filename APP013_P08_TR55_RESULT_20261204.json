@@ -1,0 +1,18 @@
+{
+  "cacheReserved": 1,
+  "cliReserved": 1,
+  "completedAt": "2026-12-04T12:20:01Z",
+  "configurationUnchanged": true,
+  "decisionCommit": "11ea7adfc6c21fb60cb6909383f4c3c27760452a",
+  "exitCode": 0,
+  "groupAbsent": true,
+  "leaderReaped": true,
+  "localResiduals": [],
+  "onTime": true,
+  "operationId": "9b7b0502-16f0-43eb-ae02-57c682e0841c",
+  "outputDisposition": "OS_DEVNULL",
+  "scopeSha256": "2be8d2f44e575f3d2fb852b40dfd5d3d4de3a6f421ca17e236dfbb9655662cdc",
+  "sdkInternalRequestCount": "UNKNOWN",
+  "status": "VALID_THROUGH_CUTOFF",
+  "validThrough": "2026-12-04T13:10:00Z"
+}
