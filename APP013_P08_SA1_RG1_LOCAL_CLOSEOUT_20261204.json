@@ -1,0 +1,10 @@
+{
+  "beforeCleanupEnd": true,
+  "beforePurgeEnd": true,
+  "completedAt": "2026-12-04T14:18:22Z",
+  "operationId": "eeeabf4f-516f-4812-bd96-029f54ba093c",
+  "providerCleanupCalls": 0,
+  "rootAbsent": true,
+  "scopeSha256": "1e6236c7c8243e8632748ca97ed82971c0cd553c55abeff86a0faf904d518490",
+  "workerExitConfirmed": true
+}
