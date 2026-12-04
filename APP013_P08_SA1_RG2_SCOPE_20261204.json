@@ -1,0 +1,42 @@
+{
+  "allowanceUsd": 0,
+  "limits": {
+    "builder": 5,
+    "cacheReads": 0,
+    "cli": 0,
+    "https": 11,
+    "node": 6,
+    "sql": 0
+  },
+  "operationId": "5b934414-72f4-46db-836e-c3a1ced3ed7c",
+  "operatorSha256": "12ac0fcc97a0b395ad7c3f0369f64a04c907fbb2b1ce094d7bcf1a04771b96dd",
+  "output": "fixed status, image, attempted step and category plus safe counts and scope",
+  "publicTokensTransient": true,
+  "redirect": {
+    "hostname": "production.cloudfront.docker.com",
+    "image": "node",
+    "port": 443,
+    "singleHop": true,
+    "status": 307,
+    "step": "config"
+  },
+  "relativeSeconds": {
+    "cleanupEnd": 180,
+    "launchCutoff": 30,
+    "perRequest": 10,
+    "purgeEnd": 240,
+    "readEnd": 145
+  },
+  "retry": false,
+  "sourceCommit": "f4df7fcf5d1e05561931c2fe270cdcfdc6a84aed",
+  "sourceFiles": {
+    "evidence/APP-013/p08-narrow-access-check-local-20261101/source/access_check.py": "720842849586323e06eef0993578b0a7e10d35bcf6266d68628228242c5be9d9",
+    "evidence/APP-013/p08-sa1-release-local-20261129/artifact.py": "7a0871128d927540179f480f2c3a759ff6ecfaa695332bc0b8efd95598e65933",
+    "evidence/APP-013/p08-sa1-release-local-20261129/contract.py": "fb92a755bc1ac80e43fe2718a9c436a06004ee9c66871745054d04b533597075",
+    "evidence/APP-013/p08-sa1-release-local-20261129/launch.py": "a0a42ed1269ee20a048085cd9ed19521769af7980b7c9a33dbb0030bc7ca7e09",
+    "evidence/APP-013/p08-sa1-release-local-20261129/qualification.py": "d01f1cd3b79db610a73473c67448ec76520e85873aaf49902deb266be3f800af",
+    "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": "eee842c96453954c54d196e3878e482e456c6e76ee6563c5a7c2e1c1d7a7eb81",
+    "evidence/APP-013/p08-sa1-release-local-20261129/transport.py": "9d583fd8ded27fa3d0bbaca7c87033a042ed2c5d07a16a8f40ed9d8b7fc3fa1f"
+  },
+  "target": "pinned Node and builder public metadata chains"
+}
