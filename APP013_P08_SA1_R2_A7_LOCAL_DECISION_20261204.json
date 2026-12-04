@@ -1,0 +1,24 @@
+{
+  "externalActionAuthorized": false,
+  "localImplementationAuthorized": true,
+  "owner": "Debynyhan Banks",
+  "ownerResponse": "Approve exact A7 local correction",
+  "paths": {
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json": "cf94d4e6de3ccdc41c355365a35781de441d05b77cf262749a03563000f143f3",
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json": "0de046cba5704eed836468167d16a7e5e2dd1b3be5917c8ca814132192106d5d",
+    "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json": "ad1f7857e46518cacebc23e2595c969c21e9ea0b1119742f100823d8ec3bdcb3",
+    "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json": "913ee65678ef769ff17f3da5c63ba1a6a589d7eecd17c123060c0040d6c14d29",
+    "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json": "75391e22b7af58a5d49f4cd5a8d6dfaed9af3b7ed33f90c2a20f6e9451e194da",
+    "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json": "f76a45a873bf9e0e471093d12555c4a4f81f1a14ebed37d71e42fcb567343888",
+    "evidence/APP-013/p08-key-correction-20261110/source-manifest.json": "bb6a4bc40a55055b4a576c6e9fb633829825aae9e5e52da8ab0043adcabc95ee",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json": "0467091d99d6a1194b51031a055ee5c64203a8647e30063e2dfaaa68b942c2ab",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json": "92fd5730f20f0f45d902f7594ed8b869abbae367afc8b50af18b4e42961fa580",
+    "evidence/APP-013/p08-sa1-release-local-20261129/build.py": "2a4687d88688286bd5fd3a60d261c9b56f12a406c95cfaf82cd653e894138973",
+    "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": "a4fbaa98183bafada08873d0c3e0675047d511cbebf157442e0bc5c32a4dc8ce",
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py": "859bf996a13840e772471afff873f3a0d649d32bcd76084ebf610f6851003baa"
+  },
+  "proposal": "APP013_P08_SA1_R2_A7_PROPOSAL_20261204.md",
+  "review": "f3126e936a23003f23e308214b0f5c6bd474e58b",
+  "section": "APP-013 / 3A / P08 / SA1-R2-A7",
+  "sourceCommit": "e01ef47a39204acd8c232053b97d0a5e73fc2710"
+}
