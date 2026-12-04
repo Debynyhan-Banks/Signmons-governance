@@ -1,0 +1,34 @@
+{
+  "allowanceUsd": 0,
+  "limits": {
+    "cacheReads": 0,
+    "cli": 0,
+    "https": 10,
+    "perImage": 5,
+    "sql": 0
+  },
+  "operationId": "eeeabf4f-516f-4812-bd96-029f54ba093c",
+  "operatorSha256": "159ee04660662c615d2a98eb593ee0b26b8d9686df76d2b1fd23706d3771bb33",
+  "output": "fixed status, image, attempted step and category plus safe counts and scope",
+  "publicTokensTransient": true,
+  "redirect": false,
+  "relativeSeconds": {
+    "cleanupEnd": 180,
+    "launchCutoff": 30,
+    "perRequest": 10,
+    "purgeEnd": 240,
+    "readEnd": 135
+  },
+  "retry": false,
+  "sourceCommit": "b582a4b243062908bace4645ed1456ab0c16bc4e",
+  "sourceFiles": {
+    "evidence/APP-013/p08-narrow-access-check-local-20261101/source/access_check.py": "720842849586323e06eef0993578b0a7e10d35bcf6266d68628228242c5be9d9",
+    "evidence/APP-013/p08-sa1-release-local-20261129/artifact.py": "7a0871128d927540179f480f2c3a759ff6ecfaa695332bc0b8efd95598e65933",
+    "evidence/APP-013/p08-sa1-release-local-20261129/contract.py": "fb92a755bc1ac80e43fe2718a9c436a06004ee9c66871745054d04b533597075",
+    "evidence/APP-013/p08-sa1-release-local-20261129/launch.py": "a0a42ed1269ee20a048085cd9ed19521769af7980b7c9a33dbb0030bc7ca7e09",
+    "evidence/APP-013/p08-sa1-release-local-20261129/qualification.py": "64d952a9fec93a4e88a260348f5ec490be29b41bbdf3ab4cb9a4fe9d5fc2cc59",
+    "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": "7974394b7c0a0357912bac86f6866d266074939ad52b8918c3f07f6086a5decb",
+    "evidence/APP-013/p08-sa1-release-local-20261129/transport.py": "97a96fd577821a5822c2e8bd16a0a8ce12ddd19dae87d3145365cb69e8ec6b50"
+  },
+  "target": "existing pinned node and builder public metadata chains"
+}

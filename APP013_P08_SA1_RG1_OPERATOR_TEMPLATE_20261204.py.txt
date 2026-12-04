@@ -1,0 +1,82 @@
+"""Run only against a committed, exact RG1 decision."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+from types import SimpleNamespace
+
+BACKEND=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+GOV=Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+SOURCE='b582a4b243062908bace4645ed1456ab0c16bc4e'
+DECISION_COMMIT='PENDING_EXACT_RG1_DECISION'
+DECISION_FILE='APP013_P08_SA1_RG1_DECISION_20261204.json'
+SCOPE_FILE='APP013_P08_SA1_RG1_SCOPE_20261204.json'
+SCOPE_SHA='PENDING_SCOPE'
+sys.path.insert(0,str(BACKEND/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c
+import qualification as q
+
+def git(repo,*args):
+    return subprocess.check_output(['/usr/bin/git',*args],cwd=repo,timeout=5)
+
+def observe(end,monotonic=time.monotonic):
+    checked=[]
+    requests=0
+    for key in ('node','builder'):
+        step='manifest'
+        native=SimpleNamespace(context={})
+        try:
+            for _ in range(5):
+                attempted=step
+                c.need(monotonic()<end,'HTTP_DEADLINE')
+                requests+=1
+                result=q.registry_exchange(native,{'image':key,'step':step},min(end,monotonic()+10))
+                c.need(type(result) is dict and result.get('next') in ('token','authenticated','child','config','done'),
+                       'REGISTRY_RESPONSE')
+                step=result['next']
+                if step=='done':
+                    checked.append(key)
+                    break
+            else:
+                raise c.Stop('REGISTRY_EXCHANGE_LIMIT')
+        except (KeyboardInterrupt,Exception) as error:
+            return {'status':'REGISTRY_UNCONFIRMED','image':key,'step':attempted,
+                    'category':q.registry_failure_category(error),'checked':checked,'requestsReserved':requests}
+        finally:
+            native.context.clear()
+    return {'status':'REGISTRY_METADATA_CHECKED','checked':checked,'requestsReserved':requests}
+
+def main():
+    scope=c.strict_json((GOV/SCOPE_FILE).read_bytes())
+    c.need(c.digest(scope)==SCOPE_SHA and scope['sourceCommit']==SOURCE,'RG1_SCOPE')
+    decision=c.strict_json(git(GOV,'show',DECISION_COMMIT+':'+DECISION_FILE))
+    c.need(decision['scopeSha256']==SCOPE_SHA and decision['operationId']==scope['operationId']
+           and decision['owner']=='Debynyhan Banks' and decision['decision']=='APPROVE_EXACT_RG1_ONCE'
+           and decision['externalActionAuthorized'] is True and decision['noOverlapConfirmed'] is True,'RG1_APPROVAL')
+    start=c.timestamp(decision['start'])
+    approved=c.timestamp(decision['approvedAt'])
+    c.need(approved<=start<=approved+600 and c.timestamp(decision['reachableUntil'])>=start+240,'RG1_READINESS')
+    template=(GOV/'APP013_P08_SA1_RG1_OPERATOR_TEMPLATE_20261204.py.txt').read_bytes()
+    c.need(c.digest(template)==scope['operatorSha256'],'RG1_OPERATOR')
+    expected=template.replace(b'PENDING_EXACT_RG1_DECISION',DECISION_COMMIT.encode(),1).replace(b'PENDING_SCOPE',SCOPE_SHA.encode(),1)
+    c.need(Path(__file__).read_bytes()==expected and not sys.argv[1:],'RG1_OPERATOR')
+    c.need(git(BACKEND,'rev-parse','HEAD').decode().strip()==SOURCE,'RG1_SOURCE')
+    for name,digest in scope['sourceFiles'].items():
+        c.need(c.digest((BACKEND/name).read_bytes())==digest==c.digest(git(BACKEND,'show',SOURCE+':'+name)),'RG1_SOURCE')
+    c.verify_local()
+    c.need(start<=time.time()<start+30,'RG1_WINDOW')
+    root=Path('/private/tmp')/('signmons-sa1-rg1-'+scope['operationId'])
+    root.mkdir(mode=0o700)
+    marker=root/'attempt.json'
+    with marker.open('x') as f:
+        os.chmod(marker,0o600)
+        f.write(c.canonical({'operationId':scope['operationId'],'scopeSha256':SCOPE_SHA}))
+    result=observe(time.monotonic()+min(100,start+135-time.time()))
+    print(c.canonical(dict(result,operationId=scope['operationId'],scopeSha256=SCOPE_SHA)))
+
+if __name__=='__main__':
+    try:main()
+    except (KeyboardInterrupt,Exception):print('{"status":"RG1_ENTRY_UNCONFIRMED"}')
