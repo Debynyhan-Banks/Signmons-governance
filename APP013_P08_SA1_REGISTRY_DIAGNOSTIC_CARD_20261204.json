@@ -1,0 +1,62 @@
+{
+  "accepted": "4/8",
+  "behaviorAndTestPaths": [
+    "evidence/APP-013/p08-sa1-release-local-20261129/qualification.py",
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py"
+  ],
+  "bq9": "CONSUMED",
+  "existingDigestLeaves": 39,
+  "externalActionAuthorized": false,
+  "liveCause": "UNKNOWN",
+  "localImplementationAuthorized": false,
+  "localWitness": [
+    {
+      "fixture": "redirect",
+      "knownInnerError": "REGISTRY_HTTP",
+      "retainedResult": [
+        "QUALIFICATION_UNCONFIRMED"
+      ]
+    },
+    {
+      "fixture": "missing",
+      "knownInnerError": "REGISTRY_HTTP",
+      "retainedResult": [
+        "QUALIFICATION_UNCONFIRMED"
+      ]
+    },
+    {
+      "fixture": "bad_json",
+      "knownInnerError": "JSON_INVALID",
+      "retainedResult": [
+        "QUALIFICATION_UNCONFIRMED"
+      ]
+    },
+    {
+      "fixture": "unconfirmed",
+      "knownInnerError": "HTTP_UNCONFIRMED",
+      "retainedResult": [
+        "QUALIFICATION_UNCONFIRMED"
+      ]
+    }
+  ],
+  "ownerDecision": null,
+  "refreshedManifestCount": 10,
+  "release": "DISABLED",
+  "scopeDeviation": false,
+  "section": "APP-013 / 3A / P08 / SA1",
+  "sourceCommit": "a8870d574fd19b2957a56e4883fb5826fb80a823",
+  "sourcePreimagesSha256": {
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json": "3135713c0c5e1869f19abc7d66cdc5d5515eb825fe6aaca3b2a8297eedf6c796",
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json": "4baa4ea77b3687bb3eb938104256e8e33f9bce90dcf5e5d2cf4f57ca3606ff23",
+    "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json": "cfaf22a7eb9edf73354187b15a1b090960fb4a18d5ae0ce76bb07b68a640f4b1",
+    "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json": "aecef6e7b033a0593f4744a370ae689520b7ba3edc3e3f1504cba7c24dfffce2",
+    "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json": "6c8361c442060490291f8d7acc7a618ef9542361aa9718ec919223a76633dacc",
+    "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json": "33e3430b6080d01be7e5d65048f1064e9a2f1d620e027e476552e3713a875c89",
+    "evidence/APP-013/p08-key-correction-20261110/source-manifest.json": "1f2ccde1662a96fc5e7148de75b7a48b89a073d53b792a7961e988070b2893d9",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json": "a9cd4779111206b9be265d30074d5cd9340cfadcbd53487d6ae4f86d55be2198",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json": "f2e50e9ebda35dd25ca921a8ae82cb618fd9c0a8ee4b0096932d13fa8347feed",
+    "evidence/APP-013/p08-sa1-release-local-20261129/qualification.py": "42da5ee2e4c4b766017a3bfeb4cdb933ec8f941b80807cab8de1606d3d237899",
+    "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": "c7af77729dbf14062cf7d36d27a11c7bd19c65562fbe20f2989b1cb1adc03fd3",
+    "evidence/APP-013/p08-sa1-release-local-20261129/test_qualification.py": "072542b9e6eaf8518b5573c200cb53049805e9a026196ae500823ab751fcd156"
+  }
+}
