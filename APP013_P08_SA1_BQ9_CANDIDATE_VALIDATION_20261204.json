@@ -1,0 +1,48 @@
+{
+  "actualExpiryAndMargin": "UNKNOWN",
+  "actualLocalPurgeOnSyntheticRoot": "PASS",
+  "bq8HistoricalFilesChanged": false,
+  "buildStart": "2026-12-04T13:21:00Z",
+  "buildTargetOperationId": "c34f2870-c175-4740-9d2f-2dfd978581d0",
+  "certifiedCutoffMarginSeconds": 0,
+  "collectorCases": [
+    {
+      "case": "identity_omitted",
+      "status": "BUILD_PREREQUISITES_QUALIFIED"
+    },
+    {
+      "case": "identity_null",
+      "status": "QUALIFICATION_UNKNOWN"
+    },
+    {
+      "case": "all_effective_permissions_fixture",
+      "status": "BUILD_PREREQUISITES_QUALIFIED"
+    },
+    {
+      "case": "identity_permission_missing",
+      "status": "QUALIFICATION_UNKNOWN"
+    }
+  ],
+  "credentialCertifiedBound": "2026-12-04T13:10:00Z",
+  "expirySemantics": "TR55 certifies actual expiry strictly beyond bound; qualification purge <= certified bound suffices",
+  "externalActionAuthorized": false,
+  "fixtureCorrection": "First missing-permission fixture removed from an aliased expected list; corrected by deepcopy of the original fixture response, then all cases passed in a fresh Python process. Scope-drift negative value adjusted after qualifiedUntil changed. Backend and historical files untouched.",
+  "iamExpiry": "2026-12-04T14:20:00Z",
+  "operatorCases": [
+    "exact_single_dispatch",
+    "no_decision_refused",
+    "scope_drift_refused",
+    "decision_drift_refused"
+  ],
+  "providerCalls": 0,
+  "qualificationPurge": "2026-12-04T13:10:00Z",
+  "realCredentialReads": 0,
+  "receiptExportHelper": "Syntax checked only; actual export requires qualified result and verified independent closeout; no actual receipt created.",
+  "scopeSha256": "cd90202d60f3478be34e555dec914083804fd46972e2dbe11412c6339aabe9d1",
+  "sdkPinsVerified": 878,
+  "serializedSyntheticFinalPlanBytes": 157204,
+  "sourceAndSdkGuards": "PASS_SYNTHETIC_AUTHORITY_ONLY",
+  "sourceCommit": "64c506e12cbd8f199e431ff0ca6bee45f173f7b7",
+  "status": "LOCAL_INERT_CANDIDATE_PASS",
+  "strictParserLimit": 1048576
+}

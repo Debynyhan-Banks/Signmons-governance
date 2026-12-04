@@ -1,0 +1,28 @@
+{
+  "approvalDeadline": "2026-12-04T12:51:00Z",
+  "buildPolicyCompatibilityPending": true,
+  "externalActionAuthorized": false,
+  "prospectiveDecisionBytesSha256": "816ae13b3540f0581e81bd2790e629fd2dff39df273f762735f227070dd5cf99",
+  "prospectiveDecisionOnly": {
+    "decision": "APPROVE_EXACT_SA1_BUILD_QUALIFY",
+    "externalActionAuthorized": true,
+    "operationId": "ead9a86c-1df5-4dbf-85c8-79e6ded9d0e6",
+    "owner": "Debynyhan Banks",
+    "scopeSha256": "cd90202d60f3478be34e555dec914083804fd46972e2dbe11412c6339aabe9d1"
+  },
+  "publishedAt": "2026-12-04T12:31:37Z",
+  "releaseState": "DISABLED",
+  "repairPrerequisite": {
+    "acceptedOutcomes": [
+      "REPAIR_VERIFIED",
+      "ALREADY_SUFFICIENT"
+    ],
+    "independentRootAbsenceRequired": true,
+    "liveOutcome": "REPAIR_VERIFIED",
+    "operationId": "bcdc6dae-414b-4fb0-ad58-64fc11616691",
+    "receiptSha256": "e8bf3b1b51f9ffbccec4d5470af5ac07ed14deeb6eb9518d4b1221e53cfb861d",
+    "requireAllThreeEffectivePermissions": true
+  },
+  "scopeSha256": "cd90202d60f3478be34e555dec914083804fd46972e2dbe11412c6339aabe9d1",
+  "status": "EXACT_REVIEW_PENDING_OWNER_APPROVAL"
+}
