@@ -1,0 +1,73 @@
+{
+  "accepted": "4/8",
+  "amendment": "SA1-R2-A7",
+  "authOutcome": "AUTH_OUTCOME_UNKNOWN",
+  "backendCommit": "64c506e12cbd8f199e431ff0ca6bee45f173f7b7",
+  "externalActionAuthorized": false,
+  "governanceTestsPassed": 25,
+  "installedSDKFixturePassed": true,
+  "liveEvidence": "APP013_P08_SA1_BI2_COMPLETION_20261204.md",
+  "newlyClosedR1": "0/27",
+  "ownerDecision": "APP013_P08_SA1_R2_A7_LOCAL_DECISION_20261204.json",
+  "ownerDecisionCommit": "b04453e233bc9ddd7ecb8854b874e46871a707fb",
+  "providerCalls": 0,
+  "pythonSuitesPassed": {
+    "integration": 10,
+    "lifecycle": 16,
+    "qualification": 28,
+    "release": 40
+  },
+  "pythonTests": 94,
+  "realCredentialReads": 0,
+  "release": "DISABLED",
+  "scopeDeviation": false,
+  "section": "APP-013 / 3A / P08",
+  "sourceAudit": {
+    "backendCommit": "64c506e12cbd8f199e431ff0ca6bee45f173f7b7",
+    "candidateUnchanged": true,
+    "committedSourcesVerified": true,
+    "currentSourcesVerified": true,
+    "exactManifestDigestLeaves": 39,
+    "guards": [
+      "release",
+      "qualifier",
+      "native",
+      "IQ1",
+      "SQ1",
+      "VM2",
+      "CT2",
+      "CT1_manifest_current_and_committed"
+    ],
+    "historicalAudits": {
+      "evidence/APP-013/p08-connected-packet-20261110/ec1-local-20261124/source-audit.json": "371176f1185c43f841296c7950c6387463f76ea0ffa77436f9b73d5fcd63886e",
+      "evidence/APP-013/p08-connected-packet-20261110/rv1-local-20261124/source-audit.json": "516631f17c35504d053bd6d18074f418efdc937bbe4dc8003752e5604b69e48f"
+    },
+    "historicalReceipts": {
+      "APP013_P08_R72_FINAL_CLOSEOUT_20261129.json": "d9140d3b39d8fe51f39f4bf7fbf1edf7b5aa6176cbbe17c4d58e4faf454b6d68",
+      "APP013_P08_RL1_FINAL_CLOSEOUT_20261129.json": "979d10019978b0afbe8e4e0c39ec50024439af7c23ee264921c9004bad5bf502",
+      "APP013_P08_RL2_FINAL_CLOSEOUT_20261129.json": "f3fa67fcbd259793ffc3c2debcb12eb9a597587f052631cb80d3df286cb9a9fd",
+      "APP013_P08_RL3_FINAL_CLOSEOUT_20261129.json": "31a1b4fba26bbb614baf9bed77408e5dfadc77b07c570267d66f38e12ef64704"
+    },
+    "imageInputsUnchanged": 416,
+    "releaseDisabled": true,
+    "scopePaths": {
+      "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json": "0117352569520f4fb832c91ca71f99be8afe3f3f04ed880cff58d3181b6a56b9",
+      "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json": "e9272586617c855fe082aeabd7eb2861a7a5758695ed5795685c0e4ad6c728b8",
+      "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json": "3f8c8f055e2ac2e5fa0b79b26d5877cd30e64f1a48a8e79dbcb3e6bc97ba030a",
+      "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json": "34cfaca93b0364c0adba04d79cc038699a369fdf24a3d4996f97eba9a299ed17",
+      "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json": "d73d4c24d430079c906727c63ece07b0c5c8f5f5c39368bebf1a3a03c6158366",
+      "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json": "afbccc99780a88ceac013f47010ae699f7cac64648ad986e41b7adc266c38b4a",
+      "evidence/APP-013/p08-key-correction-20261110/source-manifest.json": "ada6fba88a0ae5c6c3d1c6c0366f32af816bc48a9a2cb9dfe2d2f83181c13ae5",
+      "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json": "9c5746dcaee5b5e4b755ce9e31dda06796b934e99bca0c2b565e54127b27dbf3",
+      "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json": "904f4bf23e02094423fdd6fb1cf4ea8ef9f7b510e5a9b240ab925204080771a6",
+      "evidence/APP-013/p08-sa1-release-local-20261129/build.py": "86370305c999e1592368c8f4296c784d3647bb99aff0e6c583f520f807d80e15",
+      "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": "896a9049a12fb4ee730b5f27cd8a9d5d1bcf2d3585cbafa8717db485733eda6b",
+      "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py": "d11fbf7856c345a908a81a109c98c6f0e109618ad9e09323e7fc435711ec3d2c"
+    },
+    "unrelatedAgentsSha256": "26d9e44fa5af183f80f35b2110424448a0e0326d7ae107af68d3388089797ddc"
+  },
+  "testedResponseShapes": {
+    "accepted": 2,
+    "refusedBeforeMutation": 8
+  }
+}

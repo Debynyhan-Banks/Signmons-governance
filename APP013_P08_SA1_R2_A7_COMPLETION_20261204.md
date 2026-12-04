@@ -1,0 +1,9 @@
+# SA1-R2-A7 local correction complete
+
+APP-013 / 3A / P08 / SA1. Backend `64c506e12cbd8f199e431ff0ca6bee45f173f7b7`. The owner approved review `f3126e9` before implementation, recorded at `b04453e233bc9ddd7ecb8854b874e46871a707fb`.
+
+Build preflight accepts the exact pinned Build service account when the SDK omits `disabled` or returns Boolean `false`. The earlier BI2 read observed the omitted field. Explicit true, null, other value types and malformed or mismatched account responses still refuse at the identity gate. The focused test exercised ten response shapes via the Build entry with synthetic ports. Both supported shapes reached one simulated submission each, and all eight refusals stopped before grants, upload or submission.
+
+All 94 pinned Python tests passed across release, qualification, lifecycle and integration, including the installed SDK projection fixture. The 12 reviewed backend paths passed the current and committed source audit. The ten manifests changed only at 39 digest leaves. The audit verified the existing release binding and candidate, 416 image inputs, pinned historical evidence and the unrelated AGENTS.md edit. All 25 governance tests passed, along with frozen baseline, docs consistency, backend baseline, architecture and whitespace checks.
+
+The implementer next refreshes the review for the IAM repair and Build qualification against the new backend commit, then prepares evidence for a company credential valid beyond 58 minutes from Build start. The owner retains the external decisions for credentials, IAM, qualification and Build. IT1-R1's earlier source-bound package is unexecuted and needs that refresh. Release is `DISABLED` and authentication remains `AUTH_OUTCOME_UNKNOWN`. Section 3A is open, acceptance is 4/8 and R1 newly closed is 0/27. No scope deviation.
