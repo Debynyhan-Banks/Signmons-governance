@@ -1,5 +1,7 @@
 # APP-013 remaining execution contract
 
+IT1-R1 CONSUMED. REPAIR_VERIFIED. Review 67a8805, decision 828a86f, scope e076ad48, backend 64c506e. APP013_P08_SA1_IT1_R1_COMPLETION_20261204.md and LOCAL_CLOSEOUT record the independent root absence at 2026-12-04T12:31:18Z. The implementer can present the separately approved Build qualification review. The owner retains the qualification decision. Release DISABLED, AUTH_OUTCOME_UNKNOWN, accepted 4/8, 3A OPEN, R1 newly closed 0/27. No scope deviation.
+
 TR55 CONSUMED. COVERAGE STRICTLY BEYOND 8:10 A.M. EASTERN VERIFIED. Review 5271a84, scope 2be8d2f4, decision 11ea7ad, backend 64c506e. Root absence verified at 2026-12-04T12:21:12Z. APP013_P08_TR55_COMPLETION_20261204.md and LOCAL_CLOSEOUT are authoritative. IT1-R1 exact decision pending at review 67a8805 with expiry 9:20 a.m. Eastern. Release DISABLED, AUTH_OUTCOME_UNKNOWN, accepted 4/8, 3A OPEN, R1 newly closed 0/27. No scope deviation.
 
 SA1 TIMED SESSION PREPARATION VERIFIED LOCALLY. Backend 64c506e. TR55 lead-in candidate tests passed with a strict 50-minute coverage check. The refreshed IT1-R1 runtime paths passed source/SDK and synthetic entry validation. No window or live authority is bound. APP013_P08_SA1_TIMED_SESSION_PREPARATION_20261204.md and .json retain the two-hour sequence. Owner confirms no overlap and readiness, then decides the exact credential check and separately the potential IAM writes. Live company coverage UNKNOWN. Release DISABLED, AUTH_OUTCOME_UNKNOWN, accepted 4/8, 3A OPEN, R1 newly closed 0/27. No scope deviation.

@@ -1,0 +1,106 @@
+{
+  "category": "OBSERVATION_COMPLETE",
+  "cliReservations": 2,
+  "completedAt": "2026-12-04T12:31:05Z",
+  "configurationUnchanged": true,
+  "decisionCommit": "828a86f1cc0dd3f4b3b55b956a02b1fb1093dcb3",
+  "directCacheReads": 0,
+  "directHttps": 12,
+  "independentGroupAbsence": "NOT_MEASURED",
+  "normalProcessReturn": true,
+  "observation": {
+    "accountIdVerified": true,
+    "accountPermissions": {
+      "iam.serviceAccounts.actAs": true,
+      "iam.serviceAccounts.get": true,
+      "iam.serviceAccounts.getAccessToken": false,
+      "iam.serviceAccounts.getIamPolicy": true,
+      "iam.serviceAccounts.setIamPolicy": true
+    },
+    "finalPermissions": {
+      "iam.serviceAccounts.actAs": true,
+      "iam.serviceAccounts.get": true,
+      "iam.serviceAccounts.getAccessToken": true
+    },
+    "finalRoleMatches": true,
+    "ledger": [
+      {
+        "category": "HTTP_RESPONSE",
+        "httpStatus": 200,
+        "step": "SERVICE_ACCOUNT"
+      },
+      {
+        "category": "HTTP_RESPONSE",
+        "httpStatus": 200,
+        "step": "PROJECT_PERMISSIONS"
+      },
+      {
+        "category": "HTTP_RESPONSE",
+        "httpStatus": 404,
+        "step": "ROLE"
+      },
+      {
+        "category": "HTTP_RESPONSE",
+        "httpStatus": 200,
+        "step": "ACCOUNT_PERMISSIONS"
+      },
+      {
+        "category": "HTTP_RESPONSE",
+        "httpStatus": 200,
+        "step": "ACCOUNT_POLICY"
+      },
+      {
+        "category": "HTTP_RESPONSE",
+        "httpStatus": 200,
+        "step": "ROLE_CREATE"
+      },
+      {
+        "category": "HTTP_RESPONSE",
+        "httpStatus": 200,
+        "step": "ROLE_READBACK"
+      },
+      {
+        "category": "HTTP_RESPONSE",
+        "httpStatus": 200,
+        "step": "POLICY_FRESH"
+      },
+      {
+        "category": "HTTP_RESPONSE",
+        "httpStatus": 200,
+        "step": "POLICY_WRITE"
+      },
+      {
+        "category": "HTTP_RESPONSE",
+        "httpStatus": 200,
+        "step": "FINAL_ROLE"
+      },
+      {
+        "category": "HTTP_RESPONSE",
+        "httpStatus": 200,
+        "step": "FINAL_POLICY"
+      },
+      {
+        "category": "HTTP_RESPONSE",
+        "httpStatus": 200,
+        "step": "FINAL_PERMISSIONS"
+      }
+    ],
+    "outcome": "REPAIR_VERIFIED",
+    "policyDeltaVerified": true,
+    "policyWrite": "ACKNOWLEDGED",
+    "projectPermissions": {
+      "iam.roles.create": true,
+      "iam.roles.get": true
+    },
+    "reason": null,
+    "roleReadbackMatches": true,
+    "roleWrite": "ACKNOWLEDGED"
+  },
+  "onTime": true,
+  "operationId": "bcdc6dae-414b-4fb0-ad58-64fc11616691",
+  "phase": "HTTP",
+  "scopeSha256": "e076ad48873ccabefdc77b1faf7b40eec2caf5ab4b535347a370b84c4efadd7b",
+  "sdkInternalRequestCount": "UNKNOWN",
+  "sql": 0,
+  "writes": 2
+}
