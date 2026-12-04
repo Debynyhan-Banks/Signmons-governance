@@ -1,0 +1,131 @@
+"""Assemble the inert R1 operator using the reviewed IT1 guards and small repair layer."""
+from pathlib import Path
+import json
+import sys
+
+G=Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+B=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+T=Path('/private/tmp/signmons-it1-r1-preparation')
+P='APP013_P08_SA1_IT1_R1_'
+DATE='20261204'
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c
+
+template=(G/'APP013_P08_SA1_IT1_OPERATOR_TEMPLATE_20261203.py.txt').read_text()
+header=template[:template.index('TARGET =')].replace('IT1_','IT1_R1_').replace('20261203','20261204')
+header=header.replace('PENDING_EXACT_IT1_R1_APPROVAL','PENDING_IT1_R1_APPROVAL')
+header=header.replace('read-only prerequisites for the proposed build token permission','two-write expiring token permission repair')
+old=(G/'APP013_P08_SA1_IT1_READ_LAYER_20261203.py.txt').read_text()
+old=old[:old.index('def one_read(')]
+old=old[:old.index('READS =')]+old[old.index('def descriptor('):]
+layer=(T/'repair_layer.py.txt').read_text().rstrip('\n')+'\n\n\n'
+preflight='''def validate_schedule(plan):
+    c.need(type(plan) is dict and set(plan)=={'operationId','packageSha256','start','expiry','qualificationStart','buildStart'} and
+           c.matches(c.UUID,plan['operationId']) and c.matches(c.DIGEST,plan['packageSha256']),'R1_PLAN')
+    s,end,q,b=map(c.timestamp,(plan['start'],plan['expiry'],plan['qualificationStart'],plan['buildStart']))
+    c.need(s+TIMES['purgeEnd']+360<=q and q+1080+300<=b and b+3480<end<=s+7200,'R1_SCHEDULE')
+    return s
+
+
+def preflight(*, closeout=False):
+    file=lambda name:G/(PREFIX+name+'_20261204.json')
+    raw_package=c.local_bytes(file('EXECUTION_PACKAGE'))
+    package=c.strict_json(raw_package,1048576)
+    plan=c.strict_json(c.local_bytes(file('PLAN')))
+    S=validate_schedule(plan)
+    raw=c.read_receipt({'commit':COMMIT,'path':PREFIX+'DECISION_20261204.json','sha256':DECISION_SHA256})
+    d=c.strict_json(raw)
+    c.need(c.digest(raw)==DECISION_SHA256 and d['owner']=='Debynyhan Banks' and d['decision']=='APPROVE_EXACT_IT1_R1_REPAIR_ONCE' and
+           d['externalActionAuthorized'] is True and d['noOverlapConfirmed'] is True and d['scopeSha256']==c.digest(plan) and
+           d['operationId']==plan['operationId'] and d['expiry']==plan['expiry'] and plan['packageSha256']==c.digest(raw_package),'R1_AUTHORITY')
+    approved=c.timestamp(d['approvedAt'])
+    c.need(approved<=S<=approved+600 and c.timestamp(d['reachableFrom'])<=S and c.timestamp(d['reachableUntil'])>=S+TIMES['purgeEnd'], 'R1_READINESS')
+    c.need(S<=time.time()<S+TIMES['purgeEnd' if closeout else 'launchCutoff'],'R1_WINDOW')
+    template=c.local_bytes(G/(PREFIX+'OPERATOR_TEMPLATE_20261204.py.txt'))
+    expected=template.replace(b'PENDING_IT1_R1_APPROVAL',COMMIT.encode(),1).replace(b'PENDING_IT1_R1_APPROVAL',DECISION_SHA256.encode(),1)
+    c.need(c.local_bytes(__file__)==expected and c.digest(template)==package['operatorTemplateSha256'],'R1_OPERATOR')
+    base=c.strict_json(c.local_bytes(file('SCOPE')))
+    c.need(c.digest(base)==package['designScopeSha256'] and base['relativeSeconds']==TIMES and base['role']['name']==ROLE and
+           base['binding']['member']==MEMBER and base['limits']['directHttps']==len(STEPS) and base['limits']['iamWrites']==len(WRITES),'R1_DESIGN')
+    c.need(TOKEN_ARGV==package['tokenArgv'] and PROJECT_ARGV==package['projectArgv'] and package['steps']==list(STEPS),'R1_VECTOR')
+    for name,h in package['sourceFiles'].items():
+        c.need(c.digest(c.local_bytes(B/name))==h,'R1_SOURCE_DRIFT')
+        c.need(c.digest(subprocess.check_output(['/usr/bin/git','show',package['sourceCommit']+':'+name],cwd=B,timeout=5))==h,'R1_COMMITTED_SOURCE')
+    for name,h in package['sdkFiles'].items():c.need(c.digest(pathlib.Path(name).read_bytes())==h,'R1_SDK_DRIFT')
+    c.need(sys.platform=='darwin' and sys.version_info[:3]==(3,14,2),'R1_RUNTIME')
+    c.need(S<=time.time()<S+TIMES['purgeEnd' if closeout else 'launchCutoff'],'R1_WINDOW')
+    return package,plan,d,S
+
+'''
+main=template[template.index('def main():'):].replace('it1_','it1r1_').replace('signmons-it1-','signmons-it1-r1-').replace('IT1_','R1_')
+main=main.replace('scope,d,S=preflight()','package,plan,d,S=preflight()').replace("scope['operationId']","plan['operationId']").replace('c.digest(scope)','c.digest(plan)')
+main=main.replace("'directHttps':0,", "'directHttps':0,'writes':0,")
+main=main.replace("scope['projectNumberSha256']","package['projectNumberSha256']").replace("scope['processCategories']","package['processCategories']")
+main=main.replace('S+150',"S+TIMES['roleWriteDispatchCutoff']").replace('S+220',"S+TIMES['cleanupEnd']")
+i=main.index("        result['phase']='HTTP'");j=main.index('        token=None;number=None',i)
+main=main[:i]+'''        result['phase']='HTTP'
+        result['observation']=blank_observation()
+        exchange=Exchange(plan,token,lambda name:disk.reserve(root/name,proof),result)
+        try:observed_repair(exchange,plan,result,package['accountIdSha256'])
+        finally:exchange.token=None
+'''+main[j:]
+operator=header+old+layer+preflight+main
+assert operator.count('PENDING_IT1_R1_APPROVAL')==4
+compile(operator,'IT1_R1_OPERATOR','exec')
+
+old_close=(G/'APP013_P08_SA1_IT1_CLOSEOUT_20261203.py.txt').read_text()
+close=old_close[old_close.index('def purge('):]
+close=close.replace('def purge(c,scope,decision,commit,worker_exited):','def purge(c,package,plan,decision,commit,worker_exited):')
+close=close.replace('c.digest(scope)','c.digest(plan)').replace("scope['operationId']","plan['operationId']")
+close=close.replace("S=c.timestamp(decision['start'])","S=c.timestamp(plan['start'])")
+close=close.replace('signmons-it1-','signmons-it1-r1-').replace('S+150','S+60').replace('S+220','S+1260').replace('S+300','S+1320')
+close=close.replace("'directHttps','directCacheReads'","'directHttps','writes','directCacheReads'").replace("scope['categories']","package['categories']")
+close=close.replace('range(5)','range(12)').replace('0<=n<=5','0<=n<=12').replace("        observation(result['observation'],scope,c,n)",
+'''        assert type(result['writes']) is int and result['writes']==int(n>=6)+int(n>=9)
+        observation(result['observation'],package,n,result['writes'])''')
+validation='''import datetime,fcntl,os,pathlib,stat,time
+
+def observation(o,package,n,writes):
+    if o is None:
+        assert n==writes==0
+        return
+    assert type(o) is dict and set(o)=={'outcome','reason','ledger','accountIdVerified','projectPermissions','accountPermissions',
+        'finalPermissions','roleWrite','policyWrite','roleReadbackMatches','finalRoleMatches','policyDeltaVerified'}
+    assert o['outcome'] in package['outcomes'] and (o['reason'] is None or o['reason'] in package['reasons'])
+    assert all(type(o[k]) is bool for k in ('accountIdVerified','roleReadbackMatches','finalRoleMatches','policyDeltaVerified'))
+    assert o['roleWrite'] in package['writeStates'] and o['policyWrite'] in package['writeStates']
+    assert int(o['roleWrite']!='NOT_DISPATCHED')+int(o['policyWrite']!='NOT_DISPATCHED')==writes
+    assert type(o['ledger']) is list and len(o['ledger'])<=n
+    for index,row in enumerate(o['ledger']):
+        assert type(row) is dict and set(row)=={'step','httpStatus','category'}
+        assert row['step']==package['steps'][index] and row['category'] in package['wireLabels']
+        assert row['httpStatus'] is None or type(row['httpStatus']) is int and 100<=row['httpStatus']<=599
+    for key in ('projectPermissions','accountPermissions','finalPermissions'):
+        assert type(o[key]) is dict and set(o[key])==set(package[key]) and all(x is None or type(x) is bool for x in o[key].values())
+    if o['outcome']=='REPAIR_VERIFIED':
+        assert n==12 and writes==2 and o['accountIdVerified'] and o['roleReadbackMatches'] and o['finalRoleMatches'] and o['policyDeltaVerified']
+        assert all(x is True for x in o['finalPermissions'].values())
+
+'''
+close=validation+close
+compile(close,'IT1_R1_CLOSEOUT','exec')
+it1=json.loads((G/'APP013_P08_SA1_IT1_SCOPE_20261203.json').read_text())
+result=json.loads((G/'APP013_P08_SA1_IT1_RESULT_20261203.json').read_text())
+completion=json.loads((G/'APP013_P08_SA1_IT1_LOCAL_CLOSEOUT_20261203.json').read_text())
+design=json.loads((G/(P+'SCOPE_'+DATE+'.json')).read_text())
+assert result['observation']['outcome']=='READY_FOR_REPAIR_REVIEW' and completion['rootAbsent'] is True
+assert result['operationId']==completion['operationId']==design['entryEvidence']['consumedOperationId']
+record={'status':'LOCAL_SOURCE_BOUND_TEMPLATE_ONLY','sourceCommit':it1['sourceCommit'],'sourceFiles':it1['sourceFiles'],'sdkFiles':it1['sdkFiles'],
+        'projectNumberSha256':it1['projectNumberSha256'],'accountIdSha256':result['observation']['accountIdSha256'],
+        'projectArgv':it1['projectArgv'],'tokenArgv':it1['tokenArgv'],'designScopeSha256':c.digest(design),
+        'operatorTemplateSha256':c.digest(operator.encode()),'closeoutSha256':c.digest(close.encode()),
+        'processCategories':['R1_WINDOW','PROJECT_UNCONFIRMED','TOKEN_SHAPE','PROCESS_TIMEOUT','PROCESS_OUTPUT_LIMIT','PROCESS_UNCONFIRMED','PROCESS_CLOSEOUT_UNCONFIRMED','PROCESS_DEADLINE']}
+ns={'__name__':'INERT'};exec(compile(operator,'IT1_R1_OPERATOR','exec'),ns)
+record.update(categories=record['processCategories']+['CHECK_UNCONFIRMED','OBSERVATION_COMPLETE'],steps=ns['STEPS'],
+              outcomes=ns['OUTCOMES'],reasons=ns['REASONS']+('UNCONFIRMED',),writeStates=ns['WRITE_STATES'],wireLabels=ns['WIRE_LABELS'],
+              projectPermissions=ns['PROJECT_PERMISSIONS'],accountPermissions=ns['ACCOUNT_PERMISSIONS'],
+              finalPermissions=ns['t'].PERMISSIONS['identity'],relativeSeconds=ns['TIMES'])
+for file,data in [('OPERATOR_TEMPLATE_'+DATE+'.py.txt',operator),('CLOSEOUT_'+DATE+'.py.txt',close),
+                  ('EXECUTION_PACKAGE_'+DATE+'.json',json.dumps(record,indent=2,sort_keys=True)+'\n')]:
+    (T/(P+file)).write_text(data)
+print(c.digest(record))

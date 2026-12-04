@@ -1,0 +1,215 @@
+MEMBER = 'user:'+c.OWNER
+ROLE_ID = 'SignmonsBuildAccessToken'
+SETTLE_SECONDS = 420
+TIMES = {'launchCutoff':60,'roleWriteDispatchCutoff':240,'policyWriteDispatchCutoff':600,
+         'propagationCheckCutoff':1200,'cleanupEnd':1260,'purgeEnd':1320}
+BASE_STEPS = ('SERVICE_ACCOUNT','PROJECT_PERMISSIONS','ROLE','ACCOUNT_PERMISSIONS','ACCOUNT_POLICY')
+STEPS = BASE_STEPS+('ROLE_CREATE','ROLE_READBACK','POLICY_FRESH','POLICY_WRITE','FINAL_ROLE','FINAL_POLICY','FINAL_PERMISSIONS')
+WRITES = ('ROLE_CREATE','POLICY_WRITE')
+OUTCOMES = ('PREFLIGHT_REFUSED','ALREADY_SUFFICIENT','ROLE_CREATE_REJECTED','ROLE_CREATE_UNKNOWN','ROLE_VERIFIED',
+            'POLICY_WRITE_REJECTED','POLICY_WRITE_UNKNOWN','READBACK_MISMATCH','PROPAGATION_NOT_VERIFIED','REPAIR_VERIFIED')
+WIRE_LABELS = ('HTTP_RESPONSE','TRANSPORT_UNCONFIRMED','RESPONSE_UNSUPPORTED','HTTP_TIMEOUT','HTTP_DEADLINE',
+               'HTTP_CLOSEOUT_UNKNOWN','HTTP_TIMER_CONFLICT','HTTP_UNCONFIRMED')
+WRITE_STATES = ('NOT_DISPATCHED','UNKNOWN','REJECTED','ACKNOWLEDGED')
+REFUSED = {400,401,403,404,409,412,429}
+
+
+def planned_role(operation):
+    c.need(c.matches(c.UUID,operation),'R1_OPERATION')
+    return {'title':'Signmons Build Access Token','stage':'GA','includedPermissions':['iam.serviceAccounts.getAccessToken'],
+            'description':'Signmons IT1-R1 operation '+operation}
+
+
+def role_matches(value,operation):
+    try:
+        return role_category(value)=='ROLE_DEFINITION_MATCH' and value.get('description')==planned_role(operation)['description']
+    except c.Stop:
+        return False
+
+
+def binding(operation, expiry):
+    c.need(c.matches(c.UUID,operation),'R1_OPERATION')
+    c.timestamp(expiry)
+    return {'role':ROLE,'members':[MEMBER],
+            'condition':{'title':'IT1-R1-'+operation,'expression':"request.time < timestamp('"+expiry+"')"}}
+
+
+def normalize_policy(value):
+    # Validate all recognized policy fields and condition shapes before comparing.
+    policy_category(value)
+    normalized=json.loads(c.canonical(value))
+    del normalized['etag']
+    normalized['version']=normalized.get('version') or 1
+    normalized.setdefault('bindings',[])
+    normalized.setdefault('auditConfigs',[])
+    for row in normalized['bindings']:row['members'].sort()
+    normalized['bindings'].sort(key=c.canonical)
+    for audit in normalized['auditConfigs']:
+        for log in audit.get('auditLogConfigs',[]):
+            if 'exemptedMembers' in log:log['exemptedMembers'].sort()
+        if 'auditLogConfigs' in audit:audit['auditLogConfigs'].sort(key=c.canonical)
+    normalized['auditConfigs'].sort(key=c.canonical)
+    return normalized
+
+
+def policy_change(value,operation,expiry):
+    c.need(policy_category(value)=='POLICY_TARGET_CLEAR','R1_POLICY_TARGET')
+    result=json.loads(c.canonical(value))
+    result['version']=3
+    result.setdefault('bindings',[]).append(binding(operation,expiry))
+    normalize_policy(result)
+    return result
+
+
+def vectors(step,account_id,operation,proposed=None):
+    if step in BASE_STEPS:return descriptor(step,account_id)
+    if step in ('ROLE_READBACK','FINAL_ROLE'):return descriptor('ROLE')
+    if step in ('POLICY_FRESH','FINAL_POLICY'):return descriptor('ACCOUNT_POLICY',account_id)
+    if step=='ROLE_CREATE':return ('POST',BASE+'projects/signmons/roles',{'roleId':ROLE_ID,'role':planned_role(operation)})
+    url=BASE+'projects/signmons/serviceAccounts/'
+    c.need(c.matches(r'[1-9][0-9]{5,29}',account_id),'R1_ACCOUNT_ID')
+    if step=='POLICY_WRITE':
+        c.need(type(proposed) is dict and proposed.get('version')==3,'R1_POLICY_VECTOR')
+        return ('POST',url+account_id+':setIamPolicy',{'policy':proposed,'updateMask':'bindings,etag'})
+    c.need(step=='FINAL_PERMISSIONS','R1_VECTOR')
+    return ('POST',url+account_id+':testIamPermissions',{'permissions':list(t.PERMISSIONS['identity'])})
+
+
+class Exchange:
+    def __init__(self,plan,token,reserve,result):
+        self.plan,self.token,self.reserve,self.result=plan,token,reserve,result
+        self.start=c.timestamp(plan['start'])
+        self.origin=self.last=time.time()
+        self.mono=time.monotonic()
+    def gate(self):
+        now=time.time()
+        c.need(self.start<=now<self.start+TIMES['propagationCheckCutoff'] and now>=self.last and
+               abs(now-self.origin-(time.monotonic()-self.mono))<=2,'R1_WINDOW')
+        self.last=now
+        return now
+    def read_or_write(self,step,account_id=None,proposed=None):
+        now=self.gate()
+        index=self.result['directHttps']
+        c.need(index<len(STEPS) and step==STEPS[index],'R1_ORDER')
+        stage_cutoff=({'ROLE_CREATE':TIMES['roleWriteDispatchCutoff'],'POLICY_WRITE':TIMES['policyWriteDispatchCutoff']}
+                      .get(step,TIMES['propagationCheckCutoff']))
+        c.need(now<self.start+stage_cutoff,'R1_DISPATCH_CUTOFF')
+        method,url,body=vectors(step,account_id,self.plan['operationId'],proposed)
+        data=c.canonical(body).encode() if body is not None else None
+        c.need(data is None or len(data)<=65536,'R1_BODY_LIMIT')
+        c.need(c.matches(r'[A-Za-z0-9._~+/=-]{20,4096}',self.token),'TOKEN_SHAPE')
+        headers={'Authorization':'Bearer '+self.token,'x-goog-user-project':'signmons'}
+        if data is not None:headers['Content-Type']='application/json'
+        self.reserve('http-'+str(index)+'.json')
+        self.result['directHttps']+=1
+        if step in WRITES:
+            self.result['writes']+=1
+            o=self.result['observation']
+            if step=='ROLE_CREATE':o.update(outcome='ROLE_CREATE_UNKNOWN',roleWrite='UNKNOWN')
+            else:o.update(outcome='POLICY_WRITE_UNKNOWN',policyWrite='UNKNOWN')
+        deadline=time.monotonic()+min(10,self.start+TIMES['propagationCheckCutoff']-now)
+        row={'step':step,'httpStatus':None,'category':'TRANSPORT_UNCONFIRMED'}
+        self.result['observation']['ledger'].append(row)
+        raw=None
+        try:
+            try:status,_,raw=t.bounded_http(method,url,data,headers,deadline,limit=65536)
+            except Exception as error:
+                tag=error.args[0] if len(error.args)==1 and type(error.args[0]) is str else None
+                if tag in WIRE_LABELS[3:]:row['category']=tag
+                return None,None
+            observed=status if type(status) is int and 100<=status<=599 else None
+            row.update(httpStatus=observed,category='HTTP_RESPONSE')
+            if observed not in (200,201):return observed,None
+            try:return observed,c.strict_json(raw,65536)
+            except c.Stop:
+                row['category']='RESPONSE_UNSUPPORTED'
+                return observed,None
+        finally:raw=None;data=None;headers=None
+    def wait_for_propagation(self):
+        started=self.gate()
+        finish=time.monotonic()+SETTLE_SECONDS
+        c.need(started+SETTLE_SECONDS+30<self.start+TIMES['propagationCheckCutoff'],'R1_SETTLE_WINDOW')
+        while time.monotonic()<finish:
+            self.gate()
+            time.sleep(min(5,max(0,finish-time.monotonic())))
+        self.gate()
+
+
+def observed_repair(exchange,plan,result,account_digest):
+    o=result['observation']
+    call=exchange.read_or_write
+    op=plan['operationId'];expiry=plan['expiry']
+    def read(step,account_id=None):
+        status,value=call(step,account_id)
+        c.need(status==200 and value is not None,'R1_READ_UNCONFIRMED')
+        return value
+    def policy_verified(value,expected):
+        try:return normalize_policy(value)==expected
+        except c.Stop:return False
+    try:
+        account_id=account_number(read('SERVICE_ACCOUNT'))
+        c.need(c.digest(account_id)==account_digest,'R1_ACCOUNT_DRIFT')
+        o['accountIdVerified']=True
+        o['projectPermissions']=permission_flags(read('PROJECT_PERMISSIONS'), PROJECT_PERMISSIONS)
+        role_status,_=call('ROLE')
+        pp=permission_flags(read('ACCOUNT_PERMISSIONS',account_id),ACCOUNT_PERMISSIONS)
+        o['accountPermissions']=pp
+        if all(pp[k] for k in t.PERMISSIONS['identity']):
+            o['outcome']='ALREADY_SUFFICIENT'
+            return
+        c.need(all(o['projectPermissions'].values()) and role_status==404 and
+               all(pp[k] for k in ACCOUNT_PERMISSIONS if k!='iam.serviceAccounts.getAccessToken') and
+               pp['iam.serviceAccounts.getAccessToken'] is False,'R1_PREFLIGHT')
+        first=read('ACCOUNT_POLICY',account_id)
+        c.need(policy_category(first)=='POLICY_TARGET_CLEAR','R1_POLICY_TARGET')
+        first_semantic=normalize_policy(first)
+        first=None
+
+        status,ack=call('ROLE_CREATE')
+        if status in REFUSED:
+            o.update(outcome='ROLE_CREATE_REJECTED',roleWrite='REJECTED')
+            return
+        if status in (200,201) and role_matches(ack,op):o['roleWrite']='ACKNOWLEDGED'
+        ack=None
+        got=role_matches(read('ROLE_READBACK'),op)
+        o['roleReadbackMatches']=got
+        if o['roleWrite']!='ACKNOWLEDGED' or not got:return
+        o['outcome']='ROLE_VERIFIED'
+        fresh=read('POLICY_FRESH',account_id)
+        c.need(normalize_policy(fresh)==first_semantic,'R1_POLICY_DRIFT')
+        proposed=policy_change(fresh,op,expiry)
+        expected=normalize_policy(proposed)
+        fresh=None
+        c.need(exchange.gate()<c.timestamp(expiry),'R1_EXPIRY')
+
+        status,ack=call('POLICY_WRITE',account_id,proposed)
+        if status in REFUSED:
+            o.update(outcome='POLICY_WRITE_REJECTED',policyWrite='REJECTED')
+            return
+        if status==200 and policy_verified(ack,expected):o['policyWrite']='ACKNOWLEDGED'
+        ack=None;proposed=None
+        exchange.wait_for_propagation()
+        o['finalRoleMatches']=role_matches(read('FINAL_ROLE'),op)
+        o['policyDeltaVerified']=policy_verified(read('FINAL_POLICY',account_id),expected)
+        if not (o['finalRoleMatches'] and o['policyDeltaVerified']):
+            o['outcome']='READBACK_MISMATCH'
+            return
+        o['outcome']='PROPAGATION_NOT_VERIFIED'
+        o['finalPermissions']=permission_flags(read('FINAL_PERMISSIONS',account_id),tuple(t.PERMISSIONS['identity']))
+        if all(o['finalPermissions'].values()) and exchange.gate()<c.timestamp(expiry):o['outcome']='REPAIR_VERIFIED'
+    except c.Stop as error:
+        reason=error.args[0] if len(error.args)==1 and type(error.args[0]) is str else None
+        o['reason']=reason if reason in REASONS else 'UNCONFIRMED'
+
+
+REASONS = ('R1_OPERATION','R1_ACCOUNT','R1_ACCOUNT_NAME','IT1_ACCOUNT','IT1_ACCOUNT_NAME','IT1_POLICY_ETAG','IT1_POLICY_VERSION',
+           'IT1_POLICY_DUPLICATE','POLICY_OUTPUT','POLICY_DUPLICATE','IT1_PERMISSION_SHAPE','R1_POLICY_TARGET','R1_ORDER',
+           'R1_DISPATCH_CUTOFF','R1_BODY_LIMIT','TOKEN_SHAPE','R1_WINDOW','R1_SETTLE_WINDOW','R1_READ_UNCONFIRMED',
+           'R1_ACCOUNT_DRIFT','R1_PREFLIGHT','R1_POLICY_DRIFT','R1_EXPIRY')
+
+
+def blank_observation():
+    return {'outcome':'PREFLIGHT_REFUSED','reason':None,'ledger':[],'accountIdVerified':False,
+            'projectPermissions':dict.fromkeys(PROJECT_PERMISSIONS,None),'accountPermissions':dict.fromkeys(ACCOUNT_PERMISSIONS,None),
+            'finalPermissions':dict.fromkeys(t.PERMISSIONS['identity'],None),'roleWrite':'NOT_DISPATCHED','policyWrite':'NOT_DISPATCHED',
+            'roleReadbackMatches':False,'finalRoleMatches':False,'policyDeltaVerified':False}

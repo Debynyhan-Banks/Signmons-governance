@@ -1,0 +1,58 @@
+{
+  "additional": [
+    "account_id_digest",
+    "insufficient_settle_window",
+    "schedule_expiry",
+    "actual_role_and_policy_post_envelopes",
+    "actual_fake_clock_420s_settle",
+    "late_write_refusal"
+  ],
+  "closeoutSha256": "dbc338c6281f268a18e9cd75ddb9424ff86422c885efb659458b9b4739311f60",
+  "downstreamBuildIdentityWitness": {
+    "actualProviderCalls": 0,
+    "buildGateExplicitFalse": "ADVANCED_PAST_IDENTITY",
+    "buildGateOmittedDisabled": "BUILD_IDENTITY_STATE",
+    "buildGateTrueDisabled": "BUILD_IDENTITY_STATE",
+    "installedSdkProjectionTest": "PASS",
+    "liveFieldPresence": "UNKNOWN",
+    "requiredBuildCredentialHorizonSeconds": 3480
+  },
+  "entryCases": [
+    "verified",
+    "missing_attendance",
+    "interrupted_policy_write"
+  ],
+  "iamWrites": 0,
+  "initialFixtureCorrection": "Full-entry synthetic closeout read start from the decision instead of the scope-bound plan. Corrected source, verified exact synthetic root ownership and purged it, then reran the complete local validation successfully.",
+  "observedAt": "2026-12-04T11:32:39Z",
+  "operatorTemplateSha256": "b620a506e6a161659ba819a23aae7e9c2336994f062d59b5295d26210628ae32",
+  "packageSha256": "a69054d462498eb8fa8d30dfacc714c1b721e9ad960b66284ab7b31642727312",
+  "privateReads": 0,
+  "providerCalls": 0,
+  "reusedProcessTests": 2,
+  "sdkPins": 882,
+  "sourceCommit": "e01ef47a39204acd8c232053b97d0a5e73fc2710",
+  "sourcePins": 31,
+  "status": "LOCAL_REPAIR_OPERATOR_TESTED_NO_LIVE_AUTHORITY",
+  "transactionCases": [
+    "verified",
+    "already_sufficient",
+    "bad_account",
+    "role_id_in_use",
+    "role_create_denied",
+    "role_create_race",
+    "role_create_timeout",
+    "role_bad_ack",
+    "role_foreign_readback",
+    "policy_drift_before_update",
+    "policy_conflicting_binding",
+    "policy_lost_etag",
+    "stale_etag",
+    "policy_timeout_proved_applied",
+    "policy_timeout_unverified",
+    "policy_readback_http_error",
+    "out_of_order_other_policy_delta",
+    "role_late_drift",
+    "deny_or_delayed_effect"
+  ]
+}
