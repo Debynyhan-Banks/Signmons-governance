@@ -1,0 +1,257 @@
+{
+  "R1NewlyClosed": "0/27",
+  "accepted": "4/8",
+  "authOutcome": "AUTH_OUTCOME_UNKNOWN",
+  "backendCommit": "64c506e12cbd8f199e431ff0ca6bee45f173f7b7",
+  "credentialTimingFixture": {
+    "cases": [
+      {
+        "actualFullInstantiatedMain": true,
+        "actualSourceAndSdkGuards": true,
+        "actualSyntheticCacheHelper": true,
+        "case": "success",
+        "publicScopeBytes": 231373,
+        "realProviderSdkReplacedByInertOwnedPythonOnly": true,
+        "replayRefusedBeforeChild": true,
+        "status": "VALID_THROUGH_CUTOFF",
+        "syntheticRootPurged": true
+      },
+      {
+        "actualFullInstantiatedMain": true,
+        "actualSourceAndSdkGuards": true,
+        "actualSyntheticCacheHelper": true,
+        "case": "insufficient_horizon",
+        "publicScopeBytes": 231373,
+        "realProviderSdkReplacedByInertOwnedPythonOnly": true,
+        "replayRefusedBeforeChild": true,
+        "status": "CACHED_TOKEN_EXPIRED",
+        "syntheticRootPurged": true
+      },
+      {
+        "actualFullInstantiatedMain": true,
+        "actualSourceAndSdkGuards": true,
+        "actualSyntheticCacheHelper": true,
+        "case": "sdk_nonzero",
+        "publicScopeBytes": 231373,
+        "realProviderSdkReplacedByInertOwnedPythonOnly": true,
+        "replayRefusedBeforeChild": true,
+        "status": "RENEWAL_UNCONFIRMED",
+        "syntheticRootPurged": true
+      }
+    ],
+    "externalActionAuthorized": false,
+    "fixtureMainElapsedMilliseconds": [
+      485,
+      449,
+      451
+    ],
+    "independentCloseoutTimed": false,
+    "providerCalls": 0,
+    "realConfigurationReads": 0,
+    "realCredentialReads": 0,
+    "realSdkInvocations": 0,
+    "scheduled": false,
+    "sdkPinsChecked": 1326,
+    "sourceCommit": "64c506e12cbd8f199e431ff0ca6bee45f173f7b7",
+    "status": "LOCAL_TIMING_FIXTURE_PASS_LIVE_HANDOFF_UNPROVED",
+    "testBoundSecondsFromRenewal": {
+      "admissionCutoff": 5,
+      "buildStart": 90,
+      "localPurgeCandidate": 85,
+      "mainCloseoutEnd": 75,
+      "maximumSDKCommandEnd": 60,
+      "strictCredentialHorizon": 3570
+    }
+  },
+  "externalActionAuthorized": false,
+  "independentSyntheticRootCloseout": [
+    {
+      "afterSyntheticAdmissionCutoff": true,
+      "beforeSyntheticPurgeDeadline": true,
+      "case": "success",
+      "closeoutMilliseconds": 3,
+      "rootPurged": true,
+      "status": "VALID_THROUGH_CUTOFF",
+      "workerExitToCloseoutMilliseconds": 3633,
+      "workerExited": true
+    },
+    {
+      "afterSyntheticAdmissionCutoff": true,
+      "beforeSyntheticPurgeDeadline": true,
+      "case": "insufficient_horizon",
+      "closeoutMilliseconds": 2,
+      "rootPurged": true,
+      "status": "CACHED_TOKEN_EXPIRED",
+      "workerExitToCloseoutMilliseconds": 4064,
+      "workerExited": true
+    },
+    {
+      "afterSyntheticAdmissionCutoff": true,
+      "beforeSyntheticPurgeDeadline": true,
+      "case": "sdk_nonzero",
+      "closeoutMilliseconds": 2,
+      "rootPurged": true,
+      "status": "RENEWAL_UNCONFIRMED",
+      "workerExitToCloseoutMilliseconds": 4059,
+      "workerExited": true
+    }
+  ],
+  "liveCompanyBuildCredentialCoverage": "UNKNOWN",
+  "localChecks": {
+    "architecture": "PASS",
+    "backendBaseline": "PASS",
+    "docsConsistency": "PASS",
+    "frozenBaseline": "PASS",
+    "governanceTestsPassed": 25
+  },
+  "qualification": {
+    "applicationSourceCommit": "a33d0bedcc3b1386f5c0cbed438daa6bccadc716",
+    "ceilings": {
+      "cache": 1,
+      "cli": 20,
+      "https": 40,
+      "sql": 0
+    },
+    "collectorCases": [
+      {
+        "case": "repaired_company_membership",
+        "status": "BUILD_PREREQUISITES_QUALIFIED"
+      },
+      {
+        "case": "object_read_missing",
+        "status": "QUALIFICATION_UNKNOWN"
+      },
+      {
+        "case": "temporary_build_grant_already_present",
+        "status": "QUALIFICATION_UNKNOWN"
+      },
+      {
+        "case": "identity_disabled_omitted",
+        "status": "BUILD_PREREQUISITES_QUALIFIED"
+      },
+      {
+        "case": "identity_explicit_null",
+        "status": "QUALIFICATION_UNKNOWN"
+      },
+      {
+        "case": "company_getAccessToken_missing",
+        "status": "QUALIFICATION_UNKNOWN"
+      }
+    ],
+    "decision": null,
+    "dependencyManifests": {
+      "p08-https-output-category-local-20261029/source/source-manifest.json": "afbccc99780a88ceac013f47010ae699f7cac64648ad986e41b7adc266c38b4a",
+      "p08-native-entry-local-20261101/source/source-manifest.json": "9c5746dcaee5b5e4b755ce9e31dda06796b934e99bca0c2b565e54127b27dbf3"
+    },
+    "exactOperatorSingleDispatchInert": "PASS",
+    "externalActionAuthorized": false,
+    "observedAt": "2026-12-04T11:56:10Z",
+    "parserLimitBytes": 1048576,
+    "priorConsumedTemplate": "APP013_P08_SA1_BQ8_EXACT_REVIEW_20261203.json",
+    "privateReads": 0,
+    "providerCalls": 0,
+    "realOperationId": null,
+    "sdkPinsVerified": 878,
+    "section": "APP-013/3A/P08",
+    "serializedTrialBytes": 157212,
+    "sourceAndSdkGuardsSyntheticAuthority": "PASS",
+    "sourceManifestSha256": "896a9049a12fb4ee730b5f27cd8a9d5d1bcf2d3585cbafa8717db485733eda6b",
+    "stageRelativeSeconds": {
+      "cleanupEnd": 1020,
+      "cutoff": 60,
+      "normalEnd": 1020,
+      "purgeEnd": 1080,
+      "start": 0,
+      "workEnd": 900
+    },
+    "status": "LOCAL_REVIEW_PASS_PENDING_READINESS_COVERAGE_AND_EXACT_AUTHORITY",
+    "toolCommit": "64c506e12cbd8f199e431ff0ca6bee45f173f7b7",
+    "verifiedRepair": {
+      "allFivePermissionsObserved": true,
+      "cleanupSha256": "7662948a31bc48e8e4124aed63f5b919d97fd4cd416c6af241d0790becacff37",
+      "commit": "eb9a79b",
+      "observationAt": "2026-12-03T21:55:11Z",
+      "resultSha256": "e8f6fe4e43869b5a5f6eed5edfb3fecfa85c2b577b90e4f4214cbbbfc193520a"
+    },
+    "window": null
+  },
+  "realWindow": null,
+  "release": "DISABLED",
+  "repair": {
+    "additional": [
+      "account_id_digest",
+      "insufficient_settle_window",
+      "schedule_expiry",
+      "actual_role_and_policy_post_envelopes",
+      "actual_fake_clock_420s_settle",
+      "late_write_refusal"
+    ],
+    "changedSourcePins": {
+      "evidence/APP-013/p08-sa1-release-local-20261129/build.py": {
+        "new": "86370305c999e1592368c8f4296c784d3647bb99aff0e6c583f520f807d80e15",
+        "old": "2a4687d88688286bd5fd3a60d261c9b56f12a406c95cfaf82cd653e894138973"
+      },
+      "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": {
+        "new": "896a9049a12fb4ee730b5f27cd8a9d5d1bcf2d3585cbafa8717db485733eda6b",
+        "old": "a4fbaa98183bafada08873d0c3e0675047d511cbebf157442e0bc5c32a4dc8ce"
+      },
+      "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py": {
+        "new": "d11fbf7856c345a908a81a109c98c6f0e109618ad9e09323e7fc435711ec3d2c",
+        "old": "859bf996a13840e772471afff873f3a0d649d32bcd76084ebf610f6851003baa"
+      }
+    },
+    "closeoutSha256": "dbc338c6281f268a18e9cd75ddb9424ff86422c885efb659458b9b4739311f60",
+    "designScope": "APP013_P08_SA1_IT1_R1_SCOPE_20261204.json",
+    "entryCases": [
+      "verified",
+      "missing_attendance",
+      "interrupted_policy_write"
+    ],
+    "externalDecision": null,
+    "iamWrites": 0,
+    "observedAt": "2026-12-04T11:55:35Z",
+    "operatorTemplateSha256": "b620a506e6a161659ba819a23aae7e9c2336994f062d59b5295d26210628ae32",
+    "packageSha256": "ef38fcebde1800bdef8f940f47056ef3a1e0c74391cddbab1d5a00c08365c989",
+    "privateReads": 0,
+    "providerCalls": 0,
+    "refreshedPackage": "APP013_P08_SA1_IT1_R1_SOURCE_REFRESH_AFTER_A7_20261204.json",
+    "reusedProcessTests": 2,
+    "sdkPins": 882,
+    "sourceCommit": "64c506e12cbd8f199e431ff0ca6bee45f173f7b7",
+    "sourcePins": 31,
+    "status": "LOCAL_REPAIR_OPERATOR_TESTED_NO_LIVE_AUTHORITY",
+    "timedPlan": null,
+    "transactionCases": [
+      "verified",
+      "already_sufficient",
+      "bad_account",
+      "role_id_in_use",
+      "role_create_denied",
+      "role_create_race",
+      "role_create_timeout",
+      "role_bad_ack",
+      "role_foreign_readback",
+      "policy_drift_before_update",
+      "policy_conflicting_binding",
+      "policy_lost_etag",
+      "stale_etag",
+      "policy_timeout_proved_applied",
+      "policy_timeout_unverified",
+      "policy_readback_http_error",
+      "out_of_order_other_policy_delta",
+      "role_late_drift",
+      "deny_or_delayed_effect"
+    ]
+  },
+  "sameSessionCandidateMinutesFromRepairStart": {
+    "buildPurge": 116,
+    "buildStart": 58,
+    "latestBindingExpiry": 120,
+    "qualificationPurge": 46,
+    "qualificationStart": 28,
+    "repairPurge": 22
+  },
+  "scopeDeviation": false,
+  "section": "APP-013 / 3A / P08 / SA1",
+  "status": "LOCAL_REVIEW_REFRESH_VERIFIED"
+}
