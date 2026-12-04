@@ -1,0 +1,242 @@
+"""Prepare the exact Build identity shape check and verify it with inert ports."""
+from contextlib import redirect_stdout
+from datetime import datetime,timezone
+from io import StringIO
+from pathlib import Path
+from unittest.mock import patch
+import copy,json,os,subprocess,sys,tempfile,time,unittest,uuid
+
+G=Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+B=Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+T=Path('/private/tmp/signmons-bi2-preparation')
+P='APP013_P08_SA1_BI2_';D='20261204'
+PY='/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14'
+def audit(event,args):
+    if event in ('socket.connect','socket.getaddrinfo','socket.bind','os.system'):raise AssertionError('NETWORK_FORBIDDEN')
+    if event=='subprocess.Popen' and args[0] not in (PY,'/usr/bin/git'):raise AssertionError('UNAPPROVED_PROCESS')
+    if event=='open' and isinstance(args[0],(str,bytes)) and any(p in os.fsdecode(args[0]) for p in ('/.config/gcloud','/.aws/','/.netrc')):raise AssertionError('PRIVATE_FORBIDDEN')
+sys.addaudithook(audit)
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import build,contract as c,transport as t
+from test_qualification import CollectorTests
+from test_release import ProcessTests
+def stamp(n):return datetime.fromtimestamp(n,timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+base=(G/'APP013_P08_SA1_IP1_OPERATOR_TEMPLATE_20261203.py.txt').read_text()
+head=base[:base.index('PROJECT_ARGV=')].replace('IP1','BI2').replace('ip1','bi2').replace('20261203','20261204').replace('import urllib.parse\n','')
+head=head.replace('exact owner permissions on the build service account','exact Build SDK identity output shape')
+source=head+'''PREFIX='APP013_P08_SA1_BI2_'
+DESCRIPTOR=t.vectors({'stage':'BUILD'})['identity']
+ARGV=[t.GCLOUD,*DESCRIPTOR['args']]
+LIMITS={'cli':1,'directHttps':0,'directCacheReads':0,'sql':0,'retry':0,'callSeconds':8,'combinedCliBytes':1048576,'parserBytes':131072}
+TIMES={'cutoff':60,'requestExit':68,'closeout':120,'purge':180}
+SHAPES=('EXPLICIT_FALSE','EXPLICIT_TRUE','OMITTED','UNSUPPORTED','WRONG_IDENTITY')
+
+def shape(raw):
+    try:value=c.strict_json(raw,LIMITS['parserBytes'])
+    except c.Stop:return 'UNSUPPORTED'
+    if type(value) is not dict or set(value) not in ({'email'},{'email','disabled'}) or type(value['email']) is not str:return 'UNSUPPORTED'
+    if value['email']!=t.IDENTITY:return 'WRONG_IDENTITY'
+    if 'disabled' not in value:return 'OMITTED'
+    if value['disabled'] is False:return 'EXPLICIT_FALSE'
+    if value['disabled'] is True:return 'EXPLICIT_TRUE'
+    return 'UNSUPPORTED'
+
+'''
+auth=base[base.index('def preflight():'):base.index('def main():')].replace('IP1','BI2').replace('ip1','bi2').replace('20261203','20261204')
+auth=auth.replace('reachableFourMinutes','reachableThreeMinutes').replace('S+240','S+180').replace('S+90','S+60')
+a=auth.index('    c.need(list(PERMISSIONS)');b=auth.index("    for name,h in scope['sourceFiles']",a)
+auth=auth[:a]+'''    c.need(ARGV==scope['argv'] and LIMITS==scope['limits'] and TIMES==scope['times'] and
+           t.call_seconds('identity',DESCRIPTOR)==LIMITS['callSeconds'],'BI2_VECTOR')
+'''+auth[b:]
+source+=auth+'''def main():
+    c.need(sys.argv[1:]==[],'BI2_ARGUMENT')
+    scope,_,S=preflight()
+    os.umask(0o077)
+    root=pathlib.Path('/private/tmp/signmons-bi2-'+scope['operationId'])
+    root.mkdir(mode=0o700)
+    disk=t.load('p08-key-correction-20261110/correction.py','bi2_storage')
+    acl=t.load('p08-narrow-access-check-local-20261101/source/access_check.py','bi2_config')
+    fd=os.open(root/'entry.lock',os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)
+    fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    proof={'operationId':scope['operationId'],'scopeSha256':c.digest(scope),'decisionCommit':COMMIT}
+    disk.reserve(root/'attempt.json',proof)
+    result={**proof,'category':'CHECK_UNCONFIRMED','shape':None,'cliReservations':0,'directHttps':0,
+            'directCacheReads':0,'sql':0,'sdkInternalRequestCount':'UNKNOWN','configurationUnchanged':False,
+            'normalProcessReturn':False,'independentGroupAbsence':'NOT_MEASURED'}
+    before=None; raw=None; cleaning=False
+    def interrupted(*args):
+        if not cleaning:raise KeyboardInterrupt()
+    handlers={sig:signal.signal(sig,interrupted) for sig in (signal.SIGINT,signal.SIGTERM)}
+    try:
+        with acl.http_deadline(8):
+            c.need(os.environ.get('HOME')=='/Users/debynyhanbanks','BI2_HOME')
+            before=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)
+        now=time.time()
+        c.need(S<=now<S+TIMES['cutoff'],'BI2_WINDOW')
+        disk.reserve(root/'cli-reservation.json',proof)
+        result['cliReservations']=1
+        # Use the Build command's native environment and its actual reader/parser bounds.
+        raw=t.owned_process(ARGV,time.monotonic()+min(LIMITS['callSeconds'],S+TIMES['requestExit']-now),
+                            t.NativeTransport.environment(None),limit=LIMITS['combinedCliBytes'])
+        result.update(category='OBSERVATION_COMPLETE',shape=shape(raw),normalProcessReturn=True)
+    except BaseException as error:
+        code=error.args[0] if type(error) is c.Stop and len(error.args)==1 else None
+        result['category']=code if type(code) is str and code in scope['processCategories'] else 'CHECK_UNCONFIRMED'
+    finally:
+        cleaning=True;raw=None
+        if before is not None:
+            try:
+                with acl.http_deadline(8):result['configurationUnchanged']=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)==before
+            except BaseException:pass
+        result['completedAt']=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        result['onTime']=time.time()<S+TIMES['closeout']
+        disk.reserve(root/'result.json',result)
+        for sig,handler in handlers.items():signal.signal(sig,handler)
+        os.close(fd)
+    print(c.canonical(result))
+
+if __name__=='__main__':
+    try:main()
+    except BaseException:print('{"category":"CHECK_UNCONFIRMED"}')
+'''
+close='''import datetime,fcntl,os,pathlib,stat,time
+def purge(c,scope,decision,commit,worker_exited):
+    assert worker_exited is True and decision['externalActionAuthorized'] is True
+    assert decision['scopeSha256']==c.digest(scope) and decision['operationId']==scope['operationId']
+    S=c.timestamp(decision['start']);assert S+60<time.time()<S+180
+    root=pathlib.Path('/private/tmp/signmons-bi2-'+scope['operationId']);s=root.lstat()
+    assert stat.S_ISDIR(s.st_mode) and root.resolve()==root and s.st_uid==os.getuid() and stat.S_IMODE(s.st_mode)==0o700
+    fd=os.open(root/'entry.lock',os.O_WRONLY|os.O_NOFOLLOW)
+    try:
+        fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        names={p.name for p in root.iterdir()};required={'entry.lock','attempt.json','result.json'}
+        assert required<=names<=required|{'cli-reservation.json'}
+        for name in names:
+            s=(root/name).lstat();assert stat.S_ISREG(s.st_mode) and s.st_uid==os.getuid() and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o600
+        proof={'operationId':scope['operationId'],'scopeSha256':c.digest(scope),'decisionCommit':commit}
+        assert c.strict_json(c.local_bytes(root/'attempt.json'))==proof
+        result=c.strict_json(c.local_bytes(root/'result.json'))
+        assert set(result)==set(proof)|{'category','shape','cliReservations','directHttps','directCacheReads','sql','sdkInternalRequestCount',
+                                      'configurationUnchanged','normalProcessReturn','independentGroupAbsence','completedAt','onTime'}
+        assert all(result[k]==v for k,v in proof.items()) and result['category'] in scope['categories']
+        assert result['shape'] is None or result['shape'] in scope['shapes']
+        assert type(result['cliReservations']) is int and result['cliReservations'] in (0,1)
+        assert result['directHttps']==result['directCacheReads']==result['sql']==0
+        assert result['sdkInternalRequestCount']=='UNKNOWN' and result['independentGroupAbsence']=='NOT_MEASURED'
+        assert all(type(result[k]) is bool for k in ('configurationUnchanged','normalProcessReturn','onTime'))
+        c.timestamp(result['completedAt'])
+        assert ('cli-reservation.json' in names)==(result['cliReservations']==1)
+        if result['cliReservations']:assert c.strict_json(c.local_bytes(root/'cli-reservation.json'))==proof
+        for name in sorted(names):(root/name).unlink()
+        root.rmdir();assert not os.path.lexists(root)
+    finally:os.close(fd)
+    now=time.time()
+    return {'result':result,'closeout':{'status':'LOCAL_ROOT_PURGED_AND_ABSENCE_VERIFIED','operationId':scope['operationId'],
+        'workerExitConfirmed':True,'rootAbsent':True,'completedAt':datetime.datetime.fromtimestamp(now,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'beforeCloseoutEnd':now<S+120,'beforePurgeEnd':now<S+180,'sdkCachePreserved':True,'providerCleanupCalls':0,'independentGroupAbsence':'NOT_MEASURED'}}
+'''
+
+ns={'__name__':'INERT'};exec(compile(source,'BI2_SOURCE','exec'),ns)
+purger={};exec(compile(close,'BI2_CLOSEOUT','exec'),purger)
+ip1=json.loads((G/'APP013_P08_SA1_IP1_SCOPE_20261203.json').read_text())
+bq=json.loads((G/'APP013_P08_SA1_BQ8_EXACT_REVIEW_20261203.json').read_text())['planWithUnboundDecision']
+sdk={**ip1['sdkFiles']}
+for k,v in bq['sdkReview']['files'].items():
+    assert k not in sdk or sdk[k]==v
+    sdk[k]=v
+scope={'version':1,'action':'READ_EXACT_BUILD_IDENTITY_SHAPE_ONCE','owner':'Debynyhan Banks','operationId':str(uuid.uuid4()),
+       'sourceCommit':ip1['sourceCommit'],'sourceFiles':ip1['sourceFiles'],'sdkFiles':sdk,'argv':ns['ARGV'],'limits':ns['LIMITS'],'times':ns['TIMES'],
+       'operatorTemplateSha256':c.digest(source.encode()),'closeoutSha256':c.digest(close.encode()),'shapes':list(ns['SHAPES']),
+       'processCategories':['BI2_WINDOW','BI2_HOME','PROCESS_TIMEOUT','PROCESS_OUTPUT_LIMIT','PROCESS_UNCONFIRMED','PROCESS_CLOSEOUT_UNCONFIRMED','PROCESS_DEADLINE'],
+       'sdkException':'EXACT_REVIEWED_SDK_REFRESH_CACHE_INTERNAL_RETRIES_ONLY','sdkInternalRequestCount':'UNKNOWN','allowanceUsd':0,'hardBillingCap':False,
+       'retention':'Fixed Build identity shape and process statuses; no raw response, error, credential or private identifier.'}
+scope['categories']=scope['processCategories']+['CHECK_UNCONFIRMED','OBSERVATION_COMPLETE']
+assert scope['argv']==[t.GCLOUD,*bq['inventory']['identity']['args']] and t.call_seconds('identity',ns['DESCRIPTOR'])==8
+assert source.count('PENDING_EXACT_BI2_APPROVAL')==4
+for name,h in scope['sourceFiles'].items():
+    assert c.digest(c.local_bytes(B/name))==h
+    assert c.digest(subprocess.check_output(['/usr/bin/git','show',scope['sourceCommit']+':'+name],cwd=B,timeout=5))==h
+for name,h in sdk.items():assert c.digest(Path(name).read_bytes())==h
+
+email=t.IDENTITY
+cases=[({'email':email,'disabled':False},'EXPLICIT_FALSE'),({'email':email,'disabled':True},'EXPLICIT_TRUE'),({'email':email},'OMITTED'),
+       ({'email':email,'disabled':None},'UNSUPPORTED'),({'email':email,'disabled':0},'UNSUPPORTED'),
+       ({'email':email,'disabled':'false'},'UNSUPPORTED'),({'email':email,'disabled':False,'unrelated':'PRIVATE_MARKER'},'UNSUPPORTED'),
+       ({'email':'wrong@example.test','disabled':False},'WRONG_IDENTITY'),({'disabled':False},'UNSUPPORTED'),
+       (b'{"email":"x","email":"y"}', 'UNSUPPORTED'),(b'x'*131073,'UNSUPPORTED')]
+for payload,want in cases:
+    raw=payload if type(payload) is bytes else c.canonical(payload).encode()
+    assert ns['shape'](raw)==want
+    if type(payload) is dict:
+        obj=object.__new__(build.Build)
+        def call(name):
+            if name=='bucket':raise c.Stop('PAST_IDENTITY')
+            return {'owner':[{'account':c.OWNER,'status':'ACTIVE'}],'owner_token':{'ready':True},'cache':{'horizonVerified':True},'identity':payload}[name]
+        obj.call=call
+        try:obj.preflight()
+        except c.Stop as e:assert str(e)==('PAST_IDENTITY' if want=='EXPLICIT_FALSE' else 'BUILD_IDENTITY_STATE')
+        else:raise AssertionError('Unexpected build admission')
+CollectorTests('test_installed_iam_sdk_projection_through_identity_collector').debug()
+
+real_popen=subprocess.Popen;real_load=t.load
+entry=[]
+for case in ('false','omitted','nonzero','config_refused','readiness_missing'):
+    with tempfile.TemporaryDirectory(dir=T) as tmp:
+        g=Path(tmp);S=int(time.time());commit='1'*40
+        one=copy.deepcopy(scope);one['operationId']=str(uuid.uuid4())
+        d={'owner':'Debynyhan Banks','decision':'APPROVE_EXACT_BI2_READ_ONCE','externalActionAuthorized':True,
+           'noOverlapConfirmed':True,'reachableThreeMinutes':case!='readiness_missing','scopeSha256':c.digest(one),'operationId':one['operationId'],
+           'approvedAt':stamp(S),'start':stamp(S),'reachableFrom':stamp(S),'reachableUntil':stamp(S+180)}
+        raw=c.canonical(d).encode()
+        (g/(P+'SCOPE_'+D+'.json')).write_text(json.dumps(one))
+        (g/(P+'OPERATOR_TEMPLATE_'+D+'.py.txt')).write_text(source)
+        bound=source.replace('PENDING_EXACT_BI2_APPROVAL',commit,1).replace('PENDING_EXACT_BI2_APPROVAL',c.digest(raw),1)
+        path=g/'bound.py';path.write_text(bound)
+        m={'__name__':'INERT','__file__':str(path)};exec(compile(bound,str(path),'exec'),m);m['G']=g
+        acl=t.load('p08-narrow-access-check-local-20261101/source/access_check.py','bi2_fixture_config')
+        def load(rel,name):return acl if name=='bi2_config' else real_load(rel,name)
+        calls=[]
+        def popen(argv,**kwargs):
+            if argv==scope['argv']:
+                calls.append(argv)
+                assert kwargs['env']['CLOUDSDK_CORE_ACCOUNT']==c.OWNER and kwargs['env']['CLOUDSDK_CORE_PROJECT']=='signmons'
+                assert kwargs['env']['CLOUDSDK_CORE_LOG_HTTP']=='false' and kwargs['start_new_session']
+                payload={'email':email} if case=='omitted' else {'email':email,'disabled':False}
+                code='import sys;sys.exit(1)' if case=='nonzero' else 'print('+repr(json.dumps(payload))+')'
+                return real_popen([PY,'-I','-B','-c',code],**kwargs)
+            assert argv[0]=='/usr/bin/git'
+            return real_popen(argv,**kwargs)
+        root=Path('/private/tmp/signmons-bi2-'+one['operationId']);out=StringIO()
+        with patch.object(c,'read_receipt',return_value=raw),patch.object(t,'load',side_effect=load), \
+             patch.object(acl,'config_snapshot',return_value='synthetic',side_effect=c.Stop('CONFIG_REFUSED') if case=='config_refused' else None), \
+             patch.object(subprocess,'Popen',side_effect=popen),patch.object(sys,'argv',[str(path)]),redirect_stdout(out):
+            if case=='readiness_missing':
+                try:m['main']()
+                except c.Stop as e:assert str(e)=='BI2_AUTHORITY'
+                else:raise AssertionError('readiness bypass')
+                assert not root.exists() and not calls
+                entry.append(case);continue
+            m['main']()
+            try:m['main']()
+            except FileExistsError:pass
+            else:raise AssertionError('replay bypass')
+        result=json.loads(out.getvalue())
+        assert email not in out.getvalue() and len(calls)==int(case!='config_refused')
+        assert result['shape']=={'false':'EXPLICIT_FALSE','omitted':'OMITTED','nonzero':None,'config_refused':None}[case]
+        with patch.object(time,'time',return_value=S+70):finish=purger['purge'](c,one,d,commit,True)
+        assert finish['result']==result and finish['closeout']['rootAbsent']
+        entry.append(case)
+
+log=StringIO()
+with patch.object(sys,'executable',PY):shared=unittest.TextTestRunner(stream=log).run(unittest.defaultTestLoader.loadTestsFromTestCase(ProcessTests))
+assert shared.wasSuccessful(),log.getvalue()
+result={'status':'LOCAL_EXACT_REVIEW_PASS','observedAt':stamp(time.time()),'scopeSha256':c.digest(scope),'sourceCommit':scope['sourceCommit'],
+        'sourcePins':len(scope['sourceFiles']),'sdkPins':len(sdk),'shapeCases':len(cases),'exactBuildPredicate':True,'installedSdkWitness':'PASS',
+        'fullEntryCases':entry,'reusedProcessTests':shared.testsRun,'providerCalls':0,'privateReads':0,'iamWrites':0,
+        'initialCorrection':'The first adapted template omitted its local prefix constant. Restored it and reran the full suite.'}
+for name,text in [('OPERATOR_TEMPLATE',source),('CLOSEOUT',close),('VALIDATION',Path(__file__).read_text())]:
+    (T/(P+name+'_'+D+'.py.txt')).write_text(text)
+for name,value in [('SCOPE',scope),('VALIDATION',result)]:
+    (T/(P+name+'_'+D+'.json')).write_text(json.dumps(value,sort_keys=True,indent=2)+'\n')
+print(json.dumps(result,sort_keys=True))

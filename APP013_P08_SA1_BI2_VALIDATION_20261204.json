@@ -1,0 +1,23 @@
+{
+  "exactBuildPredicate": true,
+  "fullEntryCases": [
+    "false",
+    "omitted",
+    "nonzero",
+    "config_refused",
+    "readiness_missing"
+  ],
+  "iamWrites": 0,
+  "initialCorrection": "The first adapted template omitted its local prefix constant. Restored it and reran the full suite.",
+  "installedSdkWitness": "PASS",
+  "observedAt": "2026-12-04T11:43:25Z",
+  "privateReads": 0,
+  "providerCalls": 0,
+  "reusedProcessTests": 2,
+  "scopeSha256": "1874c4ebdc6a6d78ec312db5bda13fd4f2b5030aa25149d5ab0efa8c99ec6b9f",
+  "sdkPins": 882,
+  "shapeCases": 11,
+  "sourceCommit": "e01ef47a39204acd8c232053b97d0a5e73fc2710",
+  "sourcePins": 31,
+  "status": "LOCAL_EXACT_REVIEW_PASS"
+}

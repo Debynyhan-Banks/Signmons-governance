@@ -1,0 +1,97 @@
+"""BI2 exact Build SDK identity output shape. Pending committed owner authority."""
+import datetime,fcntl,json,os,pathlib,signal,stat,subprocess,sys,time
+B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c,transport as t
+G=c.GOVERNANCE
+COMMIT='PENDING_EXACT_BI2_APPROVAL'
+DECISION_SHA256='PENDING_EXACT_BI2_APPROVAL'
+PREFIX='APP013_P08_SA1_BI2_'
+DESCRIPTOR=t.vectors({'stage':'BUILD'})['identity']
+ARGV=[t.GCLOUD,*DESCRIPTOR['args']]
+LIMITS={'cli':1,'directHttps':0,'directCacheReads':0,'sql':0,'retry':0,'callSeconds':8,'combinedCliBytes':1048576,'parserBytes':131072}
+TIMES={'cutoff':60,'requestExit':68,'closeout':120,'purge':180}
+SHAPES=('EXPLICIT_FALSE','EXPLICIT_TRUE','OMITTED','UNSUPPORTED','WRONG_IDENTITY')
+
+def shape(raw):
+    try:value=c.strict_json(raw,LIMITS['parserBytes'])
+    except c.Stop:return 'UNSUPPORTED'
+    if type(value) is not dict or set(value) not in ({'email'},{'email','disabled'}) or type(value['email']) is not str:return 'UNSUPPORTED'
+    if value['email']!=t.IDENTITY:return 'WRONG_IDENTITY'
+    if 'disabled' not in value:return 'OMITTED'
+    if value['disabled'] is False:return 'EXPLICIT_FALSE'
+    if value['disabled'] is True:return 'EXPLICIT_TRUE'
+    return 'UNSUPPORTED'
+
+def preflight():
+    scope=c.strict_json(c.local_bytes(G/(PREFIX+'SCOPE_20261204.json')),1048576)
+    raw=c.read_receipt({'commit':COMMIT,'path':PREFIX+'DECISION_20261204.json','sha256':DECISION_SHA256})
+    d=c.strict_json(raw)
+    c.need(c.digest(raw)==DECISION_SHA256 and d['owner']=='Debynyhan Banks' and
+           d['decision']=='APPROVE_EXACT_BI2_READ_ONCE' and d['externalActionAuthorized'] is True and
+           d['noOverlapConfirmed'] is True and d['reachableThreeMinutes'] is True and
+           d['scopeSha256']==c.digest(scope) and d['operationId']==scope['operationId'],'BI2_AUTHORITY')
+    S=c.timestamp(d['start']);approved=c.timestamp(d['approvedAt'])
+    c.need(approved<=S<=approved+600 and c.timestamp(d['reachableFrom'])<=S and c.timestamp(d['reachableUntil'])>=S+180 and S<=time.time()<S+60,'BI2_WINDOW')
+    template=c.local_bytes(G/(PREFIX+'OPERATOR_TEMPLATE_20261204.py.txt'))
+    expected=template.replace(b'PENDING_EXACT_BI2_APPROVAL',COMMIT.encode(),1).replace(b'PENDING_EXACT_BI2_APPROVAL',DECISION_SHA256.encode(),1)
+    c.need(c.local_bytes(__file__)==expected and c.digest(template)==scope['operatorTemplateSha256'],'BI2_OPERATOR')
+    c.need(ARGV==scope['argv'] and LIMITS==scope['limits'] and TIMES==scope['times'] and
+           t.call_seconds('identity',DESCRIPTOR)==LIMITS['callSeconds'],'BI2_VECTOR')
+    for name,h in scope['sourceFiles'].items():
+        c.need(c.digest(c.local_bytes(B/name))==h,'BI2_SOURCE_DRIFT')
+        c.need(c.digest(subprocess.check_output(['/usr/bin/git','show',scope['sourceCommit']+':'+name],cwd=B,timeout=5))==h,'BI2_COMMITTED_SOURCE')
+    for name,h in scope['sdkFiles'].items():c.need(c.digest(pathlib.Path(name).read_bytes())==h,'BI2_SDK_DRIFT')
+    c.need(sys.platform=='darwin' and sys.version_info[:3]==(3,14,2),'BI2_RUNTIME')
+    c.need(S<=time.time()<S+60,'BI2_WINDOW')
+    return scope,d,S
+def main():
+    c.need(sys.argv[1:]==[],'BI2_ARGUMENT')
+    scope,_,S=preflight()
+    os.umask(0o077)
+    root=pathlib.Path('/private/tmp/signmons-bi2-'+scope['operationId'])
+    root.mkdir(mode=0o700)
+    disk=t.load('p08-key-correction-20261110/correction.py','bi2_storage')
+    acl=t.load('p08-narrow-access-check-local-20261101/source/access_check.py','bi2_config')
+    fd=os.open(root/'entry.lock',os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)
+    fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    proof={'operationId':scope['operationId'],'scopeSha256':c.digest(scope),'decisionCommit':COMMIT}
+    disk.reserve(root/'attempt.json',proof)
+    result={**proof,'category':'CHECK_UNCONFIRMED','shape':None,'cliReservations':0,'directHttps':0,
+            'directCacheReads':0,'sql':0,'sdkInternalRequestCount':'UNKNOWN','configurationUnchanged':False,
+            'normalProcessReturn':False,'independentGroupAbsence':'NOT_MEASURED'}
+    before=None; raw=None; cleaning=False
+    def interrupted(*args):
+        if not cleaning:raise KeyboardInterrupt()
+    handlers={sig:signal.signal(sig,interrupted) for sig in (signal.SIGINT,signal.SIGTERM)}
+    try:
+        with acl.http_deadline(8):
+            c.need(os.environ.get('HOME')=='/Users/debynyhanbanks','BI2_HOME')
+            before=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)
+        now=time.time()
+        c.need(S<=now<S+TIMES['cutoff'],'BI2_WINDOW')
+        disk.reserve(root/'cli-reservation.json',proof)
+        result['cliReservations']=1
+        # Use the Build command's native environment and its actual reader/parser bounds.
+        raw=t.owned_process(ARGV,time.monotonic()+min(LIMITS['callSeconds'],S+TIMES['requestExit']-now),
+                            t.NativeTransport.environment(None),limit=LIMITS['combinedCliBytes'])
+        result.update(category='OBSERVATION_COMPLETE',shape=shape(raw),normalProcessReturn=True)
+    except BaseException as error:
+        code=error.args[0] if type(error) is c.Stop and len(error.args)==1 else None
+        result['category']=code if type(code) is str and code in scope['processCategories'] else 'CHECK_UNCONFIRMED'
+    finally:
+        cleaning=True;raw=None
+        if before is not None:
+            try:
+                with acl.http_deadline(8):result['configurationUnchanged']=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)==before
+            except BaseException:pass
+        result['completedAt']=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        result['onTime']=time.time()<S+TIMES['closeout']
+        disk.reserve(root/'result.json',result)
+        for sig,handler in handlers.items():signal.signal(sig,handler)
+        os.close(fd)
+    print(c.canonical(result))
+
+if __name__=='__main__':
+    try:main()
+    except BaseException:print('{"category":"CHECK_UNCONFIRMED"}')
