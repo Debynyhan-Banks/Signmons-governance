@@ -1,5 +1,7 @@
 # APP-013 remaining execution contract
 
+RG2 CONSUMED. Both exact public image metadata chains passed. The worker reserved 8 HTTPS requests. Review 7153a5c, decision b601f37, scope fe3e23b7, source f4df7fc. Root absence verified at 2026-12-04T14:39:41Z. APP013_P08_SA1_RG2_COMPLETION_20261204.md is authoritative. The owner retains the decision for any follow-up diagnostic and a fresh qualification on a viable credential and IAM window. Build held, release DISABLED, AUTH_OUTCOME_UNKNOWN, accepted 4/8, 3A OPEN, R1 newly closed 0/27. No scope deviation.
+
 CONTROLLED NODE CONFIG REDIRECT VERIFIED LOCALLY. Backend f4df7fc, review 217dd55, local instruction fc9c179. 112 Python and 25 governance tests passed. APP013_P08_SA1_NODE_CONFIG_REDIRECT_COMPLETION_20261204.md and .json record current and committed guards. The exact CDN match is unverified. Next checkpoint is a separately approved public registry proof. Build held, release DISABLED, AUTH_OUTCOME_UNKNOWN, accepted 4/8, 3A OPEN, R1 newly closed 0/27. No scope deviation.
 
 NODE CONFIG REDIRECT EXACT LOCAL REVIEW READY. Backend b582a4b. RG1 stopped at node config REDIRECT after five HTTPS reservations. APP013_P08_SA1_NODE_CONFIG_REDIRECT_CARD_20261204.md and .json propose one explicit, token-free GET to the documented Docker CDN with config digest verification. Three source/test paths and 45 digest-only changes across ten manifests. Owner exact local decision pending. Live destination UNKNOWN. Build held, release DISABLED, AUTH_OUTCOME_UNKNOWN, accepted 4/8, 3A OPEN, R1 newly closed 0/27. No scope deviation.
