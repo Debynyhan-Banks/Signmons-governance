@@ -1,0 +1,9 @@
+# BI2 observed omitted disabled in the live Build response
+
+APP-013 / 3A / P08 / SA1. Backend e01ef47. Exact review 394d9e1, scope 1874c4ebdc6a6d78ec312db5bda13fd4f2b5030aa25149d5ab0efa8c99ec6b9f, decision 10a2aca072d59a058f8e14f101c2e3ba2a263d45, operator 1e8d2f06894ebd111b92389b413a3bf86ad22643, operation 126f3c3f-cade-4cc8-b95f-b3347b66881f. Owner approved BI2 with no overlap and three-minute reachability. Worker session 85363 exited 0.
+
+At 2026-12-04T11:45:34Z the exact current Build describe command and native company context produced a valid JSON response for the expected Signmons build service account with disabled omitted. The operator retained OMITTED. Existing source Build.preflight rejects that exact projected shape with BUILD_IDENTITY_STATE, before its temporary grants or submission. Existing qualification accepts it. The observation establishes this current source/response mismatch independently of the already-proved missing getAccessToken. It does not execute or qualify a Build.
+
+One CLI reservation, zero direct HTTPS, zero SQL, zero direct cache reads, configuration snapshot unchanged. SDK internal request count UNKNOWN. No raw identity output, credential, error text or private identifier was retained. No IAM change occurred. Independent closeout at 2026-12-04T11:46:29Z verified scope, inventory, ownership and worker exit, purged the exact owned root and verified absence before deadlines. Cache preserved, zero provider cleanup calls. Independent descendant absence NOT_MEASURED. BI2 consumed and attendance released.
+
+Next owner decision is the narrow local SA1-R2-A7 Build parser correction in APP013_P08_SA1_R2_A7_PROPOSAL_20261204.md. A separately bound credential review still must establish the exact 58-minute Build purge horizon. IT1-R1 expiring repair remains prepared and unexecuted. Release DISABLED. AUTH_OUTCOME_UNKNOWN. Accepted 4/8. 3A OPEN. R1 newly closed 0/27. No live scope deviation.
