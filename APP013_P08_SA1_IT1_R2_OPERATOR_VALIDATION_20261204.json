@@ -1,0 +1,31 @@
+{
+  "externalActionAuthorized": false,
+  "fullEntryOneWrite": true,
+  "iamWrites": 0,
+  "independentPurgeVerified": true,
+  "nonexpiredTargetRefusal": true,
+  "providerCalls": 0,
+  "realCredentialReads": 0,
+  "replayRefused": true,
+  "sdkPins": 882,
+  "sourceCommit": "f4df7fcf5d1e05561931c2fe270cdcfdc6a84aed",
+  "sourcePins": 31,
+  "status": "LOCAL_ONE_WRITE_RENEWAL_READY_PENDING_EXACT_LIVE_AUTHORITY",
+  "transactionCases": [
+    "verified",
+    "wrong_account",
+    "role_changed",
+    "already_sufficient",
+    "administrator_missing",
+    "old_binding_missing",
+    "duplicate",
+    "conflicting",
+    "condition_drift",
+    "etag_drift",
+    "stale_etag",
+    "write_timeout_verified",
+    "write_timeout_mismatch",
+    "final_role_drift",
+    "not_propagated"
+  ]
+}
