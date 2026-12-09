@@ -1,0 +1,18 @@
+{
+  "approvalDeadline": "2026-12-09T00:59:00Z",
+  "attemptPresent": false,
+  "credentialCallsDispatched": 0,
+  "decisionPresent": false,
+  "iamWrites": 0,
+  "observedAt": "2026-12-09T00:59:54Z",
+  "operationId": "d1033672-5426-483f-9d81-01d8e72f677c",
+  "ownedRootAbsent": true,
+  "providerResourceCallsDispatched": 0,
+  "qualificationCallsDispatched": 0,
+  "resultPresent": false,
+  "retry": false,
+  "reusable": false,
+  "section": "APP-013/3A/P08/SA1",
+  "sourceCommit": "f4df7fcf5d1e05561931c2fe270cdcfdc6a84aed",
+  "status": "EXPIRED_UNEXECUTED_NO_APPROVAL_BY_DEADLINE"
+}
