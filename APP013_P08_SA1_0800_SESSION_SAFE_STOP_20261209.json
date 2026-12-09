@@ -1,0 +1,22 @@
+{
+  "buildCallsDispatched": 0,
+  "correctedApprovalReceivedAfterStart": true,
+  "iamAttemptPresent": false,
+  "iamDecisionPresent": false,
+  "iamOperationId": "d7fb8ab8-e750-4d37-a633-f742dbe63a05",
+  "iamResultPresent": false,
+  "iamRootAbsent": true,
+  "iamStart": "2026-12-09T13:04:00Z",
+  "iamWritesDispatched": 0,
+  "lateApprovalObservedBy": "2026-12-09T13:04:38Z",
+  "qualificationCallsDispatched": 0,
+  "qualificationFinalPlanPresent": false,
+  "retry": false,
+  "reusable": false,
+  "section": "APP-013/3A/P08/SA1",
+  "status": "TR58_VERIFIED_IT1_R2_EXPIRED_UNEXECUTED",
+  "tr58CloseoutAt": "2026-12-09T13:00:33Z",
+  "tr58CredentialCoverage": "STRICTLY_BEYOND_2026-12-09T13:50:00Z",
+  "tr58OperationId": "d55f41d4-da89-42a4-8d7b-fe0fd75011ad",
+  "tr58RootAbsent": true
+}
