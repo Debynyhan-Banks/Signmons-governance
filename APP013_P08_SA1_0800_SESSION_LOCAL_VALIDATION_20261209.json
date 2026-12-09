@@ -1,0 +1,38 @@
+{
+  "bq11CandidateScopeSha256": "6ffad2fac7bf1a64c38a3fa4a0af39f1ebea61b65c720675076a1dc6d5d65807",
+  "bq11CurrentCommittedSourceEntries": 52,
+  "bq11PureStageValidated": true,
+  "bq11SdkDrift": 0,
+  "bq11SdkPins": 878,
+  "bq11SourceDrift": 0,
+  "buildAuthorized": false,
+  "credentialSdkPins": 1326,
+  "externalActionAuthorized": false,
+  "iamPlanSha256": "65dfddb03e08457370e58ba14da7c37a0aaa6b8cab151d8fc7341a534660010a",
+  "iamScheduleValidated": true,
+  "iamSdkPins": 882,
+  "iamSourcePins": 31,
+  "iamTemplateDateOnlyChangeVerified": true,
+  "iamWrites": 0,
+  "noOverlapConfirmed": true,
+  "ownerWindow": "2026-12-09 08:00-10:00 America/New_York",
+  "providerCalls": 0,
+  "qualificationFocusedTests": {
+    "failed": 0,
+    "lastRun": "2026-12-08",
+    "passed": 40,
+    "sourceCommitUnchanged": true
+  },
+  "realCredentialReads": 0,
+  "section": "APP-013/3A/P08/SA1",
+  "status": "LOCAL_WINDOW_REVIEW_READY_PENDING_EXACT_TR58_AUTHORITY",
+  "tr57ExpiredUnexecuted": true,
+  "tr58ScopeSha256": "268d8c588aec964d0cc00572e73d0e0c282c62defaccf9b28b6ed7688e1d8c89",
+  "unknowns": [
+    "TR58 credential horizon",
+    "current IAM role and policy",
+    "effective company permissions",
+    "BQ11 live qualification outcome",
+    "Build plan and near-hour credential closeout"
+  ]
+}
