@@ -25,6 +25,10 @@
   "status": "LOCAL_SESSION_CANDIDATE_PENDING_EXACT_EXTERNAL_DECISIONS",
   "tr56Consumed": true,
   "tr57ScopeSha256": "afeda5fd4b0c398ca9108574b1cb70f0bbe21ecb6d6af04ebeff2e5e3e73eae5",
+  "tr57SyntheticCloseout": {
+    "mismatchRefused": true,
+    "ownedRootPurged": true
+  },
   "unknowns": [
     "TR57 credential horizon",
     "current IAM role and policy",
