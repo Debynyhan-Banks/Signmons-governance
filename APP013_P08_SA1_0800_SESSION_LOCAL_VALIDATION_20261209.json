@@ -28,6 +28,10 @@
   "status": "LOCAL_WINDOW_REVIEW_READY_PENDING_EXACT_TR58_AUTHORITY",
   "tr57ExpiredUnexecuted": true,
   "tr58ScopeSha256": "268d8c588aec964d0cc00572e73d0e0c282c62defaccf9b28b6ed7688e1d8c89",
+  "tr58SyntheticCloseout": {
+    "mismatchRefused": true,
+    "ownedRootPurged": true
+  },
   "unknowns": [
     "TR58 credential horizon",
     "current IAM role and policy",
