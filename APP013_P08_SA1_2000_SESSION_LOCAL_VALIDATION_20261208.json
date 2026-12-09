@@ -1,0 +1,35 @@
+{
+  "bq10CurrentCommittedSourceEntries": 52,
+  "bq10PureStageValidated": true,
+  "bq10ScopeSha256": "164990741488b0a284d2ec22e6f8e35b9685311d6310c8877d6dab7c6344c124",
+  "bq10SdkDrift": 0,
+  "bq10SdkPins": 878,
+  "bq10SourceDrift": 0,
+  "buildAuthorized": false,
+  "credentialSdkPins": 1326,
+  "externalActionAuthorized": false,
+  "iamPlanSha256": "4c3ac49d2f6e3813004cf281e08c9f9d9707f3a836653d02ec32ead5d25ce155",
+  "iamScheduleValidated": true,
+  "iamSdkPins": 882,
+  "iamSourcePins": 31,
+  "iamWrites": 0,
+  "noOverlapConfirmed": true,
+  "ownerWindow": "2026-12-08 20:00-22:00 America/New_York",
+  "providerCalls": 0,
+  "qualificationFocusedTests": {
+    "failed": 0,
+    "passed": 40
+  },
+  "realCredentialReads": 0,
+  "section": "APP-013/3A/P08/SA1",
+  "status": "LOCAL_SESSION_CANDIDATE_PENDING_EXACT_EXTERNAL_DECISIONS",
+  "tr56Consumed": true,
+  "tr57ScopeSha256": "afeda5fd4b0c398ca9108574b1cb70f0bbe21ecb6d6af04ebeff2e5e3e73eae5",
+  "unknowns": [
+    "TR57 credential horizon",
+    "current IAM role and policy",
+    "effective company permissions",
+    "BQ10 live qualification outcome",
+    "Build credential closeout feasibility"
+  ]
+}
