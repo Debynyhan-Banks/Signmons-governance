@@ -1,0 +1,22 @@
+{
+  "actualRootAbsent": true,
+  "buildCallsDispatched": 0,
+  "correctiveCloseoutAt": "2026-12-12T12:31:14Z",
+  "correctiveCloseoutBeforePurgeEnd": true,
+  "correctiveCloseoutUsedSameStrictVerifierWithExactActualRootPrefix": true,
+  "credentialCoverage": "2026-12-12T13:20:00Z",
+  "downstreamAuthorized": false,
+  "expectedRootAbsent": true,
+  "iamAttemptPresent": false,
+  "iamDecisionPresent": false,
+  "iamWritesDispatched": 0,
+  "operationId": "2df752d5-f0c7-496d-b60b-95bebab278e7",
+  "operatorRootPrefix": "signmons-tr58-",
+  "operatorStatus": "VALID_THROUGH_CUTOFF",
+  "qualificationCallsDispatched": 0,
+  "retry": false,
+  "reviewedCloseoutFailedOnAbsentExpectedRoot": true,
+  "reviewedCloseoutRootPrefix": "signmons-tr61-",
+  "section": "APP-013/3A/P08/SA1",
+  "status": "TR61_CREDENTIAL_VALID_PATH_MISMATCH_SAFE_STOP"
+}
