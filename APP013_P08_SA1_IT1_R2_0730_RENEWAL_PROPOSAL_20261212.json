@@ -1,0 +1,38 @@
+{
+  "accepted": "4/8",
+  "externalActionAuthorized": false,
+  "historicalInputs": {
+    "APP013_P08_SA1_IT1_R1_CLOSEOUT_20261204.py.txt": "dbc338c6281f268a18e9cd75ddb9424ff86422c885efb659458b9b4739311f60",
+    "APP013_P08_SA1_IT1_R1_LOCAL_CLOSEOUT_20261204.json": "e8bf3b1b51f9ffbccec4d5470af5ac07ed14deeb6eb9518d4b1221e53cfb861d",
+    "APP013_P08_SA1_IT1_R1_OPERATOR_TEMPLATE_AFTER_A7_20261204.py.txt": "039085c17fd0c2f18e035b91c57a56444f397b283fb9947c21fcbcfb86b0c5bf",
+    "APP013_P08_SA1_IT1_R1_PLAN_20261204.json": "8a379bea607211c6cf30c3a28be7d8a77715f25fe20132c488edd8e115920a03",
+    "APP013_P08_SA1_IT1_R1_RESULT_20261204.json": "5d90f824d4f4a9a3388ee03df74672b0519908cac199982cfb18d63d23eb00e6",
+    "APP013_P08_SA1_RG2_COMPLETION_20261204.md": "50ec9842e18adddcc005c2598291a44035c3548087bc6d09f0a37a3e8a88fb8f"
+  },
+  "limits": {
+    "cli": 2,
+    "directCacheReads": 0,
+    "https": 9,
+    "iamPolicyWrites": 1,
+    "roleWrites": 0,
+    "sql": 0
+  },
+  "liveFacts": "UNKNOWN until exact preflight",
+  "localImplementationAuthorized": false,
+  "nextDecision": "exact local renewal operator preparation only",
+  "operation": "replace one exact expired company condition using the verified existing custom role",
+  "ownerDecision": null,
+  "plan": null,
+  "release": "DISABLED",
+  "scopeDeviation": false,
+  "section": "APP-013 / 3A / P08 / SA1",
+  "sourceCommit": "f4df7fcf5d1e05561931c2fe270cdcfdc6a84aed",
+  "window": null,
+  "witness": {
+    "previousOperatorFixture": "POLICY_TARGET_CONFLICT",
+    "priorExpiry": "2026-12-04T14:20:00Z",
+    "priorScopeSha256": "e076ad48873ccabefdc77b1faf7b40eec2caf5ab4b535347a370b84c4efadd7b",
+    "providerCalls": 0,
+    "verifiedRoleProvenanceOperationId": "bcdc6dae-414b-4fb0-ad58-64fc11616691"
+  }
+}
