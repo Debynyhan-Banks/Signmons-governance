@@ -1,0 +1,20 @@
+{
+  "buildCallsDispatchedByThisOperator": 0,
+  "candidateScopeSha256": "0d26d029b436cd7b67509103c8423f54b4aec8d8c0f1469c746329fbfb172170",
+  "closeoutPresent": false,
+  "currentProviderState": "UNKNOWN",
+  "decisionBound": false,
+  "finalPlanPresent": false,
+  "launchCutoff": "2026-12-13T12:03:00Z",
+  "observedAt": "2026-12-13T12:13:59Z",
+  "operationId": "78ed40ea-3137-4aad-8f11-b2921836b955",
+  "operatorAttemptPresent": false,
+  "ownerExactApprovalReceived": true,
+  "qualificationCallsDispatchedByThisOperator": 0,
+  "qualificationResult": "UNKNOWN",
+  "resultPresent": false,
+  "retry": false,
+  "reusable": false,
+  "section": "APP-013/3A/P08/SA1",
+  "status": "BQ16_EXPIRED_UNEXECUTED"
+}
