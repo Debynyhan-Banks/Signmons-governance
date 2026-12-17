@@ -1,0 +1,47 @@
+{
+  "accepted": "4/8",
+  "externalActionAuthorized": false,
+  "governanceBase": "b6fa14f14a5caec2021590f2b8b828ba04898c90",
+  "historicalInputs": {
+    "APP013_P08_SA1_BQ16_EXPIRED_UNEXECUTED_20261213.json": "b66728871084a5af93d54e9977a54913ef2f5671408bbd85f212b0e5c1498abe",
+    "APP013_P08_SA1_IT1_R1_LOCAL_CLOSEOUT_20261204.json": "e8bf3b1b51f9ffbccec4d5470af5ac07ed14deeb6eb9518d4b1221e53cfb861d",
+    "APP013_P08_SA1_IT1_R1_PLAN_20261204.json": "8a379bea607211c6cf30c3a28be7d8a77715f25fe20132c488edd8e115920a03",
+    "APP013_P08_SA1_IT1_R1_RESULT_20261204.json": "5d90f824d4f4a9a3388ee03df74672b0519908cac199982cfb18d63d23eb00e6",
+    "APP013_P08_SA1_IT1_R2_0630_DECISION_20261213.json": "e3c460c517a04eb129b2cd83da4016a24dfbfd8a3c0acb71b5eeee163442db96",
+    "APP013_P08_SA1_IT1_R2_0630_EXECUTION_PACKAGE_20261213.json": "ed1f483b053528d323c877e706befadfae2d87c851411c1d9649d1751cfc8997",
+    "APP013_P08_SA1_IT1_R2_0630_LOCAL_CLOSEOUT_20261213.json": "2116ffea1bfb3d45ab811fd7c9348956a4ae00186e662ed674b01da04022ac2b",
+    "APP013_P08_SA1_IT1_R2_0630_OPERATOR_TEMPLATE_20261213.py.txt": "85f8ce20539d7a4091586facf58410625fac0361ec4e9e021ee3e2db3c0c7976",
+    "APP013_P08_SA1_IT1_R2_0630_PLAN_20261213.json": "a8c1f709f71e8e70db5358df054b0e31acfba5b4df750313f036b29533de0f9f",
+    "APP013_P08_SA1_IT1_R2_0630_RESULT_20261213.json": "2dcc15fcae3627cc17f1dd856650a7eb98c7d16b235ae9cf9204e5e4cc5d54c4",
+    "APP013_P08_SA1_IT1_R2_CLOSEOUT_20261204.py.txt": "e471e2d0dace5bb2442f741280132ec843205fe5933ae14202f6d1675e73e636",
+    "APP013_P08_SA1_IT1_R2_LOCAL_DECISION_20261204.json": "485afa1c1b4d2ddf674e3dfb69f557bd238c7a37d965d08f839deef33846c391"
+  },
+  "liveFacts": "UNKNOWN",
+  "localImplementationAuthorized": false,
+  "nextDecision": "Local preparation and synthetic testing for the exact expired IT1-R2 condition only",
+  "observedAt": "2026-12-17T12:15:51Z",
+  "ownerDecision": null,
+  "priorCondition": {
+    "expiry": "2026-12-13T13:30:00Z",
+    "scopeSha256": "dfb13543bf4f842bcee7c14214bcb75d4a2ec29cc23da0d4744fcbe4148e362e",
+    "title": "IT1-R2-e62df1e3-e52d-4033-ac49-34a5bad003bb",
+    "verifiedAt": "2026-12-13T11:41:18Z"
+  },
+  "release": "DISABLED",
+  "roleCreationOperationId": "bcdc6dae-414b-4fb0-ad58-64fc11616691",
+  "scopeDeviation": false,
+  "section": "APP-013/3A/P08/SA1",
+  "sourceCommit": "f4df7fcf5d1e05561931c2fe270cdcfdc6a84aed",
+  "status": "LOCAL_RENEWAL_PROPOSAL_PENDING_OWNER_DECISION",
+  "window": null,
+  "witness": {
+    "credentialReads": 0,
+    "governanceTestsPassed": 25,
+    "historicalTransition": "IT1-R1 to IT1-R2",
+    "iamWrites": 0,
+    "nextSyntheticTransition": "R2_POLICY_TARGET",
+    "providerCalls": 0,
+    "qualificationTestsPassed": 40,
+    "sourcePinsMatched": 31
+  }
+}
