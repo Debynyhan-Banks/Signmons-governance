@@ -1,0 +1,12 @@
+{
+  "availabilityResponse": "Yes, 7–9 p.m. Eastern, no overlap",
+  "executionPlan": null,
+  "externalActionAuthorized": false,
+  "localImplementationAuthorized": true,
+  "ownerResponse": "Approve IT1-R3 local preparation and tests only",
+  "review": "5c3333b55aa50e6137de9d352a317e3c867f1607",
+  "scope": "APP013_P08_SA1_IT1_R3_RENEWAL_PROPOSAL_20261217.json",
+  "scopeSha256": "7424d492dfe192cd920483b1aa3256dcaf2de46915a986a791cd73c8e6b9e6ce",
+  "sourceCommit": "f4df7fcf5d1e05561931c2fe270cdcfdc6a84aed",
+  "tentativeAvailability": "2026-12-17 19:00-21:00 America/New_York"
+}
