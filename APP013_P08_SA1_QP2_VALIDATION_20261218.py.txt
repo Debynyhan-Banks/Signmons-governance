@@ -1,0 +1,256 @@
+"""QP2 offline rehearsal. Uses a temporary HOME, inert child processes and synthetic HTTP only."""
+import contextlib,copy,datetime,fcntl,io,json,os,pathlib,subprocess,sys,tempfile,time,types
+from unittest.mock import patch
+
+if not __debug__:
+    raise RuntimeError('Assertions required')
+G=pathlib.Path.cwd()
+prefix='APP013_P08_SA1_QP2_'
+opname=prefix+'OPERATOR_TEMPLATE_20261218.py.txt'
+scopename=prefix+'SCOPE_20261218.json'
+original=(G/opname).read_text()
+child='/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14'
+def audit(event,args):
+    if event in ('socket.connect','socket.bind','socket.getaddrinfo','os.system'):
+        raise AssertionError('Network or shell prohibited')
+    if event=='subprocess.Popen':
+        if args[0]=='/usr/bin/git':
+            assert args[1][1] in ('show','rev-parse')
+        else:
+            assert args[0]==child and args[1][1:4]==['-I','-B','-c'] and args[1][4].startswith('print(')
+    if event=='open' and isinstance(args[0],(str,bytes)):
+        assert not any(k in os.fsdecode(args[0]) for k in ('/.config/gcloud','/.aws/','/.netrc'))
+sys.addaudithook(audit)
+def load(path,code):
+    m=types.ModuleType('qp2_fixture')
+    m.__file__=str(path)
+    exec(compile(code,str(path),'exec'),m.__dict__)
+    return m
+
+op=load(G/opname,original)
+c,t=op.c,op.t
+S=op.S
+package,plan=op.provenance()
+scope=op.scope_for(original.encode(),package,plan)
+assert scope==c.strict_json(c.local_bytes(G/scopename))
+assert not os.path.lexists(op.ROOT)
+assert op.TEST=='https://cloudresourcemanager.googleapis.com/v1/projects/signmons:testIamPermissions'
+assert op.TARGET=='signmons-build@signmons.iam.gserviceaccount.com'
+assert op.PERMISSION=='serviceusage.services.use'
+assert op.BODY=={'scope':['https://www.googleapis.com/auth/cloudplatformprojects.readonly'],'lifetime':'120s'}
+assert scope['limits']==dict(cli=2,https=3,directCache=0,sql=0,iamWrites=0,retries=0,allowanceUsd=0)
+assert len(package['sdkFiles'])==882 and len(package['sourceFiles'])==31
+
+def refused(fn,exception=c.Stop):
+    try:fn()
+    except exception:return
+    raise AssertionError('Expected refusal')
+with patch.object(time,'time',return_value=S):
+    refused(op.preflight)
+    refused(lambda:op.closeout(False))
+for sec in (-1,30,245,300):
+    with patch.object(time,'time',return_value=S+sec):
+        refused(lambda:op.window(sec>=245))
+for field in ('sourceFiles','sdkFiles'):
+    bad=copy.deepcopy(package)
+    bad[field][next(iter(bad[field]))]='0'*64
+    real_anchor=op.anchored
+    with patch.object(op,'anchored',side_effect=lambda name:bad if 'EXECUTION_PACKAGE' in name else real_anchor(name)):
+        refused(op.provenance)
+
+def iso(seconds):
+    return datetime.datetime.fromtimestamp(S+seconds,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+owner='SYNTHETIC_OWNER_NEVER_PERSIST'
+build='SYNTHETIC_BUILD_NEVER_PERSIST'
+number='100000123456'
+ident='110000000000002222222'
+fake=copy.deepcopy(package)
+fake.update(projectNumberSha256=c.digest(number),accountIdSha256=c.digest(ident))
+model=op.scope_for(original.encode(),fake,plan)
+def exercise(case,area):
+    raw_scope=copy.deepcopy(model)
+    config=area/'fixture-config'
+    config.mkdir(mode=0o700)
+    (config/'configurations').mkdir(mode=0o700)
+    (config/'active_config').write_text('default\n')
+    cfg=config/'configurations/config_default'
+    cfg.write_text('[core]\naccount = '+c.OWNER+'\nproject = signmons\n')
+    cfg.chmod(0o600)
+    (config/'active_config').chmod(0o600)
+    if case=='wrong_config':cfg.write_text('[core]\naccount = other@example.invalid\nproject = signmons\n')
+    if case=='scope_drift':raw_scope['https'][2][2]['permissions'].append('logging.logEntries.create')
+    (area/opname).write_text(original)
+    (area/scopename).write_text(c.canonical(raw_scope))
+    d=dict(decision='APPROVE_EXACT_QP2_QUALIFICATION_ONCE',owner=scope['owner'],operationId=op.OP,
+           externalActionAuthorized=True,scopeSha256=c.digest(raw_scope),start=op.START,noOverlapConfirmed=True,
+           approvedAt=iso(-180),reachableFrom=iso(0),reachableUntil=iso(300))
+    if case=='no_authority':d['externalActionAuthorized']=False
+    if case=='late_decision':d['approvedAt']=iso(0)
+    if case=='short_attendance':d['reachableUntil']=iso(299)
+    if case=='overlap':d['noOverlapConfirmed']=False
+    if case=='foreign_operation':d['operationId']='1'*36
+    raw=c.canonical(d).encode()
+    code=original.replace('PENDING_QP2_APPROVAL','0'*40,1).replace('PENDING_QP2_APPROVAL',c.digest(raw),1)
+    filename=area/'bound_fixture.txt'
+    filename.write_text(code+('# drift' if case=='operator_drift' else ''))
+    m=load(filename,code)
+    m.G=area
+    m.ROOT=area/'attempt'
+    actual_load=t.load
+    actual_child=subprocess.Popen
+    def modules(path,name):
+        obj=actual_load(path,name)
+        if name=='qp2_config':obj.CONFIG_ROOT=config
+        if name=='qp2_environment':
+            gate=obj.local_environment_gate
+            obj.local_environment_gate=lambda:gate(config_root=config)
+        return obj
+    def read(ref):
+        assert ref==dict(commit='0'*40,path=prefix+'DECISION_20261218.json',sha256=c.digest(raw))
+        return raw
+    if case=='success':
+        # Verify the full anchored entry with the actual pins and a synthetic decision only.
+        with patch.object(time,'time',return_value=S):
+            (area/scopename).write_text(c.canonical(scope))
+            pinned=c.canonical(dict(d,scopeSha256=c.digest(scope))).encode()
+            pinned_code=original.replace('PENDING_QP2_APPROVAL','0'*40,1).replace('PENDING_QP2_APPROVAL',c.digest(pinned),1)
+            filename.write_text(pinned_code)
+            check=load(filename,pinned_code)
+            check.G=area
+            for name in ('IT1_R3_EXECUTION_PACKAGE','IT1_R3_PLAN','IT1_R3_RESULT','IT1_R3_LOCAL_CLOSEOUT',
+                         'BQ18_QUALIFICATION_RECEIPT','BQ18_BUILD_PLAN_CANDIDATE'):
+                path='APP013_P08_SA1_'+name+'_20261218.json'
+                (area/path).write_bytes(c.local_bytes(op.G/path))
+            with patch.object(c,'read_receipt',return_value=pinned):
+                assert check.preflight()[1]==scope
+            (area/scopename).write_text(c.canonical(model))
+            filename.write_text(code)
+    cli=[]
+    http=[]
+    disposed=[]
+    clock=[S]
+    def spawn(argv,**kwargs):
+        assert kwargs['env']==op.ENV and kwargs['start_new_session'] and kwargs['stdin']==subprocess.DEVNULL
+        assert argv==scope['cli'][len(cli)]
+        cli.append(len(cli))
+        project=dict(projectId='signmons',lifecycleState='ACTIVE',projectNumber=number)
+        if case=='wrong_project':project['projectNumber']='123456'
+        content=c.canonical(project) if len(cli)==1 else ('bad' if case=='bad_owner' else owner)
+        return actual_child([child,'-I','-B','-c','print('+repr(content)+')'],**kwargs)
+    class Response(io.BytesIO):
+        headers={}
+        def __init__(self,status,body):
+            super().__init__(body)
+            self.code=status
+        def close(self):
+            if not self.closed:disposed.append(True)
+            super().close()
+    class Stub:
+        def open(self,request,timeout):
+            i=len(http)
+            method,url,data,who=scope['https'][i]
+            assert request.get_method()==method and request.full_url==url.replace('<VERIFIED_UNIQUE_ID>',ident)
+            assert request.data==(None if data is None else c.canonical(data).encode())
+            assert request.get_header('Authorization')=='Bearer '+(owner if who=='owner' else build)
+            assert request.get_header('X-goog-user-project')=='signmons' and 0<timeout<=15
+            http.append(i)
+            account=dict(projectId='signmons',email=m.TARGET,name='projects/signmons/serviceAccounts/'+ident,uniqueId=ident)
+            issue=dict(accessToken=build,expireTime=iso(120))
+            if case=='disabled':account['disabled']=True
+            if case=='null_disabled':account['disabled']=None
+            if case=='other_identity':account.update(name='projects/signmons/serviceAccounts/'+m.TARGET,uniqueId='999999999')
+            if case=='wrong_email':account['email']='wrong@example.invalid'
+            if case=='wrong_token':issue['accessToken']=owner
+            if case=='short_token':issue['expireTime']=iso(20)
+            if case=='long_token':issue['expireTime']=iso(123)
+            if case=='null_token':issue['accessToken']=None
+            if i==0:return Response(200,c.canonical(account).encode())
+            if i==1:
+                if case=='mint_refused':return Response(403,b'{"error":"private"}')
+                if case=='interrupt':raise KeyboardInterrupt()
+                if case=='late':clock[0]+=120
+                return Response(200,c.canonical(issue).encode())
+            if case=='config_changed':cfg.write_text('[core]\naccount = changed@example.invalid\n')
+            if case=='timeout':raise TimeoutError()
+            if case=='redirect':return Response(302,b'{}')
+            if case=='refused':return Response(403,b'{"error":"private"}')
+            if case=='repeated_key':return Response(200,b'{"permissions":[],"permissions":[]}')
+            if case=='oversize':return Response(200,b' '*65537)
+            rows={'empty':[],'extra':[op.PERMISSION,'other'],'repeat':[op.PERMISSION]*2,'null':None,'wrong_type':False}
+            body={'permissions':rows.get(case,[op.PERMISSION])}
+            if case=='omitted':body={}
+            if case=='extra_field':body['unexpected']=True
+            return Response(200,c.canonical(body).encode())
+    blocked=case in ('scope_drift','no_authority','late_decision','short_attendance','overlap','foreign_operation','operator_drift')
+    with patch.object(time,'time',side_effect=lambda:clock[0]),patch.dict(os.environ,{'HOME':m.HOME},clear=True), \
+         patch.object(sys,'argv',[str(filename)]),patch.object(m,'provenance',return_value=(fake,plan)), \
+         patch.object(c,'read_receipt',side_effect=read),patch.object(t,'load',side_effect=modules), \
+         patch.object(subprocess,'Popen',side_effect=spawn),patch.object(t.urllib.request,'build_opener',return_value=Stub()), \
+         contextlib.redirect_stdout(io.StringIO()) as output:
+        if blocked:
+            refused(m.main)
+            assert not cli and not http and not m.ROOT.exists()
+            return 'REFUSED_BEFORE_RESERVATION'
+        m.main()
+        refused(m.main,c.Stop if case=='late' else FileExistsError)
+        assert output.getvalue()=='QP2_AWAITING_CLOSEOUT\n'
+        assert len(cli)==(0 if case=='wrong_config' else 1 if case=='wrong_project' else 2)
+        want=0 if case in ('wrong_config','wrong_project','bad_owner') else (
+             1 if case in ('disabled','null_disabled','other_identity','wrong_email') else
+             2 if case in ('mint_refused','interrupt','late','null_token','short_token','long_token','wrong_token') else 3)
+        assert len(http)==want and len(disposed)==want-int(case in ('interrupt','timeout')),(case,len(http),len(disposed))
+        for path in m.ROOT.iterdir():
+            assert not any(x in path.read_text() for x in (owner,build,number,ident,'private','accessToken','Authorization'))
+        clock[0]=S+245
+        refused(lambda:m.closeout(True))
+        clock[0]+=1
+        refused(lambda:m.closeout(False))
+        if case=='success':
+            with (m.ROOT/'entry.lock').open('rb') as fd:
+                fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                refused(lambda:m.closeout(True),BlockingIOError)
+            link=m.ROOT/'OWNER.json'
+            held=area/'held'
+            link.rename(held)
+            link.symlink_to(held)
+            refused(lambda:m.closeout(True))
+            link.unlink()
+            held.rename(link)
+            extra=m.ROOT/'foreign'
+            extra.touch()
+            refused(lambda:m.closeout(True))
+            extra.unlink()
+            marker=m.ROOT/'MINT.json'
+            saved=marker.read_bytes()
+            marker.write_text('{}')
+            refused(lambda:m.closeout(True))
+            marker.write_bytes(saved)
+            path=m.ROOT/'result.json'
+            saved=path.read_bytes()
+            path.write_text(c.canonical(dict(c.strict_json(saved),statuses=[200,200,403])))
+            refused(lambda:m.closeout(True))
+            path.write_bytes(saved)
+        observed=m.closeout(True)
+        assert observed['rootAbsent'] and not os.path.lexists(m.ROOT)
+        refused(m.main)
+        data=observed['result']
+        assert data['count']==len(cli)+len(http) and data['outcome']=={'success':'PRESENT','empty':'NOT_RETURNED'}.get(case,'UNKNOWN'),case
+        return data['outcome']
+
+cases=('success','empty','omitted','refused','redirect','timeout','oversize','null','wrong_type','extra',
+       'repeat','repeated_key','extra_field','wrong_config','wrong_project','bad_owner','disabled','null_disabled',
+       'other_identity','wrong_email','mint_refused','interrupt','late','wrong_token','short_token','long_token',
+       'null_token','config_changed','no_authority','overlap','foreign_operation','short_attendance','late_decision',
+       'scope_drift','operator_drift')
+report={}
+for case in cases:
+    with tempfile.TemporaryDirectory(dir='/private/tmp') as tmp:
+        report[case]=exercise(case,pathlib.Path(tmp).resolve())
+assert not os.path.lexists(op.ROOT)
+print(json.dumps(dict(status='LOCAL_PREPARATION_ONLY',sourceCommit=scope['sourceCommit'],governanceAnchor=op.ANCHOR,
+                      scopeSha256=c.digest(scope),operatorTemplateSha256=scope['templateSha256'],operationId=op.OP,
+                      sourcePins=len(package['sourceFiles']),sdkPins=len(package['sdkFiles']),cases=report,
+                      guards=['unbound','early','admission_cutoff','purge_open','purge_end','source_drift','sdk_drift',
+                              'replay','exit_unknown','locked','symlink','foreign_file','foreign_marker','inconsistent_result'],
+                      externalActionAuthorized=False,providerCalls=0,realSdkCalls=0,realCredentialReads=0,
+                      livePermission='UNKNOWN',buildAuthorized=False,release='DISABLED'),indent=2,sort_keys=True))
