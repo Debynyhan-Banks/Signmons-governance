@@ -1,0 +1,7 @@
+# IT1-R3 conditional renewal review for December 17
+
+APP-013 / 3A / P08 / SA1. Local review 008b004. No IAM authority. One-use operation b210600e-6ffc-4cfb-80f6-f2e2cfb11882. Canonical plan SHA-256 79521f2c1c296a107f00506ca4e8d16fdcb5c2ea44198258853bcf012fb92f71. Package SHA-256 cc47d58e0e36fdebd34eb6a6f2bfb2983515771da609a1c626034c0e71cf1a7a. Template SHA-256 45c5fb624cb466c8a6fe1b4fe4f067ab92884ca246f2df7d7d51e926094755f5. Closeout SHA-256 a10c2196f6bdd881f4ebf30c5fb9446b9af4f0de40dfc207cf480f2aaf005c1a.
+
+Contingent on TR64 coverage strictly beyond 9:40 p.m. Eastern and independently verified purge, then separate exact owner approval before 8:54. Start at 8:54, dispatch cutoff 8:55, write cutoff 9:04, propagation checks by 9:14, cleanup by 9:15 and independent purge by 9:16. Grant expires 10:50. The 9:51 Build timestamp is a bound for timing checks only. No Build is included.
+
+Use the verified original role, fixed account and unique expired December 13 IT1-R2 condition only. At most one etag-protected policy update after matching version 3 reads. Verify role, policy delta and effective permissions. No role change, token minting, direct cache read, SQL, automatic retry or rollback. Cap two company CLI calls and nine direct HTTPS requests. SDK internal authentication and cache effects possible. No additional spending. Unknown writes may have taken effect. Stop on uncertainty. No qualification or other downstream approval implied. Current provider state UNKNOWN. Release DISABLED. No scope deviation.
