@@ -1,0 +1,135 @@
+--- a/APP013_P08_SA1_QP2_OPERATOR_TEMPLATE_20261218.py.txt
++++ b/APP013_P08_SA1_QP2_OPERATOR_TEMPLATE_20261218.py.txt
+@@ -101,4 +101,58 @@
+
+
++# Only these fixed labels may cross the worker/closeout boundary.
++BODY_REASONS = frozenset({
++    'EXACT_PERMISSION', 'EMPTY_LIST', 'OMITTED_FIELD', 'NULL_FIELD',
++    'UNEXPECTED_FIELDS', 'WRONG_TYPE', 'UNEXPECTED_LIST',
++    'INVALID_JSON', 'TOKEN_EXPIRED',
++})
++OTHER_REASONS = frozenset({
++    'CHECK_UNCONFIRMED', 'INTERRUPTED', 'CLOCK_OR_DEADLINE',
++    'CONFIG_UNCONFIRMED', 'HTTP_REFUSED', 'TRANSPORT_UNCONFIRMED',
++})
++DECISIVE = {'EXACT_PERMISSION':'PRESENT', 'EMPTY_LIST':'NOT_RETURNED'}
++
++def classify_permission(raw):
++    """Discard body, keys, values and parser messages. Only classify a final HTTP 200."""
++    try:
++        value = c.strict_json(raw, 65536)
++    except c.Stop:
++        return 'INVALID_JSON'
++    if type(value) is not dict:
++        return 'WRONG_TYPE'
++    if not value:
++        return 'OMITTED_FIELD'
++    if set(value) != {'permissions'}:
++        return 'UNEXPECTED_FIELDS'
++    rows = value['permissions']
++    if rows is None:
++        return 'NULL_FIELD'
++    if type(rows) is not list:
++        return 'WRONG_TYPE'
++    if not rows:
++        return 'EMPTY_LIST'
++    if rows == [PERMISSION]:
++        return 'EXACT_PERMISSION'
++    return 'UNEXPECTED_LIST'
++
++def verify_classification(data):
++    reason = data['reason']
++    codes = data['statuses']
++    n = data['count']
++    c.need(type(reason) is str and reason in BODY_REASONS | OTHER_REASONS, 'REASON')
++    c.need(data['outcome'] == DECISIVE.get(reason, 'UNKNOWN'), 'CLASSIFICATION')
++    if not data['onTime']:
++        c.need(reason == 'CLOCK_OR_DEADLINE', 'LATE')
++    elif not data['configurationUnchanged']:
++        c.need(reason == 'CONFIG_UNCONFIRMED', 'CONFIG')
++    else:
++        c.need(reason != 'CONFIG_UNCONFIRMED', 'CONFIG')
++    if reason in BODY_REASONS:
++        c.need(n == 5 and codes == [200, 200, 200], 'INCOMPLETE')
++    if reason == 'HTTP_REFUSED':
++        c.need(n >= 3 and len(codes) == n-2 and codes[-1] != 200, 'HTTP_STATUS')
++    if reason == 'TRANSPORT_UNCONFIRMED':
++        c.need(n >= 3 and len(codes) == n-3, 'TRANSPORT')
++
+ def token(value):
+     c.need(c.matches(r'[A-Za-z0-9._~+/=-]{20,4096}',value),'TOKEN')
+@@ -133,4 +187,6 @@
+         result['statuses'].append(status)
+         c.need(status==200,'HTTP')
++        if step == 'PERMISSION':
++            return classify_permission(raw)
+         return c.strict_json(raw,65536)
+
+@@ -152,9 +208,9 @@
+     c.need(now+20<expires<=now+122 and expires<S+245,'LIFETIME')
+     owner=issued=None
+-    value=request('PERMISSION','POST',TEST,{'permissions':[PERMISSION]},principal)
++    reason=request('PERMISSION','POST',TEST,{'permissions':[PERMISSION]},principal)
+     principal=None
+-    c.need(type(value) is dict and set(value)=={'permissions'} and value['permissions'] in ([PERMISSION],[]),'SHAPE')
+-    c.need(gate()<expires,'STALE')
+-    return 'PRESENT' if value['permissions'] else 'NOT_RETURNED'
++    if gate() >= expires:
++        return 'TOKEN_EXPIRED'
++    return reason
+
+ def main():
+@@ -170,5 +226,5 @@
+     fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+     disk.reserve(ROOT/'attempt.json',proof)
+-    result=dict(**proof,count=0,statuses=[],outcome='UNKNOWN',configurationUnchanged=False,onTime=False)
++    result=dict(**proof,count=0,statuses=[],outcome='UNKNOWN',reason='CHECK_UNCONFIRMED',configurationUnchanged=False,onTime=False)
+     before=None
+     cleaning=False
+@@ -181,7 +237,18 @@
+             before=acl.config_snapshot(acl.CONFIG_ROOT,os.environ)
+         window(False)
+-        result['outcome']=work(scope,proof,disk,acl,restore,result)
++        result['reason']=work(scope,proof,disk,acl,restore,result)
++    except KeyboardInterrupt:
++        result['reason']='INTERRUPTED'
++    except c.Stop as error:
++        if error.args in (('CLOCK',), ('WINDOW',), ('HTTP_DEADLINE',)):
++            result['reason']='CLOCK_OR_DEADLINE'
++        elif error.args == ('HTTP',):
++            result['reason']='HTTP_REFUSED'
++        elif error.args in (('HTTP_UNCONFIRMED',), ('HTTP_CLOSEOUT_UNKNOWN',), ('HTTP_OUTPUT_LIMIT',)):
++            result['reason']='TRANSPORT_UNCONFIRMED'
++        else:
++            result['reason']='CHECK_UNCONFIRMED'
+     except BaseException:
+-        result['outcome']='UNKNOWN'
++        result['reason']='CHECK_UNCONFIRMED'
+     finally:
+         cleaning=True
+@@ -192,6 +259,9 @@
+         except BaseException:pass
+         result['onTime']=S<=time.time()<S+180
+-        if not (result['configurationUnchanged'] and result['onTime']):
+-            result['outcome']='UNKNOWN'
++        if not result['onTime']:
++            result['reason']='CLOCK_OR_DEADLINE'
++        elif not result['configurationUnchanged']:
++            result['reason']='CONFIG_UNCONFIRMED'
++        result['outcome']=DECISIVE.get(result['reason'],'UNKNOWN')
+         try:disk.reserve(ROOT/'result.json',result)
+         finally:
+@@ -218,5 +288,5 @@
+                 c.need(c.strict_json(c.local_bytes(ROOT/name))==proof,'PROOF')
+         data=c.strict_json(c.local_bytes(ROOT/'result.json'))
+-        c.need(type(data) is dict and set(data)==set(proof)|{'count','statuses','outcome','configurationUnchanged','onTime'}
++        c.need(type(data) is dict and set(data)==set(proof)|{'count','statuses','outcome','reason','configurationUnchanged','onTime'}
+                and all(data[k]==v for k,v in proof.items()),'RESULT')
+         n=data['count']
+@@ -228,4 +298,5 @@
+         c.need(type(data['configurationUnchanged']) is bool and type(data['onTime']) is bool
+                and data['outcome'] in ('PRESENT','NOT_RETURNED','UNKNOWN'),'FIELDS')
++        verify_classification(data)
+         if data['outcome']!='UNKNOWN':
+             c.need(n==5 and codes==[200]*3 and data['configurationUnchanged'] and data['onTime'],'INCOMPLETE')

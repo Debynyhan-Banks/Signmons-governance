@@ -1,0 +1,186 @@
+{
+  "backendCommit": "f4df7fcf5d1e05561931c2fe270cdcfdc6a84aed",
+  "cases": {
+    "array": {
+      "outcome": "UNKNOWN",
+      "reason": "WRONG_TYPE"
+    },
+    "bad_owner": {
+      "outcome": "UNKNOWN",
+      "reason": "CHECK_UNCONFIRMED"
+    },
+    "config_changed": {
+      "outcome": "UNKNOWN",
+      "reason": "CONFIG_UNCONFIRMED"
+    },
+    "deep": {
+      "outcome": "UNKNOWN",
+      "reason": "INVALID_JSON"
+    },
+    "disabled": {
+      "outcome": "UNKNOWN",
+      "reason": "CHECK_UNCONFIRMED"
+    },
+    "empty": {
+      "outcome": "NOT_RETURNED",
+      "reason": "EMPTY_LIST"
+    },
+    "expired": {
+      "outcome": "UNKNOWN",
+      "reason": "TOKEN_EXPIRED"
+    },
+    "extra": {
+      "outcome": "UNKNOWN",
+      "reason": "UNEXPECTED_LIST"
+    },
+    "extra_field": {
+      "outcome": "UNKNOWN",
+      "reason": "UNEXPECTED_FIELDS"
+    },
+    "final_interrupt": {
+      "outcome": "UNKNOWN",
+      "reason": "INTERRUPTED"
+    },
+    "foreign_operation": "REFUSED_BEFORE_RESERVATION",
+    "interrupt": {
+      "outcome": "UNKNOWN",
+      "reason": "INTERRUPTED"
+    },
+    "invalid_bytes": {
+      "outcome": "UNKNOWN",
+      "reason": "INVALID_JSON"
+    },
+    "late": {
+      "outcome": "UNKNOWN",
+      "reason": "CLOCK_OR_DEADLINE"
+    },
+    "late_decision": "REFUSED_BEFORE_RESERVATION",
+    "late_response": {
+      "outcome": "UNKNOWN",
+      "reason": "CLOCK_OR_DEADLINE"
+    },
+    "late_worker": {
+      "outcome": "UNKNOWN",
+      "reason": "CLOCK_OR_DEADLINE"
+    },
+    "long_token": {
+      "outcome": "UNKNOWN",
+      "reason": "CHECK_UNCONFIRMED"
+    },
+    "malformed": {
+      "outcome": "UNKNOWN",
+      "reason": "INVALID_JSON"
+    },
+    "mint_refused": {
+      "outcome": "UNKNOWN",
+      "reason": "HTTP_REFUSED"
+    },
+    "nested": {
+      "outcome": "UNKNOWN",
+      "reason": "UNEXPECTED_LIST"
+    },
+    "no_authority": "REFUSED_BEFORE_RESERVATION",
+    "nonfinite": {
+      "outcome": "UNKNOWN",
+      "reason": "INVALID_JSON"
+    },
+    "null": {
+      "outcome": "UNKNOWN",
+      "reason": "NULL_FIELD"
+    },
+    "null_disabled": {
+      "outcome": "UNKNOWN",
+      "reason": "CHECK_UNCONFIRMED"
+    },
+    "null_token": {
+      "outcome": "UNKNOWN",
+      "reason": "CHECK_UNCONFIRMED"
+    },
+    "omitted": {
+      "outcome": "UNKNOWN",
+      "reason": "OMITTED_FIELD"
+    },
+    "operator_drift": "REFUSED_BEFORE_RESERVATION",
+    "other_identity": {
+      "outcome": "UNKNOWN",
+      "reason": "CHECK_UNCONFIRMED"
+    },
+    "other_permission": {
+      "outcome": "UNKNOWN",
+      "reason": "UNEXPECTED_LIST"
+    },
+    "overlap": "REFUSED_BEFORE_RESERVATION",
+    "oversize": {
+      "outcome": "UNKNOWN",
+      "reason": "TRANSPORT_UNCONFIRMED"
+    },
+    "private_key": {
+      "outcome": "UNKNOWN",
+      "reason": "UNEXPECTED_FIELDS"
+    },
+    "redirect": {
+      "outcome": "UNKNOWN",
+      "reason": "HTTP_REFUSED"
+    },
+    "refused": {
+      "outcome": "UNKNOWN",
+      "reason": "HTTP_REFUSED"
+    },
+    "repeat": {
+      "outcome": "UNKNOWN",
+      "reason": "UNEXPECTED_LIST"
+    },
+    "repeated_key": {
+      "outcome": "UNKNOWN",
+      "reason": "INVALID_JSON"
+    },
+    "scope_drift": "REFUSED_BEFORE_RESERVATION",
+    "short_attendance": "REFUSED_BEFORE_RESERVATION",
+    "short_token": {
+      "outcome": "UNKNOWN",
+      "reason": "CHECK_UNCONFIRMED"
+    },
+    "success": {
+      "outcome": "PRESENT",
+      "reason": "EXACT_PERMISSION"
+    },
+    "timeout": {
+      "outcome": "UNKNOWN",
+      "reason": "TRANSPORT_UNCONFIRMED"
+    },
+    "wrong_config": {
+      "outcome": "UNKNOWN",
+      "reason": "CONFIG_UNCONFIRMED"
+    },
+    "wrong_email": {
+      "outcome": "UNKNOWN",
+      "reason": "CHECK_UNCONFIRMED"
+    },
+    "wrong_project": {
+      "outcome": "UNKNOWN",
+      "reason": "CHECK_UNCONFIRMED"
+    },
+    "wrong_token": {
+      "outcome": "UNKNOWN",
+      "reason": "CHECK_UNCONFIRMED"
+    },
+    "wrong_type": {
+      "outcome": "UNKNOWN",
+      "reason": "WRONG_TYPE"
+    }
+  },
+  "externalActionAuthorized": false,
+  "governanceCommit": "26bc71aec17d005da470c471f482b4297182aafd",
+  "historicalOutcome": "UNKNOWN",
+  "patchSha256": "e261d393102d7a023841d8e8c760273087dbdfa2677a12adb864e67ff310e860",
+  "patchedTemplateSha256": "0235ff116f617383412b52cb3324cfe81d262a22051ea43ad632fbd797dbdc13",
+  "priorCasesPreserved": 35,
+  "providerCalls": 0,
+  "realCredentialReads": 0,
+  "realSdkCalls": 0,
+  "reasonCount": 15,
+  "release": "DISABLED",
+  "status": "OFFLINE_CLASSIFIER_VALIDATED",
+  "tamperedResultsRejected": 9,
+  "testCount": 47
+}
