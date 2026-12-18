@@ -1,0 +1,141 @@
+{
+  "approvedAllowanceUsd": 0,
+  "buildPrincipalAccess": "PENDING_POST_GRANT",
+  "changedEntries": [
+    "Dockerfile"
+  ],
+  "cloudBuilds": 0,
+  "credentialCoverageForBuild": "UNKNOWN",
+  "credentialProofThrough": "2026-12-18T14:35:00Z",
+  "externalActionAuthorized": false,
+  "iamExpiry": "2026-12-18T15:45:00Z",
+  "iamWrites": 0,
+  "inventorySha256": "dc88bb015951f4310b9192088b6e5a0f882acb747286893f8803e6fa6dd9faaf",
+  "limits": {
+    "cache": 2,
+    "cli": 40,
+    "https": 220,
+    "sql": 0
+  },
+  "liveDispatchReady": false,
+  "operationId": "9a4613dd-6aef-4c2c-9df4-4129d2743443",
+  "originalBytes": 610516,
+  "originalSha256": "b98b4f0f77d44e4f258b29dd140a6111627e4767bc1c9b2fdd624bf1cb58a6bf",
+  "planFileSha256": "ceccea4c95ce123a9f282f5d208828a8d8b3ab0a7a11a28bf8ec6941f7c330f6",
+  "priorSdkPins": 878,
+  "proofOnly": {
+    "insufficient_coverage": {
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 4,
+        "https": 0,
+        "sql": 0
+      },
+      "fixtureRootAbsent": true,
+      "independent": "BUILD_UNCONFIRMED",
+      "primary": "BUILD_UNCONFIRMED",
+      "submitted": 0,
+      "uploaded": 0
+    },
+    "quota_permission_missing": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 22,
+        "https": 13,
+        "sql": 0
+      },
+      "fixtureRootAbsent": true,
+      "independent": "BUILD_UNCONFIRMED",
+      "primary": "BUILD_UNCONFIRMED",
+      "submitted": 0,
+      "uploaded": 1
+    },
+    "success": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 22,
+        "https": 20,
+        "sql": 0
+      },
+      "fixtureRootAbsent": true,
+      "independent": "BUILT",
+      "primary": "BUILD_AWAITING_INDEPENDENT",
+      "submitted": 1,
+      "uploaded": 1
+    },
+    "uncertain_upload": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 22,
+        "https": 9,
+        "sql": 0
+      },
+      "fixtureRootAbsent": true,
+      "independent": "BUILD_UNCONFIRMED",
+      "primary": "BUILD_UNCONFIRMED",
+      "submitted": 0,
+      "uploaded": 1
+    }
+  },
+  "proposedAllowanceUsd": 1,
+  "providerCalls": 0,
+  "qualification": {
+    "commit": "7d8da182890ac4554f26064ca44e7a631a459d13",
+    "path": "APP013_P08_SA1_BQ18_QUALIFICATION_RECEIPT_20261218.json",
+    "sha256": "db06c9721b1b670dc4cddea1ea364c22aff14f63723d7039d542bf625df322d0"
+  },
+  "qualificationCheckedAt": "2026-12-18T14:17:32Z",
+  "qualificationValidUntil": "2026-12-18T15:44:00Z",
+  "realCredentialReads": 0,
+  "refusalChecks": [
+    "missingDecision",
+    "receiptTooShort",
+    "foreignTarget",
+    "failedOwnerCheck",
+    "reducedCacheBudget",
+    "extendedPurge"
+  ],
+  "release": "DISABLED",
+  "replacedFromLines": 2,
+  "scopeSha256": "d739dff088380625064538ebabec49e98b4e251c33888ca38d6e18505bd9cae5",
+  "sdkPins": 891,
+  "sourceCommit": "a33d0bedcc3b1386f5c0cbed438daa6bccadc716",
+  "sourceFiles": 416,
+  "status": "LOCAL_REVIEW_ONLY",
+  "templateFileSha256": "18e87903b434d36a3d318a5aeb2cd3b258f5e258907a74ccd4f92020aadc01fe",
+  "toolCommit": "f4df7fcf5d1e05561931c2fe270cdcfdc6a84aed",
+  "upload": {
+    "bytes": 610578,
+    "dockerfileSha256": "01728f961bde3fad4b308658235d6f9f96b4324edd3128b74de955bbd5d38e9c",
+    "sha256": "1a8889696093b0abad2981ac51ef35f7280101d061e1c579daf147957da29a89",
+    "templateSha256": "469ad0ff3031cc427e70759b6015150c99ec1c9382108dc00fa02a7411d4de67"
+  },
+  "window": {
+    "cleanupEnd": "2026-12-18T15:43:00Z",
+    "cutoff": "2026-12-18T15:06:00Z",
+    "normalEnd": "2026-12-18T15:37:00Z",
+    "purgeEnd": "2026-12-18T15:44:00Z",
+    "start": "2026-12-18T14:46:00Z",
+    "workEnd": "2026-12-18T15:31:00Z"
+  }
+}
