@@ -1,0 +1,16 @@
+{
+  "beforeCleanupEnd": true,
+  "beforePurgeEnd": true,
+  "canonicalRoot": "/private/tmp/signmons-sa1-build-qualify-6a9519c2-e6d9-4a62-8728-3bd17dd65bfe",
+  "completedAt": "2026-12-18T14:18:04Z",
+  "credentialCachePurged": false,
+  "globalReleaseLockPreserved": true,
+  "noRetry": true,
+  "operationId": "6a9519c2-e6d9-4a62-8728-3bd17dd65bfe",
+  "processGroupAbsence": "NOT_SEPARATELY_MEASURED; NORMAL_OWNED_PROCESS_FINALLY_USED",
+  "providerCleanupCalls": 0,
+  "qualificationStatus": "BUILD_PREREQUISITES_QUALIFIED",
+  "rootAbsent": true,
+  "status": "LOCAL_ROOT_PURGED_AND_ABSENCE_VERIFIED",
+  "workerExitConfirmedByTool": true
+}
