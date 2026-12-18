@@ -1,0 +1,5 @@
+# BQ18 read-only qualification candidate for December 18
+
+APP-013 / 3A / P08 / SA1. Operation 6a9519c2-e6d9-4a62-8728-3bd17dd65bfe. Candidate scope SHA-256 707ac73fdfc96be423736f0026128726693c3a31f560da5f76725e43e9abd569 excluding decision. Operator SHA-256 ec804ac1278e64d3f325dbb7239ade542d402f155dce9ff9ffc22a297fcff58c. Closeout SHA-256 8b01c8925beeb9f3d04ad5412033853435dce8281e3256f6777281df45e73dcb. No final plan or approval. Historical BQ16 remains expired.
+
+Only after verified TR65 coverage, IAM prerequisites and independent purges, obtain separate exact owner approval. Proposed window 9:17–9:35 a.m. Eastern. Start before 9:18, work ends 9:32, cleanup by 9:34, independent purge by 9:35. Limit 20 CLI calls, 40 direct HTTPS requests, one local cache read and zero SQL, mutations or retries. No additional spending authorized. SDK internal authentication and cache effects possible. Read-only checks cover provider and public registry metadata. Protect private outputs. Stop on unknown result or cleanup. No Build, upload, deployment, payment or customer action. Live prerequisites UNKNOWN. Release DISABLED. No scope deviation.

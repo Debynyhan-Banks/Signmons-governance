@@ -1,0 +1,39 @@
+import datetime,hashlib,json,os,pathlib,stat,time,uuid
+T=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+operator=(T/'APP013_P08_TR65_OPERATOR_TEMPLATE_20261218.py.txt').read_text()
+closeout=(T/'APP013_P08_TR65_CLOSEOUT_20261218.py.txt').read_text()
+assert "root=pathlib.Path('/private/tmp/signmons-tr65-'+scope['operationId'])" in operator
+assert "ROOT_PREFIX='/private/tmp/signmons-tr65-'" in closeout
+ns={};exec(compile(closeout,'tr65-closeout-test','exec'),ns)
+assert ns['ROOT_PREFIX']=='/private/tmp/signmons-tr65-'
+scope=json.loads((T/'APP013_P08_TR65_SCOPE_20261218.json').read_bytes())
+scope['operationId']=str(uuid.uuid4());scope['reservation']='synthetic-path-test'
+D=lambda o:hashlib.sha256(json.dumps(o,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+now=datetime.datetime.now(datetime.timezone.utc);start=(now-datetime.timedelta(seconds=15)).strftime('%Y-%m-%dT%H:%M:%SZ')
+d={'externalActionAuthorized':True,'operationId':scope['operationId'],'scopeSha256':D(scope),'sourceCommit':scope['sourceCommit'],'reservation':scope['reservation'],'decision':'APPROVE_TR1_CREDENTIAL_RENEWAL_SDK_RETRY_CACHE_AND_CLEANUP','start':start,'validThrough':scope['boundWindow']['validThrough']}
+commit='a'*40;proof={'operationId':scope['operationId'],'scopeSha256':D(scope),'decisionCommit':commit}
+root=pathlib.Path(ns['ROOT_PREFIX']+scope['operationId']);wrong=pathlib.Path('/private/tmp/signmons-tr58-'+scope['operationId'])
+assert not root.exists() and not wrong.exists()
+def write(p,o):
+ fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+ with os.fdopen(fd,'w') as f:json.dump(o,f,sort_keys=True,separators=(',',':'));f.write('\n')
+try:
+ wrong.mkdir(mode=0o700)
+ try:ns['purge'](scope,d,commit,True)
+ except FileNotFoundError:pass
+ else:raise AssertionError('wrong root accepted')
+ assert wrong.exists() and not root.exists()
+ wrong.rmdir()
+ root.mkdir(mode=0o700)
+ write(root/'attempt.json',proof);write(root/'cache-reservation.json',proof)
+ result={**proof,'status':'VALID_THROUGH_CUTOFF','cliReserved':1,'cacheReserved':1,'exitCode':0,'leaderReaped':True,'groupAbsent':True,'configurationUnchanged':True,'sdkInternalRequestCount':'UNKNOWN','outputDisposition':'OS_DEVNULL','validThrough':d['validThrough'],'completedAt':now.strftime('%Y-%m-%dT%H:%M:%SZ'),'onTime':True,'localResiduals':[]}
+ write(root/'result.json',result)
+ fd=os.open(root/'entry.lock',os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600);os.close(fd)
+ observed=ns['purge'](scope,d,commit,True)
+ assert observed['closeout']['rootAbsent'] and not root.exists()
+ print('TR65 root-path negative and positive synthetic closeout passed')
+finally:
+ for r in (root,wrong):
+  if r.exists():
+   for p in r.iterdir():p.unlink()
+   r.rmdir()
