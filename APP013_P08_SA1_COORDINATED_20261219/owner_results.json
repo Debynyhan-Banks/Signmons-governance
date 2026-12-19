@@ -1,0 +1,270 @@
+{
+  "cases": {
+    "interrupted_lost_submit": {
+      "calls": {
+        "forward": {
+          "cache": 1,
+          "cli": 16,
+          "https": 26
+        },
+        "independent": {
+          "cache": 1,
+          "cli": 6,
+          "https": 18
+        },
+        "normal": {}
+      },
+      "cancellations": 1,
+      "fixturePurged": true,
+      "forwardSeconds": 420,
+      "grantsAbsent": true,
+      "independentSeconds": 318,
+      "normalSeconds": 0,
+      "polls": 6,
+      "reconciles": 2,
+      "registryVerified": false,
+      "sourceUploads": 1,
+      "status": "BUILD_UNCONFIRMED",
+      "submissions": 1,
+      "terminal": null,
+      "total": {
+        "cache": 2,
+        "cli": 22,
+        "https": 44,
+        "sql": 0
+      }
+    },
+    "last_success": {
+      "forwardPolls": 164,
+      "fromFirstWrite": 758,
+      "nominalThroughSubmit": 1000,
+      "observationSpan": 1336.0,
+      "status": "BUILT",
+      "total": {
+        "cache": 2,
+        "cli": 24,
+        "https": 206,
+        "sql": 0
+      }
+    },
+    "late_slow": {
+      "calls": {
+        "forward": {
+          "cache": 1,
+          "cli": 16,
+          "https": 184
+        },
+        "independent": {
+          "cache": 1,
+          "cli": 4,
+          "https": 9
+        },
+        "normal": {
+          "cli": 4,
+          "https": 16
+        }
+      },
+      "cancellations": 1,
+      "fixturePurged": true,
+      "forwardSeconds": 2700.0,
+      "grantsAbsent": true,
+      "independentSeconds": 156.0,
+      "normalSeconds": 254.0,
+      "polls": 170,
+      "reconciles": 0,
+      "registryVerified": false,
+      "sourceUploads": 1,
+      "status": "BUILD_UNCONFIRMED",
+      "submissions": 1,
+      "terminal": null,
+      "total": {
+        "cache": 2,
+        "cli": 24,
+        "https": 209,
+        "sql": 0
+      }
+    },
+    "lost_submit": {
+      "calls": {
+        "forward": {
+          "cache": 1,
+          "cli": 16,
+          "https": 26
+        },
+        "independent": {
+          "cache": 1,
+          "cli": 4,
+          "https": 9
+        },
+        "normal": {
+          "cli": 4,
+          "https": 17
+        }
+      },
+      "cancellations": 1,
+      "fixturePurged": true,
+      "forwardSeconds": 420,
+      "grantsAbsent": true,
+      "independentSeconds": 156,
+      "normalSeconds": 264,
+      "polls": 12,
+      "reconciles": 1,
+      "registryVerified": false,
+      "sourceUploads": 1,
+      "status": "BUILD_UNCONFIRMED",
+      "submissions": 1,
+      "terminal": null,
+      "total": {
+        "cache": 2,
+        "cli": 24,
+        "https": 52,
+        "sql": 0
+      }
+    },
+    "normal": {
+      "calls": {
+        "forward": {
+          "cache": 1,
+          "cli": 16,
+          "https": 29
+        },
+        "independent": {
+          "cache": 1,
+          "cli": 4,
+          "https": 4
+        },
+        "normal": {
+          "cli": 4,
+          "https": 10
+        }
+      },
+      "cancellations": 0,
+      "fixturePurged": true,
+      "forwardSeconds": 420,
+      "grantsAbsent": true,
+      "independentSeconds": 96,
+      "normalSeconds": 184,
+      "polls": 3,
+      "reconciles": 0,
+      "registryVerified": true,
+      "sourceUploads": 1,
+      "status": "BUILT",
+      "submissions": 1,
+      "terminal": "SUCCESS",
+      "total": {
+        "cache": 2,
+        "cli": 24,
+        "https": 43,
+        "sql": 0
+      }
+    },
+    "tag_denied": {
+      "calls": {
+        "forward": {
+          "cache": 1,
+          "cli": 16,
+          "https": 29
+        },
+        "independent": {
+          "cache": 1,
+          "cli": 4,
+          "https": 4
+        },
+        "normal": {
+          "cli": 4,
+          "https": 10
+        }
+      },
+      "cancellations": 0,
+      "fixturePurged": true,
+      "forwardSeconds": 420,
+      "grantsAbsent": true,
+      "independentSeconds": 96,
+      "normalSeconds": 184,
+      "polls": 3,
+      "reconciles": 0,
+      "registryVerified": false,
+      "sourceUploads": 1,
+      "status": "BUILD_UNCONFIRMED",
+      "submissions": 1,
+      "terminal": "SUCCESS",
+      "total": {
+        "cache": 2,
+        "cli": 24,
+        "https": 43,
+        "sql": 0
+      }
+    },
+    "working": {
+      "calls": {
+        "forward": {
+          "cache": 1,
+          "cli": 16,
+          "https": 190
+        },
+        "independent": {
+          "cache": 1,
+          "cli": 4,
+          "https": 9
+        },
+        "normal": {
+          "cli": 4,
+          "https": 16
+        }
+      },
+      "cancellations": 1,
+      "fixturePurged": true,
+      "forwardSeconds": 1756.0,
+      "grantsAbsent": true,
+      "independentSeconds": 156.0,
+      "normalSeconds": 254.0,
+      "polls": 176,
+      "reconciles": 0,
+      "registryVerified": false,
+      "sourceUploads": 1,
+      "status": "BUILD_UNCONFIRMED",
+      "submissions": 1,
+      "terminal": null,
+      "total": {
+        "cache": 2,
+        "cli": 24,
+        "https": 215,
+        "sql": 0
+      }
+    }
+  },
+  "descriptors": 36,
+  "liveAuthorized": false,
+  "manifest": "625ec138eb465df05b4e75b860208b2dc8ea0ef74742c9fa15173f8a16a7496d",
+  "ownerResources": [
+    "project",
+    "bucket",
+    "repository",
+    "identity"
+  ],
+  "priorQualificationRejected": true,
+  "proofOnly": true,
+  "reserve": {
+    "cache": 1,
+    "cli": 12,
+    "https": 28
+  },
+  "source": "6f77aee3afcfe03180ffff0c72667a548a9e9d85",
+  "unchangedOwnership": [
+    "success",
+    "restart",
+    "preexisting",
+    "visibility_unknown",
+    "quota_missing",
+    "submission_interruption",
+    "lost_bucket_ack",
+    "rejected_then_other_grant",
+    "bucket_replaced",
+    "after_absence",
+    "lost_repository_ack",
+    "repository_replaced",
+    "lost_project_ack",
+    "project_replaced",
+    "lost_inverse_ack"
+  ]
+}
