@@ -1,0 +1,13 @@
+{
+  "authorization": "IT1-R4 local preparation and synthetic tests for the exact expired IT1-R3 grant only",
+  "executionPlan": null,
+  "externalActionAuthorized": false,
+  "localImplementationAuthorized": true,
+  "owner": "Debynyhan Banks",
+  "ownerResponse": "i approve",
+  "review": "6e576ecf692b9f3cdabb88244c8015cbc5afa627",
+  "scope": "APP013_P08_SA1_QP3_REVIEW_20261218.md",
+  "scopeSha256": "0563fe22b0283b3a7d08b68170b1d0a63bd6d8d70e40c0cfaa94a1fd4bcc2f08",
+  "sourceCommit": "f4df7fcf5d1e05561931c2fe270cdcfdc6a84aed",
+  "tentativeAvailability": "2026-12-18 20:00-22:00 America/New_York"
+}
