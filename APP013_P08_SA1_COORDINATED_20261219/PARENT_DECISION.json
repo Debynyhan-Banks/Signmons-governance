@@ -1,0 +1,29 @@
+{
+  "operationId": "2c11cb3d-59fd-491f-9d00-9ad73493a858",
+  "owner": "Debynyhan Banks",
+  "decision": "APPROVE_ONCE_AND_RESERVE_PROJECT_PARENT_READ",
+  "attendedNoOverlap": true,
+  "confirmedAt": "2026-12-19T15:03:03Z",
+  "admitBefore": "2026-12-19T15:05:03Z",
+  "finishBefore": "2026-12-19T15:08:03Z",
+  "review": "445823f573340c49cf1e53a764de243d1c3f734c",
+  "scope": "APP013_P08_SA1_COORDINATED_20261219/VISIBILITY.md",
+  "backend": "847799f6e1a5e2d60abeb1cdc91d8fcae17d0073",
+  "cliLimit": 1,
+  "retries": 0,
+  "timeoutSeconds": 30,
+  "allowanceUsd": 0,
+  "argv": [
+    "/opt/homebrew/bin/gcloud",
+    "projects",
+    "describe",
+    "signmons",
+    "--account=debynyhan@signmons.com",
+    "--project=signmons",
+    "--format=json",
+    "--quiet",
+    "--verbosity=none"
+  ],
+  "sdkAuthenticationAndCache": true,
+  "otherCloudOperations": false
+}
