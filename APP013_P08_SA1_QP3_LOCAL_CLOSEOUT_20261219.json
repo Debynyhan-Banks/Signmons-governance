@@ -1,0 +1,17 @@
+{
+  "completedAt": "2026-12-19T12:37:06Z",
+  "decisionCommit": "16c86c86d7eec0765204cf8a80a49608b8cee18d",
+  "independentGroupAbsence": "NOT_MEASURED",
+  "operationId": "500d2a6f-ac66-4f85-8c50-30ab330fdc46",
+  "providerCleanupCalls": 0,
+  "retry": false,
+  "rootAbsent": true,
+  "scopeSha256": "db0d50b4a3c7e676d331f270f4ea43dc24a72503ccc1b13f102fc30781f211e9",
+  "sdkCachePreserved": true,
+  "verifierBindingRemoved": true,
+  "workerBindingRemoved": true,
+  "workerExitCode": 0,
+  "workerExitConfirmed": true,
+  "workerExitedAt": "2026-12-19T12:33:02Z",
+  "workerStartedAt": "2026-12-19T12:33:00Z"
+}
