@@ -1,0 +1,14 @@
+{
+  "authorization": "TR68 and IT1-R5 local preparation and synthetic tests only for the exact expired IT1-R4 grant",
+  "executionPlan": null,
+  "externalActionAuthorized": false,
+  "localImplementationAuthorized": true,
+  "noOverlapConfirmed": true,
+  "owner": "Debynyhan Banks",
+  "ownerResponse": "I confirm no overlap and approve local preparation.",
+  "review": "737272577d0407b87dba54ae63790ecb87d0187f",
+  "scope": "APP013_P08_SA1_COORDINATED_20261219/TAG_CORRECTION.md",
+  "scopeSha256": "1e10c9e6d7b765d09441039054ebd0c354d6ad3e99f91da84f7a7d58a84b1b55",
+  "sourceCommit": "4736bd99b1c19811c71fba9f7c9ef09b345df0b4",
+  "tentativeAvailability": "2026-12-19 11:00-13:00 America/New_York"
+}

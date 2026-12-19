@@ -1,0 +1,337 @@
+"""Local only. Simulate the full transition through the prior and current operators."""
+from contextlib import redirect_stdout
+from datetime import datetime, timezone
+from io import StringIO
+from pathlib import Path
+from unittest.mock import patch
+import copy, fcntl, json, os, runpy, sys, tempfile, time, uuid
+
+if not __debug__:
+    raise RuntimeError("Run with assertions enabled")
+
+def audit(event, args):
+    if event in ('socket.connect', 'socket.getaddrinfo', 'socket.bind', 'os.system'):
+        raise AssertionError('NETWORK_FORBIDDEN')
+    if event == 'subprocess.Popen' and not (args[0] == '/usr/bin/git' and args[1][1] == 'show'):
+        raise AssertionError('PROCESS_FORBIDDEN')
+    if event == 'open' and isinstance(args[0], (str, bytes)) and any(
+            p in os.fsdecode(args[0]) for p in ('/.config/gcloud', '/.aws/', '/.netrc')):
+        raise AssertionError('PRIVATE_PATH_FORBIDDEN')
+
+sys.addaudithook(audit)
+G = Path(__file__).resolve().parent
+P = 'APP013_P08_SA1_IT1_R5_'
+def artifact(name, suffix='.json'):
+    return G / (P + name + '_20261219' + suffix)
+
+source = artifact('OPERATOR_TEMPLATE', '.py.txt')
+ns = runpy.run_path(str(source))
+c, t = ns['c'], ns['t']
+package = c.strict_json(artifact('EXECUTION_PACKAGE').read_bytes(), 1048576)
+cleanup = artifact('CLOSEOUT', '.py.txt')
+purger = runpy.run_path(str(cleanup))
+assert c.digest(source.read_bytes()) == package['operatorTemplateSha256']
+assert c.digest(cleanup.read_bytes()) == package['closeoutSha256']
+assert package['reasons'] == [*ns['REASONS'], 'UNCONFIRMED']
+base = c.strict_json(artifact('RENEWAL_PROPOSAL').read_bytes())
+ns['verify_history'](base)
+old = runpy.run_path(str(G / 'APP013_P08_SA1_IT1_R2_0630_OPERATOR_TEMPLATE_20261213.py.txt'))
+previous = runpy.run_path(str(G / 'APP013_P08_SA1_IT1_R3_OPERATOR_TEMPLATE_20261218.py.txt'))
+latest = runpy.run_path(str(G / 'APP013_P08_SA1_IT1_R4_0644_OPERATOR_TEMPLATE_20261219.py.txt'))
+prior = c.strict_json((G/'APP013_P08_SA1_IT1_R4_0644_PLAN_20261219.json').read_bytes())
+third = c.strict_json((G/'APP013_P08_SA1_IT1_R3_PLAN_20261218.json').read_bytes())
+second = c.strict_json((G/'APP013_P08_SA1_IT1_R2_0630_PLAN_20261213.json').read_bytes())
+created = c.strict_json((G/'APP013_P08_SA1_IT1_R1_PLAN_20261204.json').read_bytes())
+assert created['operationId'] == ns['ROLE_CREATION_ID'] != prior['operationId']
+assert (prior['operationId'], prior['expiry']) == (ns['PRIOR_GRANT_ID'], ns['PRIOR_EXPIRY'])
+assert (created['operationId'], second['operationId'], third['operationId'], prior['operationId']) == ns['USED_IDS']
+local = c.strict_json(artifact('LOCAL_DECISION').read_bytes())
+assert local['localImplementationAuthorized'] is True and local['externalActionAuthorized'] is False
+assert local['review'] == base['governanceBase'] and local['scopeSha256'] == base['historicalInputs'][local['scope']]
+assert package['status'] == base['status'] == 'LOCAL_PREPARATION_ONLY_NO_LIVE_AUTHORITY'
+assert source.read_bytes().count(b"='PENDING_IT1_R5_APPROVAL'") == 2
+for prefix, plan, day in [('R1', created, '20261204'), ('R2_0630', second, '20261213'), ('R3', third, '20261218'), ('R4_0644', prior, '20261219')]:
+    def receipt(kind):
+        return c.strict_json((G / f'APP013_P08_SA1_IT1_{prefix}_{kind}_{day}.json').read_bytes())
+    result, closed = receipt('RESULT'), receipt('LOCAL_CLOSEOUT')
+    assert result['scopeSha256'] == c.digest(plan)
+    assert result['operationId'] == closed['operationId'] == plan['operationId']
+    assert closed['rootAbsent'] and result['observation']['outcome'] == 'REPAIR_VERIFIED'
+    assert result['observation']['policyDeltaVerified'] and result['observation']['finalRoleMatches']
+
+def r4_receipt(kind):
+    return c.strict_json((G / f'APP013_P08_SA1_IT1_R4_0644_{kind}_20261219.json').read_bytes(), 1048576)
+
+result, closed = r4_receipt('RESULT'), r4_receipt('LOCAL_CLOSEOUT')
+assert r4_receipt('DECISION')['scopeSha256'] == result['scopeSha256'] == base['priorCondition']['scopeSha256']
+assert prior['packageSha256'] == c.digest((G/'APP013_P08_SA1_IT1_R4_0644_EXECUTION_PACKAGE_20261219.json').read_bytes())
+assert result['writes'] == 1 and result['onTime'] and result['configurationUnchanged'] and result['normalProcessReturn']
+assert closed['workerExitConfirmed'] and closed['beforePurgeEnd'] and closed['beforeCloseoutEnd']
+obs = result['observation']
+assert obs['roleWrite'] == 'NOT_DISPATCHED' and obs['policyWrite'] == 'ACKNOWLEDGED'
+assert obs['accountIdVerified'] and obs['roleReadbackMatches']
+assert obs['finalPermissions'] == dict.fromkeys(package['finalPermissions'], True)
+original = r4_receipt('EXECUTION_PACKAGE')
+for key in set(original) - {'operatorTemplateSha256','closeoutSha256','designScopeSha256','reasons','sourceCommit','sourceFiles'}:
+    assert original[key] == package[key], key
+assert set(original) == set(package)
+assert set(original['sourceFiles']) == set(package['sourceFiles'])
+assert package['sourceCommit'] == local['sourceCommit'] == base['sourceCommit'] == '4736bd99b1c19811c71fba9f7c9ef09b345df0b4'
+assert package['designScopeSha256'] == c.digest(base)
+assert package['reasons'] == [s.replace('R4_', 'R5_') for s in original['reasons']]
+assert len(set(ns['USED_IDS'])) == 4
+assert local['noOverlapConfirmed'] is True and local['executionPlan'] is None
+assert c.strict_json((c.HERE/'release-binding.json').read_bytes()) == c.DISABLED
+c.verify_local()
+
+UID, NUMBER, TOKEN = '123456789012345678901', '123456789012', 'INERT_TEST_TOKEN_1234567890'
+account = dict(name='projects/signmons/serviceAccounts/'+t.IDENTITY, projectId='signmons', email=t.IDENTITY, uniqueId=UID)
+role = dict(old['planned_role'](created['operationId']), name=ns['ROLE'])
+before = dict(permissions=[p for p in ns['ACCOUNT_PERMISSIONS'] if p != 'iam.serviceAccounts.getAccessToken'])
+after = dict(permissions=list(t.PERMISSIONS['identity']))
+first = dict(version=3, etag='test-etag', bindings=[
+    old['binding'](created['operationId'], created['expiry']),
+    dict(role='roles/iam.serviceAccountUser', members=['user:other@example.test'])],
+    auditConfigs=[dict(service='allServices', auditLogConfigs=[dict(logType='DATA_READ')])])
+r2_policy = old['policy_change'](first, second['operationId'], second['expiry'], c.timestamp(second['start']))
+r3_policy = previous['policy_change'](r2_policy, third['operationId'], third['expiry'], c.timestamp(third['start']))
+policy = latest['policy_change'](r3_policy, prior['operationId'], prior['expiry'], c.timestamp(prior['start']))
+assert policy['bindings'][0] == ns['binding'](prior['operationId'], prior['expiry'], 'IT1-R4-')
+def stamp(seconds):
+    return datetime.fromtimestamp(seconds, timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+def fixture(start, pkg=package):
+    return dict(operationId=str(uuid.uuid4()), packageSha256=c.digest(pkg), start=stamp(start),
+                expiry=stamp(start+6660), qualificationStart=stamp(start+1680), buildStart=stamp(start+3120))
+
+def refused(code, fn, *args):
+    try:
+        fn(*args)
+    except c.Stop as exc:
+        assert str(exc) == code, exc
+    else:
+        raise AssertionError(code)
+
+timing = c.strict_json(artifact('PLAN').read_bytes())
+assert timing['packageSha256'] == c.digest(artifact('EXECUTION_PACKAGE').read_bytes())
+S = int(ns['validate_schedule'](timing))
+expected = copy.deepcopy(policy)
+expected['bindings'][0] = ns['binding'](timing['operationId'], timing['expiry'], 'IT1-R5-')
+assert ns['policy_change'](policy, timing['operationId'], timing['expiry'], S) == expected
+assert ns['role_matches'](role, created['operationId'])
+refused('R5_POLICY_TARGET', ns['policy_change'], expected, str(uuid.uuid4()), stamp(S+14400), S+7200)
+sample = fixture(S)
+refused('R2_POLICY_TARGET', old['policy_change'], r2_policy, sample['operationId'], sample['expiry'], S)
+refused('R3_POLICY_TARGET', previous['policy_change'], r3_policy, sample['operationId'], sample['expiry'], S)
+refused('R4_POLICY_TARGET', latest['policy_change'], policy, sample['operationId'], sample['expiry'], S)
+refused('R5_EXPIRY', ns['policy_change'], policy, sample['operationId'], sample['expiry'], c.timestamp(prior['expiry'])-1)
+refused('R5_EXPIRY', ns['policy_change'], policy, sample['operationId'], sample['expiry'], S+7200)
+for past in (created, second, third, prior):
+    refused('R5_EXPIRY', ns['policy_change'], policy, past['operationId'], sample['expiry'], S)
+    refused('R1_SCHEDULE', ns['validate_schedule'], dict(sample, operationId=past['operationId']))
+for change in (dict(expiry=stamp(S+7201)), dict(expiry=stamp(S+6600)),
+               dict(qualificationStart=stamp(S+1679)), dict(buildStart=stamp(S+3059))):
+    refused('R1_SCHEDULE', ns['validate_schedule'], dict(sample, **change))
+assert {k:v for k,v in sample.items() if k not in ('operationId','packageSha256')} == {
+    k:v for k,v in timing.items() if k not in ('operationId','packageSha256')}
+refused('R5_REVIEW', ns['verify_history'], dict(base, historicalInputs={}))
+read = c.local_bytes
+for name in [*base['historicalInputs'], artifact('LOCAL_DECISION').name]:
+    with patch.object(c, 'local_bytes', side_effect=lambda p: b'{}' if name == str(p.relative_to(G)) else read(p)):
+        refused('R5_HISTORY', ns['verify_history'], base)
+
+class Wire:
+    def __init__(self, plan, overrides):
+        self.calls = []
+        self.overrides = overrides
+        self.expected = copy.deepcopy(policy)
+        self.expected['bindings'][0]['condition'] = {
+            'title': 'IT1-R5-' + plan['operationId'],
+            'expression': "request.time < timestamp('" + plan['expiry'] + "')"}
+        self.responses = dict(SERVICE_ACCOUNT=account, ROLE=role, ACCOUNT_PERMISSIONS=before,
+                              ACCOUNT_POLICY=policy, POLICY_FRESH=policy, POLICY_WRITE=self.expected,
+                              FINAL_ROLE=role, FINAL_POLICY=dict(self.expected, etag='readback'),
+                              FINAL_PERMISSIONS=after)
+        self.errors = []
+
+    def __call__(self, method, url, data, headers, deadline, limit):
+        step = ns['STEPS'][len(self.calls)]
+        self.calls.append(step)
+        if step == 'POLICY_WRITE':
+            if (method != 'POST' or not url.endswith('/'+UID+':setIamPolicy') or
+                    c.strict_json(data) != {'policy': self.expected, 'updateMask': 'bindings,etag'}):
+                self.errors.append(step)
+        elif ':setIamPolicy' in url or ':create' in url:
+            self.errors.append(step)
+        response = self.overrides.get(step, self.responses[step])
+        if isinstance(response, BaseException):
+            raise response
+        if isinstance(response, int):
+            return response, {}, b'{}'
+        return 200, {}, c.canonical(response).encode()
+
+def drift(**values):
+    altered = copy.deepcopy(policy)
+    altered['bindings'][0]['condition'].update(values)
+    return altered
+
+cases = []
+def check(name, outcome='PREFLIGHT_REFUSED', writes=0, **changes):
+    plan = fixture(S)
+    wire = Wire(plan, changes)
+    reserved = []
+    result = dict(observation=ns['blank_observation'](), directHttps=0, writes=0)
+    with patch.object(time, 'time', return_value=S), patch.object(t, 'bounded_http', side_effect=wire):
+        exchange = ns['Exchange'](plan, TOKEN, reserved.append, result)
+        with patch.object(exchange, 'wait_for_propagation'):
+            ns['observed_repair'](exchange, plan, result, c.digest(UID))
+    o = result['observation']
+    assert not wire.errors and len(reserved) == len(wire.calls) == result['directHttps'] <= 9
+    assert o['outcome'] == outcome and result['writes'] == writes, (name, o)
+    assert wire.calls.count('POLICY_WRITE') == writes <= 1
+    assert not any(x in c.canonical(result) for x in (TOKEN, UID, 'test-etag', 'other@example.test'))
+    purger['observation'](o, package, len(wire.calls), writes)
+    cases.append(name)
+
+check('exact_transition', 'REPAIR_VERIFIED', 1)
+check('different_account', SERVICE_ACCOUNT=dict(account, uniqueId='123456789'))
+check('wrong_role_provenance', ROLE=dict(role, description=old['planned_role'](prior['operationId'])['description']))
+check('already_sufficient', 'ALREADY_SUFFICIENT', ACCOUNT_PERMISSIONS=after)
+check('missing_permission', ACCOUNT_PERMISSIONS=dict(permissions=[]))
+check('wrong_id', ACCOUNT_POLICY=drift(title='IT1-R4-'+created['operationId']))
+check('wrong_title', ACCOUNT_POLICY=drift(title='IT1-R1-'+prior['operationId']))
+check('wrong_expiry', ACCOUNT_POLICY=drift(expression=first['bindings'][0]['condition']['expression']))
+check('active_target', ACCOUNT_POLICY=drift(expression="request.time < timestamp('"+stamp(S+600)+"')"))
+check('stale_r1', ACCOUNT_POLICY=first)
+check('stale_r3', ACCOUNT_POLICY=r3_policy)
+check('stale_r2', ACCOUNT_POLICY=r2_policy)
+check('extra_role_permission', ROLE=dict(role, includedPermissions=role['includedPermissions']+['iam.serviceAccounts.actAs']))
+check('extra_field', ACCOUNT_POLICY=drift(description='different'))
+check('partial_condition', ACCOUNT_POLICY=dict(policy, bindings=[dict(policy['bindings'][0], condition={'title':'partial'})]))
+check('unconditional', ACCOUNT_POLICY=dict(policy, bindings=[dict(role=ns['ROLE'], members=[ns['MEMBER']])]))
+check('wrong_member', ACCOUNT_POLICY=dict(policy, bindings=[dict(policy['bindings'][0], members=['user:other@example.test'])]))
+check('extra_member', ACCOUNT_POLICY=dict(policy, bindings=[dict(policy['bindings'][0], members=[ns['MEMBER'],'user:other@example.test'])]))
+collision = dict(policy['bindings'][1], condition=policy['bindings'][0]['condition'])
+check('duplicate_title_other_role', ACCOUNT_POLICY=dict(policy, bindings=policy['bindings']+[collision]))
+check('other_grant_for_member', ACCOUNT_POLICY=dict(policy, bindings=policy['bindings']+[
+    dict(collision, members=[ns['MEMBER']], condition=dict(collision['condition'], title='different'))]))
+future = dict(collision, condition=expected['bindings'][0]['condition'])
+refused('R5_POLICY_TARGET', ns['policy_change'], dict(policy, bindings=policy['bindings']+[future]),
+        timing['operationId'], timing['expiry'], S)
+check('missing_target', ACCOUNT_POLICY=dict(policy, bindings=[]))
+check('duplicate_target', ACCOUNT_POLICY=dict(policy, bindings=policy['bindings']*2))
+check('conflicting_binding', ACCOUNT_POLICY=dict(policy, bindings=policy['bindings']+first['bindings'][:1]))
+check('wrong_version', ACCOUNT_POLICY=dict(policy, version=1))
+check('missing_etag', ACCOUNT_POLICY=dict(policy, etag=None))
+check('changed_etag', POLICY_FRESH=dict(policy, etag='new'))
+check('concurrent_change', POLICY_FRESH=dict(policy, auditConfigs=[]))
+check('write_conflict', 'POLICY_WRITE_REJECTED', 1, POLICY_WRITE=412)
+check('ambiguous_verified', 'REPAIR_VERIFIED', 1, POLICY_WRITE=TimeoutError())
+check('ambiguous_mismatch', 'READBACK_MISMATCH', 1, POLICY_WRITE=TimeoutError(), FINAL_POLICY=policy)
+check('role_readback_mismatch', 'READBACK_MISMATCH', 1, FINAL_ROLE=dict(role, description='changed'))
+check('no_propagation', 'PROPAGATION_NOT_VERIFIED', 1, FINAL_PERMISSIONS=before)
+
+# Exercise the real reservation and deadline boundaries without sleeping.
+now = [S]
+def advance(seconds):
+    now[0] += seconds
+
+with patch.object(time, 'time', side_effect=lambda: now[0]), patch.object(time, 'monotonic', side_effect=lambda: now[0]), \
+     patch.object(time, 'sleep', side_effect=advance), patch.object(t, 'bounded_http') as wire:
+    exchange = ns['Exchange'](sample, TOKEN, None, dict(directHttps=5))
+    exchange.wait_for_propagation()
+    assert now[0] == S+420
+    now[0] = S+600
+    refused('R1_DISPATCH_CUTOFF', exchange.read_or_write, 'POLICY_WRITE', UID, policy)
+    wire.assert_not_called()
+
+# Keep synthetic approvals and plans isolated. Use fresh UUIDs for the actual reservation paths.
+def entry(folder, case):
+    plan = fixture(S, dict(package, accountIdSha256=c.digest(UID), projectNumberSha256=c.digest(NUMBER)))
+    pkg = dict(package, accountIdSha256=c.digest(UID), projectNumberSha256=c.digest(NUMBER))
+    commit = '1'*40
+    decision = dict(owner='Debynyhan Banks', decision='APPROVE_EXACT_IT1_R5_RENEWAL_ONCE',
+                    externalActionAuthorized=True, noOverlapConfirmed=case!='no_attendance',
+                    scopeSha256=c.digest(plan), operationId=plan['operationId'], expiry=plan['expiry'],
+                    approvedAt=stamp(S-601 if case=='stale_approval' else S),
+                    reachableFrom=stamp(S), reachableUntil=stamp(S+1320))
+    raw = c.canonical(decision).encode()
+    bound = source.read_bytes().replace(b'PENDING_IT1_R5_APPROVAL', commit.encode(), 1)
+    bound = bound.replace(b'PENDING_IT1_R5_APPROVAL', c.digest(raw).encode(), 1)
+    path = folder/'bound.py'
+    path.write_bytes(bound)
+    for name, obj in [('EXECUTION_PACKAGE', pkg), ('PLAN', plan)]:
+        (folder/artifact(name).name).write_text(c.canonical(obj))
+    for f in [source, cleanup, artifact('RENEWAL_PROPOSAL'), artifact('LOCAL_DECISION'), *(G/p for p in base['historicalInputs'])]:
+        dest = folder / f.relative_to(G)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(f.read_bytes())
+    m = runpy.run_path(str(path))['main'].__globals__
+    m['G'] = folder
+    wire = Wire(plan, {'POLICY_WRITE': KeyboardInterrupt()} if case=='interrupt' else {})
+    root = Path('/private/tmp/signmons-it1-r5-'+plan['operationId'])
+    assert not root.exists()
+    real_load = t.load
+    acl = real_load('p08-narrow-access-check-local-20261101/source/access_check.py', 'r5_test_acl')
+    restore = real_load('p08-restoration-local-20261028/source/restore.py', 'r5_test_restore')
+    def loader(rel, name):
+        if name == 'it1r1_config':
+            return acl
+        if name == 'it1r1_environment':
+            return restore
+        return real_load(rel, name)
+    def cli(argv, *args, **kwargs):
+        if argv == pkg['projectArgv']:
+            return c.canonical(dict(projectId='signmons', projectNumber=NUMBER, lifecycleState='ACTIVE')).encode()
+        assert argv == pkg['tokenArgv']
+        return TOKEN.encode()
+    output = StringIO()
+    with patch.object(time, 'time', return_value=S), patch.object(c, 'read_receipt', return_value=raw), \
+         patch.object(acl, 'config_snapshot', return_value='synthetic'), patch.object(t, 'load', side_effect=loader), \
+         patch.object(restore, 'local_environment_gate', return_value=None), patch.object(t, 'owned_process', side_effect=cli) as calls, \
+         patch.object(t, 'bounded_http', side_effect=wire), patch.object(m['Exchange'], 'wait_for_propagation'), \
+         patch.object(sys, 'argv', [str(path)]), redirect_stdout(output):
+        if case in ('no_attendance', 'stale_approval'):
+            refused('R1_AUTHORITY' if case=='no_attendance' else 'R1_READINESS', m['main'])
+            assert not root.exists() and not calls.called and not wire.calls
+            return
+        m['main']()
+        try:
+            m['main']()
+        except FileExistsError:
+            pass
+        else:
+            raise AssertionError('Replay accepted')
+    with patch.object(time, 'time', return_value=S+1070):
+        args = (c, pkg, plan, decision, commit, True)
+        with (root/'entry.lock').open('r+') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            try:
+                purger['purge'](*args)
+            except BlockingIOError:
+                pass
+            else:
+                raise AssertionError('Lock bypass')
+        closed = purger['purge'](*args)
+    assert closed['closeout']['rootAbsent'] and not root.exists()
+    result = c.strict_json(output.getvalue())
+    assert result == closed['result'] and result['writes'] == 1 and not wire.errors
+    assert result['observation']['outcome'] == ('REPAIR_VERIFIED' if case=='verified' else 'POLICY_WRITE_UNKNOWN')
+    assert calls.call_count == 2 and TOKEN not in output.getvalue()
+
+entries = ['no_attendance', 'stale_approval', 'verified', 'interrupt']
+for case in entries:
+    with tempfile.TemporaryDirectory(dir='/private/tmp') as folder:
+        entry(Path(folder), case)
+
+print(json.dumps(dict(status='LOCAL_TESTS_PASSED_NO_LIVE_AUTHORITY', transactionCases=cases,
+    entryCases=entries, providerCalls=0, realCredentialReads=0, iamWrites=0, externalActionAuthorized=False,
+    sourceCommit=package['sourceCommit'], sourcePins=len(package['sourceFiles']), sdkPins=len(package['sdkFiles']),
+    operatorSha256=c.digest(source.read_bytes()), closeoutSha256=c.digest(cleanup.read_bytes()),
+    packageSha256=c.digest(artifact('EXECUTION_PACKAGE').read_bytes()), validationSha256=c.digest(Path(__file__).read_bytes()),
+    historyPins=len(base['historicalInputs']), replayRefused=True, heldLockRefused=True, independentPurgeVerified=True,
+    propagationSeconds=420, lateWriteRefused=True, priorOperatorRefusal='R4_POLICY_TARGET',
+    transition=['IT1-R1','IT1-R2','IT1-R3','IT1-R4','IT1-R5'], pastIdsRejected=len(ns['USED_IDS']),
+    fixtureSha256=c.digest(timing), historyTamperChecks=len(base['historicalInputs'])+1,
+    replacementTitleCollisionRefused=True, replacementReplayRefused=True,
+    release='DISABLED', liveState='UNKNOWN'), sort_keys=True, indent=2))
