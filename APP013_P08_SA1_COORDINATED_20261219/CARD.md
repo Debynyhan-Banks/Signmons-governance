@@ -26,3 +26,22 @@ Reuse the actual SA1 build.py, transport.py, launch.py, test_release.py and sour
 Owner and Build identities remain separate. Keep tokens, full policies and simulated provider payloads in memory only. Persist bounded proof and purge owned scratch. No live provider or credential use, scheduling, new approval, spending, IAM, customer data, payment, database, deployment or UI changes. Browser and SQL QA inapplicable. Run Python unittest release, qualification, integration and lifecycle, syntax checks, npm test, lint, build, arch:check, both governance baseline checks, governance tests and diff checks. Finish at a locally verified review commit. Revert scoped changes to withdraw. Release stays DISABLED. Only the owner can approve future live scopes after readiness review. No scope deviation.
 
 [Implementation evidence, readiness and remaining decisions](IMPLEMENTATION.md) at backend 847799f. Reviewed 2026-12-19 14:40 UTC. All four local tasks complete. Live prerequisites remain UNKNOWN.
+
+## December 19 · Project visibility review
+
+Owner approved continuing the review after governance d6652a9c74a3c86623a8bbc23b7efc779a50c356 and backend 847799f6e1a5e2d60abeb1cdc91d8fcae17d0073. Keep the same 3A acceptance criterion above. This bounded evidence review concerns the prerequisite for assessing why Build cannot use the project. No changes to execution, milestones or authority. No scope deviation.
+
+- [x] Compare the prior Safari review, project field selection, SDK command source and retained evidence with Google's project hierarchy guidance.
+- [x] Identify the smallest distinguishing read, its interpretation, prerequisites, stop conditions and evidence limits. See [visibility review](VISIBILITY.md).
+- [x] Verify source pins and governance, architecture and whitespace checks. No application code, database or UI change. Revert this documentation commit to withdraw the review.
+
+### Qualification-only readiness · December 19, 2026 UTC
+
+The source pair above applies throughout. No executable decision, credential action or dispatch. Engineering owns verification. The company owner controls attendance and one-use approval.
+
+| Evidence time | Inspected evidence | Result and responsibility |
+| --- | --- | --- |
+| 14:49–14:51 | Board, handoff, ticket, contracts, console and role records, BQ19, QP3, SA1 transport.py line 89 | Engineering confirmed the role was last seen unassigned, prior command omitted parent and no qualifying ancestry receipt was found. Identity and access are historical only. |
+| 14:51–14:53 | Earlier package digest bound by QP3, 882 SDK file comparisons, installed describe and Resource Manager v1 implementations, field types and prompt defaults, SA1 and dependent source validators | Local matches. No gcloud invocation. Current configuration, credentials, project read access, service availability, actual response and SDK internal activity UNKNOWN. Engineering must recheck source, config, overrides and timing before a permitted read. |
+| 14:53 | [Scope and interpretation](VISIBILITY.md), existing config_snapshot, local_environment_gate, owned_process, strict_json and project fingerprint | No new client or credential. One future attended read only if explicitly approved. No live proof. Missing, malformed, late, ambiguous or interrupted outcome stops. Verify child exit and unchanged configuration before accepting any result. |
+| 14:53 | Approval and retention | Owner decision pending. No active attendance or credential window inferred. No raw response, identifiers or credentials in evidence. No cleanup of SDK-managed records. Effective policy review remains a separate dependency even after a successful project lookup. |
