@@ -1,0 +1,14 @@
+{
+  "authorization": "IT1-R6 local preparation and synthetic testing only for replacement of the exact R5 condition after expiry",
+  "executionPlan": null,
+  "externalActionAuthorized": false,
+  "localImplementationAuthorized": true,
+  "noOverlapConfirmed": false,
+  "owner": "Debynyhan Banks",
+  "ownerResponse": "i approve",
+  "review": "e9a094efb03a8276a85ac5c7eb54332d41e9de0c",
+  "scope": "APP013_P08_SA1_COORDINATED_20261219/SESSION_REVIEW.md",
+  "scopeSha256": "269c86e4905e52f62ca3ba3e3cad94b58a41270782eab08fe6a7c301c6cdb17a",
+  "sourceCommit": "6f77aee3afcfe03180ffff0c72667a548a9e9d85",
+  "tentativeAvailability": null
+}
