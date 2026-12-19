@@ -1,0 +1,47 @@
+{
+  "status": "REVIEW_ONLY",
+  "decision": null,
+  "liveAuthority": false,
+  "release": "DISABLED",
+  "source": "47dd46b575e32d5940f4c408ea0e011936955428",
+  "operation": "01827c7f-f8c3-490d-b8fc-d954ac3951e7",
+  "caller": "debynyhan@signmons.com",
+  "project": "projects/signmons",
+  "projectNumberSha256": "37d4aa0f46ca5b8f0b81b1148bda235a0f4a9a424b6b4638ec993d889563be54",
+  "accountIdSha256": "b5b458d1f327360fc7582a069f7c7e0cd37bd60a1706269ddf30945d602a0b5c",
+  "permission": "serviceusage.services.use",
+  "binding": {
+    "role": "projects/signmons/roles/SignmonsBuildQuotaUse",
+    "members": [
+      "serviceAccount:signmons-build@signmons.iam.gserviceaccount.com"
+    ],
+    "condition": {
+      "title": "SA1-quota-01827c7f-f8c3-490d-b8fc-d954ac3951e7",
+      "expression": "request.time >= timestamp('2026-12-19T15:10:00Z') && request.time < timestamp('2026-12-19T15:35:00Z')"
+    }
+  },
+  "utc": {
+    "attendance": "2026-12-19T15:00:00Z",
+    "grantStart": "2026-12-19T15:10:00Z",
+    "grantCutoff": "2026-12-19T15:12:00Z",
+    "readbackCutoff": "2026-12-19T15:13:00Z",
+    "verifyStart": "2026-12-19T15:21:00Z",
+    "cleanupStart": "2026-12-19T15:24:00Z",
+    "cleanupCutoff": "2026-12-19T15:27:00Z",
+    "expiry": "2026-12-19T15:35:00Z",
+    "finalCheck": "2026-12-19T15:36:00Z",
+    "closeout": "2026-12-19T15:40:00Z",
+    "end": "2026-12-19T15:45:00Z"
+  },
+  "proposedLimits": {
+    "projectPolicyAdds": 1,
+    "projectPolicyRemovals": 1,
+    "policyEvaluations": 3,
+    "roleWrites": 0,
+    "buildTokens": 0,
+    "uploads": 0,
+    "builds": 0,
+    "retries": 0,
+    "additionalSpendUSD": 0
+  }
+}
