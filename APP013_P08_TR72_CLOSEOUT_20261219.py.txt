@@ -1,0 +1,77 @@
+"""Independent, local-only closeout for the one-use TR72 credential check."""
+import datetime, fcntl, json, os, pathlib, stat, time
+
+ROOT_PREFIX='/private/tmp/signmons-tr72-'
+
+def _digest(value):
+    import hashlib
+    return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+def _strict(path):
+    raw=path.read_bytes()
+    assert len(raw)<=1048576
+    def unique(pairs):
+        value={}
+        for key,item in pairs:
+            assert key not in value
+            value[key]=item
+        return value
+    value=json.loads(raw,object_pairs_hook=unique)
+    assert type(value) is dict
+    return value
+
+def purge(scope,decision,decision_commit,worker_exited):
+    if not __debug__: raise RuntimeError('Assertions required for cleanup')
+    assert worker_exited is True and decision['externalActionAuthorized'] is True
+    assert decision['operationId']==scope['operationId'] and decision['scopeSha256']==_digest(scope)
+    assert decision['sourceCommit']==scope['sourceCommit'] and decision['reservation']==scope['reservation']
+    assert decision['decision']=='APPROVE_TR1_CREDENTIAL_RENEWAL_SDK_RETRY_CACHE_AND_CLEANUP'
+    assert type(decision_commit) is str and len(decision_commit)==40
+    start=datetime.datetime.fromisoformat(decision['start'].replace('Z','+00:00')).timestamp()
+    now=time.time()
+    # Leave the reservation in place until the entire dispatch window has closed.
+    assert decision['start']==scope['boundWindow']['start'] and start+60<=now<start+240
+    root=pathlib.Path(ROOT_PREFIX+scope['operationId'])
+    directory=root.lstat()
+    assert stat.S_ISDIR(directory.st_mode) and root.resolve()==root and not root.is_symlink()
+    assert directory.st_uid==os.getuid() and stat.S_IMODE(directory.st_mode)==0o700
+    fd=os.open(root/'entry.lock',os.O_WRONLY|os.O_NOFOLLOW)
+    try:
+        fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        files={p.name for p in root.iterdir()}
+        minimum={'attempt.json','entry.lock','result.json'}
+        assert minimum<=files<=minimum|{'cache-reservation.json'}
+        for name in files:
+            path=root/name;entry=path.lstat()
+            assert stat.S_ISREG(entry.st_mode) and not path.is_symlink()
+            assert entry.st_uid==os.getuid() and entry.st_nlink==1 and stat.S_IMODE(entry.st_mode)==0o600
+        proof={'operationId':scope['operationId'],'scopeSha256':_digest(scope),'decisionCommit':decision_commit}
+        assert _strict(root/'attempt.json')==proof
+        result=_strict(root/'result.json')
+        expected=set(proof)|{'status','cliReserved','cacheReserved','exitCode','leaderReaped','groupAbsent',
+            'configurationUnchanged','sdkInternalRequestCount','outputDisposition','validThrough',
+            'completedAt','onTime','localResiduals'}
+        assert set(result)==expected and all(result[k]==v for k,v in proof.items())
+        assert result['status'] in set(scope['cacheCategories'])|{'VALID_THROUGH_CUTOFF','CACHE_VALIDITY_UNCONFIRMED','RENEWAL_UNCONFIRMED'}
+        assert result['cliReserved']==1 and result['cacheReserved'] in (0,1)
+        assert files==minimum|({'cache-reservation.json'} if result['cacheReserved'] else set())
+        if result['cacheReserved']:assert _strict(root/'cache-reservation.json')==proof
+        assert result['exitCode'] is None or type(result['exitCode']) is int
+        assert all(type(result[k]) is bool for k in ('leaderReaped','groupAbsent','configurationUnchanged','onTime'))
+        assert result['sdkInternalRequestCount']=='UNKNOWN' and result['outputDisposition']=='OS_DEVNULL'
+        assert result['validThrough']==decision['validThrough']
+        assert type(result['localResiduals']) is list and result['localResiduals'] in ([],['LOCAL_CLOSEOUT_UNCONFIRMED'])
+        datetime.datetime.fromisoformat(result['completedAt'].replace('Z','+00:00'))
+        if result['status']=='VALID_THROUGH_CUTOFF':
+            assert result['exitCode']==0 and result['cacheReserved']==1 and result['localResiduals']==[]
+            assert result['leaderReaped'] and result['groupAbsent'] and result['configurationUnchanged'] and result['onTime']
+        for name in sorted(files):(root/name).unlink()
+        root.rmdir()
+        assert not os.path.lexists(root)
+    finally:os.close(fd)
+    now=time.time()
+    return {'result':result,'closeout':{'status':'LOCAL_ROOT_PURGED_AND_ABSENCE_VERIFIED',
+        'operationId':scope['operationId'],'workerExitConfirmed':True,'rootAbsent':True,
+        'completedAt':datetime.datetime.fromtimestamp(now,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'beforeCloseoutEnd':now<start+180,'beforePurgeEnd':now<start+240,
+        'sdkCachePreserved':True,'providerCleanupCalls':0,'retry':False}}
