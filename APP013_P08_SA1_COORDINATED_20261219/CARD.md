@@ -61,3 +61,27 @@ Governance 2c80937, backend 847799f. The owner approved one read-only Safari che
 - [x] Check the governance baseline, documentation, 25 regression tests, backend wrapper, architecture, source integrity and whitespace. Browser QA covered the approved console result. Documentation only, no application build, lint, runtime or database changes.
 
 Engineering next reviews coordinated temporary access and safe removal against the observed evidence. Current automated qualification, fresh operator coverage and cleanup remain unproved. The owner controls scheduling, spend and live approvals. No new scope or acceptance. No scope deviation.
+
+## Coordinated assignment and cleanup review · December 19
+
+Owner approved local preparation only after the [single Safari evaluation](PROJECT_ACCESS.md) at governance 12bfa1ad2f7c5e80e72d545789a81d8117b7f01b and backend 847799f6e1a5e2d60abeb1cdc91d8fcae17d0073. APP-013 / 3A / P08 / SA1. Preserve the accepted 2B job, approved payment policy, one authentic matching Sandbox event, persisted unlocked gate, negative and replay checks and owner acceptance. This is an internal Build prerequisite. No acceptance change.
+
+The project lacks the quota allow. The review must determine whether all four proposed memberships can be safely attributed and removed. In the focused SA1 build.py, preflight records intent before the bucket add. The cleanup branch checks a grant fingerprint for the repository and project but appears to lack a corresponding bucket test. Confirm with the actual Build driver and existing proof-only ports before recommending any live work.
+
+- [x] Reconcile exact targets, conditions, effective checks, sequencing, time limits and cleanup against the current runner, standalone record, role and Safari evidence. No date or live decision.
+- [x] Use a governance-only assignment_review.py and assignment_results.json for repeatable offline verification with the pinned test_release.BuildTests harness. Exercise positive, pre-existing, denied, interrupted, concurrent and independent recovery paths. Inspect the resulting mutations and remaining access, including after failed acknowledgements.
+- [x] Report the disposition, evidence, owner and any narrow correction in ASSIGNMENT_REVIEW.md and refresh the five handoff entries. Stop at a review checkpoint.
+
+Use only synthetic identities in the fixture, in-memory provider state, the pinned archive and disposable local journals. Retain sanitized outcomes and counts. No CLI provider, credential, IAM, customer, database, browser, billing, payment, Build or deployment action. No operational runner change. Engineering owns the review. The owner controls any subsequent implementation and live scope. Run the offline comparison twice, Python syntax and tabnanny, existing SA1 release, qualification, integration and lifecycle tests, source checks, architecture, both governance checks, 25 governance tests and whitespace checks. No application or UI edits. Revert this review commit to withdraw its artifacts. Release DISABLED. No scope deviation.
+
+### Readiness record · December 19, 2026 UTC
+
+**HOLD.** [Assignment and cleanup review](ASSIGNMENT_REVIEW.md). Source pair above applies throughout. No live action proposed for approval.
+
+| Evidence time | Engineering check | Result and remaining owner |
+| --- | --- | --- |
+| 15:09–15:10 | Active ticket, contract, parent and Safari evidence, role, transport.py vectors and build.py preflight | Target and reason confirmed from prior observations. Current identity, visibility, SDK, environment overrides, effective policies, expiry, services and retention UNKNOWN. No live recheck. |
+| 15:10–15:12 | Backend 847799f, SA1 manifest ee87c508cbf4232936d75c708ecf5d7df8ffb05b790821b663e05183e5a7405b. Actual launch.Operation, Build, test_release.Ports, qualification and lifecycle | All 14 committed file checks and SA1, authority and qualification source validators passed. 123 existing tests passed in 78.679 seconds. Provider responses, independent live worker exit and purge remain unverified. |
+| 15:12 | [Driver review](assignment_review.py) with [recorded results](assignment_results.json), SHA-256 719c4b1dff5da1bb0a623b1f8dccf3ca18ef34816222bb1f0ff94c9422db1126 | Two runs matched. Three ownership violations, two foreign removals, one false success. No real membership touched. Blocked before scheduling. |
+| 15:12 onward | Source, syntax, tabnanny, architecture, baseline, documentation consistency, 25 governance tests and whitespace checks | Local review only. No UI, runtime or database edit. App lint, build and browser QA inapplicable. Engineering must resolve bucket ownership and revalidate real request formats, deadlines and cleanup budgets after separate local approval. |
+| Decision | Owner controls implementation and each future live scope | No correction implemented. No scheduling, spend, live authorization or acceptance change. The next observable result is refusal to remove in all three cases with the ordinary owned inverse still working. |
