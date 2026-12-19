@@ -1,0 +1,290 @@
+{
+  "boundary": "NOT_EVALUATED",
+  "cases": {
+    "account_disabled": [
+      "UNKNOWN",
+      2
+    ],
+    "account_name": [
+      "UNKNOWN",
+      2
+    ],
+    "allow": [
+      "V3_ALLOW",
+      4
+    ],
+    "allow_conflict": [
+      "UNKNOWN",
+      4
+    ],
+    "bad_time": [
+      "UNKNOWN",
+      0
+    ],
+    "body_0": [
+      "UNKNOWN",
+      4
+    ],
+    "body_1": [
+      "UNKNOWN",
+      4
+    ],
+    "body_2": [
+      "UNKNOWN",
+      4
+    ],
+    "body_3": [
+      "UNKNOWN",
+      4
+    ],
+    "body_4": [
+      "UNKNOWN",
+      4
+    ],
+    "body_5": [
+      "UNKNOWN",
+      4
+    ],
+    "body_6": [
+      "UNKNOWN",
+      4
+    ],
+    "both_block": [
+      "V3_DENY",
+      4
+    ],
+    "caller": [
+      "ADMIN_REVIEW",
+      0
+    ],
+    "concurrent": [
+      "V3_ALLOW",
+      4
+    ],
+    "conditionContext": [
+      "UNKNOWN",
+      4
+    ],
+    "conditional_deny": [
+      "UNKNOWN",
+      4
+    ],
+    "connection_lost": [
+      "UNKNOWN",
+      4
+    ],
+    "deadline_equal": [
+      "UNKNOWN",
+      4
+    ],
+    "deniability": [
+      "UNKNOWN",
+      4
+    ],
+    "deniability_missing": [
+      "UNKNOWN",
+      4
+    ],
+    "deniability_wrong_type": [
+      "UNKNOWN",
+      4
+    ],
+    "deny": [
+      "V3_DENY",
+      4
+    ],
+    "deny_conflict": [
+      "UNKNOWN",
+      4
+    ],
+    "depth": [
+      "UNKNOWN",
+      4
+    ],
+    "disabled_null": [
+      "UNKNOWN",
+      2
+    ],
+    "error_payload": [
+      "UNKNOWN",
+      4
+    ],
+    "fullResourceName": [
+      "UNKNOWN",
+      4
+    ],
+    "hidden_allow": [
+      "UNKNOWN",
+      4
+    ],
+    "http_0": [
+      "UNKNOWN",
+      1
+    ],
+    "http_1": [
+      "UNKNOWN",
+      2
+    ],
+    "http_2": [
+      "UNKNOWN",
+      3
+    ],
+    "http_3": [
+      "UNKNOWN",
+      4
+    ],
+    "identity": [
+      "UNKNOWN",
+      2
+    ],
+    "inactive": [
+      "UNKNOWN",
+      1
+    ],
+    "interrupted": [
+      "UNKNOWN",
+      4
+    ],
+    "mask_ignored": [
+      "UNKNOWN",
+      4
+    ],
+    "no_allow": [
+      "V3_NO_ALLOW",
+      4
+    ],
+    "number": [
+      "UNKNOWN",
+      1
+    ],
+    "numeric_name": [
+      "V3_ALLOW",
+      4
+    ],
+    "omit_accessTuple": [
+      "UNKNOWN",
+      4
+    ],
+    "omit_allowPolicyExplanation": [
+      "UNKNOWN",
+      4
+    ],
+    "omit_denyPolicyExplanation": [
+      "UNKNOWN",
+      4
+    ],
+    "omit_overallAccessState": [
+      "UNKNOWN",
+      4
+    ],
+    "overall_1": [
+      "UNKNOWN",
+      4
+    ],
+    "overall_CANNOT_ACCESS": [
+      "UNKNOWN",
+      4
+    ],
+    "overall_None": [
+      "UNKNOWN",
+      4
+    ],
+    "overall_OVERALL_ACCESS_STATE_UNSPECIFIED": [
+      "UNKNOWN",
+      4
+    ],
+    "overall_UNKNOWN_CONDITIONAL": [
+      "UNKNOWN",
+      4
+    ],
+    "overall_UNKNOWN_INFO": [
+      "UNKNOWN",
+      4
+    ],
+    "overall_future": [
+      "UNKNOWN",
+      4
+    ],
+    "permission": [
+      "UNKNOWN",
+      4
+    ],
+    "principal": [
+      "UNKNOWN",
+      4
+    ],
+    "project": [
+      "UNKNOWN",
+      1
+    ],
+    "real_pins_refuse_synthetic": [
+      "UNKNOWN",
+      1
+    ],
+    "recreated": [
+      "UNKNOWN",
+      2
+    ],
+    "redirect": [
+      "UNKNOWN",
+      4
+    ],
+    "rollback": [
+      "UNKNOWN",
+      4
+    ],
+    "service_off": [
+      "UNKNOWN",
+      3
+    ],
+    "service_scope": [
+      "UNKNOWN",
+      3
+    ],
+    "timeout_0": [
+      "UNKNOWN",
+      1
+    ],
+    "timeout_1": [
+      "UNKNOWN",
+      2
+    ],
+    "timeout_2": [
+      "UNKNOWN",
+      3
+    ],
+    "timeout_3": [
+      "UNKNOWN",
+      4
+    ],
+    "visibility": [
+      "ADMIN_REVIEW",
+      0
+    ],
+    "visibility_type": [
+      "ADMIN_REVIEW",
+      0
+    ]
+  },
+  "cloudRequests": 0,
+  "evidence": {
+    "LOCAL_CLOSEOUT": "b5651077f62c50f89563825c53d8ce33f57aeb379dcd564abcb7f1a6953e5770",
+    "RESULT": "1a070e2dba34d170185f64083a7b33bba0d9a309c273f867c66e8d1ef98061e7",
+    "SCOPE": "03763ae5d66a5448d2a1b706433849282291840c04d065590d9b22e0042c4069"
+  },
+  "externalActionAuthorized": false,
+  "files": {
+    "policy.py": "e713b5d710bcc4e8fe7b6fd3c2f52e3ccc5d91ff0b0a10c178aecebcc9b4dfca",
+    "test_policy.py": "092db488847e2c90ea76d13b1bce632667f3c59077f1df7bda7ec2143588ccd3"
+  },
+  "liveDecision": null,
+  "localOnly": true,
+  "permission": "UNKNOWN",
+  "pins": {
+    "accountIdSha256": "b5b458d1f327360fc7582a069f7c7e0cd37bd60a1706269ddf30945d602a0b5c",
+    "projectNumberSha256": "37d4aa0f46ca5b8f0b81b1148bda235a0f4a9a424b6b4638ec993d889563be54"
+  },
+  "release": "DISABLED",
+  "sdkInvocations": 0,
+  "total": 66
+}
