@@ -1,0 +1,128 @@
+{
+  "accountIdSha256": "b5b458d1f327360fc7582a069f7c7e0cd37bd60a1706269ddf30945d602a0b5c",
+  "attendance": [
+    "2026-12-19T11:40:00Z",
+    "2026-12-19T13:40:00Z"
+  ],
+  "buildPrincipal": "signmons-build@signmons.iam.gserviceaccount.com",
+  "cli": [
+    [
+      "/opt/homebrew/bin/gcloud",
+      "projects",
+      "describe",
+      "signmons",
+      "--format=json(projectId,projectNumber,lifecycleState)",
+      "--quiet",
+      "--verbosity=none"
+    ],
+    [
+      "/opt/homebrew/bin/gcloud",
+      "auth",
+      "print-access-token",
+      "--account=debynyhan@signmons.com",
+      "--quiet",
+      "--verbosity=none"
+    ]
+  ],
+  "environment": {
+    "CLOUDSDK_CORE_DISABLE_FILE_LOGGING": "true",
+    "CLOUDSDK_CORE_DISABLE_PROMPTS": "true",
+    "CLOUDSDK_CORE_DISABLE_USAGE_REPORTING": "true",
+    "CLOUDSDK_CORE_LOG_HTTP": "false",
+    "CLOUDSDK_CORE_MAX_LOG_DAYS": "0",
+    "CLOUDSDK_PYTHON": "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+    "HOME": "/Users/debynyhanbanks",
+    "LANG": "en_US.UTF-8",
+    "PATH": "/usr/bin:/bin:/opt/homebrew/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "governanceAnchor": "11e374af124ba1e0213dfcf2c67d7b032dc9f237",
+  "https": [
+    [
+      "GET",
+      "https://iam.googleapis.com/v1/projects/signmons/serviceAccounts/signmons-build@signmons.iam.gserviceaccount.com",
+      null,
+      "owner"
+    ],
+    [
+      "POST",
+      "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/<VERIFIED_UNIQUE_ID>:generateAccessToken",
+      {
+        "lifetime": "120s",
+        "scope": [
+          "https://www.googleapis.com/auth/cloudplatformprojects.readonly"
+        ]
+      },
+      "owner"
+    ],
+    [
+      "POST",
+      "https://cloudresourcemanager.googleapis.com/v1/projects/signmons:testIamPermissions",
+      {
+        "permissions": [
+          "serviceusage.services.use"
+        ]
+      },
+      "build"
+    ]
+  ],
+  "limits": {
+    "allowanceUsd": 0,
+    "cli": 2,
+    "directCache": 0,
+    "https": 3,
+    "iamWrites": 0,
+    "retries": 0,
+    "sql": 0
+  },
+  "operationId": "500d2a6f-ac66-4f85-8c50-30ab330fdc46",
+  "owner": "Debynyhan Banks",
+  "ownerPrincipal": "debynyhan@signmons.com",
+  "packageSha256": "710f593bd087bee94e8b8ae77b783e1ab7fbc9aa27725c13e5185b4a0bea2778",
+  "prerequisites": {
+    "buildCandidate": {
+      "commit": "11e374af124ba1e0213dfcf2c67d7b032dc9f237",
+      "path": "APP013_P08_SA1_BQ19_BUILD_PLAN_CANDIDATE_20261219.json",
+      "sha256": "5464fb087fbb4fa59307ef6385091d93f5a601bcd962a4fbea522d503fef5bae"
+    },
+    "iamCloseout": {
+      "commit": "5e9ee3199ed60bd04c9bb9ac3c968d6b593fff83",
+      "path": "APP013_P08_SA1_IT1_R4_0644_LOCAL_CLOSEOUT_20261219.json",
+      "sha256": "f41293fdc0ec7d4b5cace52e2ab68ac62f0fcf669e41f8711193f188fa3f0dbc"
+    },
+    "iamPlan": {
+      "commit": "5e9ee3199ed60bd04c9bb9ac3c968d6b593fff83",
+      "path": "APP013_P08_SA1_IT1_R4_0644_PLAN_20261219.json",
+      "sha256": "1f021ea1aaff9b3f9e3f0d0d869ead3a42c824bfd4da03c07637cd677fc84eb4"
+    },
+    "iamResult": {
+      "commit": "5e9ee3199ed60bd04c9bb9ac3c968d6b593fff83",
+      "path": "APP013_P08_SA1_IT1_R4_0644_RESULT_20261219.json",
+      "sha256": "4ff6d416f4cabc7a8868d994df0a667110bd3376f6f713a211f390e921070434"
+    },
+    "qualification": {
+      "commit": "f94b7178f4b5b8f8179fd035ab4c0f12c662fd06",
+      "path": "APP013_P08_SA1_BQ19_QUALIFICATION_RECEIPT_20261219.json",
+      "sha256": "896b12e1c329b0022bd1619bbaa1396c9f63ed3a7d9ce9c0782f4d650675ea14"
+    },
+    "qualificationCloseout": {
+      "commit": "f94b7178f4b5b8f8179fd035ab4c0f12c662fd06",
+      "path": "APP013_P08_SA1_BQ19_LOCAL_CLOSEOUT_20261219.json",
+      "sha256": "7cb611b060906e6c0d8ef61fd860f7ae2a86ef4f6e1ab07ba9396650eeb4ab13"
+    }
+  },
+  "projectNumberSha256": "37d4aa0f46ca5b8f0b81b1148bda235a0f4a9a424b6b4638ec993d889563be54",
+  "qualificationOnly": true,
+  "quotaProject": "signmons",
+  "seconds": {
+    "admission": 30,
+    "closeoutAfter": 245,
+    "dispatchEnd": 120,
+    "purgeEnd": 300,
+    "workerEnd": 180
+  },
+  "sourceCommit": "f4df7fcf5d1e05561931c2fe270cdcfdc6a84aed",
+  "start": "2026-12-19T12:33:00Z",
+  "templateSha256": "eb6692c95cb5b32010fc3d2cf7d5ed98308ecc18e49c57b45d5f96727dac5bc7",
+  "version": 1
+}
