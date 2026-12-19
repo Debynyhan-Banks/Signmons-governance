@@ -1,0 +1,97 @@
+{
+  "accountIdSha256": "b5b458d1f327360fc7582a069f7c7e0cd37bd60a1706269ddf30945d602a0b5c",
+  "attendance": [
+    "2026-12-19T01:00:00Z",
+    "2026-12-19T03:00:00Z"
+  ],
+  "buildPrincipal": "signmons-build@signmons.iam.gserviceaccount.com",
+  "cli": [
+    [
+      "/opt/homebrew/bin/gcloud",
+      "projects",
+      "describe",
+      "signmons",
+      "--format=json(projectId,projectNumber,lifecycleState)",
+      "--quiet",
+      "--verbosity=none"
+    ],
+    [
+      "/opt/homebrew/bin/gcloud",
+      "auth",
+      "print-access-token",
+      "--account=debynyhan@signmons.com",
+      "--quiet",
+      "--verbosity=none"
+    ]
+  ],
+  "environment": {
+    "CLOUDSDK_CORE_DISABLE_FILE_LOGGING": "true",
+    "CLOUDSDK_CORE_DISABLE_PROMPTS": "true",
+    "CLOUDSDK_CORE_DISABLE_USAGE_REPORTING": "true",
+    "CLOUDSDK_CORE_LOG_HTTP": "false",
+    "CLOUDSDK_CORE_MAX_LOG_DAYS": "0",
+    "CLOUDSDK_PYTHON": "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+    "HOME": "/Users/debynyhanbanks",
+    "LANG": "en_US.UTF-8",
+    "PATH": "/usr/bin:/bin:/opt/homebrew/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "governanceAnchor": "9d73f19bb33f62b243cf26c0e51123f2e1bd8dfb",
+  "https": [
+    [
+      "GET",
+      "https://iam.googleapis.com/v1/projects/signmons/serviceAccounts/signmons-build@signmons.iam.gserviceaccount.com",
+      null,
+      "owner"
+    ],
+    [
+      "POST",
+      "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/<VERIFIED_UNIQUE_ID>:generateAccessToken",
+      {
+        "lifetime": "120s",
+        "scope": [
+          "https://www.googleapis.com/auth/cloudplatformprojects.readonly"
+        ]
+      },
+      "owner"
+    ],
+    [
+      "POST",
+      "https://cloudresourcemanager.googleapis.com/v1/projects/signmons:testIamPermissions",
+      {
+        "permissions": [
+          "serviceusage.services.use"
+        ]
+      },
+      "build"
+    ]
+  ],
+  "limits": {
+    "allowanceUsd": 0,
+    "cli": 2,
+    "directCache": 0,
+    "https": 3,
+    "iamWrites": 0,
+    "retries": 0,
+    "sql": 0
+  },
+  "operationId": "bac60172-a1d6-4937-9b4c-53ddc5797862",
+  "owner": "Debynyhan Banks",
+  "ownerPrincipal": "debynyhan@signmons.com",
+  "packageSha256": "ec69057b00843350a4ff1e17792b4a50e242b606d649c927cfa1ce235ca29baa",
+  "prerequisites": null,
+  "projectNumberSha256": "37d4aa0f46ca5b8f0b81b1148bda235a0f4a9a424b6b4638ec993d889563be54",
+  "qualificationOnly": true,
+  "quotaProject": "signmons",
+  "seconds": {
+    "admission": 30,
+    "closeoutAfter": 245,
+    "dispatchEnd": 120,
+    "purgeEnd": 300,
+    "workerEnd": 180
+  },
+  "sourceCommit": "f4df7fcf5d1e05561931c2fe270cdcfdc6a84aed",
+  "start": "2026-12-19T02:05:00Z",
+  "templateSha256": "7fbd8d455090e1f9fa4aa8aca1ae3217651ef4abf3cbe4c6fc47a0cea010d238",
+  "version": 1
+}
