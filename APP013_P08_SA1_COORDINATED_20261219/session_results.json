@@ -1,0 +1,88 @@
+{
+  "application": "a33d0bedcc3b1386f5c0cbed438daa6bccadc716",
+  "approvedAllowanceUsd": 0,
+  "backend": "6f77aee3afcfe03180ffff0c72667a548a9e9d85",
+  "checks": [
+    "qualification",
+    "build",
+    "closeout",
+    "missing authority",
+    "each missing review field",
+    "old inventory",
+    "old receipt",
+    "old source",
+    "reduced HTTPS limit"
+  ],
+  "cleanupReserve": {
+    "cache": 1,
+    "cli": 12,
+    "https": 28
+  },
+  "currentAccess": "UNKNOWN",
+  "dependencies": {
+    "p08-https-output-category-local-20261029/source/source-manifest.json": "69c1f17461698182ad1334bd72dbf66f54e33100a26c66bc28723f56077a428a",
+    "p08-native-entry-local-20261101/source/source-manifest.json": "5d4492bfe3f225e6ba0777efc47b71bbb9b438ee370ce34ba7ab1f674d84e487"
+  },
+  "externalActionAuthorized": false,
+  "fixtureArchiveBytes": 610578,
+  "fixtureArchiveSha256": "14c3d37d4e96aea8fe980b00d0f5250612f75a435ddca951ba4985751f010956",
+  "forwardPolls": 164,
+  "governance": "3b54643d07e55412a827a0caa41015a46cf47fd8",
+  "historicalInputsOnly": true,
+  "ownerRequests": 4,
+  "release": "DISABLED",
+  "renewal": {
+    "changedFiles": [
+      "build.py",
+      "launch.py",
+      "qualification.py",
+      "source-manifest.json",
+      "test_release.py",
+      "transport.py"
+    ],
+    "checkedFiles": 31,
+    "oldParserAfterExpiry": "R5_POLICY_TARGET",
+    "previousExpiry": "2026-12-19T22:46:00Z"
+  },
+  "sdkFilesVerified": 1330,
+  "sessionStart": null,
+  "sourceManifest": "625ec138eb465df05b4e75b860208b2dc8ea0ef74742c9fa15173f8a16a7496d",
+  "stages": {
+    "BUILD": {
+      "count": 36,
+      "inventorySha256": "b89a2f6f6a4b286a97d3dc2c875bf9df15aa7d2c47687e552bb831d078187067",
+      "limits": {
+        "cache": 2,
+        "cli": 40,
+        "https": 220,
+        "sql": 0
+      },
+      "secondsFromStart": {
+        "cleanupEnd": 6840,
+        "cutoff": 4620,
+        "normalEnd": 6480,
+        "purgeEnd": 6900,
+        "start": 3420,
+        "workEnd": 6120
+      }
+    },
+    "BUILD_QUALIFY": {
+      "count": 18,
+      "inventorySha256": "c3a5649a7188004a83db5570769d9c36fd72c2dd9f677c63302868e583b59a9a",
+      "limits": {
+        "cache": 1,
+        "cli": 20,
+        "https": 40,
+        "sql": 0
+      },
+      "secondsFromStart": {
+        "cleanupEnd": 3000,
+        "cutoff": 2040,
+        "normalEnd": 3000,
+        "purgeEnd": 3060,
+        "start": 1980,
+        "workEnd": 2880
+      }
+    }
+  }
+}
