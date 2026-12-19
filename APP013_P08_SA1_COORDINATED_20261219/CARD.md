@@ -1,0 +1,13 @@
+# APP-013 / 3A / P08 / SA1 · Coordinated two-hour review
+
+The owner approved local preparation of one coordinated quota permission, verification, Build and cleanup session following governance 9312f55d022180ca3e8455010cb87bd893e5846b and chose “Keep the plan relative to a future start time”. Focused backend f4df7fcf5d1e05561931c2fe270cdcfdc6a84aed. No time selection or live authority. No scope deviation.
+
+## Criterion and gap
+
+Keep the same accepted 2B job, payment policy, one authentic matching Sandbox event, persisted unlocked gate, negative and replay checks and owner acceptance. The diagnostic Build precedes authentication and payment proof. [The created role](../APP013_P08_SA1_QUOTA_REMEDY_20261219/ROLE_CREATED.md) was unassigned. [The isolated plan](../APP013_P08_SA1_QUOTA_REMEDY_20261219/ASSIGNMENT_PLAN.md) cannot contain Build and treats a later Logs Writer edit as lost ownership. The current SA1 Build grants Logs Writer, uploads before the permission check and does not own the quota binding. This review proposes changes only.
+
+## Finite local work
+
+1. Derive an unscheduled two-hour sequence from the SA1 contract, expired timing evidence and credential checks. Reserve independent cleanup. Keep credential, IAM, qualification and Build approvals separate.
+2. In rehearsal.py reuse the pinned local Build comparison, proof fixture, typed policy parser and existing quota model. Simulate a single version 3 project change for two role memberships and its inverse. Require both project permissions before upload, new etags and independent readback. Test changed unrelated grants, expiry, loss, partial failure, independent cleanup, time limits and non-retry. Retain only synthetic outcomes and hashes in results.json. No production client or credentials. Only fixture storage, local archive reads and temporary synthetic cache records as in the previous suite.
+3. In README.md describe authority, timing, costs, rollback, residuals, operator dependencies, implementation gaps and review. Update the five governance entries. Run python3 -I -B rehearsal.py, compare the result, compile and tabnanny, prior synthetic checks, focused SA1 tests, both repositories' AGENTS.md baseline, safeguards, consistency, architecture and whitespace checks. No app runtime, browser, SQL or schema changes. No external access, grant, artifact upload, cloud Build, deploy, cost, customer action or payment. Engineering owns the proof, the owner controls any change in execution model and every live scope. Revert the governance change to withdraw this proposal. Release DISABLED. Finish at an offline decision and evidence.

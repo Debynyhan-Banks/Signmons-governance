@@ -1,0 +1,56 @@
+# Coordinated Signmons Build review
+
+**APP-013 / 3A / P08 / SA1 · Local preparation complete · Hold live work**
+
+Two hours can contain the planned stages on paper. The current runner cannot safely execute this proposal. Keep the [existing role](../APP013_P08_SA1_QUOTA_REMEDY_20261219/ROLE_CREATED.md) unassigned until the coordinated path is implemented and tested. The owner chose a future relative start. No date, start, attendance, launch, charge or live decision is recorded. The [45-minute option](../APP013_P08_SA1_QUOTA_REMEDY_20261219/ASSIGNMENT_PLAN.md) is separate and must not be reused.
+
+## Proposed time budget
+
+T is a future owner-confirmed UTC start with attendance and no overlapping operator for 120 minutes. All times are elapsed minutes. Cutoffs are exclusive. Engineering selected these offsets. They preserve the existing stage lengths. Fresh operation IDs, reviewed pins, owner decisions and adequate cleanup rights are required before any live step. A missed decision or deadline cancels remaining forward work. Never compress cleanup.
+
+| Minutes from T | Proposed stage | Stop condition |
+| --- | --- | --- |
+| 0–4 | One separately approved credential admission for debynyhan@signmons.com, then independent local purge. Require verified expiry strictly past T+51. | Missing coverage, uncertain exit, configuration change or residue |
+| 4–5 | Review the completed credential evidence and decide on the precise temporary token-issuance renewal. | No timely decision |
+| 5–27 | New renewal scoped to the expired IT1-R4 condition on the verified custom Build account. Admission before +6, eligible change before +15, 420-second settle, readback by +25, closeout by +26 and purge before +27. Proposed expiry +116. | Stale role, identity, prior condition, policy or acknowledgement |
+| 27–33 | Review fresh renewal and cleanup evidence. Separate qualification decision. | No approved fresh target |
+| 33–51 | Read-only qualification. Admit before +34, end work +48, cleanup +50 and purge +51. Bind one new Build target and resources through +115. | Any access, service, billing, retention, image, receipt or cleanup uncertainty |
+| 51–57 | Review qualification, exact IAM edits and cleanup, credential handling, retained artifacts, cost and Build decision. | Insufficient review time or missing authorization |
+| 57–77 | Start one Build stage. Require fresh matching owner token and cache coverage strictly beyond +115 before any mutation. Apply owned grants, wait 420 seconds, check the Build identity, then upload and submit once before +77. | Missed cutoff or any failed check. Never resubmit |
+| 77–102 | Observe the same submission and verify terminal success, source generation, image and registry digest. Observation starts immediately upon submission. | Uncertain ownership or outcome |
+| 102–108 | Latest normal cleanup interval. Begin earlier on completion or failure. Reconcile the provider and remove only confirmed owned changes. | Any drift or residual prevents acceptance |
+| 108–114 | Independent closeout with fresh owner coverage and unchanged evidence. Recheck all four memberships absent. | No confirmed clean result |
+| 114–115 | Confirm worker exit and purge only owned temporary material. The quota condition ends at +115. | Any missing exit, purge or access evidence |
+| 115–120 | The separately conditioned impersonation permission ends at +116. Reconcile residuals and review the record. | No extension, further dispatch, deployment or adoption |
+
+The [earlier renewal](../APP013_P08_SA1_IT1_R4_0644_EXACT_REVIEW_20261219.md), [qualification](../APP013_P08_SA1_BQ19_FINAL_REVIEW_20261219.md) and [Build candidate](../APP013_P08_SA1_BQ19_BUILD_REVIEW_20261219.md) are timing references only. Renewal and qualification are separated by six minutes after purge. There are six minutes after qualification, one minute above the previous minimum. Build spans 3,480 seconds. A five-minute final reserve remains. A hypothetical 3,600-second credential issued at +57 gives only 120 seconds above the Build purge requirement. Real issuance, owner review latency, independent exit and live propagation remain unproved.
+
+## Exact proposed change to review before implementation
+
+1. **Admission.** Keep the earlier source, project number, account unique ID, caller, service, billing, storage, retention, image, SDK and cache checks. Require fresh evidence and unique, separately authorized operation scopes. Never reuse TR67, IT1-R4, BQ19 or QP3. A new one-use renewal must match the actual expired binding and unchanged token-only role. Renewal does not grant service quota. Review the prior [credential experiment](../APP013_P08_LOCAL_RECOVERY_20261219/README.md) for in-stage admission. The minimum-lifetime helper and bare-token command have different outputs. A separate approved command inventory, bounds and matching cache read are required before any mutation and again for independent closeout.
+2. **One project edit for two memberships.** Verify project signmons and only `serviceAccount:signmons-build@signmons.iam.gserviceaccount.com`. Confirm the enabled GA role `projects/signmons/roles/SignmonsBuildQuotaUse` still contains only `serviceusage.services.use`. Require complete visibility, a current missing allow, no deny or conflict, an unchanged role and two consistent [version 3 policy reads with etags](https://docs.cloud.google.com/iam/docs/reference/rest/v1/Policy). Require absence of the intended memberships. Preserve unrelated bindings, conditions and audit settings. In a single [conditional project policy update](https://docs.cloud.google.com/resource-manager/reference/rest/v1/projects/setIamPolicy), add only that principal to the existing Build plan's Logs Writer role and add a distinct quota binding titled `SA1-quota-<new Build UUID>`. Its [request.time](https://docs.cloud.google.com/iam/docs/conditions-attribute-reference) interval is [T+57, T+115) converted to absolute UTC only during a later review. Never assign to a default service agent or runtime account. Preserve the two independently owned bucket Object Viewer and repository Writer operations. No new role creation.
+3. **Verify before upload.** Require the full expected project change, fresh etag, acknowledgement and independent readback. Journal the change durably before progressing. After the existing settle interval, require one separately authorized 600-second Build token and exact repository download/upload plus project logging and quota permissions as that identity. [Propagation can take longer than seven minutes](https://docs.cloud.google.com/iam/docs/access-change-propagation). No positive result means no upload. Retain the token horizon, create-only upload, byte and generation checks, Build-identity source read and one submission. Reconcile lost responses without retry. The actual runner still uploads before the permission checks.
+4. **Safe inverse.** Preserve the prior project state fingerprint and verified post-write role and policy fingerprints across process restart. Compare the current complete policy and etag before removing the two owned memberships together. Remove the exact quota condition and only the new Logs Writer member. Keep pre-existing members and settings. Never overwrite later changes. Recheck the inverse and both memberships absent independently, including after partial failure. Lost acknowledgement, mismatched policy or unprovable ownership means UNKNOWN and separate reconciliation. Bucket and repository cleanup remain independent. Expiry does not remove a policy row. Logs Writer, bucket and repository grants have no automatic expiry. A partial cleanup can leave real access. Do not auto-delete the role, roll back unrelated policy changes or cancel a foreign Build.
+
+## Evidence and remaining blockers
+
+[Rehearsal](rehearsal.py) uses the existing proof-only Build and earlier in-memory ordering comparison with synthetic project policy snapshots. No backend file or original receipt was changed. [Results](results.json) include 18 coordinated cases and six rejected schedules. They reproduce 13 earlier Build comparisons and five credential cases. Only the existing-Logs-Writer-row and new-row success cases returned synthetic BUILT. Missing quota, omitted permissions and stale token produced zero uploads. The lost submission response produced one attempt and no retry. A concurrent policy edit or a changed etag after apparent removal prevented successful independent closeout.
+
+**Timing risk.** In the long-running fixture the existing five-second loop spent 840 seconds waiting over 168 forward polls, then attempted one owned cancellation. The request allows up to 120 seconds queued and 1,200 running. Fast responses can therefore trigger cancellation about eight minutes early. The local arithmetic tests an alternative using at most 168 observations spaced against elapsed time at eight-second targets. Its last target is 1,336 seconds after submission, leaving 164 seconds to the work deadline at the latest submission. This is a design check only. Before live use, test request latency, terminal readback, clock changes, timeout and cancellation with actual deadline accounting.
+
+**Implementation decision.** The owner must decide whether to authorize local runner changes for joint project policy ownership and persisted recovery, earlier permission checks, credential admission and bounded polling. No current executable implements that combination. The mock port represents several reads inside one fixture call. It cannot establish provider call counts, real propagation or restart safety. Recalculate request ceilings, reserve cleanup, test stale identity and process loss, verify fresh manifests and rerun independent tests before scheduling. Existing qualification limits are 20 CLI, 40 direct HTTPS and one cache read. Existing Build limits are 40 CLI, 220 direct HTTPS and two cache reads. No increase is approved.
+
+**Cost and retention.** Authorized spend USD 0. The [published default pool rate](https://cloud.google.com/build/pricing) of USD 0.006 per e2-standard-2 minute implies USD 0.12 for 20 compute minutes before credits. The earlier USD 1 proposal is unapproved and cannot enforce a provider cap. Quota access can permit other eligible project use. Uploads, images, logs, scans, storage, transfer and retention may add cost even on failure. Require current exposure and a separate owner cost decision. No automatic deletion of retained objects.
+
+## Review locally
+
+From focused governance with the adjacent focused backend at f4df7fc, compare [the card](CARD.md), relative seconds, failed cases and release state. Run the following offline comparison.
+
+```sh
+set -eo pipefail
+cd APP013_P08_SA1_COORDINATED_20261219
+python3 -I -B rehearsal.py | cmp - results.json
+python3 -I -B -m tabnanny rehearsal.py
+```
+
+The [earlier planning review](../APP013_P08_SA1_QUOTA_REMEDY_20261219/ASSIGNMENT_PLAN.md) and original tests remain intact. Revert these governance files to withdraw the proposal. No cloud or credential use, Build, deployment, SQL, customer data or payment activity occurred in this section. Release DISABLED, automated qualification UNKNOWN, AUTH_OUTCOME_UNKNOWN, 3A OPEN, accepted walkthrough 4/8, R1 newly closed 0/27. No whole-product estimate follows from these tests. No scope deviation.

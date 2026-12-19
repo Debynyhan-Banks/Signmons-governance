@@ -1,0 +1,194 @@
+{
+  "approvedSpendUsd": 0,
+  "decision": null,
+  "liveAuthority": false,
+  "pollingArithmetic": {
+    "currentFastPathSeconds": 840,
+    "proposedLastPollOffset": 1336,
+    "queueAndRunSeconds": 1320,
+    "remainingSecondsAtLatestSubmission": 164
+  },
+  "previousBuildCases": 13,
+  "previousCacheCases": 5,
+  "rejectedSchedules": {
+    "beyond attendance": "EXPIRY",
+    "early Build": "QUALIFICATION",
+    "early qualification": "RENEWAL",
+    "equal expiry": "EXPIRY",
+    "late Build": "FINAL_REVIEW",
+    "no decision gap": "RENEWAL"
+  },
+  "relativeSeconds": {
+    "build": {
+      "cleanupEnd": 6840,
+      "cutoff": 4620,
+      "normalEnd": 6480,
+      "purgeEnd": 6900,
+      "start": 3420,
+      "workEnd": 6120
+    },
+    "credentialPurge": 240,
+    "end": 7200,
+    "impersonationExpiry": 6960,
+    "qualification": {
+      "cleanupEnd": 3000,
+      "cutoff": 2040,
+      "normalEnd": 3000,
+      "purgeEnd": 3060,
+      "start": 1980,
+      "workEnd": 2880
+    },
+    "quotaExpiry": 6900,
+    "renewalPurge": 1620,
+    "renewalStart": 300
+  },
+  "release": "DISABLED",
+  "sourceSha256": "bbd5357f07d1b6bb02a8cce348906fbbd04bb09b2f8952d89a91175c82d9e4c5",
+  "start": null,
+  "syntheticCases": {
+    "altered grant": {
+      "cancels": 0,
+      "outcome": "BUILD_UNCONFIRMED",
+      "projectCleanup": "UNKNOWN",
+      "projectWrites": 1,
+      "submissions": 0,
+      "uploads": 0
+    },
+    "altered removal": {
+      "cancels": 0,
+      "outcome": "BUILD_UNCONFIRMED",
+      "projectCleanup": "UNKNOWN",
+      "projectWrites": 2,
+      "submissions": 1,
+      "uploads": 1
+    },
+    "concurrent edit": {
+      "cancels": 0,
+      "outcome": "BUILD_UNCONFIRMED",
+      "projectCleanup": "UNKNOWN",
+      "projectWrites": 1,
+      "submissions": 1,
+      "uploads": 1
+    },
+    "empty response": {
+      "cancels": 0,
+      "outcome": "BUILD_UNCONFIRMED",
+      "projectCleanup": "VERIFIED_ABSENT",
+      "projectWrites": 2,
+      "submissions": 0,
+      "uploads": 0
+    },
+    "fresh etag drift": {
+      "cancels": 0,
+      "outcome": "BUILD_UNCONFIRMED",
+      "projectCleanup": "VERIFIED_ABSENT",
+      "projectWrites": 0,
+      "submissions": 0,
+      "uploads": 0
+    },
+    "independent drift": {
+      "cancels": 0,
+      "outcome": "BUILD_UNCONFIRMED",
+      "projectCleanup": "UNKNOWN",
+      "projectWrites": 2,
+      "submissions": 1,
+      "uploads": 1
+    },
+    "late quota": {
+      "cancels": 0,
+      "outcome": "BUILD_UNCONFIRMED",
+      "projectCleanup": "UNKNOWN",
+      "projectWrites": 2,
+      "submissions": 1,
+      "uploads": 1
+    },
+    "long running": {
+      "cancels": 1,
+      "outcome": "BUILD_UNCONFIRMED",
+      "projectCleanup": "VERIFIED_ABSENT",
+      "projectWrites": 2,
+      "submissions": 1,
+      "uploads": 1
+    },
+    "lost grant": {
+      "cancels": 0,
+      "outcome": "BUILD_UNCONFIRMED",
+      "projectCleanup": "UNKNOWN",
+      "projectWrites": 1,
+      "submissions": 0,
+      "uploads": 0
+    },
+    "lost removal": {
+      "cancels": 0,
+      "outcome": "BUILD_UNCONFIRMED",
+      "projectCleanup": "UNKNOWN",
+      "projectWrites": 2,
+      "submissions": 1,
+      "uploads": 1
+    },
+    "missing quota": {
+      "cancels": 0,
+      "outcome": "BUILD_UNCONFIRMED",
+      "projectCleanup": "VERIFIED_ABSENT",
+      "projectWrites": 2,
+      "submissions": 0,
+      "uploads": 0
+    },
+    "no writer row": {
+      "cancels": 0,
+      "outcome": "BUILT",
+      "projectCleanup": "VERIFIED_ABSENT",
+      "projectWrites": 2,
+      "submissions": 1,
+      "uploads": 1
+    },
+    "owner short": {
+      "cancels": 0,
+      "outcome": "BUILD_UNCONFIRMED",
+      "projectCleanup": "NOT_OWNED",
+      "projectWrites": 0,
+      "submissions": 0,
+      "uploads": 0
+    },
+    "preexisting quota": {
+      "cancels": 0,
+      "outcome": "BUILD_UNCONFIRMED",
+      "projectCleanup": "NOT_OWNED",
+      "projectWrites": 0,
+      "submissions": 0,
+      "uploads": 0
+    },
+    "stale token": {
+      "cancels": 0,
+      "outcome": "BUILD_UNCONFIRMED",
+      "projectCleanup": "VERIFIED_ABSENT",
+      "projectWrites": 2,
+      "submissions": 0,
+      "uploads": 0
+    },
+    "submit": {
+      "cancels": 0,
+      "outcome": "BUILD_UNCONFIRMED",
+      "projectCleanup": "VERIFIED_ABSENT",
+      "projectWrites": 2,
+      "submissions": 1,
+      "uploads": 1
+    },
+    "success": {
+      "cancels": 0,
+      "outcome": "BUILT",
+      "projectCleanup": "VERIFIED_ABSENT",
+      "projectWrites": 2,
+      "submissions": 1,
+      "uploads": 1
+    },
+    "upload": {
+      "cancels": 0,
+      "outcome": "BUILD_UNCONFIRMED",
+      "projectCleanup": "VERIFIED_ABSENT",
+      "projectWrites": 2,
+      "submissions": 0,
+      "uploads": 1
+    }
+  }
+}
