@@ -1,5 +1,26 @@
 # APP-013 / 3A / P08 / SA1 · Project visibility
 
+## Completed lookup · December 19, 2026
+
+**STANDALONE at 10:04 a.m. Eastern.** The complete unfiltered project response passed the Signmons identity, active state and project number fingerprint checks. There was no parent key. Under [Google's project association check](https://docs.cloud.google.com/resource-manager/docs/handle-special-cases?hl=en), this resolves the earlier selector ambiguity. There is no parent folder or organization to investigate for this project at the time of the read.
+
+[Decision](PARENT_DECISION.json) committed as e6a72d7148bcd7a0aed4bc094dd039e26b8abf15 against the [review at 445823f](https://github.com/Debynyhan-Banks/Signmons-governance/blob/445823f573340c49cf1e53a764de243d1c3f734c/APP013_P08_SA1_COORDINATED_20261219/VISIBILITY.md) and backend 847799f6e1a5e2d60abeb1cdc91d8fcae17d0073. The owner's approval covered this lookup with attendance and no overlap. The one-use decision is consumed.
+
+| [Sanitized result](PARENT_RESULT.json) | Observation |
+| --- | --- |
+| Window in UTC | Confirmation 15:03:03, admission before 15:05:03, closeout before 15:08:03 |
+| Dispatch and exit | One invocation at 15:04:00. Successful exit and final checks at 15:04:01 |
+| Source and configuration | Local SA1 validation and 882 SDK file hashes matched. Existing configuration snapshot and override guards passed. The checked files were unchanged at closeout |
+| Retention | Private processing in memory. No raw document, numeric project or parent identifiers, CLI errors or credentials retained in evidence. No operation scratch directory. The process released its local decision lock on exit |
+
+The CLI could maintain its authentication cache and retry internally. Those actions were not measured. There was no second invocation, direct token or cache read, IAM query or change, Troubleshooter submission, Build, deploy or spending action.
+
+**Remaining evidence.** A standalone project does not establish the Build identity's effective access. The [earlier console observation](../APP013_P08_SA1_POLICY_EXPLANATION_20261219/CONSOLE_REVIEW.md) reported no allow before [role creation](../APP013_P08_SA1_QUOTA_REMEDY_20261219/ROLE_CREATED.md). The role was last seen unassigned. This lookup did not recheck either fact. Engineering should evaluate current project allow, deny and applicable principal boundary results for the single custom Build identity and serviceusage.services.use. A separately approved read-only [Policy Troubleshooter](https://docs.cloud.google.com/policy-intelligence/docs/troubleshoot-access) check should stop on missing visibility, conflicting results, unknowns or any request to enable services. No further action is authorized. The coordinated runner's complete-visibility requirement stays in force.
+
+**Review without replay.** Compare the decision's operation ID, source pair and limits to the result's operation ID, decision commit, times and two closeout flags. Confirm count one and status STANDALONE. The sanitized record supports checking the recorded outcome and scope. The private response cannot be reconstructed from it. The proposed procedure below is retained as history only.
+
+## Original pre-dispatch review
+
 **Project parent UNKNOWN.** The prior [console review](../APP013_P08_SA1_POLICY_EXPLANATION_20261219/CONSOLE_REVIEW.md) reported a missing allow for the Build account's quota permission. The [inventory](../APP013_P08_SA1_QUOTA_REMEDY_20261219/SAFARI_INVENTORY.md) also showed “No organization”. Google documents [two possible explanations](https://docs.cloud.google.com/resource-manager/docs/organization-resource-management) for this display. A project can have no parent or its parent can be hidden from the viewer. Repeating the selector check cannot resolve this.
 
 ## Evidence checked

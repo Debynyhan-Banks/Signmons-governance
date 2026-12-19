@@ -1,0 +1,11 @@
+{
+  "operationId": "2c11cb3d-59fd-491f-9d00-9ad73493a858",
+  "decision": "e6a72d7148bcd7a0aed4bc094dd039e26b8abf15",
+  "count": 1,
+  "status": "STANDALONE",
+  "exitConfirmed": true,
+  "configurationUnchanged": true,
+  "startedAt": "2026-12-19T15:04:00Z",
+  "exitedAt": "2026-12-19T15:04:01Z",
+  "completedAt": "2026-12-19T15:04:01Z"
+}
