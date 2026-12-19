@@ -17,3 +17,7 @@ Run python3 -I -B test_remedy.py and compare results, Python compile and tabnann
 ## December 19 · Separate read-only Safari follow-up
 
 At d4ce190 the owner approved Safari inspection of Signmons project custom roles and IAM assignments. [Observed definitions and assignments](SAFARI_INVENTORY.md) and the five execution references record the result. No reusable quota role was visible. Keep the existing acceptance criterion and the synthetic evidence unchanged. This closes the inspection only. No role creation, assignment or subsequent live check authorized. Documentation and offline regression checks apply. No scope deviation.
+
+## December 19 · Separate creation decision
+
+After 6091a92, the owner approved exactly one persistent, unassigned Signmons Build Quota Use role following preflight. [Creation and readback](ROLE_CREATED.md) record that result. The earlier local and inventory scopes remain historical. Documentation and offline regression checks apply. The creation authorization is consumed. No assignment, repeat operation or change to the customer criterion. No scope deviation.
