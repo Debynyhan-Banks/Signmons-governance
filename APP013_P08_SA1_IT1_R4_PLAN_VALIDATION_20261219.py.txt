@@ -1,0 +1,107 @@
+"""Offline IT1-R4 plan checks. Run the pinned synthetic suite against December 19 inputs."""
+from pathlib import Path
+from contextlib import redirect_stdout
+from io import StringIO
+from datetime import datetime, timezone
+import hashlib, json, subprocess
+
+if not __debug__:
+    raise RuntimeError("Run with checks enabled")
+
+G = Path(__file__).resolve().parent
+base = 'c6617c7c366cdb1e7b249c58f2230f4379880a80'
+prefix = 'APP013_P08_SA1_IT1_R4_'
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+def canonical(obj):
+    return digest(json.dumps(obj, sort_keys=True, separators=(',', ':')).encode())
+
+def pinned(path):
+    data = subprocess.check_output(['/usr/bin/git', 'show', base+':'+path.name], cwd=G)
+    assert data == path.read_bytes(), path.name
+    return data
+
+def artifact(label, ext='json', day=19):
+    return G / f'{prefix}{label}_202612{day}.{ext}'
+
+def stamp(seconds):
+    return datetime.fromtimestamp(seconds, timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+def when(value):
+    return int(datetime.fromisoformat(value).timestamp())
+
+def credential(label):
+    return json.loads(pinned(G/f'APP013_P08_TR66_{label}_20261218.json'))
+
+prior = credential('RESULT')
+scope, decision, closed = map(credential, ('SCOPE', 'DECISION', 'LOCAL_CLOSEOUT'))
+assert prior['decisionCommit'] == '47ab4a345f92c1e9c38bc9ed539b9b36ebbb1e22'
+assert decision['scopeSha256'] == prior['scopeSha256'] == canonical(scope)
+assert prior['operationId'] == closed['operationId'] == decision['operationId'] == scope['operationId']
+assert prior['validThrough'] == scope['boundWindow']['validThrough'] == decision['validThrough']
+assert prior['status'] == 'VALID_THROUGH_CUTOFF' and prior['onTime'] and prior['configurationUnchanged']
+assert not prior['localResiduals'] and closed['workerExitConfirmed'] and closed['rootAbsent'] and closed['beforePurgeEnd']
+old = json.loads(pinned(artifact('TIMING_FIXTURE', day=18)))
+old_package = json.loads(pinned(artifact('EXECUTION_PACKAGE', day=18)))
+assert canonical(old) == '2504bd3b09047978d2fb4fca431aaa1b4b817cf09dfbbfa069eed94afc4c4f67'
+observed = '2026-12-19T01:24:37Z'
+assert when(observed) >= when(old['start']) + old_package['relativeSeconds']['launchCutoff']
+to_qualification = old_package['relativeSeconds']['purgeEnd'] + 360
+to_coverage = to_qualification + 1080
+to_expiry = to_coverage + 300 + 3480
+assert (to_qualification, to_coverage, to_expiry) == (1680, 2760, 6540)
+assert when(old['start']) == when(prior['validThrough']) - to_coverage
+assert when(observed) + to_coverage > when(prior['validThrough'])
+assert when(observed) + to_expiry >= when(old['expiry'])
+
+plan = json.loads(artifact('PLAN').read_bytes())
+assert canonical(plan) == '7eed756199bde473a7147db2b266fcb8aebd5885dcea7d00457f892fdad7f7f9'
+assert plan['operationId'] not in (old['operationId'], prior['operationId'])
+package = json.loads(artifact('EXECUTION_PACKAGE').read_bytes())
+assert digest(artifact('EXECUTION_PACKAGE').read_bytes()) == plan['packageSha256']
+template = artifact('OPERATOR_TEMPLATE','py.txt').read_bytes()
+expected = pinned(artifact('OPERATOR_TEMPLATE','py.txt',18))
+for text in [b"name+'_20261218.json'", b"DECISION_20261218.json','sha256'", b'OPERATOR_TEMPLATE_20261218.py.txt']:
+    assert expected.count(text) == 1
+    expected = expected.replace(text, text.replace(b'20261218', b'20261219'))
+assert template == expected
+assert package == dict(old_package, operatorTemplateSha256=digest(template))
+assert scope['sourceCommit'] == package['sourceCommit']
+start, q, b, expiry = [when(plan[k]) for k in ('start','qualificationStart','buildStart','expiry')]
+assert stamp(start-240) == '2026-12-19T14:00:00Z' and stamp(expiry) == '2026-12-19T16:00:00Z'
+assert start + to_qualification == q and b+3480 < expiry
+required = q + 1080
+assert stamp(required) == '2026-12-19T14:50:00Z'
+assert when(prior['validThrough']) < required
+
+# Reuse the committed R4 suite. Only redirect its artifact lookup. All entry
+# tests use unique temporary IDs, synthetic approvals, fake transports and clocks.
+suite = pinned(artifact('OPERATOR_VALIDATION','py.txt',18))
+assert digest(suite) == '5386b639ab5a26566209c6aa6d65048df5292ca206fd8101381d608861d64476'
+lookup = "    return G / (P + name + '_20261218' + suffix)"
+redirect = """    day = '20261219' if name in ('OPERATOR_TEMPLATE','EXECUTION_PACKAGE','TIMING_FIXTURE','PLAN') else '20261218'
+    label = 'PLAN' if name == 'TIMING_FIXTURE' else name
+    return G / (P + label + '_' + day + suffix)"""
+assert suite.decode().count(lookup) == 1
+code = suite.decode().replace(lookup, redirect)
+ctx = dict(__file__=str(Path(__file__).resolve()), __name__='offline')
+with redirect_stdout(StringIO()) as stream:
+    exec(compile(code,'pinned-r4-synthetic-tests','exec'), ctx)
+report = json.loads(stream.getvalue())
+assert report.pop('fixtureSha256') == canonical(plan)
+assert report['validationSha256'] == digest(Path(__file__).read_bytes())
+validate = ctx['ns']['validate_schedule']
+assert validate(plan) == start
+for key, value in [('qualificationStart', q-1), ('buildStart', required+299),
+                   ('expiry', b+3480), ('expiry', start+7201)]:
+    ctx['refused']('R1_SCHEDULE', validate, dict(plan, **{key:stamp(value)}))
+report.update(governanceBase=base, planSha256=canonical(plan), suiteSha256=digest(suite),
+              priorCoverage=prior['validThrough'], priorCleanup=closed['completedAt'],
+              priorWindowCheckedAt=observed, priorLatestCoveredStart=old['start'],
+              priorWindowFeasible=False, priorCoverageSufficient=False,
+              requiredCoverageStrictlyBeyond=stamp(required), credentialCleanupBy=plan['start'],
+              scheduleBoundaryRefusals=4, credentialProof=None, liveAuthority=None,
+              status='LOCAL_PLAN_VALIDATED_HOLD_FOR_FRESH_CREDENTIAL_PROOF_AND_SEPARATE_APPROVAL')
+print(json.dumps(report, sort_keys=True, indent=2))
