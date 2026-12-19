@@ -1,0 +1,14 @@
+ await browser?.close();browser=undefined;
+ const closedState=(await pool.query(PAYMENT_SQL,[e.target.id,e.plan.tenantId,e.plan.jobId])).rows[0].value;
+ assert.equal(closedState.actor.status,'DISABLED');
+ assert.equal(closedState.calendar,0);
+ assert.equal(closedState.payments,1);
+ assert.equal(closedState.job.status,'CREATED');
+ assert.equal(journal.payment.bridgeClosed,true);
+ assert.throws(()=>recoveryPaymentBinding(closedState,{targetId:e.target.id,tenantId:e.plan.tenantId,
+   jobId:e.plan.jobId,connectedAccountSha256:e.payment.connectedAccountSha256}),{code:'PAYMENT_ACTIVITY'});
+ const {evaluatePaymentGate}=require('./dist/payments/payment-gate.policy.js');
+ const committed=await prisma.payment.findFirstOrThrow({where:{jobId:e.plan.jobId}});
+ assert.equal(committed.status,input.crash?'PENDING':'SUCCEEDED');
+ assert.equal(creates,1);
+ assert.equal(evaluatePaymentGate(closedState.job.policySnapshot,committed).state,input.crash?'LOCKED':'UNLOCKED');

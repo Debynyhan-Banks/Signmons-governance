@@ -1,0 +1,12 @@
+   for(const [changes,envelope] of [[{amount_total:1},{}],[{currency:'eur'},{}],[{},{livemode:true}]]) {
+     const wrong=event(payment,'checkout.session.completed',changes,envelope);
+     await assert.rejects(()=>hooks.receive(wrong.body,wrong.signature),{status:422});
+     await gate('LOCKED');
+   }
+   await Promise.all([hooks.receive(signed.body,signed.signature),hooks.receive(signed.body,signed.signature)]);
+   await page.reload();
+   await new StripeWebhooksService(prisma,{stripeWebhookSecret:key,stripeWebhookLivemode:false}).receive(signed.body,signed.signature);
+   const settledAudit=await prisma.auditLog.count({where:{action:'payment.webhook_transitioned',entityId:pending.id}});
+   assert.equal(settledAudit,1);
+   await gate('UNLOCKED');
+   assert.equal(creates,1);

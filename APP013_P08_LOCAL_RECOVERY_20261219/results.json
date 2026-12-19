@@ -1,0 +1,206 @@
+{
+  "section": "APP-013/3A/P08/SA1",
+  "startUTC": "2026-12-19T13:13:42Z",
+  "endUTC": "2026-12-19T13:15:10Z",
+  "localOnly": true,
+  "release": "DISABLED",
+  "historicalAuth": "AUTH_OUTCOME_UNKNOWN",
+  "quotaPermission": "UNKNOWN",
+  "newExternalAuthority": false,
+  "newSpendUSD": 0,
+  "backend": "f4df7fcf5d1e05561931c2fe270cdcfdc6a84aed",
+  "governanceBase": "81a1708c95b85840409e7b199308c84731091d59",
+  "verifyExit": 0,
+  "backendBuild": "PASS",
+  "lint": "PASS",
+  "jest": {
+    "passed": 2706,
+    "skipped": 3,
+    "failed": 0
+  },
+  "native": {
+    "passed": 86,
+    "failed": 0,
+    "skipped": 0
+  },
+  "auth": [
+    {
+      "name": "fast",
+      "latency": 10,
+      "caller": "ACCEPTED",
+      "guard": "ACCEPTED",
+      "stage": "AUTH_CONTEXT",
+      "category": "ACCEPTED",
+      "disabledAtCheck": false
+    },
+    {
+      "name": "missing",
+      "latency": 10,
+      "caller": 401,
+      "guard": 401,
+      "stage": "CLAIMS",
+      "category": "MISSING_TENANT_IDENTITY",
+      "disabledAtCheck": false
+    },
+    {
+      "name": "issuer",
+      "latency": 10,
+      "caller": 401,
+      "guard": 401,
+      "stage": "ISSUER_AUDIENCE",
+      "category": "ISSUER_MISMATCH",
+      "disabledAtCheck": false
+    },
+    {
+      "name": "cleanup-after-verification",
+      "latency": 6740,
+      "caller": "TIMEOUT",
+      "guard": "ACCEPTED",
+      "stage": "AUTH_CONTEXT",
+      "category": "ACCEPTED",
+      "disabledAtCheck": false
+    },
+    {
+      "name": "cleanup-after-timeout",
+      "latency": 6740,
+      "caller": "TIMEOUT",
+      "guard": 401,
+      "stage": "SDK_VERIFY",
+      "category": "USER_DISABLED",
+      "disabledAtCheck": true
+    }
+  ],
+  "cleanup": [
+    "read",
+    "disabled",
+    "revoked",
+    "closed",
+    "late-response"
+  ],
+  "authenticated": false,
+  "residuals": [],
+  "syntheticCache": {
+    "covered": [
+      "MATCH",
+      "MATCH"
+    ],
+    "short": [
+      "CACHED_TOKEN_EXPIRED",
+      "MATCH"
+    ],
+    "equal": [
+      "CACHED_TOKEN_EXPIRED",
+      "MATCH"
+    ],
+    "drift": [
+      "MISMATCH",
+      "MATCH"
+    ],
+    "failed-helper": [
+      "MATCH"
+    ]
+  },
+  "build": {
+    "original": {
+      "success": [
+        1,
+        1,
+        "BUILT"
+      ],
+      "short-owner": [
+        0,
+        0,
+        "BUILD_UNCONFIRMED"
+      ],
+      "omitted": [
+        1,
+        0,
+        "BUILD_UNCONFIRMED"
+      ],
+      "missing-quota": [
+        1,
+        0,
+        "BUILD_UNCONFIRMED"
+      ],
+      "lost-upload": [
+        1,
+        0,
+        "BUILD_UNCONFIRMED"
+      ],
+      "source-drift": [
+        1,
+        0,
+        "BUILD_UNCONFIRMED"
+      ]
+    },
+    "earlier": {
+      "success": [
+        1,
+        1,
+        "BUILT"
+      ],
+      "short-owner": [
+        0,
+        0,
+        "BUILD_UNCONFIRMED"
+      ],
+      "omitted": [
+        0,
+        0,
+        "BUILD_UNCONFIRMED"
+      ],
+      "missing-quota": [
+        0,
+        0,
+        "BUILD_UNCONFIRMED"
+      ],
+      "lost-upload": [
+        1,
+        0,
+        "BUILD_UNCONFIRMED"
+      ],
+      "source-drift": [
+        1,
+        0,
+        "BUILD_UNCONFIRMED"
+      ],
+      "slow-check": [
+        0,
+        0,
+        "BUILD_UNCONFIRMED"
+      ]
+    }
+  },
+  "browser": [
+    {
+      "status": "CONNECTED_TLS_BROWSER_PASS",
+      "crash": false,
+      "width": 1440,
+      "providerCalls": 0,
+      "paymentCount": 1,
+      "sessionClosed": true
+    },
+    {
+      "status": "CONNECTED_TLS_BROWSER_PASS",
+      "crash": false,
+      "width": 390,
+      "providerCalls": 0,
+      "paymentCount": 1,
+      "sessionClosed": true
+    },
+    {
+      "status": "CONNECTED_TLS_BROWSER_PASS",
+      "crash": true,
+      "width": 390,
+      "providerCalls": 0,
+      "paymentCount": 1,
+      "sessionClosed": true
+    }
+  ],
+  "separateChecks": {
+    "releaseTests": 96,
+    "governanceTests": 25,
+    "bq19SdkPins": 891,
+    "qp3Validation": "MATCH"
+  }
+}

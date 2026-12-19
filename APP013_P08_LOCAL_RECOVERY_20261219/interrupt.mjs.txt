@@ -1,0 +1,73 @@
+   const common={tenantId:e.plan.tenantId, jobId:e.plan.jobId, actorId:e.target.id, traceId:randomUUID()};
+   const detail=()=>actor(()=>new DispatchBoardService(prisma,new RoutingService(prisma)).get(common.tenantId,common.jobId));
+   const snapshot=async()=> (await pool.query(PAYMENT_SQL,[common.actorId,common.tenantId,common.jobId])).rows[0].value;
+   const scope={targetId:common.actorId,tenantId:common.tenantId,jobId:common.jobId,connectedAccountSha256:e.payment.connectedAccountSha256};
+   const gate=async expected=>{
+     const current=await detail();
+     assert.equal(current.jobId,common.jobId);
+     assert.equal(current.paymentGate.state,expected);
+   };
+   // Use the committed job row with the expected post-cleanup actor status.
+   const rejectRestart=async code=>{
+     const row=await snapshot();
+     row.actor.status='DISABLED';
+     assert.throws(()=>recoveryPaymentBinding(row,scope),{code});
+   };
+   await gate('LOCKED');
+   await rejectRestart('PAYMENT_EXISTING_TERMS');
+   assert.equal((await snapshot()).payments,0);
+   const originalVersion=(await snapshot()).job.updatedAt;
+   const replay=await actor(()=>new JobPaymentPolicyService(prisma).apply({
+     jobId:common.jobId,expectedUpdatedAt:e.payment.jobUpdatedAt,approvedAt:e.payment.approvedAt,acknowledged:true
+   }));
+   assert.equal(replay.updatedAt,originalVersion);
+   assert.equal((await snapshot()).job.updatedAt,originalVersion);
+   await page.reload();
+   await page.locator('#ack').check();
+   // Drop the response only after the bridge and server have committed creation.
+   async function simulateLoss(){
+     let committed=false;
+     await page.route('**/action',async route=>{
+       const response=await route.fetch();
+       committed=response.status()===200;
+       await response.dispose();
+       await route.abort('failed');
+     },{times:1});
+     await page.locator('#create').click();
+     await page.getByText(/Outcome unavailable/).waitFor({timeout:5000});
+     assert.equal(committed,true);
+   }
+   await simulateLoss();
+   assert.equal(creates,1);
+   const pending=await prisma.payment.findFirstOrThrow({where:{jobId:common.jobId}});
+   assert.equal(pending.status,'PENDING');
+   assert.equal(pending.amountTotalCents,e.payment.amountTotalCents);
+   assert.equal(pending.currency,'usd');
+   await rejectRestart('PAYMENT_ACTIVITY');
+   await gate('LOCKED');
+   const context=page.context(), origin=new URL(url).origin;
+   if(input.crash){
+     await browser.close();
+     browser=undefined;
+     throw Error('SYNTHETIC_BROWSER_EXIT');
+   }
+   await page.close();
+   const stranger=await browser.newContext();
+   const empty=await stranger.newPage();
+   await empty.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+   assert.equal((await empty.goto(origin)).status(),403);
+   assert.equal((await empty.goto(url)).status(),403);
+   await stranger.close();
+   page=await context.newPage();
+   page.on('pageerror',err=>errors.push(err.message));
+   await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+   await page.goto(origin);
+   await click('recover');
+   assert.match(await page.locator('#state').innerText(),/Recovered the existing/i);
+   assert.equal(await page.locator('#checkout').getAttribute('href'),[...sessions.values()][0].checkoutUrl);
+   assert.equal((await prisma.payment.findUniqueOrThrow({where:{id:pending.id}})).stripeCheckoutSessionId,pending.stripeCheckoutSessionId);
+   // Local provider now considers checkout complete. No signed delivery yet.
+   sessions.clear();
+   await assert.rejects(()=>payments.recoverForOperator(common),{status:409});
+   await page.reload();
+   await gate('LOCKED');

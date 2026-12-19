@@ -1,0 +1,173 @@
+"""SA1 offline comparison. Only synthetic Ports, never NativeTransport."""
+import hashlib
+import json
+from pathlib import Path
+import sys
+import tempfile
+
+if not __debug__ or not sys.flags.isolated:
+    raise RuntimeError("Use python3 -I -B")
+root = Path(__file__).resolve().parents[2] / "signmons-backend-r08-recovery"
+tool = root / "evidence/APP-013/p08-sa1-release-local-20261129"
+
+
+allowed_db = set()
+
+
+def audit(event, args):
+    if event == "sqlite3.connect":
+        assert str(args[0]) in allowed_db
+        return
+    if event in {"socket.connect", "socket.getaddrinfo", "socket.bind", "os.system",
+                 "os.exec", "os.posix_spawn", "sqlite3.connect"}:
+        raise AssertionError("local fixtures only")
+    if event == "subprocess.Popen":
+        assert args[0] == "/usr/bin/git" and args[1][1] in {"show", "cat-file", "ls-tree", "rev-parse"}
+    if event == "open" and isinstance(args[0], str):
+        assert not any(p in args[0] for p in ("/.config/gcloud", "/.aws/", "/.netrc"))
+
+
+sys.addaudithook(audit)
+sys.path.insert(0, str(tool))
+import test_release as fixture
+import build
+sys.path.insert(0, str(tool.parent / "p08-narrow-access-check-local-20261101/source"))
+from test_access_check import make_cache
+import access_check
+
+# Move only the existing permission checks. The real module is never patched.
+source = (tool / "build.py").read_bytes()
+assert hashlib.sha256(source).hexdigest() == "f06eddd6c531ff6272d35bd0b86c0247ff26be1b05c83d99c3a53f890013af9d"
+method = source.decode().split("    def upload_and_qualify(self):\n")[1].split("    def owned(")[0]
+permission = method.index("        token=self.call('build_token')")
+readback = method.index("        data=self.call('principal_source'")
+check = "        need(self.clock()+60<token['expiresAt'],'BUILD_TOKEN_HORIZON')\n"
+candidate = method[permission:readback] + check + method[:permission] + check + method[readback:]
+local = {}
+exec(compile("def upload_and_qualify(self):\n" + candidate, "<synthetic order>", "exec"),
+     {"need": build.need, "IDENTITY": build.IDENTITY, "artifact": build.artifact,
+      "digest": build.digest, "matches": build.matches, "type": type}, local)
+
+
+class EarlierChecks(build.Build):
+    upload_and_qualify = local["upload_and_qualify"]
+
+
+def exercise(cls, case):
+    f = fixture.BuildTests()
+    f.setUp()
+    try:
+        ports = f.ports
+        assert type(ports) is fixture.Ports and ports.proof
+        if case == "short-owner":
+            ports.overrides["cache"] = {"horizonVerified": False}
+        if case in {"missing-quota", "omitted", "slow-check"}:
+            def project():
+                if case == "slow-check":
+                    f.pause(541)
+                    return {"permissions": ["logging.logEntries.create", "serviceusage.services.use"]}
+                return {} if case == "omitted" else {"permissions": ["logging.logEntries.create"]}
+            responses = iter([
+                {"permissions": ["artifactregistry.repositories.uploadArtifacts",
+                                 "artifactregistry.repositories.downloadArtifacts"]}, project]).__next__
+            def permissions():
+                value = responses()
+                return value() if callable(value) else value
+            ports.overrides["principal_permissions"] = permissions
+        if case == "lost-upload":
+            ports.fail = ("upload", False)
+        if case == "source-drift":
+            ports.overrides["principal_source"] = b"changed"
+
+        def driver():
+            return cls(f.p, ports, f.root, clock=lambda: f.now,
+                       monotonic=lambda: f.elapsed, pause=f.pause, mode="run")
+
+        primary = driver().run()
+        calls = [name for name, cleanup in ports.calls if not cleanup]
+        ports.overrides.clear()
+        final = driver().closeout()
+        success = case == "success"
+        assert calls.count("submit") == int(success)
+        assert calls.count("upload") == int(case != "short-owner" and
+            (cls is build.Build or case not in {"omitted", "missing-quota", "slow-check"}))
+        assert sum(n.endswith("_add") for n in calls) == (0 if case == "short-owner" else 3)
+        assert not any(ports.members.values()) and not final["residuals"]
+        assert set(final["cleanup"].values()) == ({"NOT_OWNED"} if case == "short-owner" else {"VERIFIED_ABSENT"})
+        if success:
+            assert primary["status"] == "BUILD_AWAITING_INDEPENDENT" and final["status"] == "BUILT"
+            assert final["sourceVerified"] and final["registryDigestVerified"]
+            assert calls.count("principal_permissions") == 2 and calls.count("build_token") == 1
+            assert calls.index("source") < calls.index("principal_source") < calls.index("submit")
+            if cls is EarlierChecks:
+                assert calls.index("principal_permissions") < calls.index("upload")
+        else:
+            assert final["status"] == "BUILD_UNCONFIRMED"
+        return [calls.count("upload"), calls.count("submit"), final["status"]]
+    finally:
+        f.doCleanups()
+
+
+def admission(case):
+    # Model a conditional refresh inside the existing forward owner_token step.
+    # There is no CLI invocation. Only the existing immutable cache reader sees
+    # the synthetic record. The same expiry and equality gates apply twice.
+    f = fixture.BuildTests()
+    f.setUp()
+    guard = []
+    try:
+        end = fixture.c.timestamp(f.p["window"]["purgeEnd"])
+        assert end - f.now == 3480
+        def owner():
+            if case == "failed-helper" and not guard:
+                raise RuntimeError("synthetic nonzero")
+            return {"ready": True}
+
+        def coverage():
+            first = not guard
+            until = end + 1
+            if first and case in {"equal", "short"}:
+                until = end - int(case == "short")
+            with tempfile.TemporaryDirectory(dir="/private/tmp") as tmp:
+                root = Path(tmp)
+                database = root / "access_tokens.db"
+                allowed_db.update([str(database), database.as_uri() + "?mode=ro&immutable=1"])
+                try:
+                    make_cache(root, until)
+                    value = access_check.read_cached_token(root, end, env={})
+                    expected = "different" if first and case == "drift" else "SYNTHETIC_BEARER_NEVER_PERSIST"
+                    result = "MATCH" if value == expected else "MISMATCH"
+                except access_check.Stop as error:
+                    result = str(error)
+                finally:
+                    allowed_db.clear()
+                guard.append(result)
+                return {"horizonVerified": result == "MATCH"}
+
+        f.ports.overrides.update(owner_token=owner, cache=coverage)
+        f.driver().run()
+        stage = [name for name, cleanup in f.ports.calls if not cleanup]
+        if case == "failed-helper":
+            assert stage == ["owner", "owner_token"]
+            f.ports.overrides.pop("owner_token")
+        else:
+            assert stage[:3] == ["owner", "owner_token", "cache"]
+            assert guard == [{"equal":"CACHED_TOKEN_EXPIRED", "short":"CACHED_TOKEN_EXPIRED",
+                              "drift":"MISMATCH", "covered":"MATCH"}[case]]
+        if case != "covered":
+            assert not any(n.endswith("_add") or n in {"upload","submit"} for n in stage)
+        before = len(f.ports.calls)
+        final = f.driver().closeout()
+        assert f.ports.calls[before:before+3] == [("owner",True),("owner_token",True),("cache",True)]
+        assert guard[-1] == "MATCH" and not any(f.ports.members.values())
+        assert final["status"] == ("BUILT" if case == "covered" else "BUILD_UNCONFIRMED")
+        return guard
+    finally:
+        f.doCleanups()
+
+
+fixture.BuildTests.setUpClass()
+print(json.dumps({"syntheticCache": {c: admission(c) for c in ("covered","short","equal","drift","failed-helper")}}))
+cases = ("success", "short-owner", "omitted", "missing-quota", "lost-upload", "source-drift")
+print(json.dumps({"build": {"original": {c: exercise(build.Build, c) for c in cases},
+                            "earlier": {c: exercise(EarlierChecks, c) for c in (*cases, "slow-check")}}}))
