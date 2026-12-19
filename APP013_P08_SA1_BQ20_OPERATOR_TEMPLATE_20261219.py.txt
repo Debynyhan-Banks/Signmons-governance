@@ -1,0 +1,31 @@
+"""BQ20 exact read-only Build qualification; pending committed owner decision."""
+import pathlib,sys
+B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+G=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c,launch
+COMMIT='PENDING_EXACT_BQ20_APPROVAL'
+DECISION_SHA256='PENDING_EXACT_BQ20_APPROVAL'
+SCOPE_SHA256='82bca7532161893e1406b2c36bcc871b3b9f4a8b4ec2cdd7817f2b3fc7f468ed'
+PLAN='APP013_P08_SA1_BQ20_FINAL_PLAN_20261219.json'
+DECISION='APP013_P08_SA1_BQ20_OWNER_DECISION_20261219.json'
+TEMPLATE='APP013_P08_SA1_BQ20_OPERATOR_TEMPLATE_20261219.py.txt'
+def main():
+    c.need(sys.argv[1:]==[],'BQ20_ARGUMENT')
+    template=c.local_bytes(G/TEMPLATE)
+    expected=template.replace(b'PENDING_EXACT_BQ20_APPROVAL',COMMIT.encode(),1).replace(b'PENDING_EXACT_BQ20_APPROVAL',DECISION_SHA256.encode(),1)
+    c.need(c.local_bytes(__file__)==expected,'BQ20_OPERATOR_DRIFT')
+    p=c.strict_json(c.local_bytes(G/PLAN),1048576)
+    c.need(c.digest({k:v for k,v in p.items() if k!='decision'})==SCOPE_SHA256,'BQ20_SCOPE')
+    ref=c.receipt_reference(p['decision'])
+    c.need(ref=={'commit':COMMIT,'path':DECISION,'sha256':DECISION_SHA256},'BQ20_DECISION_REFERENCE')
+    launch.validate(p,'BUILD_QUALIFY')
+    result=launch.execute(p,'BUILD_QUALIFY')
+    print(c.canonical(result))
+    return 0 if result['status']=='BUILD_PREREQUISITES_QUALIFIED' else 2
+if __name__=='__main__':
+    try:raise SystemExit(main())
+    except SystemExit:raise
+    except BaseException:
+        print('{"status":"BQ20_REFUSED_OR_UNCONFIRMED"}')
+        raise SystemExit(2)

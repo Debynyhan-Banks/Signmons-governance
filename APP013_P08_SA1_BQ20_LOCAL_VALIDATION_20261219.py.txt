@@ -1,0 +1,319 @@
+"""Offline checks only. Never enter the live transport."""
+import fcntl, io, json, os, runpy, subprocess, sys, tempfile, time, uuid
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest.mock import patch
+
+if not __debug__ or not sys.flags.isolated or not sys.dont_write_bytecode:
+    raise RuntimeError('Assertions required')
+
+def guard(event, args):
+    if event.startswith('socket.') or event in ('os.system','os.exec','os.posix_spawn','sqlite3.connect'):
+        raise AssertionError('EXTERNAL_ACTION')
+    if event == 'subprocess.Popen' and not (args[0] == '/usr/bin/git' and args[1][1] == 'show'):
+        raise AssertionError('ONLY_GIT_SHOW')
+    if event == 'open' and isinstance(args[0], (str, bytes)):
+        if any(x in os.fsdecode(args[0]) for x in ('/.config/gcloud','/.aws/','/.netrc','access_tokens.db','credentials.db')):
+            raise AssertionError('PRIVATE_PATH')
+
+sys.addaudithook(guard)
+G = Path(__file__).resolve().parent
+sys.path.insert(0, str(G.parent/'signmons-backend-r08-recovery'/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c, launch, transport as t
+from test_qualification import Ports
+from test_release import plan as example
+
+base = '0d7029c9623ae911e3add9a90c663bb44573ced2'
+def file(label, ext='json'):
+    return G / f'APP013_P08_SA1_BQ20_{label}_20261219.{ext}'
+
+def pinned(name, commit=base):
+    raw = subprocess.check_output(['/usr/bin/git','show',commit+':'+name],cwd=G,stderr=subprocess.PIPE)
+    assert raw == (G/name).read_bytes()
+    return c.strict_json(raw,1048576)
+
+def scope(plan):
+    return c.digest({k:v for k,v in plan.items() if k != 'decision'})
+
+def refused(fn, *args):
+    try:
+        fn(*args)
+    except c.Stop:
+        return
+    raise AssertionError('Expected rejection')
+
+tr = '81e9cbd0d063c2b968a74a7d4e30c83aac62b05e'
+def credential(name):
+    return pinned('APP013_P08_TR69_'+name+'_20261219.json',tr)
+
+def renewal(name):
+    return pinned('APP013_P08_SA1_IT1_R5_1555_'+name+'_20261219.json')
+
+s,d,r,z = map(credential, ('SCOPE','DECISION','RESULT','LOCAL_CLOSEOUT'))
+a,b,j,k = map(renewal, ('PLAN','DECISION','RESULT','LOCAL_CLOSEOUT'))
+assert c.digest(s) == d['scopeSha256'] == r['scopeSha256'] == '28dcf4841cf17e4a3070e261fe1e87d7eeae62cee5652fcfec56ca0f6679cfd8'
+assert d == pinned('APP013_P08_TR69_DECISION_20261219.json',r['decisionCommit'])
+assert r['operationId'] == z['operationId'] == d['operationId'] == s['operationId']
+assert r['status'] == 'VALID_THROUGH_CUTOFF' and r['groupAbsent'] and r['leaderReaped'] and not r['localResiduals']
+assert b['credentialCloseout'] == tr and b['credentialProofSha256'] == c.digest((G/'APP013_P08_TR69_RESULT_20261219.json').read_bytes())
+assert b == pinned('APP013_P08_SA1_IT1_R5_1555_DECISION_20261219.json',j['decisionCommit'])
+assert c.digest(a) == b['scopeSha256'] == j['scopeSha256'] == 'a263a20266cae13a67b7bf5bbb75e946441dfdaa094c80d477b5cb0a176bb196'
+assert a['operationId'] == b['operationId'] == j['operationId'] == k['operationId']
+assert d['review'] == b['review'] == '6f7b5750d3083b2ea0b7e14df35dd6abb3cb14f4'
+assert all(x['noOverlapConfirmed'] and x['externalActionAuthorized'] for x in (d,b))
+assert all(x['configurationUnchanged'] and x['onTime'] for x in (r,j))
+assert all(x['workerExitConfirmed'] and x['rootAbsent'] and x['beforePurgeEnd'] and not x['retry'] for x in (z,k))
+assert z['completedAt'] <= b['approvedAt'] < a['start'] <= j['completedAt'] <= k['completedAt'] < a['qualificationStart']
+o = j['observation']
+assert j['writes'] == 1 and o['outcome'] == 'REPAIR_VERIFIED' and o['policyWrite'] == 'ACKNOWLEDGED'
+assert o['roleWrite'] == 'NOT_DISPATCHED' and o['finalRoleMatches'] and o['policyDeltaVerified']
+assert all(o['finalPermissions'].values()) and len(o['finalPermissions']) == 3
+
+raw = file('PLAN_CANDIDATE').read_bytes()
+p = c.strict_json(raw,1048576)
+assert c.digest(raw) == '4ee6a28fdbe777e0bb87a5ee4b485e4ecfe18e4d5a9009e7a5e04f9f47d311d9' and scope(p) == '82bca7532161893e1406b2c36bcc871b3b9f4a8b4ec2cdd7817f2b3fc7f468ed'
+assert p['execution'] == 'EXTERNAL' and p['decision'] is None and p['qualification'] is None
+assert p['allowanceUsd'] == 0 and p['limits'] == dict(cli=20,https=40,cache=1,sql=0)
+assert p['toolCommit'] == '4736bd99b1c19811c71fba9f7c9ef09b345df0b4'
+assert c.strict_json((c.HERE/'release-binding.json').read_bytes()) == c.DISABLED
+old = pinned('APP013_P08_SA1_BQ19_PLAN_CANDIDATE_20261219.json')
+target = p['resources']['targetOperationId']
+assert len({target,p['operationId'],old['resources']['targetOperationId'],old['operationId'],a['operationId'],s['operationId']}) == 6
+assert p['toolCommit'] == d['sourceCommit'] == s['sourceCommit']
+assert b['owner'] == d['owner'] == p['owner']
+assert r['exitCode'] == 0 and r['outputDisposition'] == 'OS_DEVNULL'
+assert d['approvedAt'] <= d['approvalRecordedAt'] < s['boundWindow']['approvalDeadline'] < d['start']
+assert d['start'] <= r['completedAt'] <= z['completedAt'] < d['purgeEnd']
+assert all(x['beforeCloseoutEnd'] and x['sdkCachePreserved'] and x['providerCleanupCalls']==0
+           and x['status']=='LOCAL_ROOT_PURGED_AND_ABSENCE_VERIFIED' for x in (z,k))
+assert j['normalProcessReturn'] and o['accountIdVerified'] and o['roleReadbackMatches']
+assert o['finalPermissions'] == dict.fromkeys(t.PERMISSIONS['identity'],True)
+assert k['independentGroupAbsence'] == 'NOT_MEASURED'
+assert p['resources']['projectNumberSha256'] == t.PROJECT_PIN
+assert p['inventory'] == t.vectors(p) and t.target(p)==target
+assert p['sourceManifestSha256']=='a006c7853be03883cd3f8a53320a257637e1ab4c54e0e4e4d68c2046f223a6c8'
+assert p == dict(old, toolCommit=p['toolCommit'], sourceManifestSha256=c.digest((c.HERE/'source-manifest.json').read_bytes()),
+                 dependencyManifests={n:c.digest((c.APP/n).read_bytes()) for n in c.DEPENDENCY_MANIFESTS},
+                 operationId=p['operationId'],window=p['window'],
+                 resources=dict(old['resources'],targetOperationId=target,qualifiedUntil=p['resources']['qualifiedUntil']),
+                 retention=dict(old['retention'],privatePurge=p['window']['purgeEnd']))
+times,mode = launch.validate(p,'BUILD_QUALIFY')
+assert mode == 'run' and p['window']['start'] == a['qualificationStart']
+assert p['window']['purgeEnd'] == r['validThrough'] == d['validThrough'] == s['boundWindow']['validThrough']
+assert b['expiry'] == a['expiry'] < d['reachableUntil'] == b['reachableUntil']
+start = c.timestamp(d['start'])
+assert times == {k:start+60*n for k,n in dict(start=33,cutoff=34,workEnd=48,normalEnd=50,cleanupEnd=50,purgeEnd=51).items()}
+assert c.timestamp(a['buildStart'])==start+57*60 and c.timestamp(a['expiry'])==start+116*60
+assert c.timestamp(b['reachableUntil'])==start+120*60
+assert c.timestamp(a['buildStart'])+3480 == c.timestamp(p['resources']['qualifiedUntil']) < c.timestamp(a['expiry'])
+assert not os.path.lexists(launch.canonical_root(p))
+assert all(Path(x).is_relative_to('/opt/homebrew') for x in p['sdkReview']['files'])
+op = file('OPERATOR_TEMPLATE','py.txt')
+cl = file('CLOSEOUT_TEMPLATE','py.txt')
+assert c.digest(op.read_bytes()) == '672c9f95301fa61d50c0322631c09faa9129bd3338407c9d5de546bb86bfc3b3' and c.digest(cl.read_bytes()) == '1a7c37e0a83e9a5acef9bd4c83a041e28031eea26cdd50aabfb54d31a95c78bb'
+ns = runpy.run_path(str(op))
+assert ns['COMMIT'] == ns['DECISION_SHA256'] == 'PENDING_EXACT_BQ20_APPROVAL'
+assert ns['SCOPE_SHA256'] == scope(p) and ns['PLAN'] == file('FINAL_PLAN').name
+assert ns['DECISION'] == file('OWNER_DECISION').name and ns['TEMPLATE'] == op.name
+assert not any(os.path.lexists(file(n)) for n in ('FINAL_PLAN','OWNER_DECISION','RESULT','LOCAL_CLOSEOUT'))
+assert not os.path.lexists('/private/tmp/signmons-20261219-1623-review')
+
+# Verify committed sources and local SDK pins with an inert in-memory receipt.
+refused(t.authorize_native, p, mode)
+fake = dict(owner=p['owner'], decision='APPROVE_EXACT_SA1_BUILD_QUALIFY',
+            externalActionAuthorized=True, operationId=p['operationId'], scopeSha256=scope(p))
+def preflight(receipt, candidate):
+    data = c.canonical(receipt).encode()
+    ref = dict(commit='0'*40,path=ns['DECISION'],sha256=c.digest(data))
+    with patch.object(c,'read_receipt',return_value=data):
+        return t.authorize_native(dict(candidate,decision=ref),mode)
+assert preflight(fake,p) == times
+refused(preflight, fake, dict(p,resources=dict(p['resources'],targetOperationId=old['resources']['targetOperationId'])))
+refused(preflight, fake, dict(p,toolCommit=old['toolCommit']))
+stale = dict(p,sourceManifestSha256=old['sourceManifestSha256'])
+refused(preflight, dict(fake,scopeSha256=scope(stale)), stale)
+# Only inert mocks at the request boundary. Check the actual derived object URL
+# and environment without SDK launch or reading any private configuration.
+native = object.__new__(t.NativeTransport)
+native.p, native.active = p, ('object_absence',{})
+with patch.object(native,'_request',return_value={'absent':True}) as request:
+    assert native.http_call('object_absence',{},0)=={'absent':True}
+    request.assert_called_once_with('GET','https://storage.googleapis.com/storage/v1/b/signmons_cloudbuild/o/source%2Fsa1-'
+                                    +target+'.tar.gz?fields=bucket,name,generation',None,0,allow_absent=True)
+with patch.dict(os.environ,{'CLOUDSDK_CORE_ACCOUNT':'wrong','GOOGLE_APPLICATION_CREDENTIALS':'fake',
+                            'DATABASE_URL':'fake','PGUSER':'fake'},clear=True):
+    assert native.environment()==dict(CLOUDSDK_CORE_DISABLE_PROMPTS='true',CLOUDSDK_CORE_DISABLE_FILE_LOGGING='true',
+        CLOUDSDK_CORE_LOG_HTTP='false',CLOUDSDK_CORE_ACCOUNT=p['ownerPrincipal'],CLOUDSDK_CORE_PROJECT='signmons',CLOUDSDK_PYTHON=t.PYTHON)
+refused(preflight, pinned('APP013_P08_SA1_BQ19_OWNER_DECISION_20261219.json'), p)
+refused(preflight, dict(fake,externalActionAuthorized=False),p)
+refused(preflight, fake, dict(p,allowanceUsd=1))
+refused(launch.validate,p,'BUILD')
+
+# Execute only the template's binding checks. All decision and plan bytes stay
+# in memory. Replace the execution boundary before calling the entry function.
+def check_binding():
+    decision = c.canonical(fake).encode()
+    ref = dict(commit='0'*40,path=ns['DECISION'],sha256=c.digest(decision))
+    template = op.read_bytes()
+    marker = b'PENDING_EXACT_BQ20_APPROVAL'
+    bound = template.replace(marker,ref['commit'].encode(),1).replace(marker,ref['sha256'].encode(),1)
+    local = {'__name__':'inert_binding','__file__':'in-memory-worker'}
+    exec(compile(bound,op.name,'exec'),local)
+    plan = dict(p,decision=ref)
+    files = {local['__file__']:bound,op:template,G/ns['PLAN']:c.canonical(plan).encode()}
+    response = {'status':'BUILD_PREREQUISITES_QUALIFIED'}
+    with (patch.object(c,'local_bytes',side_effect=files.__getitem__),
+          patch.object(launch,'execute',return_value=response) as boundary,
+          patch.object(sys,'argv',[local['__file__']]),redirect_stdout(io.StringIO())):
+        assert local['main']()==0
+        boundary.assert_called_once_with(plan,'BUILD_QUALIFY')
+        boundary.reset_mock()
+        for bad in (dict(plan,decision=dict(ref,sha256='f'*64)),dict(plan,resources=old['resources'])):
+            files[G/ns['PLAN']] = c.canonical(bad).encode()
+            refused(local['main'])
+        files[local['__file__']] = bound+b' '
+        refused(local['main'])
+        boundary.assert_not_called()
+check_binding()
+
+for altered in (dict(p,inventory={}), dict(p,limits=dict(p['limits'],sql=1)),
+                dict(p,resources=dict(p['resources'],targetOperationId=p['operationId'])),
+                dict(p,window=dict(p['window'],cutoff=p['window']['workEnd']))):
+    refused(launch.validate,altered,'BUILD_QUALIFY')
+
+def simulate(failure):
+    # Keep the actual timing and limits. Replace account pins and operation IDs
+    # for the proof-only collector. Never enter the external branch.
+    fixture = example('BUILD_QUALIFY')
+    proof = dict(p,execution='PROOF_ONLY',operationId=str(uuid.uuid4()),sdkReview=None,
+                 resources=dict(fixture['resources'],targetOperationId=str(uuid.uuid4()),
+                                qualifiedUntil=p['resources']['qualifiedUntil']))
+    ports = Ports(proof)
+    if failure == 'identity':
+        ports.overrides['identity'] = c.Stop('INERT_READ_FAILURE')
+    elif failure == 'interrupt':
+        ports.overrides['project'] = KeyboardInterrupt()
+    elif failure == 'tag':
+        original = ports.call
+        def missing_tag(name, variables, end, cleanup):
+            value = original(name, variables, end, cleanup)
+            if name=='owner_permissions' and variables['kind']=='repository':
+                assert 'artifactregistry.tags.get' in value['permissions']
+                return {'permissions':[x for x in value['permissions'] if x!='artifactregistry.tags.get']}
+            return value
+        ports.call = missing_tag
+    elif failure == 'cache':
+        ports.overrides['cache'] = {'horizonVerified':False}
+    elif failure == 'collision':
+        ports.overrides['object_absence'] = {'absent':False}
+    with tempfile.TemporaryDirectory(dir='/private/tmp') as folder:
+        root = Path(folder)
+        def collect(when):
+            return launch.execute(proof,'BUILD_QUALIFY',ports=ports,root=root,clock=lambda:when,
+                                  monotonic=lambda:0,pause=lambda _:None)
+        refused(collect,times['start']-1)
+        refused(collect,times['cutoff'])
+        assert not ports.calls and not (root/'attempt.json').exists()
+        result = collect(times['start'])
+        assert result['execution'] == 'PROOF_ONLY' and ports.closed
+        assert result['status'] == ('QUALIFICATION_UNKNOWN' if failure else 'BUILD_PREREQUISITES_QUALIFIED')
+        if failure:
+            assert result['receipt'] is None and not any(x[0]=='registry_metadata' for x in ports.calls)
+        else:
+            receipt = result['receipt']
+            assert receipt['sourceManifestSha256']==p['sourceManifestSha256']
+            assert receipt['qualifiedUntil']==p['resources']['qualifiedUntil']
+            assert result['counts']==dict(cli=10,https=15,cache=1,sql=0)
+            assert receipt['targetOperationId'] == proof['resources']['targetOperationId']
+            assert receipt['observations']['credentialCoveredUntil'] == p['window']['purgeEnd']
+            assert receipt['observations']['buildPrincipalAccess'] == 'PENDING_POST_GRANT'
+        count = len(ports.calls)
+        try:
+            collect(times['start'])
+        except (c.Stop,FileExistsError):
+            pass
+        else:
+            raise AssertionError('Replay accepted')
+        assert len(ports.calls) == count
+        with patch.object(launch,'canonical_root',return_value=root):
+            refused(launch.purge,proof,root,lambda:times['cutoff'])
+            refused(launch.purge,proof,root,lambda:times['purgeEnd'])
+            with (root/'entry.lock').open('r+') as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX|fcntl.LOCK_NB)
+                try:
+                    launch.purge(proof,root,lambda:times['cutoff']+1)
+                except BlockingIOError:
+                    pass
+                else:
+                    raise AssertionError('Lock bypassed')
+            launch.purge(proof,root,lambda:times['cutoff']+1)
+            assert not root.exists()
+        return result['status']
+
+def check_closeout():
+    # Redirect only storage locations. Use a synthetic plan reference and no
+    # native transport. A test directory is the only eligible purge root.
+    with tempfile.TemporaryDirectory(dir='/private/tmp') as folder:
+        dest = Path(folder)
+        export_dir = dest/'export'
+        export_dir.mkdir(mode=0o700)
+        root = dest/'owned'
+        root.mkdir(mode=0o700)
+        plan = dict(p,decision=dict(commit='0'*40,path=ns['DECISION'],sha256='0'*64))
+        encoded = c.canonical(plan).encode()
+        (dest/ns['PLAN']).write_bytes(encoded)
+        def write(name,obj):
+            with (root/name).open('xb') as stream:
+                os.fchmod(stream.fileno(),0o600)
+                stream.write(c.canonical(obj).encode())
+        write('entry.lock',{})
+        proof = dict(operationId=plan['operationId'],planSha256=c.digest(plan))
+        write('attempt.json',proof)
+        write('call-0001.json',dict(proof,name='owner',kind='cli',cleanup=False,variablesSha256='0'*64))
+        result = dict(status='QUALIFICATION_UNKNOWN',receipt=None,residuals=['QUALIFICATION_UNCONFIRMED'],
+                      operationId=plan['operationId'],execution='EXTERNAL',independent=False,calls=1,
+                      counts=dict(cli=1,https=0,cache=0,sql=0))
+        write('result.json',result)
+        code = cl.read_text()
+        export = '/private/tmp/signmons-20261219-1623-review'
+        assert code.count(export)==1
+        code = compile(code.replace(export,str(export_dir)),cl.name,'exec')
+        purge = launch.purge
+        with (patch.object(c,'GOVERNANCE',dest),patch.object(launch,'canonical_root',return_value=root),
+              patch.object(time,'time',return_value=times['cutoff']+2),
+              patch.object(launch,'purge',side_effect=lambda p,r:purge(p,r,clock=time.time)),
+              patch.object(sys,'argv',[str(cl),'--worker-exit-confirmed',c.digest(encoded)]),
+              redirect_stdout(io.StringIO())):
+            (export_dir/'occupied').touch()
+            try:
+                exec(code, {})
+            except AssertionError:
+                assert root.exists() and not (export_dir/'actual-result.json').exists()
+            else:
+                raise AssertionError('Nonempty export accepted')
+            (export_dir/'occupied').unlink()
+            exec(code, {})
+        assert not root.exists()
+        saved = json.loads((export_dir/'actual-result.json').read_bytes())
+        close = json.loads((export_dir/'actual-closeout.json').read_bytes())
+        assert saved['result'] == result and saved['scopeSha256'] == scope(plan)
+        assert saved['reservedCalls'] == [dict(name='owner',kind='cli',cleanup=False)]
+        assert close['rootAbsent'] and close['beforePurgeEnd'] and close['globalReleaseLockPreserved']
+        assert close['noRetry'] and not close['credentialCachePurged'] and close['providerCleanupCalls']==0
+
+outcomes = {case or 'success':simulate(case) for case in (None,'identity','interrupt','tag','cache','collision')}
+check_closeout()
+print(json.dumps(dict(status='LOCAL_ONLY_PENDING_EXACT_DECISION',governanceBase=base,
+    toolCommit=p['toolCommit'],sourceCommit=p['sourceCommit'],operationId=p['operationId'],targetOperationId=target,
+    scopeSha256=scope(p),candidateSha256=c.digest(raw),operatorSha256=c.digest(op.read_bytes()),
+    closeoutSha256=c.digest(cl.read_bytes()),validatorSha256=c.digest(Path(__file__).read_bytes()),
+    credentialCloseout=tr,credentialCoverageThrough=r['validThrough'],renewalExpiry=a['expiry'],
+    renewalGroupAbsence=k['independentGroupAbsence'],renewalCloseout=base,window=p['window'],
+    qualifiedUntil=p['resources']['qualifiedUntil'],scopeMatchesInventory=True,inventoryEntries=len(p['inventory']),
+    sourceManifestSha256=p['sourceManifestSha256'],dependencyManifests=p['dependencyManifests'],
+    inertOperatorBindingVerified=True,targetObjectAndEnvironmentVerified=True,sourceAndSdkPreflightWithInertReceipt=True,sdkPins=len(p['sdkReview']['files']),
+    refusalChecks=['missing_decision','old_decision','no_authority','changed_allowance','wrong_stage',
+                   'decision_digest','operator_target','operator_drift','old_target','old_tool','stale_manifest','early_entry','changed_inventory','sql','reused_target','changed_window','late_entry','replay',
+                   'early_purge','late_purge','held_lock','occupied_export'],proofOnlyOutcomes=outcomes,proofRootsPurged=True,isolatedCloseoutExportVerified=True,
+    providerCalls=0,realCredentialReads=0,iamWrites=0,buildCalls=0,externalActionAuthorized=False,
+    liveQualification='UNKNOWN',release='DISABLED'),sort_keys=True,indent=2))
