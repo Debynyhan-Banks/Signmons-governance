@@ -1,0 +1,201 @@
+"""TR66 offline verification. Never invoke the credential CLI or open an account cache."""
+import datetime, fcntl, io, json, os, runpy, subprocess, sys, tempfile, time, uuid
+from contextlib import redirect_stdout
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+if not __debug__:
+    raise RuntimeError('Assertions required')
+
+def guard(event, args):
+    if event.startswith('socket.') or event in ('os.system', 'os.exec', 'os.posix_spawn', 'sqlite3.connect'):
+        raise AssertionError('External action blocked')
+    if event == 'subprocess.Popen':
+        if args[0] != '/usr/bin/git' or args[1][1] not in ('show','diff'):
+            raise AssertionError('Only local source comparisons are permitted')
+    if event == 'open' and isinstance(args[0], (str, bytes)):
+        if any(part in os.fsdecode(args[0]) for part in ('/.config/gcloud', '/.aws/', '/.netrc', 'access_tokens.db', 'credentials.db')):
+            raise AssertionError('Private file blocked')
+
+sys.addaudithook(guard)
+G = Path(__file__).resolve().parent
+def artifact(label, ext='json', version=66):
+    return G / f'APP013_P08_TR{version}_{label}_20261218.{ext}'
+
+source, closeout = (artifact(k, 'py.txt') for k in ('OPERATOR_TEMPLATE', 'CLOSEOUT'))
+operator = runpy.run_path(str(source))
+purge = runpy.run_path(str(closeout))['purge']
+p, q, m = operator['p'], operator['q'], operator['m']
+scope = json.loads(artifact('SCOPE').read_bytes())
+old = json.loads(artifact('SCOPE', version=65).read_bytes())
+assert m.digest(scope) == '9c7e6a9061a752ceaa3c1964bc9967d8769debb2e2f366761af1fba78b9338c5'
+assert scope['operatorTemplateSha256'] == m.digest(source.read_bytes())
+assert scope['closeoutSha256'] == m.digest(closeout.read_bytes())
+assert scope['operationId'] != old['operationId'] and scope['reservation'] != old['reservation']
+assert operator['COMMIT'] == operator['DECISION_SHA256'] == 'PENDING_EXACT_TR66_APPROVAL'
+for key in set(old) - {'operationId','reservation','earliestStart','earliestStartBasis','bindRule',
+                       'boundWindow','operatorTemplateSha256'}:
+    assert scope[key] == old[key], key
+assert scope['limits'] == dict(cli=1, conditionalCacheReads=1, directHttps=0, providerResourceRequests=0, remoteSql=0, retry=0)
+assert scope['allowanceUsd'] == 0 and scope['automaticRetryAllowed'] is False
+assert all(Path(k).is_relative_to('/opt/homebrew') for k in scope['sdkFiles'])
+assert len(scope['sdkFiles']) == 1326
+w = scope['boundWindow']
+S = m.timestamp(w['start'])
+def stamp(sec):
+    return datetime.datetime.fromtimestamp(S+sec, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+assert w == dict(start='2026-12-19T01:00:00Z', approvalDeadline=stamp(-60), cutoff=stamp(60),
+                 closeoutEnd=stamp(180), purgeEnd=stamp(240), validThrough=stamp(3000),
+                 reachableUntilIfConfirmed=stamp(7200))
+timing = json.loads((G/'APP013_P08_SA1_IT1_R4_TIMING_FIXTURE_20261218.json').read_bytes())
+assert w['purgeEnd'] == timing['start'] and m.timestamp(timing['qualificationStart'])+1080 == S+3000
+assert w['reachableUntilIfConfirmed'] == timing['expiry']
+commit = 'a'*40
+cases = []
+preflights = []
+
+def exercise(folder, case, reason=None, offset=0, **changes):
+    # Only fresh synthetic reservations and a synthetic configuration ever enter the harness.
+    temp = dict(scope, operationId=str(uuid.uuid4()), reservation='test-'+case)
+    decision = {k:temp[k] for k in ('operationId','reservation','owner','sourceCommit')}
+    decision.update({k:w[k] for k in ('start','cutoff','closeoutEnd','purgeEnd','validThrough')})
+    decision.update(decision=temp['authority'], externalActionAuthorized=True, noOverlapConfirmed=True,
+                    scopeSha256=m.digest(temp), approvedAt=stamp(-600), approvalRecordedAt=stamp(-599),
+                    reachableFrom=stamp(0), reachableUntil=stamp(7200))
+    decision.update(changes)
+    raw = json.dumps(decision).encode()
+    bound = source.read_bytes().replace(b'PENDING_EXACT_TR66_APPROVAL', commit.encode(), 1)
+    path = folder/'test.py'
+    path.write_bytes(bound.replace(b'PENDING_EXACT_TR66_APPROVAL', m.digest(raw).encode(), 1))
+    (folder/source.name).write_bytes(source.read_bytes())
+    (folder/artifact('SCOPE').name).write_text(json.dumps(temp))
+    ns = runpy.run_path(str(path))['main'].__globals__
+    ns['G'] = folder
+    config = folder/'fixture'
+    config.mkdir(mode=0o700)
+    (config/'configurations').mkdir(mode=0o700)
+    (config/'active_config').write_text('default\n')
+    (config/'configurations/config_default').write_text('[core]\naccount = debynyhan@signmons.com\nproject = signmons\n')
+    acl = ns['acl']
+    acl.CONFIG_ROOT = config
+    real_preflight = p.renewal_preflight
+    def read(repo, rev, name):
+        if repo in (p.G, folder):
+            assert rev == commit and name == artifact('DECISION').name
+            return raw
+        assert repo == p.B and rev == scope['sourceCommit']
+        return subprocess.check_output(['/usr/bin/git','show',rev+':'+name], cwd=repo, stderr=subprocess.PIPE)
+    def local_check(src, ref, d):
+        result = real_preflight(src, ref, d, config_root=config, environment={}, read_commit=read)
+        assert result['status'] == 'PREFLIGHT_VERIFIED_NO_OPERATION_RESERVED'
+        assert result['credentialStoresRead'] is False and result['providerCalls'] == 0
+        preflights.append(result['sdkFilesVerified'])
+    root = Path('/private/tmp/signmons-tr66-'+temp['operationId'])
+    assert not os.path.lexists(root)
+    calls, reads = [], []
+    def cli(argv, **kwargs):
+        calls.append((argv,kwargs))
+        code = 1 if case == 'cli_failed' else 0
+        class Process:
+            pid = 123456
+            returncode = code
+            def poll(self):
+                return code
+        return Process()
+    def cache(location, cutoff):
+        reads.append((location,cutoff))
+        if case == 'insufficient':
+            raise acl.Stop('CACHED_TOKEN_EXPIRED')
+        return 'INERT_SYNTHETIC_SECRET'
+    # Keep even timestamps in disposable results on the synthetic clock.
+    class Clock(datetime.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls.fromtimestamp(S+offset, tz)
+    ns['datetime'] = SimpleNamespace(datetime=Clock, timezone=datetime.timezone)
+    ns['subprocess'] = SimpleNamespace(Popen=cli, DEVNULL=subprocess.DEVNULL)
+    output = io.StringIO()
+    with (patch.object(ns['authority'], 'committed', side_effect=read),
+          patch.object(p, 'renewal_preflight', side_effect=local_check),
+          patch.dict(os.environ, {'HOME':'/Users/debynyhanbanks'}, clear=True),
+          patch.object(time, 'time', return_value=S+offset),
+          patch.object(acl, 'read_cached_token', side_effect=cache),
+          patch.object(q, 'NativeIO', return_value=SimpleNamespace(children=set(), close=lambda end:True)),
+          patch.object(os, 'killpg', side_effect=ProcessLookupError()),
+          patch.object(sys, 'argv', [str(path)]), redirect_stdout(output)):
+        if reason:
+            try:
+                ns['main']()
+            except m.Stop as exc:
+                assert str(exc) == reason, (case,exc)
+            else:
+                raise AssertionError(case)
+            assert not calls and not reads and not root.exists()
+            cases.append(case)
+            return
+        ns['main']()
+        try:
+            ns['main']()
+        except m.Stop as exc:
+            assert str(exc) == 'TR66_CONSUMED'
+        else:
+            raise AssertionError('Replay accepted')
+    assert len(calls) == 1 and calls[0][0] == scope['argv']
+    assert all(calls[0][1][k] == subprocess.DEVNULL for k in ('stdin','stdout','stderr'))
+    assert reads == ([] if case == 'cli_failed' else [(config,S+3000)])
+    assert 'INERT_SYNTHETIC_SECRET' not in output.getvalue()
+    result = json.loads(output.getvalue())
+    expected = {'cli_failed':'RENEWAL_UNCONFIRMED','insufficient':'CACHED_TOKEN_EXPIRED'}
+    assert result['status'] == expected.get(case, 'VALID_THROUGH_CUTOFF')
+    assert result['completedAt'] == stamp(offset)
+    args = (temp,decision,commit,True)
+    assert root.is_dir() and root == Path(purge.__globals__['ROOT_PREFIX']+temp['operationId'])
+    for when in (59,240):
+        with patch.object(time,'time',return_value=S+when):
+            try:
+                purge(*args)
+            except AssertionError:
+                assert root.exists()
+            else:
+                raise AssertionError('Unsafe cleanup timing')
+    with patch.object(time,'time',return_value=S+61):
+        with (root/'entry.lock').open('r+') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            try:
+                purge(*args)
+            except BlockingIOError:
+                pass
+            else:
+                raise AssertionError('Contended lock bypassed')
+        closed = purge(*args)
+    assert closed['result'] == result and closed['closeout']['rootAbsent'] and not root.exists()
+    assert closed['closeout']['beforePurgeEnd'] and closed['closeout']['sdkCachePreserved']
+    cases.append(case)
+
+def test(*args, **changes):
+    with tempfile.TemporaryDirectory(dir='/private/tmp') as folder:
+        exercise(Path(folder), *args, **changes)
+
+test('old_operation','TR66_AUTHORITY',operationId=old['operationId'])
+test('old_scope','TR66_AUTHORITY',scopeSha256=m.digest(old))
+test('no_live_authority','TR66_AUTHORITY',externalActionAuthorized=False)
+test('wrong_owner','TR66_AUTHORITY',owner='fixture')
+test('shifted_start','TR66_BOUND_WINDOW',start=stamp(1))
+test('short_coverage','TR66_BOUND_WINDOW',validThrough=stamp(2999))
+test('late_record','TR66_BOUND_WINDOW',approvalRecordedAt=stamp(-60))
+test('premature','TR66_BOUND_WINDOW',approvedAt=stamp(-601))
+test('no_attendance','TR66_READINESS',noOverlapConfirmed=False)
+test('short_attendance','TR66_READINESS',reachableUntil=stamp(239))
+test('early_launch','TR66_WINDOW',offset=-1)
+test('dispatch_cutoff','TR66_WINDOW',offset=60)
+test('cli_failed')
+test('insufficient')
+test('covered')
+assert len(preflights) == 6 and set(preflights)=={51}
+print(json.dumps(dict(status='LOCAL_VALIDATION_ONLY', cases=cases, operationId=scope['operationId'],
+    scopeSha256=m.digest(scope), operatorSha256=m.digest(source.read_bytes()), closeoutSha256=m.digest(closeout.read_bytes()),
+    validatorSha256=m.digest(Path(__file__).read_bytes()), sourceCommit=scope['sourceCommit'],
+    sdkFiles=len(scope['sdkFiles']), preflightSdkFiles=preflights[0], externalActionAuthorized=False,
+    heldLockRefused=True, replayRefused=True, prematurePurgeRefused=True, independentPurgeVerified=True,
+    realCredentialReads=0, providerRequests=0, sdkLaunches=0, liveCoverage='UNKNOWN'), indent=2, sort_keys=True))
