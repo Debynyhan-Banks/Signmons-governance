@@ -1,0 +1,293 @@
+"""TR70 offline verification. Never invoke the credential CLI or open an account cache."""
+import datetime, fcntl, io, json, os, runpy, subprocess, sys, tempfile, time, uuid
+from contextlib import redirect_stdout
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+if not (__debug__ and sys.flags.isolated and sys.flags.dont_write_bytecode):
+    raise RuntimeError('Assertions required')
+
+def guard(event, args):
+    if event.startswith('socket.') or event in ('os.system', 'os.exec', 'os.posix_spawn', 'sqlite3.connect'):
+        raise AssertionError('External action blocked')
+    if event == 'subprocess.Popen':
+        if args[0] != '/usr/bin/git' or args[1][1] not in ('show','diff'):
+            raise AssertionError('Only local source comparisons are permitted')
+    if event == 'open' and isinstance(args[0], (str, bytes)):
+        if any(part in os.fsdecode(args[0]) for part in ('/.config/gcloud', '/.aws/', '/.netrc', 'access_tokens.db', 'credentials.db')):
+            raise AssertionError('Private file blocked')
+
+sys.addaudithook(guard)
+G = Path(__file__).resolve().parent
+def artifact(label, ext='json', version=70):
+    day = '20261219'
+    return G / f'APP013_P08_TR{version}_{label}_{day}.{ext}'
+
+source, closeout = (artifact(k, 'py.txt') for k in ('OPERATOR_TEMPLATE', 'CLOSEOUT'))
+operator = runpy.run_path(str(source))
+purge = runpy.run_path(str(closeout))['purge']
+p, q, m = operator['p'], operator['q'], operator['m']
+scope = json.loads(artifact('SCOPE').read_bytes())
+old = json.loads(artifact('SCOPE', version=69).read_bytes())
+assert m.digest(scope) == '013f08eb7bb0f5c64ea4b42c0190e2818c7b13d632679fcc7cc5aeed08ac441f'
+assert scope['operatorTemplateSha256'] == m.digest(source.read_bytes())
+assert scope['closeoutSha256'] == m.digest(closeout.read_bytes())
+assert scope['operationId'] != old['operationId'] and scope['reservation'] != old['reservation']
+assert operator['COMMIT'] == operator['DECISION_SHA256'] == 'PENDING_EXACT_TR70_APPROVAL'
+for key in set(old) - {'sourceCommit','operationId','reservation','earliestStart','earliestStartBasis','bindRule',
+                       'boundWindow','operatorTemplateSha256','closeoutSha256'}:
+    assert scope[key] == old[key], key
+assert scope['relativeSeconds'] == dict(old['relativeSeconds'], validThrough=3060)
+assert scope['sourceCommit'] == '6f77aee3afcfe03180ffff0c72667a548a9e9d85'
+assert scope['limits'] == dict(cli=1, conditionalCacheReads=1, directHttps=0, providerResourceRequests=0, remoteSql=0, retry=0)
+assert scope['allowanceUsd'] == 0 and scope['automaticRetryAllowed'] is False
+assert all(Path(k).is_relative_to('/opt/homebrew') for k in scope['sdkFiles'])
+assert len(scope['sdkFiles']) == 1326
+w = scope['boundWindow']
+S = m.timestamp(w['start'])
+def stamp(sec):
+    return datetime.datetime.fromtimestamp(S+sec, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+assert w == dict(start='2026-12-19T23:00:00Z', approvalDeadline=stamp(-60), cutoff=stamp(60),
+                 closeoutEnd=stamp(180), purgeEnd=stamp(240), validThrough=stamp(3060),
+                 reachableUntilIfConfirmed=stamp(7200))
+timing = json.loads((G/'APP013_P08_SA1_IT1_R6_1805_PLAN_20261219.json').read_bytes())
+assert w['purgeEnd'] == stamp(240) and timing['start'] == stamp(300) and m.timestamp(timing['qualificationStart'])+1080 == S+3060
+assert stamp(6960) == timing['expiry'] < w['reachableUntilIfConfirmed']
+base = 'a7df9d651e2912eb9d8466e909035ce05323426b'
+def pinned(path):
+    raw = subprocess.check_output(['/usr/bin/git', 'show', base+':'+path.name], cwd=G, stderr=subprocess.PIPE)
+    assert raw == path.read_bytes()
+    return raw
+
+def retarget(raw):
+    return raw.replace(b'TR69', b'TR70').replace(b'tr69', b'tr70')
+
+assert m.digest(old) == '28dcf4841cf17e4a3070e261fe1e87d7eeae62cee5652fcfec56ca0f6679cfd8'
+assert source.read_bytes() == retarget(pinned(artifact('OPERATOR_TEMPLATE','py.txt',69)))
+assert closeout.read_bytes() == retarget(pinned(artifact('CLOSEOUT','py.txt',69)))
+assert set(old) == set(scope)
+assert scope['earliestStart'] == w['start']
+assert m.digest(timing) == 'cc45a4dcd39f3822eefc4ffa85cbbba60afaab3d6a61efb9ae2fff063ffb9032'
+assert timing['buildStart'] == stamp(3420) and timing['qualificationStart'] == stamp(1980)
+previous = json.loads(pinned(G/'APP013_P08_SA1_IT1_R5_1555_PLAN_20261219.json'))
+assert previous['expiry'] < w['start'] and m.digest(previous) == 'a263a20266cae13a67b7bf5bbb75e946441dfdaa094c80d477b5cb0a176bb196'
+assert len({previous['operationId'], timing['operationId'], scope['operationId'], old['operationId']}) == 4
+assert old['boundWindow']['validThrough'] < w['start']
+# Afternoon proof is historical. Its decision, result and purge must all agree.
+d, result, closed = [json.loads(pinned(artifact(k, version=69)))
+                     for k in ('DECISION', 'RESULT', 'LOCAL_CLOSEOUT')]
+assert result['decisionCommit'] == '7661a376d6a3397729be40d319108c10c241a9f7'
+assert d['operationId'] == old['operationId'] == result['operationId'] == closed['operationId']
+assert d['scopeSha256'] == result['scopeSha256'] == m.digest(old)
+assert result['status'] == 'VALID_THROUGH_CUTOFF' and result['localResiduals'] == []
+assert result['validThrough'] == old['boundWindow']['validThrough'] < w['validThrough']
+assert closed['workerExitConfirmed'] and closed['rootAbsent'] and closed['beforePurgeEnd']
+previous_result = json.loads(pinned(G/'APP013_P08_SA1_IT1_R5_1555_RESULT_20261219.json'))
+previous_close = json.loads(pinned(G/'APP013_P08_SA1_IT1_R5_1555_LOCAL_CLOSEOUT_20261219.json'))
+assert previous_result['operationId']==previous_close['operationId']==previous['operationId']
+assert previous_result['scopeSha256']==m.digest(previous) and previous_result['observation']['outcome']=='REPAIR_VERIFIED'
+assert previous_close['workerExitConfirmed'] and previous_close['beforePurgeEnd'] and previous_close['rootAbsent']
+assert previous['expiry'] == '2026-12-19T22:46:00Z' and m.timestamp(previous['expiry']) == S-840
+assert timing['expiry']=='2026-12-20T00:56:00Z' and stamp(7200)=='2026-12-20T01:00:00Z'
+assert m.timestamp(timing['buildStart'])+3480 == S+6900
+for prefix in ('APP013_P08_TR70_', 'APP013_P08_SA1_IT1_R6_1805_'):
+    assert not any((G/(prefix+n+'_20261219.json')).exists() for n in ('DECISION','RESULT','LOCAL_CLOSEOUT'))
+assert not os.path.lexists('/private/tmp/signmons-tr70-'+scope['operationId'])
+assert not os.path.lexists('/private/tmp/signmons-it1-r6-'+timing['operationId'])
+expected = pinned(G/'APP013_P08_SA1_IT1_R6_OPERATOR_TEMPLATE_20261219.py.txt')
+expected = expected.replace(b'PREFIX+name', b"PREFIX+'1805_'+name")
+expected = expected.replace(b"PREFIX+'DECISION_", b"PREFIX+'1805_DECISION_")
+expected = expected.replace(b"PREFIX+'OPERATOR_TEMPLATE_", b"PREFIX+'1805_OPERATOR_TEMPLATE_")
+assert expected == (G/'APP013_P08_SA1_IT1_R6_1805_OPERATOR_TEMPLATE_20261219.py.txt').read_bytes()
+prior_pkg = pinned(G/'APP013_P08_SA1_IT1_R6_EXECUTION_PACKAGE_20261219.json')
+assert m.digest(prior_pkg) == json.loads(pinned(G/'APP013_P08_SA1_IT1_R6_LOCAL_VALIDATION_20261219.json'))['packageSha256'] == '13160200d1386d612bd3a30a2e8a15b0c2133bee2fd9bfe7f64fb888bfb24417'
+package = (G/'APP013_P08_SA1_IT1_R6_1805_EXECUTION_PACKAGE_20261219.json').read_bytes()
+assert json.loads(package) == dict(json.loads(prior_pkg), operatorTemplateSha256=m.digest(expected))
+assert m.digest(package) == timing['packageSha256']
+assert json.loads(package)['sourceCommit'] == scope['sourceCommit']
+assert json.loads(package)['operatorTemplateSha256'] == m.digest(expected)
+commit = 'a'*40
+cases = []
+preflights = []
+
+def exercise(folder, case, reason=None, offset=0, **changes):
+    # Only fresh synthetic reservations and a synthetic configuration ever enter the harness.
+    temp = dict(scope, operationId=str(uuid.uuid4()), reservation='test-'+case)
+    decision = {k:temp[k] for k in ('operationId','reservation','owner','sourceCommit')}
+    decision.update({k:w[k] for k in ('start','cutoff','closeoutEnd','purgeEnd','validThrough')})
+    decision.update(decision=temp['authority'], externalActionAuthorized=True, noOverlapConfirmed=True,
+                    scopeSha256=m.digest(temp), approvedAt=stamp(-600), approvalRecordedAt=stamp(-599),
+                    reachableFrom=stamp(0), reachableUntil=stamp(7200))
+    decision.update(changes)
+    raw = json.dumps(decision).encode()
+    bound = source.read_bytes().replace(b'PENDING_EXACT_TR70_APPROVAL', commit.encode(), 1)
+    path = folder/'test.py'
+    path.write_bytes(bound.replace(b'PENDING_EXACT_TR70_APPROVAL', m.digest(raw).encode(), 1))
+    (folder/source.name).write_bytes(source.read_bytes())
+    (folder/artifact('SCOPE').name).write_text(json.dumps(temp))
+    ns = runpy.run_path(str(path))['main'].__globals__
+    ns['G'] = folder
+    config = folder/'fixture'
+    config.mkdir(mode=0o700)
+    (config/'configurations').mkdir(mode=0o700)
+    (config/'active_config').write_text('default\n')
+    (config/'configurations/config_default').write_text('[core]\naccount = debynyhan@signmons.com\nproject = signmons\n')
+    acl = ns['acl']
+    acl.CONFIG_ROOT = config
+    real_preflight = p.renewal_preflight
+    def read(repo, rev, name):
+        if repo in (p.G, folder):
+            assert rev == commit and name == artifact('DECISION').name
+            return raw
+        assert repo == p.B and rev == scope['sourceCommit']
+        return subprocess.check_output(['/usr/bin/git','show',rev+':'+name], cwd=repo, stderr=subprocess.PIPE)
+    def local_check(src, ref, d):
+        result = real_preflight(src, ref, d, config_root=config, environment={}, read_commit=read)
+        assert result['status'] == 'PREFLIGHT_VERIFIED_NO_OPERATION_RESERVED'
+        assert result['credentialStoresRead'] is False and result['providerCalls'] == 0
+        preflights.append(result['sdkFilesVerified'])
+    root = Path('/private/tmp/signmons-tr70-'+temp['operationId'])
+    assert not os.path.lexists(root)
+    calls, reads = [], []
+    def cli(argv, **kwargs):
+        calls.append((argv,kwargs))
+        code = 1 if case == 'cli_failed' else 0
+        class Process:
+            pid = 123456
+            returncode = code
+            def poll(self):
+                return code
+        return Process()
+    def cache(location, cutoff):
+        reads.append((location,cutoff))
+        if case == 'insufficient':
+            raise acl.Stop('CACHED_TOKEN_EXPIRED')
+        return 'INERT_SYNTHETIC_SECRET'
+    # Keep even timestamps in disposable results on the synthetic clock.
+    class Clock(datetime.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls.fromtimestamp(S+offset, tz)
+    ns['datetime'] = SimpleNamespace(datetime=Clock, timezone=datetime.timezone)
+    ns['subprocess'] = SimpleNamespace(Popen=cli, DEVNULL=subprocess.DEVNULL)
+    output = io.StringIO()
+    with (patch.object(ns['authority'], 'committed', side_effect=read),
+          patch.object(p, 'renewal_preflight', side_effect=local_check),
+          patch.dict(os.environ, {'HOME':'/Users/debynyhanbanks'}, clear=True),
+          patch.object(time, 'time', return_value=S+offset),
+          patch.object(acl, 'read_cached_token', side_effect=cache),
+          patch.object(q, 'NativeIO', return_value=SimpleNamespace(children=set(), close=lambda end:True)),
+          patch.object(os, 'killpg', side_effect=ProcessLookupError()),
+          patch.object(sys, 'argv', [str(path)]), redirect_stdout(output)):
+        if reason:
+            try:
+                ns['main']()
+            except m.Stop as exc:
+                assert str(exc) == reason, (case,exc)
+            else:
+                raise AssertionError(case)
+            assert not calls and not reads and not root.exists()
+            cases.append(case)
+            return
+        ns['main']()
+        try:
+            ns['main']()
+        except m.Stop as exc:
+            assert str(exc) == 'TR70_CONSUMED'
+        else:
+            raise AssertionError('Replay accepted')
+    assert len(calls) == 1 and calls[0][0] == scope['argv']
+    assert all(calls[0][1][k] == subprocess.DEVNULL for k in ('stdin','stdout','stderr'))
+    assert reads == ([] if case == 'cli_failed' else [(config,S+3060)])
+    assert 'INERT_SYNTHETIC_SECRET' not in output.getvalue()
+    result = json.loads(output.getvalue())
+    expected = {'cli_failed':'RENEWAL_UNCONFIRMED','insufficient':'CACHED_TOKEN_EXPIRED'}
+    assert result['status'] == expected.get(case, 'VALID_THROUGH_CUTOFF')
+    assert result['completedAt'] == stamp(offset)
+    args = (temp,decision,commit,True)
+    assert root.is_dir() and root == Path(purge.__globals__['ROOT_PREFIX']+temp['operationId'])
+    for when in (59,240):
+        with patch.object(time,'time',return_value=S+when):
+            try:
+                purge(*args)
+            except AssertionError:
+                assert root.exists()
+            else:
+                raise AssertionError('Unsafe cleanup timing')
+    with patch.object(time,'time',return_value=S+61):
+        with (root/'entry.lock').open('r+') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            try:
+                purge(*args)
+            except BlockingIOError:
+                pass
+            else:
+                raise AssertionError('Contended lock bypassed')
+        closed = purge(*args)
+    assert closed['result'] == result and closed['closeout']['rootAbsent'] and not root.exists()
+    assert closed['closeout']['beforePurgeEnd'] and closed['closeout']['sdkCachePreserved']
+    cases.append(case)
+
+def test(*args, **changes):
+    with tempfile.TemporaryDirectory(dir='/private/tmp') as folder:
+        exercise(Path(folder), *args, **changes)
+
+test('old_operation','TR70_AUTHORITY',operationId=old['operationId'])
+test('old_scope','TR70_AUTHORITY',scopeSha256=m.digest(old))
+test('no_live_authority','TR70_AUTHORITY',externalActionAuthorized=False)
+test('wrong_owner','TR70_AUTHORITY',owner='fixture')
+test('afternoon_start','TR70_BOUND_WINDOW',start=old['boundWindow']['start'])
+test('afternoon_horizon','TR70_BOUND_WINDOW',validThrough=old['boundWindow']['validThrough'])
+test('shifted_start','TR70_BOUND_WINDOW',start=stamp(1))
+test('old_50_minute_horizon','TR70_BOUND_WINDOW',validThrough=stamp(3000))
+test('short_coverage','TR70_BOUND_WINDOW',validThrough=stamp(3059))
+test('late_record','TR70_BOUND_WINDOW',approvalRecordedAt=stamp(-60))
+test('premature','TR70_BOUND_WINDOW',approvedAt=stamp(-601))
+test('no_attendance','TR70_READINESS',noOverlapConfirmed=False)
+test('short_attendance','TR70_READINESS',reachableUntil=stamp(239))
+test('early_launch','TR70_WINDOW',offset=-1)
+test('dispatch_cutoff','TR70_WINDOW',offset=60)
+test('later_start','TR70_BOUND_WINDOW',start=stamp(8400))
+test('wrong_purge','TR70_BOUND_WINDOW',purgeEnd=stamp(241))
+test('wrong_reservation','TR70_AUTHORITY',reservation=old['reservation'])
+test('cli_failed')
+test('insufficient')
+test('covered')
+assert len(preflights) == 6 and set(preflights)=={51}
+# Run the paired offline policy and closeout suite with the exact new plan.
+suite_path = G/'APP013_P08_SA1_IT1_R6_OPERATOR_VALIDATION_20261219.py.txt'
+suite = pinned(suite_path)
+assert m.digest(suite) == 'f08c8dfbeba81277a9a587ae6ffc3930f13cc94cd5c0adaddc931581e345da53'
+# Keep the original relative suite intact. Redirect fixture paths and inject this exact plan.
+lookup = "    return G / (P + name + '_20261219' + suffix)"
+redirect = """    if name in ('OPERATOR_TEMPLATE','EXECUTION_PACKAGE','PLAN','DECISION'):
+        return G / (P + '1805_' + name + '_20261219' + suffix)
+    return G / (P + name + '_20261219' + suffix)"""
+code = suite.decode()
+for a,b in [(lookup,redirect),
+            ("assert not artifact('PLAN').exists()", "assert artifact('PLAN').is_file()"),
+            ("timing = fixture(int(c.timestamp(prior['expiry'])) + 3600)", "timing = c.strict_json(artifact('PLAN').read_bytes())"),
+            ("timing['operationId'] = '11111111-2222-4333-8444-555555555555'", "assert timing['operationId'] != prior['operationId']")]:
+    assert code.count(a)==1
+    code = code.replace(a,b)
+ctx = dict(__file__=str(suite_path), __name__='offline')
+with redirect_stdout(io.StringIO()) as stream:
+    exec(compile(code, 'offline-r6-1805','exec'),ctx)
+iam = json.loads(stream.getvalue())
+assert iam['fixtureSha256'] == m.digest(timing)
+assert iam['operatorSha256'] == m.digest(expected) and iam['packageSha256'] == timing['packageSha256']
+assert ctx['ns']['validate_schedule'](timing) == S+300
+assert len(iam['transactionCases']) == 37 and len(iam['entryCases']) == 7
+assert iam['providerCalls'] == iam['realCredentialReads'] == iam['iamWrites'] == 0
+assert iam['independentPurgeVerified'] and iam['replayRefused'] and iam['heldLockRefused']
+assert len(cases) == 21 and len(set(cases)) == 21
+print(json.dumps(dict(status='LOCAL_VALIDATION_ONLY', governanceBase=base,
+    iamPlanSha256=m.digest(timing), iamOperationId=timing['operationId'], iamSuiteSha256=m.digest(suite),
+    priorPurgeVerified=True, iamValidation=iam, credentialProof=None, priorCoverageSufficient=False,
+    priorGrantExpiresBeforePlannedStart=True, cases=cases, operationId=scope['operationId'],
+    scopeSha256=m.digest(scope), operatorSha256=m.digest(source.read_bytes()), closeoutSha256=m.digest(closeout.read_bytes()),
+    validatorSha256=m.digest(Path(__file__).read_bytes()), sourceCommit=scope['sourceCommit'],
+    sdkFiles=len(scope['sdkFiles']), preflightSdkFiles=preflights[0], externalActionAuthorized=False,
+    heldLockRefused=True, replayRefused=True, prematurePurgeRefused=True, independentPurgeVerified=True,
+    realCredentialReads=0, providerRequests=0, sdkLaunches=0, liveCoverage='UNKNOWN'), indent=2, sort_keys=True))
