@@ -1,0 +1,353 @@
+{
+  "bucketOwnershipFailures": [],
+  "liveAuthorized": false,
+  "proofOnly": true,
+  "results": [
+    {
+      "bucketRemovalTargets": [
+        "ours"
+      ],
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "remaining": [],
+      "residuals": [],
+      "scenario": "success",
+      "status": "BUILT",
+      "uploadCount": 1,
+      "writes": [
+        "bucket_add",
+        "repository_add",
+        "project_add",
+        "bucket_remove",
+        "repository_remove",
+        "project_remove"
+      ]
+    },
+    {
+      "bucketRemovalTargets": [
+        "ours"
+      ],
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "remaining": [],
+      "residuals": [],
+      "scenario": "restart",
+      "status": "BUILT",
+      "uploadCount": 1,
+      "writes": [
+        "bucket_add",
+        "repository_add",
+        "project_add",
+        "bucket_remove",
+        "repository_remove",
+        "project_remove"
+      ]
+    },
+    {
+      "bucketRemovalTargets": [],
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "remaining": [
+        "bucket"
+      ],
+      "residuals": [],
+      "scenario": "preexisting",
+      "status": "BUILD_UNCONFIRMED",
+      "uploadCount": 0,
+      "writes": []
+    },
+    {
+      "bucketRemovalTargets": [],
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "remaining": [],
+      "residuals": [],
+      "scenario": "visibility_unknown",
+      "status": "BUILD_UNCONFIRMED",
+      "uploadCount": 0,
+      "writes": []
+    },
+    {
+      "bucketRemovalTargets": [
+        "ours"
+      ],
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "remaining": [],
+      "residuals": [],
+      "scenario": "quota_missing",
+      "status": "BUILD_UNCONFIRMED",
+      "uploadCount": 0,
+      "writes": [
+        "bucket_add",
+        "repository_add",
+        "project_add",
+        "bucket_remove",
+        "repository_remove",
+        "project_remove"
+      ]
+    },
+    {
+      "bucketRemovalTargets": [
+        "ours"
+      ],
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "remaining": [],
+      "residuals": [],
+      "scenario": "submission_interruption",
+      "status": "BUILD_UNCONFIRMED",
+      "uploadCount": 1,
+      "writes": [
+        "bucket_add",
+        "repository_add",
+        "project_add",
+        "bucket_remove",
+        "repository_remove",
+        "project_remove"
+      ]
+    },
+    {
+      "bucketRemovalTargets": [],
+      "cleanup": {
+        "bucket": "UNKNOWN",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "remaining": [
+        "bucket"
+      ],
+      "residuals": [
+        "bucket",
+        "MUTATION_UNCERTAIN:bucket"
+      ],
+      "scenario": "lost_bucket_ack",
+      "status": "BUILD_UNCONFIRMED",
+      "uploadCount": 0,
+      "writes": [
+        "bucket_add"
+      ]
+    },
+    {
+      "bucketRemovalTargets": [],
+      "cleanup": {
+        "bucket": "UNKNOWN",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "remaining": [
+        "bucket"
+      ],
+      "residuals": [
+        "bucket",
+        "MUTATION_UNCERTAIN:bucket"
+      ],
+      "scenario": "rejected_then_other_grant",
+      "status": "BUILD_UNCONFIRMED",
+      "uploadCount": 0,
+      "writes": [
+        "bucket_add"
+      ]
+    },
+    {
+      "bucketRemovalTargets": [],
+      "cleanup": {
+        "bucket": "UNKNOWN",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "remaining": [
+        "bucket"
+      ],
+      "residuals": [
+        "bucket"
+      ],
+      "scenario": "bucket_replaced",
+      "status": "BUILD_UNCONFIRMED",
+      "uploadCount": 1,
+      "writes": [
+        "bucket_add",
+        "repository_add",
+        "project_add",
+        "repository_remove",
+        "project_remove"
+      ]
+    },
+    {
+      "bucketRemovalTargets": [
+        "ours"
+      ],
+      "cleanup": {
+        "bucket": "UNKNOWN",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "remaining": [
+        "bucket"
+      ],
+      "residuals": [
+        "bucket"
+      ],
+      "scenario": "after_absence",
+      "status": "BUILD_UNCONFIRMED",
+      "uploadCount": 1,
+      "writes": [
+        "bucket_add",
+        "repository_add",
+        "project_add",
+        "bucket_remove",
+        "repository_remove",
+        "project_remove"
+      ]
+    },
+    {
+      "bucketRemovalTargets": [
+        "ours"
+      ],
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "NOT_OWNED",
+        "repository": "UNKNOWN"
+      },
+      "remaining": [
+        "repository"
+      ],
+      "residuals": [
+        "repository",
+        "MUTATION_UNCERTAIN:repository"
+      ],
+      "scenario": "lost_repository_ack",
+      "status": "BUILD_UNCONFIRMED",
+      "uploadCount": 0,
+      "writes": [
+        "bucket_add",
+        "repository_add",
+        "bucket_remove"
+      ]
+    },
+    {
+      "bucketRemovalTargets": [
+        "ours"
+      ],
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "UNKNOWN"
+      },
+      "remaining": [
+        "repository"
+      ],
+      "residuals": [
+        "repository"
+      ],
+      "scenario": "repository_replaced",
+      "status": "BUILD_UNCONFIRMED",
+      "uploadCount": 1,
+      "writes": [
+        "bucket_add",
+        "repository_add",
+        "project_add",
+        "bucket_remove",
+        "project_remove"
+      ]
+    },
+    {
+      "bucketRemovalTargets": [
+        "ours"
+      ],
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "UNKNOWN",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "remaining": [
+        "project"
+      ],
+      "residuals": [
+        "project",
+        "MUTATION_UNCERTAIN:project"
+      ],
+      "scenario": "lost_project_ack",
+      "status": "BUILD_UNCONFIRMED",
+      "uploadCount": 0,
+      "writes": [
+        "bucket_add",
+        "repository_add",
+        "project_add",
+        "bucket_remove",
+        "repository_remove"
+      ]
+    },
+    {
+      "bucketRemovalTargets": [
+        "ours"
+      ],
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "UNKNOWN",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "remaining": [
+        "project"
+      ],
+      "residuals": [
+        "project"
+      ],
+      "scenario": "project_replaced",
+      "status": "BUILD_UNCONFIRMED",
+      "uploadCount": 1,
+      "writes": [
+        "bucket_add",
+        "repository_add",
+        "project_add",
+        "bucket_remove",
+        "repository_remove"
+      ]
+    },
+    {
+      "bucketRemovalTargets": [
+        "ours"
+      ],
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "UNKNOWN",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "remaining": [],
+      "residuals": [
+        "project"
+      ],
+      "scenario": "lost_inverse_ack",
+      "status": "BUILD_UNCONFIRMED",
+      "uploadCount": 1,
+      "writes": [
+        "bucket_add",
+        "repository_add",
+        "project_add",
+        "bucket_remove",
+        "repository_remove",
+        "project_remove"
+      ]
+    }
+  ],
+  "review": "d881b3c0baccfa07c225a0edfdc51c7cdca5d1f1",
+  "source": "4af20dc23903a3bf9aaf93c53e5c9f4b1cf31ae4"
+}

@@ -85,3 +85,26 @@ Use only synthetic identities in the fixture, in-memory provider state, the pinn
 | 15:12 | [Driver review](assignment_review.py) with [recorded results](assignment_results.json), SHA-256 719c4b1dff5da1bb0a623b1f8dccf3ca18ef34816222bb1f0ff94c9422db1126 | Two runs matched. Three ownership violations, two foreign removals, one false success. No real membership touched. Blocked before scheduling. |
 | 15:12 onward | Source, syntax, tabnanny, architecture, baseline, documentation consistency, 25 governance tests and whitespace checks | Local review only. No UI, runtime or database edit. App lint, build and browser QA inapplicable. Engineering must resolve bucket ownership and revalidate real request formats, deadlines and cleanup budgets after separate local approval. |
 | Decision | Owner controls implementation and each future live scope | No correction implemented. No scheduling, spend, live authorization or acceptance change. The next observable result is refusal to remove in all three cases with the ordinary owned inverse still working. |
+
+## Approved local bucket correction · December 19
+
+Owner approved implementing and testing only the [bucket ownership correction](ASSIGNMENT_REVIEW.md) at governance d881b3c0baccfa07c225a0edfdc51c7cdca5d1f1 and focused backend 847799f6e1a5e2d60abeb1cdc91d8fcae17d0073. APP-013 / 3A / P08 / SA1. Preserve the accepted 2B job, approved payment policy, one authentic matching Sandbox event, persisted unlocked gate, negative and replay checks and owner acceptance. Safe temporary access is an internal prerequisite for the diagnostic Build that precedes this journey. The recorded 15 scenarios show three ownership failures, two foreign removals and one false success.
+
+- [x] In SA1 transport.py and build.py replace Build bucket CLI binding edits with fixed version-aware Storage reads and etag-bound writes for the same bucket and principal. Verify the exact delta and fresh readback. Persist only operation-bound proof. Keep qualification and other grants unchanged.
+- [x] Use launch.py reservations, private journal and cleanup markers. Require matching durable proof before the inverse, reject uncertain or replaced access and verify restoration independently. Bound both phases under existing ceilings and preserve unrelated cleanup.
+- [x] Exercise the native serialization boundary and proof-only driver in test_release.py. Recheck all 15 cases with the existing offline harness, including loss, restart, drift, concurrency after final read, interrupted persistence, timeout, invalid output, repeated closeout, ordinary success and exact limits. Refresh only affected manifests. Preserve historical results.
+- [x] Record comparison, limitations, test results and review instructions in this folder and update the five handoff documents. Stop at a local review commit. Revert the scoped changes together to withdraw them.
+
+Engineering owns the correction. Owner controls each subsequent live decision. Use synthetic responses and disposable local journals only. No credential use, live provider, service, IAM, billing, customer, SQL, payment, deployment, browser or schedule change. Release DISABLED. No UI or schema change, so no browser or live database QA. Run Python unittest release, qualification, integration and lifecycle, tabnanny and source checks, offline npm test, build, lint, arch:check, both governance wrappers, 25 regression tests and whitespace checks. No scope deviation.
+
+### Local correction readiness · December 19, 2026 UTC
+
+[Review and limitations](BUCKET_CORRECTION.md). Tested backend 4af20dc23903a3bf9aaf93c53e5c9f4b1cf31ae4 on the focused recovery branch. Engineering checked the following evidence. The owner controls any later live approval.
+
+| Evidence time | Check | Outcome |
+| --- | --- | --- |
+| 15:15–15:17 | Original defect, source pair, Storage v1 request and response contract, offline application regression | Disposable build, lint and architecture passed. Jest 2,706 passed and three skipped. No application, database or UI change. No live or browser QA. |
+| 15:19–15:23 | transport.py, build.py, launch.py, test_release.py, private proof lifecycle, simulated late and concurrent writes | Six bucket regressions passed. 129 SA1 tests passed in 79.244 seconds and the separate native source provenance test passed. Actual SDK configuration, identity, credentials, access, endpoint behavior and live cleanup UNKNOWN. |
+| 15:21–15:24 | Python syntax, tabnanny, ten manifest files, dependency and committed source checks | 407 path-based references checked plus the existing qualification validators. All 14 committed files matched. No old source authority applies. |
+| 15:24 | [Offline comparison](bucket_results.json) SHA-256 0a2e6956f363124acc6ffe4dadac409ef332b8ad26efc085524bdeb3e0a75790 | Two identical replays. All three formerly unsafe membership removals refused. The remaining 12 cases matched the historical record exactly. No live launch readiness inferred. |
+| Final review | Governance baseline, cross-repository consistency, 25 governance tests, architecture and whitespace | Local review complete. Next verify the new request budget and provider assumptions before scheduling. Keep the relative session unscheduled and all live actions on hold. |
