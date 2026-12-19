@@ -1,0 +1,120 @@
+{
+  "complete": {
+    "counts": {
+      "cache": 1,
+      "cli": 10,
+      "https": 15,
+      "sql": 0
+    },
+    "receipt": true,
+    "registryMetadata": 2,
+    "repositoryRequests": 1,
+    "status": "BUILD_PREREQUISITES_QUALIFIED"
+  },
+  "governanceBase": "8af628008468efbae5a177ecdf67b319adaaf18f",
+  "liveAuthorized": false,
+  "manifest": "a006c7853be03883cd3f8a53320a257637e1ab4c54e0e4e4d68c2046f223a6c8",
+  "missingOne": {
+    "artifactregistry.dockerimages.get": {
+      "counts": {
+        "cache": 1,
+        "cli": 10,
+        "https": 12,
+        "sql": 0
+      },
+      "receipt": false,
+      "registryMetadata": 0,
+      "repositoryRequests": 1,
+      "status": "QUALIFICATION_UNKNOWN"
+    },
+    "artifactregistry.repositories.get": {
+      "counts": {
+        "cache": 1,
+        "cli": 10,
+        "https": 12,
+        "sql": 0
+      },
+      "receipt": false,
+      "registryMetadata": 0,
+      "repositoryRequests": 1,
+      "status": "QUALIFICATION_UNKNOWN"
+    },
+    "artifactregistry.repositories.getIamPolicy": {
+      "counts": {
+        "cache": 1,
+        "cli": 10,
+        "https": 12,
+        "sql": 0
+      },
+      "receipt": false,
+      "registryMetadata": 0,
+      "repositoryRequests": 1,
+      "status": "QUALIFICATION_UNKNOWN"
+    },
+    "artifactregistry.repositories.setIamPolicy": {
+      "counts": {
+        "cache": 1,
+        "cli": 10,
+        "https": 12,
+        "sql": 0
+      },
+      "receipt": false,
+      "registryMetadata": 0,
+      "repositoryRequests": 1,
+      "status": "QUALIFICATION_UNKNOWN"
+    },
+    "artifactregistry.tags.get": {
+      "counts": {
+        "cache": 1,
+        "cli": 10,
+        "https": 12,
+        "sql": 0
+      },
+      "receipt": false,
+      "registryMetadata": 0,
+      "repositoryRequests": 1,
+      "status": "QUALIFICATION_UNKNOWN"
+    },
+    "artifactregistry.tags.list": {
+      "counts": {
+        "cache": 1,
+        "cli": 10,
+        "https": 12,
+        "sql": 0
+      },
+      "receipt": false,
+      "registryMetadata": 0,
+      "repositoryRequests": 1,
+      "status": "QUALIFICATION_UNKNOWN"
+    }
+  },
+  "previousMissingTagStatus": "BUILD_PREREQUISITES_QUALIFIED",
+  "proofOnly": true,
+  "source": "4736bd99b1c19811c71fba9f7c9ef09b345df0b4",
+  "unchangedBuildCases": [
+    "interrupted_lost_submit",
+    "last_success",
+    "late_slow",
+    "lost_submit",
+    "normal",
+    "tag_denied",
+    "working"
+  ],
+  "unchangedOwnershipCases": [
+    "success",
+    "restart",
+    "preexisting",
+    "visibility_unknown",
+    "quota_missing",
+    "submission_interruption",
+    "lost_bucket_ack",
+    "rejected_then_other_grant",
+    "bucket_replaced",
+    "after_absence",
+    "lost_repository_ack",
+    "repository_replaced",
+    "lost_project_ack",
+    "project_replaced",
+    "lost_inverse_ack"
+  ]
+}
