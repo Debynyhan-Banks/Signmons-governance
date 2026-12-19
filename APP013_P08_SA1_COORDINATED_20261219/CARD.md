@@ -51,3 +51,13 @@ The source pair above applies throughout. No executable decision, credential act
 At 15:03:03 UTC the owner confirmed the single immediate lookup, attendance and no overlap. [Decision and reservation](PARENT_DECISION.json) e6a72d7 binds governance 445823f and focused backend 847799f. One invocation at 15:04:00. [Result](PARENT_RESULT.json) STANDALONE. Successful exit and unchanged configuration check at 15:04:01. No second call or reusable authorization. See [evidence and interpretation](VISIBILITY.md).
 
 Engineering verified the source, 882 SDK file hashes, scope, admission and completion times, command count and closeout status. The earlier parent uncertainty is resolved. The company owner controls further live decisions. Project policy visibility and effective quota access remain UNKNOWN. No change to the customer criterion, accepted milestones or disabled release. No scope deviation.
+
+### December 19 · Approved Safari evaluation after project verification
+
+Governance 2c80937, backend 847799f. The owner approved one read-only Safari check of the project permission and applicable allow, deny and principal boundary policies. Same 3A criterion and blocker. [Evaluation 1 evidence and review](PROJECT_ACCESS.md) observed at approximately 15:07 UTC.
+
+- [x] Verify company operator, project, custom principal and single permission. Submit once and review all three policy summaries and expanded project allow details.
+- [x] Record the missing grant and no reported deny or principal boundary. No visible unknown result. Approval consumed. No write, refresh or automated receipt.
+- [x] Check the governance baseline, documentation, 25 regression tests, backend wrapper, architecture, source integrity and whitespace. Browser QA covered the approved console result. Documentation only, no application build, lint, runtime or database changes.
+
+Engineering next reviews coordinated temporary access and safe removal against the observed evidence. Current automated qualification, fresh operator coverage and cleanup remain unproved. The owner controls scheduling, spend and live approvals. No new scope or acceptance. No scope deviation.
