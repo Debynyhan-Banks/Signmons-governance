@@ -1,0 +1,496 @@
+"""Offline BQ21 Build review. No SDK command, credential store, cloud call or Build."""
+from pathlib import Path
+import datetime as dt
+import copy, fcntl, io, json, os, subprocess, sys, tarfile, tempfile
+from unittest.mock import patch
+from types import SimpleNamespace
+
+if not __debug__ or not sys.flags.isolated or not sys.flags.dont_write_bytecode:
+    raise RuntimeError('Assertions required')
+G = Path.cwd()
+B = G.parent / 'signmons-backend-r08-recovery'
+tool = B / 'evidence/APP-013/p08-sa1-release-local-20261129'
+anchor = '0fb1e153ad5d00d1acb50a191a365fa6f5820f57'
+prefix = 'APP013_P08_SA1_BQ21_'
+review = prefix + 'BUILD_'
+def audit(event, args):
+    if event.startswith("socket.") or event in ('os.system','os.exec','os.posix_spawn','sqlite3.connect'):
+        raise AssertionError('Network or shell call refused')
+    if event == 'subprocess.Popen':
+        assert args[0] == '/usr/bin/git' and args[1][1] in ('show','cat-file','ls-tree','rev-parse')
+    if event == 'open' and isinstance(args[0], (str, bytes)):
+        assert not any(p in os.fsdecode(args[0]) for p in ('/.config/gcloud','/.aws/','/.netrc','credentials.db','access_tokens.db'))
+
+sys.addaudithook(audit)
+sys.path.insert(0, str(tool))
+import build, artifact, contract as c, launch, transport as t, test_release as fixtures
+def read(name):
+    data = subprocess.check_output(['/usr/bin/git','show',anchor+':'+name], cwd=G)
+    assert data == c.local_bytes(G/name)
+    return c.strict_json(data,1048576)
+
+def stamp(s):
+    return dt.datetime.fromtimestamp(s,dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+def sha(f):
+    return c.digest(Path(f).read_bytes())
+
+def check_archive(original, upload, node):
+    def entries(raw):
+        with tarfile.open(fileobj=io.BytesIO(raw),mode='r:gz') as source:
+            return {m.name:(m.mode,source.extractfile(m).read()) for m in source}
+    old, new = entries(original), entries(upload)
+    assert old.keys()==new.keys() and len(old)==416
+    assert [k for k in old if old[k]!=new[k]]==['Dockerfile']
+    mode, docker = old['Dockerfile']
+    assert docker.count(b'FROM node:22-bookworm-slim AS ')==2
+    assert new['Dockerfile']==(mode,docker.replace(b'FROM node:22-bookworm-slim AS ',b'FROM '+node.encode()+b' AS '))
+
+ref = dict(commit=anchor,path=prefix+'QUALIFICATION_RECEIPT_20261220.json')
+ref['sha256'] = sha(G/ref['path'])
+q = read(ref['path'])
+observations = q['observations']
+source = read(prefix+'FINAL_PLAN_20261220.json')
+result = read(prefix+'RESULT_20261220.json')
+close = read(prefix+'LOCAL_CLOSEOUT_20261220.json')
+iam = read('APP013_P08_SA1_IT1_R6_TR73_PLAN_20261220.json')
+session = read('APP013_P08_TR73_DECISION_20261220.json')
+cred = read('APP013_P08_TR73_RESULT_20261220.json')
+purge = read('APP013_P08_TR73_LOCAL_CLOSEOUT_20261220.json')
+assert cred['operationId']==purge['operationId']==session['operationId']
+assert cred['status']=='VALID_THROUGH_CUTOFF' and purge['rootAbsent'] and purge['workerExitConfirmed']
+assert cred['validThrough']==observations['credentialCoveredUntil']==source['window']['purgeEnd']
+assert observations['credentialCoverageScope']=='THIS_QUALIFICATION_ONLY'
+assert q['targetOperationId']=='eae6db4c-7c13-5c1a-9036-1853011bb718'
+assert c.digest(q)=='ae77b1fc188cfd8e796c0c487cf587c4baf85c1229177a3ad640be9d4f1e6ff6'
+assert source==dict(read(prefix+'PLAN_CANDIDATE_20261220.json'),decision=source['decision'])
+owner = read(source['decision']['path'])
+assert c.strict_json(c.read_receipt(source['decision']))==owner
+assert owner['operationId']==q['operationId'] and owner['scopeSha256']==q['stageScopeSha256']
+assert owner['decision']=='APPROVE_EXACT_SA1_BUILD_QUALIFY' and owner['externalActionAuthorized'] is True
+assert close['workerExitConfirmedByTool'] and close['globalReleaseLockPreserved']
+assert source['window']['start']==iam['qualificationStart']<=q['checkedAt']<=close['completedAt']<cred['validThrough']
+assert result['result']['counts']=={k:sum(r['kind']==k for r in result['reservedCalls']) for k in source['limits']}
+assert result['result']['counts']==dict(cli=10,https=21,cache=1,sql=0)
+assert observations['bucketSoftDeleteSeconds']=='604800'
+assert observations['bucketLifecycleRules']==observations['repositoryCleanupPolicies']==0
+assert result['result']['receipt']==q and result['result']['residuals']==[]
+assert result['finalPlanSha256']==sha(G/(prefix+'FINAL_PLAN_20261220.json'))
+assert close['rootAbsent'] and close['beforePurgeEnd'] and close['noRetry']
+assert close['operationId']==source['operationId']==q['operationId']
+assert c.digest(source['inventory'])==q['inventorySha256']
+assert c.digest({k:v for k,v in source.items() if k!='decision'})==q['stageScopeSha256']
+assert source['resources']['targetOperationId']==q['targetOperationId']
+assert source['resources']['qualifiedUntil']==q['qualifiedUntil']
+assert subprocess.check_output(['/usr/bin/git','rev-parse','HEAD'],cwd=B).decode().strip()==source['toolCommit']
+assert c.verify_local() and c.strict_json(c.local_bytes(tool/'release-binding.json'))==c.DISABLED
+assert source['sourceCommit']==artifact.SOURCE and session['reachableUntil']>iam['expiry'] and session['noOverlapConfirmed']
+renewal=read('APP013_P08_SA1_IT1_R6_TR73_RESULT_20261220.json')
+cleanup=read('APP013_P08_SA1_IT1_R6_TR73_LOCAL_CLOSEOUT_20261220.json')
+assert renewal['operationId']==iam['operationId']==cleanup['operationId']
+assert renewal['scopeSha256']==c.digest(iam) and renewal['observation']['outcome']=='REPAIR_VERIFIED'
+assert cleanup['rootAbsent'] and cleanup['workerExitConfirmed'] and cleanup['beforePurgeEnd']
+assert purge['completedAt']<iam['start']<=renewal['completedAt']<=cleanup['completedAt']<iam['qualificationStart']
+assert read('APP013_P08_TR73_SCOPE_20261220.json')['boundWindow']['reachableUntilIfConfirmed']==session['reachableUntil']
+S = c.timestamp(iam['buildStart'])
+window = dict(zip(c.WINDOW_KEYS,[stamp(S+delta) for delta in c.OFFSETS['BUILD']]))
+assert window['purgeEnd']==q['qualifiedUntil'] and c.timestamp(iam['expiry'])==S+3540
+assert c.timestamp(observations['credentialCoveredUntil'])<S
+op = q['targetOperationId']
+inputs = observations['resolvedInputs']
+original = artifact.reconstruct()
+upload,pins = artifact.prepared_upload(op,inputs,original)
+check_archive(original,upload,inputs['node'])
+assert artifact.prepared_upload(op,inputs,original)==(upload,pins)
+request = artifact.build_request(op,inputs)
+assert c.digest(request)==pins['templateSha256']
+resources = dict(projectNumberSha256=observations['projectNumberSha256'],
+                 billingAccountSha256=observations['billingAccountSha256'],
+                 qualificationResourcesSha256=q['resourcesSha256'],resolvedInputs=inputs,upload=pins)
+# Every candidate is inert. The historical maximum is only a proposed decision amount.
+candidate = dict(source,stage='BUILD',operationId=op,window=window,limits=dict(c.LIMITS['BUILD']),
+                 allowanceUsd=1,qualification=ref,decision=None,resources=resources,
+                 retention=dict(source['retention'],privatePurge=window['purgeEnd']))
+candidate['inventory'] = t.vectors(candidate)
+assert not os.path.lexists(launch.canonical_root(candidate))
+assert candidate['execution']=='EXTERNAL' and candidate['decision'] is None
+assert not any(os.path.lexists(G/(review+n+'_20261220.json')) for n in ('OWNER_DECISION','FINAL_PLAN','RESULT'))
+
+# The coordinated runner uses HTTPS for policy edits. Preserve the reviewed
+# qualification, helper and identity SDK files. Do not import obsolete write commands.
+helper = read('APP013_P08_TR73_SCOPE_20261220.json')
+renewal_package = read('APP013_P08_SA1_IT1_R6_TR73_EXECUTION_PACKAGE_20261220.json')
+assert helper['sourceCommit']==source['toolCommit']==renewal_package['sourceCommit']=='6f77aee3afcfe03180ffff0c72667a548a9e9d85'
+assert c.digest(helper)==cred['scopeSha256']==session['scopeSha256']
+assert iam['packageSha256']==sha(G/'APP013_P08_SA1_IT1_R6_TR73_EXECUTION_PACKAGE_20261220.json')
+assert renewal['observation']['policyDeltaVerified'] and all(renewal['observation']['finalPermissions'].values())
+assert all(row['beforePurgeEnd'] and row['workerExitConfirmed'] and row['rootAbsent'] and not row['retry']
+           for row in (purge,cleanup))
+assert not os.path.lexists(close['canonicalRoot']) and close['beforeCleanupEnd']
+assert sha(G/ref['path'])=='ae77b1fc188cfd8e796c0c487cf587c4baf85c1229177a3ad640be9d4f1e6ff6'
+assert sha(G/(prefix+'LOCAL_CLOSEOUT_20261220.json'))=='2d3bddd9df0f388b597b67950201df65d53d1308e8c744c75a6b4224dfb88cab'
+assert sha(G/(prefix+'RESULT_20261220.json'))=='24553d4ca4729009681b2f84e430b27fbf2a3c5e0d0a97ea2afbc47b01e947bb'
+assert close['providerCleanupCalls']==0 and not close['credentialCachePurged']
+assert not os.path.lexists('/private/tmp/signmons-it1-r6-'+iam['operationId'])
+assert not os.path.lexists('/private/tmp/signmons-tr73-'+session['operationId'])
+assert c.digest(renewal)=='47d33018e87b38e6a8c913fb18accf816f4878aaa976b70a617818cc051aa61d' and c.digest(cleanup)=='3f17be3a7caa474bbe7e09516e727fdffcdc5a90119e3ea5b6ba958ec1667453'
+assert c.digest(cred)=='abc35fde5fae3f3fdf052d576f932ef3af71c5f0e24eb463456100bf68209de9' and c.digest(session)=='631b6ddf55bc38dd867644a4eaa985f8e6ec2a5999aa353758fbf38f3e3d6fac'
+assert c.digest(iam)=='c2eeafe534e6fd366a3272ff7ed20bc37d1ceaf461237966c0f3b02aee399836' and c.digest(source)=='862dcbb9c6d40d7c3e6f0e07e7ed43ded8b86599ec70beefc13861dbffd6bfbd'
+assert c.digest(owner)==source['decision']['sha256'] and source['decision']['commit']=='1fb0086bc497ed63ea72876311cbc155a868020f'
+assert c.digest(purge)==read('APP013_P08_SA1_IT1_R6_TR73_DECISION_20261220.json')['credentialCloseoutSha256']
+assert result['attemptSha256']==c.digest(dict(operationId=source['operationId'],planSha256=c.digest(source)))
+assert result['scopeSha256']==q['stageScopeSha256'] and result['sourceCommit']==source['toolCommit']
+assert q['status']==result['result']['status']==close['qualificationStatus']=='BUILD_PREREQUISITES_QUALIFIED'
+assert owner['scopeSha256']==q['stageScopeSha256'] and c.digest(c.read_receipt(source['decision']))==source['decision']['sha256']
+assert q['operationId']==result['result']['operationId'] and len(result['reservedCalls'])==result['result']['calls']==32
+assert all(not v['cleanup'] and v['kind']==source['inventory'][v['name']]['kind'] for v in result['reservedCalls'])
+assert source['inventory']==t.vectors(source) and source['stage']=='BUILD_QUALIFY'
+assert S==c.timestamp(session['start'])+57*60==c.timestamp('2026-12-20T14:19:03Z')
+assert c.timestamp(session['reachableUntil'])==S+3780
+assert window['purgeEnd']=='2026-12-20T15:17:03Z'
+assert source['toolCommit']==session['sourceCommit'] and source['sourceManifestSha256']==q['sourceManifestSha256']
+identity=read('APP013_P08_SA1_QUOTA_REMEDY_20261219/assignment.json')
+assert identity['projectNumberSha256']==t.PROJECT_PIN==resources['projectNumberSha256']
+assert identity['accountIdSha256']==t.ACCOUNT_PIN==renewal_package['accountIdSha256']
+assert identity['binding']['members']==[t.MEMBER] and identity['binding']['role']==t.QUOTA_ROLE
+assert identity['permission']==t.QUOTA_PERMISSION and identity['operation']!=op
+sdk_files = {}
+for group in (source['sdkReview']['files'],helper['sdkFiles'],renewal_package['sdkFiles']):
+    for path,pin in group.items():
+        assert Path(path).is_relative_to('/opt/homebrew') and sdk_files.setdefault(path,pin)==pin==sha(path)
+assert len(sdk_files)==1330
+for item in ('config/config_helper','auth/list','auth/print_access_token','iam/roles/describe','iam/service_accounts/describe'):
+    assert any(n.endswith('/surface/'+item+'.py') for n in sdk_files)
+candidate['sdkReview']=dict(source['sdkReview'],files=sdk_files)
+assert candidate['inventory']['owner_refresh']['args']==['config','config-helper','--account='+c.OWNER,
+              '--min-expiry=3570s','--format=json','--quiet','--verbosity=none']
+assert candidate['limits']==dict(cli=40,https=220,cache=2,sql=0)
+assert t.BUILD_RESERVE==dict(cli=12,https=28,cache=1)
+assert all(candidate['inventory'][kind+suffix]['kind']=='https' for kind,_ in t.GRANTS
+           for suffix in ('_add','_remove','_policy'))
+
+# Reconstruct from the committed seal and compare with the independent candidate above.
+coordinated='APP013_P08_SA1_COORDINATED_20261219/'
+sealed=read(coordinated+'TR73_PLAN.json')
+seal=read(coordinated+'TR73_schedule.json')
+assert c.digest(sealed)==seal['planSha256'] and sealed['review']['sessionId']==seal['sessionId']
+assert sealed['renewal']==iam and sealed['credential']==helper and sealed['BUILD_QUALIFY']==source['window']
+assert sealed['BUILD']==window and sealed['review']['operations']['BUILD']==op
+assert sealed['review']['operations']['BUILD_QUALIFY']==q['operationId']
+assert sha(G/(coordinated+'on_demand_73.py'))==sealed['review']['plannerSha256']
+assert c.digest(sealed['review'])==session['reviewSha256']
+comparison=read(coordinated+'session_results.json')['stages']['BUILD']
+assert len(candidate['inventory'])==comparison['count']==36
+assert c.digest(candidate['inventory'])==comparison['inventorySha256']
+assert t.BUILD_POLLS==164 and t.BUILD_POLL_SPAN==1336
+assert candidate['limits']==comparison['limits']
+assert all(c.timestamp(window[k])==c.timestamp(session['start'])+v for k,v in comparison['secondsFromStart'].items())
+assert source['inventory']['owner_permissions']==candidate['inventory']['owner_permissions']
+times,mode=launch.validate(candidate,'BUILD')
+assert mode=='run' and launch.validate(candidate,'BUILD_CLOSEOUT')[1]=='closeout'
+assert times['cleanupEnd']<=c.timestamp(q['qualifiedUntil']) and times['purgeEnd']<c.timestamp(iam['expiry'])
+assert c.qualification_receipt(candidate,q,times)==q
+try:
+    t.authorize_native(candidate,'run')
+except c.Stop as e:
+    assert str(e)=='RECEIPT_REFERENCE', e
+else:
+    raise AssertionError('Unapproved plan accepted')
+# Exercise the real source/receipt validator. Only the test owner decision is synthetic.
+scope = c.digest({k:v for k,v in candidate.items() if k!='decision'})
+legacy=dict(owner=source['owner'],operationId=op,scopeSha256=scope,
+            externalActionAuthorized=True,decision='APPROVE_EXACT_SA1_BUILD')
+# Illustrate required attestations in memory. They are not live findings.
+claims=dict(visibility='COMPLETE_ALLOW_DENY_NO_CONFLICT',cleanup='VERIFIED_THROUGH_PURGE',
+            role=t.QUOTA_ROLE,principal=t.MEMBER,quotaStart=window['start'],quotaEnd=window['purgeEnd'],
+            accountIdSha256=t.ACCOUNT_PIN,ownerRefreshOnce=True)
+def authorize_mock(payload, phase):
+    fixture=c.canonical(payload).encode()
+    decision=dict(commit='0'*40,path='APP013_P08_SA1_LOCAL_FIXTURE.json',sha256=c.digest(fixture))
+    real=c.read_receipt
+    def read_mixed(d):
+        return fixture if d==decision else real(d)
+    with patch.object(c,'read_receipt',side_effect=read_mixed):
+        return t.authorize_native(dict(candidate,decision=decision),phase)
+for phase in ('run','closeout'):
+    assert authorize_mock(dict(legacy,coordinatedReview=claims),phase)==times
+
+def fails(fn,expected):
+    try:
+        fn()
+    except c.Stop as exc:
+        assert str(exc)==expected, exc
+        return
+    raise AssertionError(expected)
+fails(lambda:c.qualification_receipt(candidate,q,dict(times,cleanupEnd=c.timestamp(q['qualifiedUntil'])+1)),'QUALIFICATION_BINDING')
+fails(lambda:c.qualification_receipt(candidate,dict(q,targetOperationId=q['operationId']),times),'QUALIFICATION_BINDING')
+fails(lambda:c.qualification_receipt(candidate,dict(q,checks=dict(q['checks'],owner=False)),times),'QUALIFICATION_FACTS')
+fails(lambda:launch.validate(dict(candidate,limits=dict(candidate['limits'],cache=1)),'BUILD'),'STAGE_BRANCH_BUDGET')
+fails(lambda:launch.validate(dict(candidate,window=dict(window,purgeEnd=stamp(S+3481))),'BUILD'),'STAGE_WINDOW')
+
+for phase in ('run','closeout'):
+    fails(lambda: t.authorize_native(candidate,phase),'RECEIPT_REFERENCE')
+    fails(lambda: authorize_mock(legacy,phase),'BUILD_OWNER_APPROVAL')
+    for key in claims:
+        altered=dict(claims)
+        del altered[key]
+        fails(lambda: authorize_mock(dict(legacy,coordinatedReview=altered),phase),'BUILD_OWNER_APPROVAL')
+fails(lambda:launch.validate(dict(candidate,limits=dict(candidate['limits'],https=219)),'BUILD'),'STAGE_BRANCH_BUDGET')
+prior_inventory=read('APP013_P08_SA1_BQ20_BUILD_PLAN_CANDIDATE_20261219.json')['inventory']
+assert candidate['inventory']==dict(prior_inventory,owner_permissions=source['inventory']['owner_permissions'])
+fails(lambda:launch.validate(dict(candidate,inventory=prior_inventory),'BUILD'),'BUILD_INVENTORY')
+fails(lambda:launch.validate(dict(candidate,allowanceUsd=2),'BUILD'),'STAGE_ALLOWANCE')
+fails(lambda:launch.validate(dict(candidate,inventory=source['inventory']),'BUILD'),'BUILD_INVENTORY')
+fails(lambda:c.qualification_receipt(candidate,read('APP013_P08_SA1_BQ20_QUALIFICATION_RECEIPT_20261219.json'),times),'QUALIFICATION_BINDING')
+# Inspect the real serializer with the HTTP transport replaced in memory.
+def check_wire():
+    native=object.__new__(t.NativeTransport)
+    native.p,native.context,native.closed=candidate,{},False
+    native.owner_token,native.build_token='FIXTURE_OWNER','FIXTURE_BUILD'
+    native.upload_bytes=upload
+    def exchange(name,variables,reply,cleanup=False):
+        native.active=(name,variables)
+        with patch.object(t,'bounded_http',return_value=(200,{},c.canonical(reply).encode())) as http:
+            result=native.http_call(name,variables,0,cleanup=cleanup)
+            http.assert_called_once()
+            method,url,body,headers,_=http.call_args.args
+            assert headers['x-goog-user-project']=='signmons'
+            assert headers['Authorization']=='Bearer '+('FIXTURE_BUILD' if name=='principal_permissions' else 'FIXTURE_OWNER')
+            return result,method,url,body
+    before={'version':3,'etag':'aW5pdA==','bindings':[
+        {'role':build.LOG_WRITER,'members':['user:prior@example.invalid']}],
+        'auditConfigs':[{'service':'allServices','auditLogConfigs':[{'logType':'ADMIN_READ'}]}]}
+    granted=build.project_edit(before,candidate,False)
+    expected_quota={'role':t.QUOTA_ROLE,'members':[t.MEMBER],'condition':{
+        'title':'SA1-quota-'+op,'expression':"request.time >= timestamp('2026-12-20T14:19:03Z') && request.time < timestamp('2026-12-20T15:17:03Z')"}}
+    assert granted['bindings']==[{'role':build.LOG_WRITER,'members':['user:prior@example.invalid',t.MEMBER]},expected_quota]
+    changed=dict(granted,etag='YWRkZWQ=')
+    restored=build.project_edit(changed,candidate,True)
+    assert restored==dict(before,etag=changed['etag'])
+    native.operation=SimpleNamespace(j=dict(projectBeforeSha256=build.project_stamp(before),
+                                             projectGrantSha256=build.project_stamp(changed)))
+    for removing,current,expected in [(False,before,granted),(True,changed,restored)]:
+        value,method,url,body=exchange('project_policy',{},current,removing)
+        assert value==current and method=='POST' and url.endswith('/projects/signmons:getIamPolicy')
+        assert json.loads(body)=={'options':{'requestedPolicyVersion':3}}
+        name='project_remove' if removing else 'project_add'
+        reply=dict(expected,etag='cmVtb3ZlZA==' if removing else 'YWRkZWQ=')
+        value,method,url,body=exchange(name,{},reply,removing)
+        assert value==reply and method=='POST' and url.endswith('/projects/signmons:setIamPolicy')
+        assert json.loads(body)=={'policy':expected,'updateMask':'bindings,etag'}
+    for kind,required in [('project',['logging.logEntries.create','serviceusage.services.use']),
+                          ('repository',['artifactregistry.repositories.uploadArtifacts','artifactregistry.repositories.downloadArtifacts'])]:
+        reply={'permissions':required[::-1]}
+        value,method,url,body=exchange('principal_permissions',dict(kind=kind),reply)
+        assert method=='POST' and url.endswith('/signmons:testIamPermissions') and value==reply
+        assert json.loads(body)=={'permissions':required}
+    _,method,url,body=exchange('upload',{}, {})
+    assert method=='POST' and 'ifGenerationMatch=0&name=source%2Fsa1-'+op+'.tar.gz' in url and body==upload
+    _,method,url,body=exchange('submit',dict(generation='123'),{})
+    assert url=='https://cloudbuild.googleapis.com/v1/projects/signmons/locations/global/builds?projectId=signmons'
+    assert method=='POST' and json.loads(body)==artifact.build_request(op,inputs,'123')
+    fails(lambda:exchange('submit',dict(generation=''),{}),'SOURCE_GENERATION')
+    return expected_quota
+
+quota=check_wire()
+class Rehearsal(fixtures.Ports):
+    def build(self,status='SUCCESS'):
+        value=super().build(status)
+        value['results']['buildStepImages']=[inputs['builder'].split('@')[1]]*2
+        return value
+
+# Use synthetic numbers only in the proof runner. The actual pins were checked above.
+def exercise(case):
+    proof=dict(candidate,execution='PROOF_ONLY',resources=dict(resources,projectNumberSha256=c.digest('123456789012')))
+    ports=Rehearsal(proof,upload)
+    before=copy.deepcopy(ports.policy)
+    if case=='missing_quota':
+        ports.overrides['principal_permissions']=iter([
+            {'permissions':['artifactregistry.repositories.uploadArtifacts','artifactregistry.repositories.downloadArtifacts']},
+            {'permissions':['logging.logEntries.create']}]).__next__
+    if case=='unknown_explanation':
+        ports.overrides['quota_explanation']={'state':'UNKNOWN'}
+    if case=='missing_coverage':
+        ports.overrides['cache']={'horizonVerified':False}
+    if case=='stale_role':
+        ports.role['includedPermissions'].append('unexpected')
+    if case=='expired_build_token':
+        ports.overrides['build_token']=dict(principal=t.IDENTITY,expiresAt=S+480)
+    if case=='lost_project_ack':
+        def lost():
+            ports.project_write(False)
+            raise TimeoutError('PRIVATE_SENTINEL')
+        ports.overrides['project_add']=lost
+    if case=='later_project_writer':
+        def conflict():
+            ports.policy['etag']='bGF0ZXI='
+            ports.policy['bindings'].append({'role':'roles/viewer','members':['user:later@example.invalid']})
+            raise KeyboardInterrupt()
+        ports.overrides['build_token']=conflict
+    if case=='lost_upload':
+        ports.fail=('upload',False)
+    if case=='lost_submit':
+        ports.fail=('submit',False)
+    if case=='tag_refused':
+        ports.fail=('registry',False)
+    if case=='final_poll':
+        ports.overrides['poll']=iter([ports.build('WORKING')]*(t.BUILD_POLLS-1)+[ports.build()]*3).__next__
+    now=[S]
+    def pause(delay):now[0]+=delay
+    base_call=ports.call
+    owner_requests=[]
+    def checked_call(name,variables,deadline,cleanup):
+        value=base_call(name,variables,deadline,cleanup)
+        if name=='owner_permissions':
+            kind=variables['kind']
+            owner_requests.append(kind)
+            assert not cleanup and set(value['permissions'])==set(t.PERMISSIONS[kind])
+            if case=='owner_missing_'+kind:
+                return {'permissions':value['permissions'][:-1]}
+            if case=='owner_delay' and kind=='identity':
+                pause(450)
+        return value
+    ports.call=checked_call
+    with tempfile.TemporaryDirectory(dir='/private/tmp') as tmp:
+        root=Path(tmp).resolve()
+        def drive(stage):
+            return launch.execute(proof,stage,ports=ports,root=root,clock=lambda:now[0],
+                                  monotonic=lambda:now[0]-S,pause=pause)
+        now[0]=times['cutoff']
+        fails(lambda:drive('BUILD'),'BUILD_START_CUTOFF')
+        assert not ports.calls and not (root/'attempt.json').exists()
+        now[0]=S
+        if case=='recovery':
+            with patch.object(build.Build,'cleanup',side_effect=KeyboardInterrupt):
+                try:drive('BUILD')
+                except KeyboardInterrupt:pass
+                else:raise AssertionError('Expected simulated interruption')
+            assert all(ports.members.values()) and not (root/'result.json').exists()
+            primary={'status':'SIMULATED_INTERRUPTION'}
+        else:
+            primary=drive('BUILD')
+        prior=len(ports.calls)
+        names=[n for n,_ in ports.calls]
+        assert names[:4]==['owner','owner_refresh','owner_token','cache']
+        early=case in ('missing_coverage','unknown_explanation','stale_role') or case.startswith('owner_')
+        if case.startswith('owner_missing_'):
+            assert owner_requests[-1]==case.removeprefix('owner_missing_')
+        if case=='owner_delay':assert now[0]-S==450 and len(owner_requests)==4
+        if not early:
+            assert owner_requests==list(t.PERMISSIONS)
+            assert names[:names.index('bucket_add')].count('owner_permissions')==4
+        if early:
+            assert not any(n.endswith('_add') for n in names)
+            assert not set(names).intersection({'build_token','upload','submit'})
+        uploads=case in ('success','recovery','final_poll','lost_upload','lost_submit','tag_refused')
+        assert names.count('upload')==int(uploads)
+        assert names.count('submit')==int(uploads and case!='lost_upload')
+        if uploads:
+            assert names.index('project_add')<names.index('build_token')<names.index('upload')
+            assert names[:names.index('upload')].count('principal_permissions')==2
+            if case!='lost_upload':
+                assert names.index('upload')<names.index('principal_source')<names.index('submit')
+        if case=='final_poll':
+            assert ports.calls.count(('poll',False))==164 and now[0]-S==420+1336
+        if case=='missing_coverage':ports.overrides.clear()
+        independent=drive('BUILD_CLOSEOUT')
+        assert ports.calls[prior:prior+3]==[('owner',True),('owner_token',True),('cache',True)]
+        assert ports.calls.count(('poll',False))<=t.BUILD_POLLS
+        assert ports.calls.count(('poll',True))<=12
+        assert ports.calls.count(('poll',False)) + ports.calls.count(('poll',True)) == sum(n=='poll' for n,_ in ports.calls)
+        assert independent['counts']['cache']==2 and independent['counts']['sql']==0
+        assert all(v<=candidate['limits'][k] for k,v in independent['counts'].items())
+        assert all(ports.calls.count((k+'_remove',True))<=1 for k,_ in t.GRANTS)
+        assert ports.calls.count(('owner_refresh',False))==1
+        if case in ('success','final_poll','recovery'):
+            assert primary['status']==('SIMULATED_INTERRUPTION' if case=='recovery' else 'BUILD_AWAITING_INDEPENDENT')
+            assert independent['status']=='BUILT' and independent['grantsAbsent']
+            assert independent['sourceVerified'] and independent['registryDigestVerified']
+            assert independent['requestSha256']==c.digest(artifact.build_request(op,inputs,'123'))
+        else:
+            assert independent['status']=='BUILD_UNCONFIRMED'
+        if case in ('lost_project_ack','later_project_writer'):
+            assert independent['cleanup']['project']=='UNKNOWN' and 'project' in independent['residuals']
+            assert not independent['grantsAbsent'] and ports.members==dict(bucket=False,repository=False,project=True)
+            assert ('project_remove',True) not in ports.calls
+            if case=='later_project_writer':assert ports.policy['bindings'][-1]['role']=='roles/viewer'
+        else:
+            assert not any(ports.members.values()) and not independent['residuals']
+            assert build.project_stamp(ports.policy,content_only=True)==build.project_stamp(before,content_only=True)
+            assert independent['cleanup']=={kind:('NOT_OWNED' if early else 'VERIFIED_ABSENT') for kind,_ in t.GRANTS}
+        assert 'PRIVATE_SENTINEL' not in ''.join(path.read_text() for path in root.glob('*.json'))
+        count=len(ports.calls)
+        for stage in ('BUILD','BUILD_CLOSEOUT'):
+            try:drive(stage)
+            except (c.Stop,FileExistsError):pass
+            else:raise AssertionError('Replay accepted')
+        assert len(ports.calls)==count
+        with patch.object(launch,'canonical_root',return_value=root):
+            for boundary in ('cutoff','purgeEnd'):
+                fails(lambda:launch.purge(proof,root,clock=lambda:times[boundary]),'PURGE_WINDOW')
+            with (root/'entry.lock').open('r+') as stream:
+                fcntl.flock(stream,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                try:launch.purge(proof,root,clock=lambda:times['cleanupEnd']+1)
+                except BlockingIOError:pass
+                else:raise AssertionError('Purge ignored lock')
+            launch.purge(proof,root,clock=lambda:times['cleanupEnd']+1)
+            assert not os.path.lexists(root)
+        return dict(primary=primary['status'],independent=independent['status'],counts=independent['counts'],
+                    submitted=names.count('submit'),uploaded=names.count('upload'),fixtureRootAbsent=True,
+                    ownerChecks=owner_requests,forwardPolls=ports.calls.count(('poll',False)),
+                    cleanupPolls=ports.calls.count(('poll',True)),grantAttempts=sum(n.endswith('_add') for n in names),
+                    elapsedFixtureSeconds=now[0]-S,cleanup=independent['cleanup'],residuals=independent['residuals'])
+
+with patch.object(fixtures,'NOW',S),patch.object(t,'PROJECT_PIN',c.digest('123456789012')), \
+     patch.object(t,'ACCOUNT_PIN',c.digest('123456789123')),patch.object(t.NativeTransport,'__init__',side_effect=AssertionError('No native execution')):
+    cases={case:exercise(case) for case in ('success','final_poll','missing_coverage','stale_role',
+        'unknown_explanation','missing_quota','expired_build_token','lost_project_ack','later_project_writer',
+        'lost_upload','lost_submit','tag_refused','recovery','owner_delay',
+        *('owner_missing_'+kind for kind in t.PERMISSIONS))}
+assert t.PROJECT_PIN==identity['projectNumberSha256'] and t.ACCOUNT_PIN==identity['accountIdSha256']
+assert scope=='1fa1b71e17bcbdcc15795d3c5582aa0b3ee46b81c52bdf959ef40fe1d57e9a96'
+assert c.digest((json.dumps(candidate,sort_keys=True,indent=2)+'\n').encode())=='1b34c7d0416802f7cd9f2ffb454672497d1aaa919f20caef291392b5e89b780c'
+assert c.digest(original)=='b98b4f0f77d44e4f258b29dd140a6111627e4767bc1c9b2fdd624bf1cb58a6bf'
+assert observations['buildPrincipalAccess']=='PENDING_POST_GRANT'
+assert candidate['decision'] is None and candidate['allowanceUsd']==1
+assert not os.path.lexists(launch.canonical_root(candidate))
+assert request['source']['storageSource']['generation']=='<OWNED_GENERATION>'
+assert request['timeout']=='1200s' and request['queueTtl']=='120s'
+assert set(t.GRANTS)=={('bucket','roles/storage.objectViewer'),('repository','roles/artifactregistry.writer'),
+                       ('project','roles/logging.logWriter')}
+def encode(value):
+    return json.dumps(value,sort_keys=True,indent=2)+'\n'
+evidence=dict(status='LOCAL_REVIEW_ONLY',liveDispatchReady=False,externalActionAuthorized=False,
+              providerCalls=0,realCredentialReads=0,cloudBuilds=0,iamWrites=0,approvedAllowanceUsd=0,
+              proposedAllowanceUsd=candidate['allowanceUsd'],buildPrincipalAccess=observations['buildPrincipalAccess'],
+              quotaPermission='UNKNOWN',credentialCoverageForBuild='UNKNOWN',credentialProofThrough=observations['credentialCoveredUntil'],
+              operationId=op,window=window,iamExpiry=iam['expiry'],qualification=ref,
+              qualificationCheckedAt=q['checkedAt'],qualificationValidUntil=q['qualifiedUntil'],
+              toolCommit=candidate['toolCommit'],sourceCommit=candidate['sourceCommit'],sourceFiles=416,
+              originalBytes=len(original),originalSha256=c.digest(original),upload=pins,
+              changedEntries=['Dockerfile'],replacedFromLines=2,scopeSha256=scope,
+              planFileSha256=c.digest(encode(candidate).encode()),templateFileSha256=c.digest(encode(request).encode()),
+              limits=candidate['limits'],inventorySha256=c.digest(candidate['inventory']),
+              ownerPermissions=sum(len(v) for v in t.PERMISSIONS.values()),pollSpanSeconds=t.BUILD_POLL_SPAN,
+              maxForwardPolls=t.BUILD_POLLS,priorInventoryRefused=True,sealSha256=seal['planSha256'],
+              priorSdkPins=len(source['sdkReview']['files']),sdkPins=len(sdk_files),
+              quotaBinding=quota,cleanupReserve=t.BUILD_RESERVE,inventoryEntries=len(candidate['inventory']),
+              requiredReviewFields=sorted(claims),eachOmissionRefusedInBothPhases=True,
+              syntheticWireChecks=['projectAdd','projectInverse','principalRepository','principalProject','createOnly','submitGeneration'],
+              refusalChecks=['missingDecision','receiptTooShort','foreignTarget','failedOwnerCheck','reducedCacheBudget','extendedPurge',
+                             'legacyDecision','reducedHttpsBudget','excessAllowance','wrongInventory','oldQualification','emptyGeneration'],
+              proofOnly=cases,release='DISABLED')
+outputs={review+'PLAN_CANDIDATE_20261220.json':encode(candidate),
+         review+'REQUEST_TEMPLATE_20261220.json':encode(request),
+         review+'LOCAL_VALIDATION_20261220.json':encode(evidence)}
+
+if sys.argv[1:]==['--save-local']:
+    assert all(not os.path.lexists(G/n) for n in outputs)
+    for name,content in outputs.items():
+        with (G/name).open('xb') as f:
+            f.write(content.encode())
+else:
+    assert not sys.argv[1:]
+for name,content in outputs.items():
+    assert c.local_bytes(G/name)==content.encode(),name
+print(c.canonical(evidence))

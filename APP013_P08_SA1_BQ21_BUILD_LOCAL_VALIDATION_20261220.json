@@ -1,0 +1,622 @@
+{
+  "approvedAllowanceUsd": 0,
+  "buildPrincipalAccess": "PENDING_POST_GRANT",
+  "changedEntries": [
+    "Dockerfile"
+  ],
+  "cleanupReserve": {
+    "cache": 1,
+    "cli": 12,
+    "https": 28
+  },
+  "cloudBuilds": 0,
+  "credentialCoverageForBuild": "UNKNOWN",
+  "credentialProofThrough": "2026-12-20T14:13:03Z",
+  "eachOmissionRefusedInBothPhases": true,
+  "externalActionAuthorized": false,
+  "iamExpiry": "2026-12-20T15:18:03Z",
+  "iamWrites": 0,
+  "inventoryEntries": 36,
+  "inventorySha256": "b89a2f6f6a4b286a97d3dc2c875bf9df15aa7d2c47687e552bb831d078187067",
+  "limits": {
+    "cache": 2,
+    "cli": 40,
+    "https": 220,
+    "sql": 0
+  },
+  "liveDispatchReady": false,
+  "maxForwardPolls": 164,
+  "operationId": "eae6db4c-7c13-5c1a-9036-1853011bb718",
+  "originalBytes": 610516,
+  "originalSha256": "b98b4f0f77d44e4f258b29dd140a6111627e4767bc1c9b2fdd624bf1cb58a6bf",
+  "ownerPermissions": 21,
+  "planFileSha256": "1b34c7d0416802f7cd9f2ffb454672497d1aaa919f20caef291392b5e89b780c",
+  "pollSpanSeconds": 1336,
+  "priorInventoryRefused": true,
+  "priorSdkPins": 878,
+  "proofOnly": {
+    "expired_build_token": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "cleanupPolls": 0,
+      "counts": {
+        "cache": 2,
+        "cli": 24,
+        "https": 32,
+        "sql": 0
+      },
+      "elapsedFixtureSeconds": 420.0,
+      "fixtureRootAbsent": true,
+      "forwardPolls": 0,
+      "grantAttempts": 3,
+      "independent": "BUILD_UNCONFIRMED",
+      "ownerChecks": [
+        "project",
+        "bucket",
+        "repository",
+        "identity"
+      ],
+      "primary": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submitted": 0,
+      "uploaded": 0
+    },
+    "final_poll": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "cleanupPolls": 2,
+      "counts": {
+        "cache": 2,
+        "cli": 24,
+        "https": 206,
+        "sql": 0
+      },
+      "elapsedFixtureSeconds": 1756.0,
+      "fixtureRootAbsent": true,
+      "forwardPolls": 164,
+      "grantAttempts": 3,
+      "independent": "BUILT",
+      "ownerChecks": [
+        "project",
+        "bucket",
+        "repository",
+        "identity"
+      ],
+      "primary": "BUILD_AWAITING_INDEPENDENT",
+      "residuals": [],
+      "submitted": 1,
+      "uploaded": 1
+    },
+    "later_project_writer": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "UNKNOWN",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "cleanupPolls": 0,
+      "counts": {
+        "cache": 2,
+        "cli": 22,
+        "https": 30,
+        "sql": 0
+      },
+      "elapsedFixtureSeconds": 420.0,
+      "fixtureRootAbsent": true,
+      "forwardPolls": 0,
+      "grantAttempts": 3,
+      "independent": "BUILD_UNCONFIRMED",
+      "ownerChecks": [
+        "project",
+        "bucket",
+        "repository",
+        "identity"
+      ],
+      "primary": "BUILD_UNCONFIRMED",
+      "residuals": [
+        "project"
+      ],
+      "submitted": 0,
+      "uploaded": 0
+    },
+    "lost_project_ack": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "UNKNOWN",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "cleanupPolls": 0,
+      "counts": {
+        "cache": 2,
+        "cli": 18,
+        "https": 27,
+        "sql": 0
+      },
+      "elapsedFixtureSeconds": 0.0,
+      "fixtureRootAbsent": true,
+      "forwardPolls": 0,
+      "grantAttempts": 3,
+      "independent": "BUILD_UNCONFIRMED",
+      "ownerChecks": [
+        "project",
+        "bucket",
+        "repository",
+        "identity"
+      ],
+      "primary": "BUILD_UNCONFIRMED",
+      "residuals": [
+        "project",
+        "MUTATION_UNCERTAIN:project"
+      ],
+      "submitted": 0,
+      "uploaded": 0
+    },
+    "lost_submit": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "cleanupPolls": 2,
+      "counts": {
+        "cache": 2,
+        "cli": 24,
+        "https": 41,
+        "sql": 0
+      },
+      "elapsedFixtureSeconds": 420.0,
+      "fixtureRootAbsent": true,
+      "forwardPolls": 0,
+      "grantAttempts": 3,
+      "independent": "BUILD_UNCONFIRMED",
+      "ownerChecks": [
+        "project",
+        "bucket",
+        "repository",
+        "identity"
+      ],
+      "primary": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submitted": 1,
+      "uploaded": 1
+    },
+    "lost_upload": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "cleanupPolls": 0,
+      "counts": {
+        "cache": 2,
+        "cli": 24,
+        "https": 35,
+        "sql": 0
+      },
+      "elapsedFixtureSeconds": 420.0,
+      "fixtureRootAbsent": true,
+      "forwardPolls": 0,
+      "grantAttempts": 3,
+      "independent": "BUILD_UNCONFIRMED",
+      "ownerChecks": [
+        "project",
+        "bucket",
+        "repository",
+        "identity"
+      ],
+      "primary": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submitted": 0,
+      "uploaded": 1
+    },
+    "missing_coverage": {
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "cleanupPolls": 0,
+      "counts": {
+        "cache": 2,
+        "cli": 5,
+        "https": 0,
+        "sql": 0
+      },
+      "elapsedFixtureSeconds": 0.0,
+      "fixtureRootAbsent": true,
+      "forwardPolls": 0,
+      "grantAttempts": 0,
+      "independent": "BUILD_UNCONFIRMED",
+      "ownerChecks": [],
+      "primary": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submitted": 0,
+      "uploaded": 0
+    },
+    "missing_quota": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "cleanupPolls": 0,
+      "counts": {
+        "cache": 2,
+        "cli": 24,
+        "https": 34,
+        "sql": 0
+      },
+      "elapsedFixtureSeconds": 420.0,
+      "fixtureRootAbsent": true,
+      "forwardPolls": 0,
+      "grantAttempts": 3,
+      "independent": "BUILD_UNCONFIRMED",
+      "ownerChecks": [
+        "project",
+        "bucket",
+        "repository",
+        "identity"
+      ],
+      "primary": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submitted": 0,
+      "uploaded": 0
+    },
+    "owner_delay": {
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "cleanupPolls": 0,
+      "counts": {
+        "cache": 2,
+        "cli": 12,
+        "https": 11,
+        "sql": 0
+      },
+      "elapsedFixtureSeconds": 450.0,
+      "fixtureRootAbsent": true,
+      "forwardPolls": 0,
+      "grantAttempts": 0,
+      "independent": "BUILD_UNCONFIRMED",
+      "ownerChecks": [
+        "project",
+        "bucket",
+        "repository",
+        "identity"
+      ],
+      "primary": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submitted": 0,
+      "uploaded": 0
+    },
+    "owner_missing_bucket": {
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "cleanupPolls": 0,
+      "counts": {
+        "cache": 2,
+        "cli": 12,
+        "https": 8,
+        "sql": 0
+      },
+      "elapsedFixtureSeconds": 0.0,
+      "fixtureRootAbsent": true,
+      "forwardPolls": 0,
+      "grantAttempts": 0,
+      "independent": "BUILD_UNCONFIRMED",
+      "ownerChecks": [
+        "project",
+        "bucket"
+      ],
+      "primary": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submitted": 0,
+      "uploaded": 0
+    },
+    "owner_missing_identity": {
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "cleanupPolls": 0,
+      "counts": {
+        "cache": 2,
+        "cli": 12,
+        "https": 10,
+        "sql": 0
+      },
+      "elapsedFixtureSeconds": 0.0,
+      "fixtureRootAbsent": true,
+      "forwardPolls": 0,
+      "grantAttempts": 0,
+      "independent": "BUILD_UNCONFIRMED",
+      "ownerChecks": [
+        "project",
+        "bucket",
+        "repository",
+        "identity"
+      ],
+      "primary": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submitted": 0,
+      "uploaded": 0
+    },
+    "owner_missing_project": {
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "cleanupPolls": 0,
+      "counts": {
+        "cache": 2,
+        "cli": 12,
+        "https": 7,
+        "sql": 0
+      },
+      "elapsedFixtureSeconds": 0.0,
+      "fixtureRootAbsent": true,
+      "forwardPolls": 0,
+      "grantAttempts": 0,
+      "independent": "BUILD_UNCONFIRMED",
+      "ownerChecks": [
+        "project"
+      ],
+      "primary": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submitted": 0,
+      "uploaded": 0
+    },
+    "owner_missing_repository": {
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "cleanupPolls": 0,
+      "counts": {
+        "cache": 2,
+        "cli": 12,
+        "https": 9,
+        "sql": 0
+      },
+      "elapsedFixtureSeconds": 0.0,
+      "fixtureRootAbsent": true,
+      "forwardPolls": 0,
+      "grantAttempts": 0,
+      "independent": "BUILD_UNCONFIRMED",
+      "ownerChecks": [
+        "project",
+        "bucket",
+        "repository"
+      ],
+      "primary": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submitted": 0,
+      "uploaded": 0
+    },
+    "recovery": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "cleanupPolls": 1,
+      "counts": {
+        "cache": 2,
+        "cli": 22,
+        "https": 39,
+        "sql": 0
+      },
+      "elapsedFixtureSeconds": 420.0,
+      "fixtureRootAbsent": true,
+      "forwardPolls": 1,
+      "grantAttempts": 3,
+      "independent": "BUILT",
+      "ownerChecks": [
+        "project",
+        "bucket",
+        "repository",
+        "identity"
+      ],
+      "primary": "SIMULATED_INTERRUPTION",
+      "residuals": [],
+      "submitted": 1,
+      "uploaded": 1
+    },
+    "stale_role": {
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "cleanupPolls": 0,
+      "counts": {
+        "cache": 2,
+        "cli": 12,
+        "https": 4,
+        "sql": 0
+      },
+      "elapsedFixtureSeconds": 0.0,
+      "fixtureRootAbsent": true,
+      "forwardPolls": 0,
+      "grantAttempts": 0,
+      "independent": "BUILD_UNCONFIRMED",
+      "ownerChecks": [],
+      "primary": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submitted": 0,
+      "uploaded": 0
+    },
+    "success": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "cleanupPolls": 2,
+      "counts": {
+        "cache": 2,
+        "cli": 24,
+        "https": 43,
+        "sql": 0
+      },
+      "elapsedFixtureSeconds": 420.0,
+      "fixtureRootAbsent": true,
+      "forwardPolls": 1,
+      "grantAttempts": 3,
+      "independent": "BUILT",
+      "ownerChecks": [
+        "project",
+        "bucket",
+        "repository",
+        "identity"
+      ],
+      "primary": "BUILD_AWAITING_INDEPENDENT",
+      "residuals": [],
+      "submitted": 1,
+      "uploaded": 1
+    },
+    "tag_refused": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "cleanupPolls": 2,
+      "counts": {
+        "cache": 2,
+        "cli": 24,
+        "https": 43,
+        "sql": 0
+      },
+      "elapsedFixtureSeconds": 420.0,
+      "fixtureRootAbsent": true,
+      "forwardPolls": 1,
+      "grantAttempts": 3,
+      "independent": "BUILD_UNCONFIRMED",
+      "ownerChecks": [
+        "project",
+        "bucket",
+        "repository",
+        "identity"
+      ],
+      "primary": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submitted": 1,
+      "uploaded": 1
+    },
+    "unknown_explanation": {
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "cleanupPolls": 0,
+      "counts": {
+        "cache": 2,
+        "cli": 12,
+        "https": 6,
+        "sql": 0
+      },
+      "elapsedFixtureSeconds": 0.0,
+      "fixtureRootAbsent": true,
+      "forwardPolls": 0,
+      "grantAttempts": 0,
+      "independent": "BUILD_UNCONFIRMED",
+      "ownerChecks": [],
+      "primary": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submitted": 0,
+      "uploaded": 0
+    }
+  },
+  "proposedAllowanceUsd": 1,
+  "providerCalls": 0,
+  "qualification": {
+    "commit": "0fb1e153ad5d00d1acb50a191a365fa6f5820f57",
+    "path": "APP013_P08_SA1_BQ21_QUALIFICATION_RECEIPT_20261220.json",
+    "sha256": "ae77b1fc188cfd8e796c0c487cf587c4baf85c1229177a3ad640be9d4f1e6ff6"
+  },
+  "qualificationCheckedAt": "2026-12-20T13:55:19Z",
+  "qualificationValidUntil": "2026-12-20T15:17:03Z",
+  "quotaBinding": {
+    "condition": {
+      "expression": "request.time >= timestamp('2026-12-20T14:19:03Z') && request.time < timestamp('2026-12-20T15:17:03Z')",
+      "title": "SA1-quota-eae6db4c-7c13-5c1a-9036-1853011bb718"
+    },
+    "members": [
+      "serviceAccount:signmons-build@signmons.iam.gserviceaccount.com"
+    ],
+    "role": "projects/signmons/roles/SignmonsBuildQuotaUse"
+  },
+  "quotaPermission": "UNKNOWN",
+  "realCredentialReads": 0,
+  "refusalChecks": [
+    "missingDecision",
+    "receiptTooShort",
+    "foreignTarget",
+    "failedOwnerCheck",
+    "reducedCacheBudget",
+    "extendedPurge",
+    "legacyDecision",
+    "reducedHttpsBudget",
+    "excessAllowance",
+    "wrongInventory",
+    "oldQualification",
+    "emptyGeneration"
+  ],
+  "release": "DISABLED",
+  "replacedFromLines": 2,
+  "requiredReviewFields": [
+    "accountIdSha256",
+    "cleanup",
+    "ownerRefreshOnce",
+    "principal",
+    "quotaEnd",
+    "quotaStart",
+    "role",
+    "visibility"
+  ],
+  "scopeSha256": "1fa1b71e17bcbdcc15795d3c5582aa0b3ee46b81c52bdf959ef40fe1d57e9a96",
+  "sdkPins": 1330,
+  "sealSha256": "44bbdf8411e7f89057fb01548d0410c657dbd678d75a8064ddd0486a3814af7e",
+  "sourceCommit": "a33d0bedcc3b1386f5c0cbed438daa6bccadc716",
+  "sourceFiles": 416,
+  "status": "LOCAL_REVIEW_ONLY",
+  "syntheticWireChecks": [
+    "projectAdd",
+    "projectInverse",
+    "principalRepository",
+    "principalProject",
+    "createOnly",
+    "submitGeneration"
+  ],
+  "templateFileSha256": "63c823ed86061d5646fc0c124865e0d6d1b32da1e6da97c0dbbdcaeb05d09e0d",
+  "toolCommit": "6f77aee3afcfe03180ffff0c72667a548a9e9d85",
+  "upload": {
+    "bytes": 610578,
+    "dockerfileSha256": "7523f906a7568914287c59a69c78b5428a877fca891ee383395f20a62409627e",
+    "sha256": "14c3d37d4e96aea8fe980b00d0f5250612f75a435ddca951ba4985751f010956",
+    "templateSha256": "7e1f77511f501616c2c51c1c252964ce09b877535cd5a8d97cb8f3bdca9688b8"
+  },
+  "window": {
+    "cleanupEnd": "2026-12-20T15:16:03Z",
+    "cutoff": "2026-12-20T14:39:03Z",
+    "normalEnd": "2026-12-20T15:10:03Z",
+    "purgeEnd": "2026-12-20T15:17:03Z",
+    "start": "2026-12-20T14:19:03Z",
+    "workEnd": "2026-12-20T15:04:03Z"
+  }
+}
