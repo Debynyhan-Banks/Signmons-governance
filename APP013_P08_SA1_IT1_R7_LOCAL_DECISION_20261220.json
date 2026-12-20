@@ -1,0 +1,14 @@
+{
+  "authorization": "Adopt earlier Build review and prepare a fresh session locally. Synthetic TR74 and IT1-R7 only. No live action or schedule.",
+  "executionPlan": null,
+  "externalActionAuthorized": false,
+  "localImplementationAuthorized": true,
+  "noOverlapConfirmed": false,
+  "owner": "Debynyhan Banks",
+  "ownerResponse": "i agree and approve",
+  "review": "b2ee98bc5d984f6eb3bff93bea190a1ac8746eec",
+  "scope": "APP013_P08_SA1_COORDINATED_20261219/BUILD_TIMING_REVIEW.md",
+  "scopeSha256": "f6d93aed1cb47a432094db707dbd367ed6330dc9d9ab59c42390e021116e9aac",
+  "sourceCommit": "6f77aee3afcfe03180ffff0c72667a548a9e9d85",
+  "tentativeAvailability": null
+}
