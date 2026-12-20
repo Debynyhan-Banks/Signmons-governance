@@ -1,0 +1,10 @@
+# APP-013 / 3A / P08 / SA1 · December 20 untimed successor
+
+The owner returned to begin after the [December 19 session](../APP013_P08_TR72_COMPLETION_20261219.md). The approved local on-demand workflow remains in scope. No approval or attendance carries over. Focused governance f7724527ebe3874a7f80227c31afb61e7b9225d3 and backend 6f77aee3afcfe03180ffff0c72667a548a9e9d85 matched origin at 13:06 UTC. The diagnostic Build remains upstream of authentication, same-job Sandbox payment, matching signed event, durable unlock and owner acceptance. No scope deviation.
+
+## Finite local work
+
+1. Match TR72's decision, result, independent cleanup, sealed plan and unexecuted R6 against committed evidence. Retire all four IDs in TR72_EXPIRED_20261220.json. The consumed planner refuses its own existing schedule and R6 plan. Never delete either or slide the start.
+2. Reuse the on-demand planner and native contracts in on_demand_73.py for one successor with separate credential and R6 files. Keep the exact R5 condition, R1 role, two-minute lead, 122-minute attendance, separate decisions, independent cleanup, limits, history and release controls. R6 package and pending template may change only for distinct filenames and the resulting digest. Prepare an untimed review only.
+3. In test_tr73.py and check_tr73.py verify old IDs and decisions fail, evidence drift, concurrency, interruption, replay, actual synthetic worker and purge, R6 schedule and entry, qualification and Build validation. Run isolated Python with assertions, compile, tabnanny, compare repeated evidence, synthetic cache and renewal tests, SA1 regressions, safeguards, consistency, frozen baseline, architecture and whitespace. No application, UI, database or schema change.
+4. Preserve sanitized evidence and TR73_REVIEW.md, synchronize five handoffs and stop for separate owner review. Engineering owns checks. Withdraw unused review on drift. No SDK launch, real credential or cache read, provider access, IAM change, external SQL, customer action, deployment, billing or spending. Release DISABLED.

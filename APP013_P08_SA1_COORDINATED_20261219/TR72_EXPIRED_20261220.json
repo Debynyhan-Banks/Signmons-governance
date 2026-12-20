@@ -1,0 +1,37 @@
+{
+  "attemptRootsPresent": false,
+  "base": "f7724527ebe3874a7f80227c31afb61e7b9225d3",
+  "credentialCloseoutSha256": "caa1686f0fe81293432131fd81c985da0846436d241f667ed6ea38439c27df5b",
+  "credentialHorizon": "2026-12-20T00:37:56Z",
+  "credentialResultSha256": "dc360ed890c9e159ae5801762a5f476acfa06a7707e4aa1eccb34a02e5271faf",
+  "externalActionAuthorized": false,
+  "liveState": "UNKNOWN",
+  "observedAt": "2026-12-20T13:09:22Z",
+  "planSha256": "fc9646b61419df2f186470d033ca85b94fd4a9b37ef1642f67c85a079785e492",
+  "renewalCloseoutPresent": false,
+  "renewalDecisionPresent": false,
+  "renewalPlanSha256": "dee3ee52458bc8e3caa546bb549b1cb4fa37975177e76b9effba7ad6813f65a8",
+  "renewalResultPresent": false,
+  "renewalStart": "2026-12-19T23:51:56Z",
+  "retiredReview": {
+    "attendanceSecondsAfterStart": 7200,
+    "credentialScopeSha256": "04abcaa45110bdb7cea88ad2e1245101f4a20267384f4a344e04238e1676e8ac",
+    "decision": null,
+    "externalActionAuthorized": false,
+    "governanceBase": "782629254e1faee7d938431b68b00792ca146c8c",
+    "leadSeconds": 120,
+    "operations": {
+      "BUILD": "b97170aa-88d9-553d-b440-fcbe0ba6976b",
+      "BUILD_QUALIFY": "e0671d57-e2be-5528-afc2-d9a45f50c701",
+      "credential": "38491f49-6c95-5bae-bed3-c174b95a0525",
+      "renewal": "20db89b2-2e56-5112-84f5-6aada28d9868"
+    },
+    "owner": "Debynyhan Banks",
+    "plannerSha256": "cc38c44a63ff6021a1c3d4241e7f580fb2ec4562565adfd1c972ec5c4c97ebe6",
+    "sessionId": "e390afe0-3611-4f00-bb70-ea1a5642f227",
+    "sourceCommit": "6f77aee3afcfe03180ffff0c72667a548a9e9d85"
+  },
+  "reusable": false,
+  "sessionEnd": "2026-12-20T01:46:56Z",
+  "status": "SESSION_EXPIRED_R6_UNEXECUTED"
+}
