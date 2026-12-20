@@ -1,0 +1,99 @@
+{
+  "actualStart": null,
+  "approvedSpendUsd": 0,
+  "backend": "6f77aee3afcfe03180ffff0c72667a548a9e9d85",
+  "delayedEntrySeconds": [
+    140,
+    200
+  ],
+  "externalActionAuthorized": false,
+  "oneConcurrentWinner": true,
+  "refused": [
+    "early",
+    "cutoff",
+    "clock jump",
+    "wall rollback",
+    "elapsed beyond submission margin",
+    "boolean time",
+    "before policy",
+    "future approval",
+    "late recording",
+    "BQ21 return",
+    "wrong owner",
+    "wrong action",
+    "wrong review_sha256",
+    "missing clear_policy",
+    "missing cleanup_verified",
+    "missing cost_reviewed",
+    "missing no_overlap",
+    "attended_until 3779",
+    "grant_until 3539",
+    "grant_until 3541",
+    "policy_at 80",
+    "cleanup_at -360",
+    "policy_at -1381",
+    "stale",
+    "changed evidence",
+    "altered slot",
+    "new recording",
+    "live plan",
+    "live receipt",
+    "shifted end",
+    "other target",
+    "short qualification",
+    "owner access",
+    "inventory",
+    "recorded in past",
+    "admission replay",
+    "second decision",
+    "other decision",
+    "partial record",
+    "interrupted retry",
+    "same delay one second later"
+  ],
+  "runs": {
+    "interrupted": {
+      "cleanup": "NOT_OWNED",
+      "forwardMutations": 0,
+      "outcome": "BUILD_UNCONFIRMED",
+      "purged": true,
+      "replayBlocked": true,
+      "submissions": 0
+    },
+    "short_token": {
+      "cleanup": "NOT_OWNED",
+      "forwardMutations": 0,
+      "outcome": "BUILD_UNCONFIRMED",
+      "purged": true,
+      "replayBlocked": true,
+      "submissions": 0
+    },
+    "slow": {
+      "cleanup": "NOT_OWNED",
+      "forwardMutations": 0,
+      "outcome": "BUILD_UNCONFIRMED",
+      "purged": true,
+      "replayBlocked": true,
+      "submissions": 0
+    },
+    "success": {
+      "cleanup": "VERIFIED_ABSENT",
+      "forwardMutations": 6,
+      "outcome": "BUILT",
+      "purged": true,
+      "replayBlocked": true,
+      "submissions": 1
+    }
+  },
+  "sourceSha256": "769868b8b66b8e65ecf16cb5cbe8c86a8cf3ec15d70ec19a166943da18b41a7d",
+  "throughSubmit": 1000,
+  "timingComparison": {
+    "earlierPolicyResultSecondsNeeded": 701,
+    "earliestDecisionSeconds": -600,
+    "earlyPolicySeconds": -1320,
+    "earlyPolicySlotSeconds": 60,
+    "latestPolicySecondsFromStart": -1111,
+    "latestRecordingSeconds": 79,
+    "policyToRecordSeconds": 1190
+  }
+}
