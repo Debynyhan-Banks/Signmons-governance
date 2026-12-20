@@ -1,0 +1,38 @@
+import os,datetime,hashlib,json,pathlib,sys,time
+B=pathlib.Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery');T=pathlib.Path('/private/tmp/signmons-20261220-085503-bq21-review')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c,launch,transport as t
+if not __debug__ or not sys.flags.isolated or not sys.dont_write_bytecode:
+    raise RuntimeError('Isolated interpreter with assertions required')
+disk=t.load('p08-key-correction-20261110/correction.py','sa1_private_export')
+disk.private_root(T)
+assert not any(T.iterdir())
+os.umask(0o077)
+raw=c.local_bytes(c.GOVERNANCE/'APP013_P08_SA1_BQ21_FINAL_PLAN_20261220.json')
+assert len(sys.argv)==3 and c.digest(raw)==sys.argv[2]
+p=c.strict_json(raw,1048576);root=launch.canonical_root(p)
+assert sys.argv[1]=='--worker-exit-confirmed'
+assert c.digest({k:v for k,v in p.items() if k!='decision'})=='6326dffe5b68557b9ec6e17bdf148b118cf21a3611b8642460e9444c97781b31'
+assert c.timestamp(p['window']['cutoff'])<time.time()<c.timestamp(p['window']['purgeEnd'])
+assert root.exists() and not root.is_symlink()
+attempt=c.strict_json(c.local_bytes(root/'attempt.json'))
+assert attempt=={'operationId':p['operationId'],'planSha256':c.digest(p)}
+result=c.strict_json(c.local_bytes(root/'result.json'))
+assert set(result)=={'status','receipt','residuals','operationId','execution','independent','calls','counts'}
+assert result['operationId']==p['operationId'] and result['execution']=='EXTERNAL' and result['independent'] is False
+assert result['status'] in {'QUALIFICATION_UNKNOWN','BUILD_PREREQUISITES_QUALIFIED','PERSISTENCE_UNKNOWN'}
+assert set(result['counts'])==set(p['limits']) and all(type(v) is int and 0<=v<=p['limits'][k] for k,v in result['counts'].items())
+calls=[]
+for path in sorted(root.glob('call-*.json')):
+    row=c.strict_json(c.local_bytes(path));assert row['operationId']==p['operationId'] and row['planSha256']==c.digest(p)
+    assert row['name'] in p['inventory'] and row['kind']==p['inventory'][row['name']]['kind'] and row['cleanup'] is False
+    calls.append({'name':row['name'],'kind':row['kind'],'cleanup':row['cleanup']})
+assert len(calls)==result['calls']
+assert all(sum(x['kind']==k for x in calls)==n for k,n in result['counts'].items())
+export={'result':result,'reservedCalls':calls,'sourceCommit':p['toolCommit'],'scopeSha256':c.digest({k:v for k,v in p.items() if k!='decision'}),'finalPlanSha256':c.digest(raw),'attemptSha256':c.digest(attempt),'status':'BQ21_RESULT_RETAINED_PENDING_LOCAL_PURGE'}
+with (T/'actual-result.json').open('x') as f:json.dump(export,f,sort_keys=True,indent=2);f.write('\n')
+launch.purge(p,root)
+assert not os.path.lexists(root)
+close={'status':'LOCAL_ROOT_PURGED_AND_ABSENCE_VERIFIED','operationId':p['operationId'],'workerExitConfirmedByTool':True,'canonicalRoot':str(root),'rootAbsent':True,'completedAt':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'beforeCleanupEnd':time.time()<c.timestamp(p['window']['cleanupEnd']),'beforePurgeEnd':time.time()<c.timestamp(p['window']['purgeEnd']),'providerCleanupCalls':0,'credentialCachePurged':False,'globalReleaseLockPreserved':True,'processGroupAbsence':'NOT_SEPARATELY_MEASURED; NORMAL_OWNED_PROCESS_FINALLY_USED','qualificationStatus':result['status'],'noRetry':True}
+with (T/'actual-closeout.json').open('x') as f:json.dump(close,f,sort_keys=True,indent=2);f.write('\n')
+print(json.dumps({'result':result,'reservedCalls':calls,'localCloseout':close},sort_keys=True))
