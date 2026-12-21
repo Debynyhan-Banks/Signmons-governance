@@ -1,0 +1,25 @@
+# APP-013 / 3A / P08 / SA1 · Credential and renewal preparation
+
+December 21, 2026 at 14:13 UTC. Debynyhan Banks approved the proposed combined local credential and renewal preparation with synthetic testing only. Governance 8a6ae0d251b44d37070fe99f2effd6ccec281466 and backend 3acf9aeded35a8bf49d26bb547a38c2114140e69 matched the remote feature branches. Frozen baseline and consistency passed. [Build package review](PACKAGE_REVIEW.md) reproduced R9_POLICY_TARGET on the R9 row and found five changed pins. The old credential approval, R9 and BQ22 cannot transfer.
+
+## Acceptance
+
+Prepare TR77 and IT1-R10 as one untimed proposal. Reuse the reviewed TR75 ordinary credential template, TR76 schedule and handoff, R9 one-write operator and independent closeouts. Bind the exact R9 predecessor and current committed backend. Show the agreed relative cutoffs and stop after each gate. This is needed to qualify the diagnostic image before investigating authentication and the same-job Sandbox payment, signed event and durable unlock. No customer outcome is established here.
+
+1. Verify prior seals, decisions, results, cleanup, target retirement, actual source changes and previous reservation. Exclude all old operations. Bind the exact owner, account, project, role, single permission and expired R9 condition. Reject drift. Preserve unrelated policy entries.
+2. Prepare the predecessor, pending operator, closeout, package and validation under APP013_P08_SA1_IT1_R10. Bind the planner, review JSON, validator and synthetic tests here. Keep the 120-second lead, two-hour session after start, credential coverage through qualification, verified independent purge before a distinct IAM decision, deadline and clock checks, no retry or automatic rollback. No early closure.
+3. Test credential configuration, filtered environment, cache classification, source and SDK pins, identity and role drift, prior grant mismatch, partial or lost acknowledgement, independent cleanup, timing, replay, concurrency and interruption. Use isolated Python with assertions and bytecode off, fake processes, fabricated policy and disposable private roots. Retain only public hashes and sanitized evidence. Compare outputs twice. Run compile and tabnanny, full SA1 suites, lint, disposable offline build, architecture, safeguards, baseline, consistency and whitespace. No UI or database change. Browser and DB checks inapplicable.
+4. Publish evidence, review and five handoffs. Stop before scheduling. Engineering owns verification. The owner controls attendance and any future separate authority. Actual credentials, policy, access and provider behavior UNKNOWN. No real credential read, CLI launch, provider contact, IAM edit, SQL, upload, cloud Build, deployment, customer action or cost. Only focused repository synchronization. Withdraw the unused proposal on drift. Release disabled. No scope deviation.
+
+## Readiness record
+
+December 21 at 14:19:46 UTC. Engineering compared all three offline outputs byte for byte on backend 3acf9ae and governance base 8a6ae0d. All four checklist items are complete for review. The [proposal and verification steps](TR77_REVIEW.md) record proposed authority, deadlines, dependencies, retention and residual risks.
+
+| Evidence | Local finding | Remaining owner or engineering check |
+| --- | --- | --- |
+| [Readiness](TR77_readiness.json) | Verified 31 backend pins including five changed files, 79 historical and 22 predecessor inputs, 1,326 credential and 882 IAM SDK files, 1,330 distinct SDK files across the coordinated review. Runtime, SDK environment policy, exact command and deadlines matched. | Engineering rechecks source, runtime, pending records and actual configuration at entry. No current live facts inferred. |
+| [TR77](tr77_results.json) | 77 cases passed with isolated process, cache, clock and configuration fixtures. Concurrent reservation, replay, short coverage, interruption and independent purge tested. No actual start or owner decision. | Debynyhan Banks controls the first approval and availability. Engineering verifies credential horizon, worker exit and purge. |
+| [IT1-R10](../APP013_P08_SA1_IT1_R10_RESULTS_20261221.json) | 12 scenarios and 52 refusal checks through the pending worker and closeout. Identity, policy, etag, role, missing or null values, stale scope, cleanup ownership and uncertain writes checked. | Separate decision after successful credential cleanup. Current R9 condition, operator rights, quota, propagation and real cleanup UNKNOWN. |
+| Regression | Six scripts compiled and passed tabnanny. All 138 backend tests, lint, architecture and disposable offline Prisma generation and Nest build passed. | No application, database, schema, browser or release change. No browser QA applicable. |
+
+During preparation the R9 package was checked against its exact committed bytes after a reserialization comparison failed. The original BQ22 cleanup template matched a broad result filename pattern. The planner now checks the exact historical BQ22 Build file set. Neither correction changed the prior evidence or authority. Release disabled. No scope deviation.
