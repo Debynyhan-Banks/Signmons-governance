@@ -1,0 +1,196 @@
+{
+  "approvedSpendUsd": 0,
+  "backend": "3acf9aeded35a8bf49d26bb547a38c2114140e69",
+  "callsAllowed": {
+    "cache": 2,
+    "cli": 40,
+    "https": 220,
+    "sql": 0
+  },
+  "currentAccess": "UNKNOWN",
+  "dependencies": {
+    "p08-https-output-category-local-20261029/source/source-manifest.json": "01bc189ad0c60ba3b7488567b20b2578f36ffb034f8ea4cadaf2bae1583c6c12",
+    "p08-native-entry-local-20261101/source/source-manifest.json": "ec5d8f02031ec0603adfcdb1d9a97c78d8e5b6316d1d7b2c419d781a56b7768d"
+  },
+  "eachMissingReviewFieldRejected": true,
+  "externalActionAuthorized": false,
+  "inputGovernance": "ec9e623e67a35aa918c8c2b6f51e83342399448b",
+  "inventoryEntries": 36,
+  "livePlan": null,
+  "oldClaimRejected": true,
+  "primaryAndIndependentDecisionChecks": true,
+  "priorQualificationRejected": true,
+  "providerCalls": 0,
+  "realCredentialReads": 0,
+  "release": "DISABLED",
+  "requiredOwnerPermissions": 21,
+  "reservedCleanup": {
+    "cache": 1,
+    "cli": 12,
+    "https": 28
+  },
+  "sdkPins": 1330,
+  "simulated": {
+    "authority": {
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 12,
+        "https": 6,
+        "sql": 0
+      },
+      "grantCalls": 0,
+      "independent": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submissions": 0
+    },
+    "contention": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 24,
+        "https": 43,
+        "sql": 0
+      },
+      "grantCalls": 3,
+      "independent": "BUILT",
+      "residuals": [],
+      "submissions": 1
+    },
+    "coverage": {
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 5,
+        "https": 0,
+        "sql": 0
+      },
+      "grantCalls": 0,
+      "independent": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submissions": 0
+    },
+    "interrupted": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 22,
+        "https": 29,
+        "sql": 0
+      },
+      "grantCalls": 3,
+      "independent": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submissions": 0
+    },
+    "interrupted_lost_proof": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 22,
+        "https": 29,
+        "sql": 0
+      },
+      "grantCalls": 3,
+      "independent": "BUILD_UNCONFIRMED",
+      "residuals": [
+        "PREFLIGHT_UNCONFIRMED"
+      ],
+      "submissions": 0
+    },
+    "lost_proof": {
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 12,
+        "https": 11,
+        "sql": 0
+      },
+      "grantCalls": 0,
+      "independent": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submissions": 0
+    },
+    "missing_right": {
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 12,
+        "https": 7,
+        "sql": 0
+      },
+      "grantCalls": 0,
+      "independent": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submissions": 0
+    },
+    "replaced_attempt": {
+      "grantCalls": 0,
+      "independent": "REFUSED_FOREIGN_ATTEMPT",
+      "submissions": 0
+    },
+    "short_window": {
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 12,
+        "https": 11,
+        "sql": 0
+      },
+      "grantCalls": 0,
+      "independent": "BUILD_UNCONFIRMED",
+      "residuals": [],
+      "submissions": 0
+    },
+    "success": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 24,
+        "https": 43,
+        "sql": 0
+      },
+      "grantCalls": 3,
+      "independent": "BUILT",
+      "residuals": [],
+      "submissions": 1
+    }
+  },
+  "sourceManifest": "16335cf4c964facb6e6e3144134d55ed15ae5723e75d69046f4f16de364b8d7b"
+}
