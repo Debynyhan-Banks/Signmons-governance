@@ -1,0 +1,270 @@
+{
+  "approvedSpendUsd": 0,
+  "backend": "3acf9aeded35a8bf49d26bb547a38c2114140e69",
+  "credentialChecks": 20,
+  "credentialPurge": 61,
+  "externalActionAuthorized": false,
+  "liveBuildCalls": 0,
+  "liveQualification": "UNKNOWN",
+  "paths": {
+    "delayed": {
+      "buildAnchor": 3420,
+      "gap": 388,
+      "margin": 28,
+      "purgeDeadline": 3032,
+      "qualificationPurged": true,
+      "qualificationStart": 1952,
+      "recordingOffset": 1832,
+      "scenarios": {
+        "coverage": {
+          "cleanup": {
+            "bucket": "NOT_OWNED",
+            "project": "NOT_OWNED",
+            "repository": "NOT_OWNED"
+          },
+          "counts": {
+            "cache": 2,
+            "cli": 5,
+            "https": 0,
+            "sql": 0
+          },
+          "forwardChanges": [],
+          "purged": true,
+          "replayRejected": true,
+          "simulatedStatus": "BUILD_UNCONFIRMED"
+        },
+        "interrupted": {
+          "cleanup": {
+            "bucket": "VERIFIED_ABSENT",
+            "project": "VERIFIED_ABSENT",
+            "repository": "VERIFIED_ABSENT"
+          },
+          "counts": {
+            "cache": 2,
+            "cli": 22,
+            "https": 29,
+            "sql": 0
+          },
+          "forwardChanges": [
+            "bucket_add",
+            "repository_add",
+            "project_add",
+            "build_token"
+          ],
+          "purged": true,
+          "replayRejected": true,
+          "simulatedStatus": "BUILD_UNCONFIRMED"
+        },
+        "owner": {
+          "cleanup": {
+            "bucket": "NOT_OWNED",
+            "project": "NOT_OWNED",
+            "repository": "NOT_OWNED"
+          },
+          "counts": {
+            "cache": 2,
+            "cli": 12,
+            "https": 7,
+            "sql": 0
+          },
+          "forwardChanges": [],
+          "purged": true,
+          "replayRejected": true,
+          "simulatedStatus": "BUILD_UNCONFIRMED"
+        },
+        "policy": {
+          "cleanup": {
+            "bucket": "NOT_OWNED",
+            "project": "NOT_OWNED",
+            "repository": "NOT_OWNED"
+          },
+          "counts": {
+            "cache": 2,
+            "cli": 12,
+            "https": 6,
+            "sql": 0
+          },
+          "forwardChanges": [],
+          "purged": true,
+          "replayRejected": true,
+          "simulatedStatus": "BUILD_UNCONFIRMED"
+        },
+        "quota": {
+          "cleanup": {
+            "bucket": "VERIFIED_ABSENT",
+            "project": "VERIFIED_ABSENT",
+            "repository": "VERIFIED_ABSENT"
+          },
+          "counts": {
+            "cache": 2,
+            "cli": 24,
+            "https": 34,
+            "sql": 0
+          },
+          "forwardChanges": [
+            "bucket_add",
+            "repository_add",
+            "project_add",
+            "build_token"
+          ],
+          "purged": true,
+          "replayRejected": true,
+          "simulatedStatus": "BUILD_UNCONFIRMED"
+        },
+        "success": {
+          "cleanup": {
+            "bucket": "VERIFIED_ABSENT",
+            "project": "VERIFIED_ABSENT",
+            "repository": "VERIFIED_ABSENT"
+          },
+          "counts": {
+            "cache": 2,
+            "cli": 24,
+            "https": 43,
+            "sql": 0
+          },
+          "forwardChanges": [
+            "bucket_add",
+            "repository_add",
+            "project_add",
+            "build_token",
+            "upload",
+            "submit"
+          ],
+          "purged": true,
+          "replayRejected": true,
+          "simulatedStatus": "BUILT"
+        }
+      }
+    },
+    "early": {
+      "buildAnchor": 3420,
+      "gap": 1071,
+      "margin": 860,
+      "purgeDeadline": 2349,
+      "qualificationPurged": true,
+      "qualificationStart": 1269,
+      "recordingOffset": 1000,
+      "scenarios": {
+        "success": {
+          "cleanup": {
+            "bucket": "VERIFIED_ABSENT",
+            "project": "VERIFIED_ABSENT",
+            "repository": "VERIFIED_ABSENT"
+          },
+          "counts": {
+            "cache": 2,
+            "cli": 24,
+            "https": 43,
+            "sql": 0
+          },
+          "forwardChanges": [
+            "bucket_add",
+            "repository_add",
+            "project_add",
+            "build_token",
+            "upload",
+            "submit"
+          ],
+          "purged": true,
+          "replayRejected": true,
+          "simulatedStatus": "BUILT"
+        }
+      }
+    },
+    "last": {
+      "buildAnchor": 3420,
+      "gap": 360,
+      "margin": 0,
+      "purgeDeadline": 3060,
+      "qualificationPurged": true,
+      "qualificationStart": 1980,
+      "recordingOffset": 1860,
+      "scenarios": {
+        "success": {
+          "cleanup": {
+            "bucket": "VERIFIED_ABSENT",
+            "project": "VERIFIED_ABSENT",
+            "repository": "VERIFIED_ABSENT"
+          },
+          "counts": {
+            "cache": 2,
+            "cli": 24,
+            "https": 43,
+            "sql": 0
+          },
+          "forwardChanges": [
+            "bucket_add",
+            "repository_add",
+            "project_add",
+            "build_token",
+            "upload",
+            "submit"
+          ],
+          "purged": true,
+          "replayRejected": true,
+          "simulatedStatus": "BUILT"
+        }
+      }
+    }
+  },
+  "proofRootPurged": true,
+  "providerCalls": 0,
+  "realCredentialReads": 0,
+  "refusalCount": 46,
+  "refusals": [
+    "prior approval",
+    "overlap",
+    "short attendance",
+    "scope drift",
+    "short credential",
+    "credential replay",
+    "before credential purge",
+    "IAM recording too late",
+    "missing proof",
+    "decision substitution",
+    "renewal old",
+    "renewal missing",
+    "renewal changed",
+    "renewal role",
+    "renewal drift",
+    "renewal lost_ack",
+    "renewal readback",
+    "renewal interrupt",
+    "renewal replay",
+    "IAM cleanup tamper",
+    "approval at purge",
+    "missed recording",
+    "qualification coverage",
+    "failed qualification replay",
+    "early replay",
+    "delayed replay",
+    "last replay",
+    "policy authority missing",
+    "policy approval mismatch",
+    "policy approval replay",
+    "early archived gap",
+    "clear_policy",
+    "no_overlap",
+    "cleanup_verified",
+    "cost_reviewed",
+    "changed receipt",
+    "changed cleanup",
+    "changed grant",
+    "moved policy",
+    "external input",
+    "changed allowance",
+    "different target",
+    "Build minute closed",
+    "consumed decision",
+    "elapsed rollback",
+    "delayed archived gap"
+  ],
+  "release": "DISABLED",
+  "renewalPurge": 909,
+  "sessionSha256": "cf2c362acf5de4a9ce71bf6fd7009260709fadfed4b3058cc079e5a9226a2124",
+  "singleBuildEntryWinner": true,
+  "singleSessionWinner": true,
+  "status": "INTEGRATED_OFFLINE_ONLY",
+  "testSha256": "f135ea0c38ea01f702794ac4be9543e62e2f6fa90d450ec8b03a001550278af2"
+}

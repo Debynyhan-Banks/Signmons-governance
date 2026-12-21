@@ -1,0 +1,144 @@
+{
+  "approvedSpendUsd": 0,
+  "backend": "3acf9aeded35a8bf49d26bb547a38c2114140e69",
+  "build": {
+    "anchor": 3420,
+    "decision": null,
+    "minimumGap": 360,
+    "requiresCleanupAuthority": true,
+    "requiresSeparatePolicyReview": true,
+    "targetHorizon": 6900,
+    "throughSubmit": 1000
+  },
+  "buildPackageSha256": "a7a7a73a62fdf1ef7cba0fb67ec2530193e83d26f8f4dcb05aaf0b7abde0a3d4",
+  "credential": {
+    "argv": [
+      "/opt/homebrew/bin/gcloud",
+      "config",
+      "config-helper",
+      "--account=debynyhan@signmons.com",
+      "--min-expiry=55m",
+      "--format=json",
+      "--quiet",
+      "--verbosity=none"
+    ],
+    "attendanceFromRecording": 7320,
+    "decision": null,
+    "lead": 120,
+    "limits": {
+      "cli": 1,
+      "conditionalCacheReads": 1,
+      "directHttps": 0,
+      "providerResourceRequests": 0,
+      "remoteSql": 0,
+      "retry": 0
+    },
+    "offsets": {
+      "cacheCheck": 8,
+      "closeoutEnd": 180,
+      "cutoff": 60,
+      "groupCleanup": 3,
+      "purgeEnd": 240,
+      "sdkRuntime": 60,
+      "validThrough": 3060
+    }
+  },
+  "decision": null,
+  "earliestDecision": "2026-12-21T16:56:54Z",
+  "externalActionAuthorized": false,
+  "governanceBase": "d4d60f667352be565e8a5f6dbb95a43b8fca0a98",
+  "integrationSha256": "7b16075d8490b5547a4fb587417ca390220e90801a21bfc17abf228feb89710a",
+  "operations": {
+    "BUILD": "ab3d5fb9-6efa-5692-aa85-7863987fa4c3",
+    "BUILD_QUALIFY": "0e6b4c2a-d589-544e-8678-e102165225cf",
+    "credential": "c76b363b-4341-52a5-b78e-b3a943d367a4",
+    "renewal": "5ae09324-89bd-5cf1-9f8a-b3a5c843a5fc"
+  },
+  "owner": "Debynyhan Banks",
+  "plannerSha256": "6fdf2fe9df9b906fd5443d2f306153891790aca70ccbaa1394d329311f0f263c",
+  "predecessor": {
+    "closeout": "33dca932868719ec652ed48969da92ea4b2de491c77918cbe7eb578bd9b76ad9",
+    "expiry": "2026-12-21T16:52:54Z",
+    "operationId": "25538e4f-b83e-5962-840b-182db5e99a93",
+    "result": "b617df372071bc66ae858ee1c404e8ff03fdab3331eaf91bf7e1c262cc756384"
+  },
+  "principal": "debynyhan@signmons.com",
+  "qualification": {
+    "afterRecording": 120,
+    "afterVerifiedPurge": 360,
+    "decision": null,
+    "latestRecording": 1860,
+    "latestStart": 1980,
+    "limits": {
+      "cache": 1,
+      "cli": 20,
+      "https": 40,
+      "sql": 0
+    }
+  },
+  "qualificationTermsSha256": "84912138a624f2fa3eade985d4ff6911c5b4c1a9cba6ef0752291c25da725171",
+  "release": "DISABLED",
+  "renewal": {
+    "approvedSpendUsd": 0,
+    "automaticRollback": false,
+    "decision": null,
+    "directHttps": 9,
+    "externalActionAuthorized": false,
+    "leadSeconds": 120,
+    "member": "user:debynyhan@signmons.com",
+    "newTitle": "IT1-R11-5ae09324-89bd-5cf1-9f8a-b3a5c843a5fc",
+    "operationId": "5ae09324-89bd-5cf1-9f8a-b3a5c843a5fc",
+    "ownerCliCalls": 2,
+    "permissions": [
+      "iam.serviceAccounts.getAccessToken"
+    ],
+    "policyWrites": 1,
+    "relativeSeconds": {
+      "anchor": 300,
+      "cleanupEnd": 1560,
+      "entryBefore": 660,
+      "expiry": 6960,
+      "purgeEnd": 1620,
+      "recordBefore": 540,
+      "recordFullThrough": 480,
+      "verifyBefore": 1500,
+      "writeBefore": 900
+    },
+    "replaceOnly": {
+      "condition": {
+        "expression": "request.time < timestamp('2026-12-21T16:52:54Z')",
+        "title": "IT1-R10-25538e4f-b83e-5962-840b-182db5e99a93"
+      },
+      "members": [
+        "user:debynyhan@signmons.com"
+      ],
+      "role": "projects/signmons/roles/SignmonsBuildAccessToken"
+    },
+    "requiresVerifiedCredentialPurge": true,
+    "retry": false,
+    "role": "projects/signmons/roles/SignmonsBuildAccessToken",
+    "roleWrites": 0,
+    "separateOwnerDecision": true,
+    "serviceAccountTokens": 0,
+    "settleSeconds": 420,
+    "target": "signmons-build@signmons.iam.gserviceaccount.com"
+  },
+  "reservation": null,
+  "sdkFiles": 1330,
+  "sessionId": "83d30eac-206b-445c-8d78-35c9aac7d771",
+  "sources": {
+    "bq23_candidate.py": "0ed036b042a564c8c67ad50d9635f589260cea96becc853cb8e039e117163236",
+    "build_package.json": "1ec845eca4250c238d6192aee2f8f38d2cd0dd734356c169a8b64cce95e1d9df",
+    "build_package.py": "c5462d671d5bec5095c1fba224b400450210de2e64505e77606b4e5cb4ada8d0",
+    "build_timing.py": "769868b8b66b8e65ecf16cb5cbe8c86a8cf3ec15d70ec19a166943da18b41a7d",
+    "on_demand_77.py": "aa641159e398cc71fac687c792370259fc12415dd893d0471104318ea59720eb",
+    "preflight_review.py": "2079b4ad6444ff3b50f6851a0be6b5e50eb09240c488c60d0dfd4e0b5b4629c3",
+    "qualification_terms.json": "9bb9e0297f07a31dfd1468d29fcc9c3e7737f9aa3224cfe80ed1f50bc078876a",
+    "qualification_timing.py": "db8a3ce6ea9b52a871bd925810b1c0b4f6f0aa6e7d91211694b217fce8682ff2",
+    "test_build_package.py": "c00ec8bb4cfbad3b904d4e553ff3848bf620e189038a720bc4347f62e684c1e0",
+    "test_build_timing.py": "2dee94249bea6ffec694b25bd36a95f0c6e549c5ef0baef8348cdd13d283776a",
+    "test_tr77.py": "b1ee09bddd9f19c61a66677a740e844c225a6c9605d785b3cb29d38cb431cdb2"
+  },
+  "start": null,
+  "status": "UNBOUND_OFFLINE_REVIEW"
+}
