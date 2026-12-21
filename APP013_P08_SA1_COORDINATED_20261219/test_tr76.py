@@ -313,7 +313,7 @@ def handoff(plan,files,choice,result,closed,fault):
 
 def main():
     saved_review=c.local_bytes(d.REVIEW)
-    assert c.digest(saved_review)=='b6845097030e9d976b39977c9c56d3913acb56fec216bc995244c2b904c26ae1'
+    assert c.digest(saved_review)=='8aab4c30656aa01a835dff159c2ce2a93ddb9643dc22ad0f366644fa1f83ccc8'
     checked=c.strict_json(saved_review)
     assert d._review(checked['sessionId'])==checked
     # Recreate the reviewed proposal in memory only, without reserving its identifiers.

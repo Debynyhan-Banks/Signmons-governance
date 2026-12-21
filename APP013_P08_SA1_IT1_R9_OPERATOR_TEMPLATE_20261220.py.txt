@@ -410,9 +410,22 @@ def credential_proof(plan,decision):
     old_raw=committed(BASELINE,'APP013_P08_TR75_SCOPE'+DAY+'.json')
     c.need(c.digest(old_raw)=='131cd5c346c98658224267688260f28c146d0b0a571586d258d3159345d56fb3','R9_HISTORY')
     expected=c.strict_json(old_raw,1048576)
+    approved=c.timestamp(choice['approvedAt'])
+    early=approved < c.timestamp(prior['sessionEnd'])
+    if early:
+        path=c.GOVERNANCE/'APP013_P08_SA1_COORDINATED_20261219'/'early_closure.py'
+        pin='cdb0a9947bbac4f5a49e083185bd5d7045cb166e9c71306fc847e7a96d02462f'
+        c.need(c.digest(c.local_bytes(path))==pin,'R9_CLOSURE_SOURCE')
+        sys.path.insert(0,str(path.parent))
+        import early_closure
+        expected['priorClosureSha256']=early_closure.proof(session,approved,result['decisionCommit'])
+        c.need(committed(revision,early_closure.RECEIPT.name)==c.local_bytes(early_closure.RECEIPT),
+               'R9_CLOSURE_SNAPSHOT')
     for kind,pin in [('OPERATOR_TEMPLATE','operatorTemplateSha256'),('CLOSEOUT','closeoutSha256')]:
         source=committed(BASELINE,'APP013_P08_TR75_'+kind+DAY+'.py.txt')
         fresh=source.replace(b'TR75',b'TR76').replace(b'tr75',b'tr76')
+        if early and kind=='OPERATOR_TEMPLATE':
+            fresh=early_closure.guard(fresh,'cdb0a9947bbac4f5a49e083185bd5d7045cb166e9c71306fc847e7a96d02462f')
         c.need(c.digest(source)==expected[pin] and committed(result['decisionCommit'],CREDENTIAL+kind+DAY+'.py.txt')==fresh,
                'R9_CREDENTIAL_SOURCE')
         expected[pin]=c.digest(fresh)
@@ -423,7 +436,7 @@ def credential_proof(plan,decision):
            and all(choice[k]==scope[k] for k in ('operationId','sourceCommit','owner','reservation','reviewSha256'))
            and choice['decision']==scope['authority'] and choice['approvalScope']=='TR76_ONCE_ONLY'
            and choice['externalActionAuthorized'] is True and choice['noOverlapConfirmed'] is True
-           and max(c.timestamp(prior['sessionEnd']),start-600)<=c.timestamp(choice['approvedAt'])<=start-120
+           and start-600<=approved<=start-120
            and choice['approvalRecordedAt']==recorded and choice['reachableFrom']==recorded
            and choice['reachableUntil']==w['reachableUntilIfConfirmed']
            and all(choice[k]==w[k] for k in ('start','cutoff','closeoutEnd','purgeEnd','validThrough')),

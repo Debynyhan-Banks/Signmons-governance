@@ -19,16 +19,21 @@ R9 = 'APP013_P08_SA1_IT1_R9_'
 RECORD = HERE / 'TR76_schedule.json'
 REVIEW = HERE / 'TR76_REVIEW.json'
 PREVIOUS_END = '2026-12-21T13:51:22Z'
-PACKAGE = '122d40d233bb8218cd1dd31d9d636519cd1e2c7f82c8a69f66a1a790d9435eaf'
+PACKAGE = '0a7c76a13a3dbe78997b34a9f804e7e3f67facbbb161b9111329b1b101840133'
 # New unbound artifacts travel with this review. Check them before loading any code.
 REVIEW_PINS = {
     R9+'EXECUTION_PACKAGE'+DAY+'.json': PACKAGE,
-    R9+'OPERATOR_TEMPLATE'+DAY+'.py.txt': '397a67ab3a86e3951d584c500527f165687357409757eb91ec3490dc897ae489',
+    R9+'OPERATOR_TEMPLATE'+DAY+'.py.txt': '05af5dc9d804d1b07d9a0b8ede21e0a669cb0ca2a0619d0ba8b84f9faea036ea',
     R9+'CLOSEOUT'+DAY+'.py.txt': 'ff5229c9a5b7ddb10e1675d7fba825528388f5ac8169aeb82292579b6df22e55',
     R9+'VALIDATION'+DAY+'.py.txt': '128e31d5379aa8c7a4ff9da83f6383e76d75db87f3376b99941459503c5d866f',
-    R9+'RESULTS'+DAY+'.json': 'c542026449881bc09e9ee256823f866d42b42a52f22c170eeadbb36a00888a88',
+    R9+'RESULTS'+DAY+'.json': '875f860600f58ff1b54b7a4170ea5aa50098342fd74264e98e2a6ce02002a0b3',
 }
 ROOTS = dict(credential='tr76',renewal='it1-r9',BUILD_QUALIFY='sa1-build-qualify',BUILD='sa1-build')
+
+
+CLOSURE_PIN = 'cdb0a9947bbac4f5a49e083185bd5d7045cb166e9c71306fc847e7a96d02462f'
+c.need(c.digest(c.local_bytes(HERE/'early_closure.py')) == CLOSURE_PIN, 'CLOSURE_SOURCE')
+import early_closure as closure
 
 
 def pinned(name):
@@ -100,7 +105,8 @@ def _review(key):
     return dict(base, advanceIam=op['advance_terms'](base['operations']['renewal']),
                 governanceBase=BASE, plannerSha256=c.digest(c.local_bytes(__file__)),
                 credentialScopeSha256=c.digest(pinned(prior.TR+'SCOPE'+DAY+'.json')),
-                earliestApproval=PREVIOUS_END, renewalPackageSha256=PACKAGE, approvalScope='TR76_ONCE_ONLY')
+                earliestApproval=PREVIOUS_END, earlyClosureGuardSha256=CLOSURE_PIN,
+                 renewalPackageSha256=PACKAGE, approvalScope='TR76_ONCE_ONLY')
 
 
 def review():
@@ -115,6 +121,9 @@ def _credential(reviewed, recorded, consent):
         return raw.replace(b'TR75',b'TR76').replace(b'tr75',b'tr76')
     template = derive('OPERATOR_TEMPLATE','operatorTemplateSha256')
     closeout = derive('CLOSEOUT','closeoutSha256')
+    if c.timestamp(consent['approvedAt']) < c.timestamp(PREVIOUS_END):
+        scope['priorClosureSha256'] = closure.proof(reviewed, c.timestamp(consent['approvedAt']))
+        template = closure.guard(template, CLOSURE_PIN)
     start = recorded + LEAD
     w = {k:stamp(start+scope['relativeSeconds'][k]) for k in ('cutoff','closeoutEnd','purgeEnd','validThrough')}
     w.update(start=stamp(start), reachableUntilIfConfirmed=stamp(start+7200))
@@ -135,7 +144,6 @@ def _timeline(reviewed, consent, recorded):
            and consent['noOverlapConfirmed'] is True and consent['attendThroughEnd'] is True, 'READINESS')
     s = recorded + LEAD
     c.need(s-600 <= c.timestamp(consent['approvedAt']) <= recorded, 'DECISION_AGE')
-    c.need(c.timestamp(PREVIOUS_END) <= c.timestamp(consent['approvedAt']), 'PRIOR_SESSION')
     scope, _, _ = _credential(reviewed, recorded, consent)
     ids = reviewed['operations']
     renewal = dict(operationId=ids['renewal'], packageSha256=PACKAGE, start=stamp(s+300),
@@ -155,6 +163,11 @@ def _timeline(reviewed, consent, recorded):
 
 def record(reviewed, consent):
     """One exclusive, non-secret planning record per review. No operator is bound here."""
+    with closure.exclusive():
+        return _reserve(reviewed, consent)
+
+
+def _reserve(reviewed, consent):
     first = time.time()
     origin = time.monotonic()
     recorded = int(first)
@@ -168,6 +181,8 @@ def record(reviewed, consent):
         c.need(not any(G.glob(pattern)), 'PRIOR_OPERATION')
     c.need(not git(G, 'ls-tree', 'HEAD', '--', str(Path(HERE.name) / 'TR76_schedule.json')), 'ALREADY_RECORDED')
     disk = t.load('p08-key-correction-20261110/correction.py', 'schedule_storage')
+    if 'priorClosureSha256' in plan['credential']:
+        closure.quiet()
     now = time.time()
     elapsed = time.monotonic()-origin
     c.need(first <= now < recorded+LEAD and 0 <= elapsed < LEAD and abs(now-first-elapsed) <= 2,

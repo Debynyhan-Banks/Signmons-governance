@@ -28,7 +28,7 @@
     "iam.serviceAccounts.actAs",
     "iam.serviceAccounts.getAccessToken"
   ],
-  "operatorTemplateSha256": "397a67ab3a86e3951d584c500527f165687357409757eb91ec3490dc897ae489",
+  "operatorTemplateSha256": "05af5dc9d804d1b07d9a0b8ede21e0a669cb0ca2a0619d0ba8b84f9faea036ea",
   "outcomes": [
     "PREFLIGHT_REFUSED",
     "ALREADY_SUFFICIENT",

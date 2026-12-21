@@ -11,7 +11,7 @@ if not (__debug__ and sys.flags.isolated and sys.flags.dont_write_bytecode):
 
 HERE = Path(__file__).resolve().parent
 BASE = 'f4bc741794a8a40876fbb50a6357a94dffa6b055'
-REVIEW = 'b6845097030e9d976b39977c9c56d3913acb56fec216bc995244c2b904c26ae1'
+REVIEW = '8aab4c30656aa01a835dff159c2ce2a93ddb9643dc22ad0f366644fa1f83ccc8'
 
 
 def guard(event, args):
@@ -43,6 +43,8 @@ def check_review(raw):
     assert r['leadSeconds'] == 120 and r['attendanceSecondsAfterStart'] == 7200
     assert r['sourceCommit'] == '6f77aee3afcfe03180ffff0c72667a548a9e9d85'
     assert len({r['sessionId'], *r['operations'].values()}) == 5
+    assert r['earlyClosureGuardSha256'] == c.digest(c.local_bytes(HERE/'early_closure.py'))
+    assert not os.path.lexists(d.closure.RECEIPT)
     terms = r['advanceIam']
     assert terms['externalActionAuthorized'] is False and terms['decision'] is None
     assert terms['operationId'] == r['operations']['renewal']
@@ -155,7 +157,7 @@ def main():
     print(json.dumps(dict(status='UNTIMED_REVIEW_ONLY',reviewSha256=REVIEW,governanceBase=BASE,
         earliestApproval=d.PREVIOUS_END, renewalPackageSha256=c.digest(package),
         coordinatedSdkPins=len(pins), renewalHistoryPins=len(base['historicalInputs']),
-        advanceIamReviewedLocally=True,iamDecision=None, earlierBuildReview=True,
+        earlyClosureRecorded=False, advanceIamReviewedLocally=True,iamDecision=None, earlierBuildReview=True,
         backend=d.SOURCE,operationId=scope['operationId'],argv=scope['argv'],limits=scope['limits'],
         plannerSha256=r['plannerSha256'],validatorSha256=c.digest(Path(__file__).read_bytes()),
         pendingTemplateSha256=c.digest(template),independentPurgeSha256=c.digest(purge),

@@ -1,6 +1,6 @@
 # APP-013 / 3A / P08 / SA1 · December 21, 2026
 
-**TR76 is unscheduled. IT1-R9 is available for advance review. Both decisions are empty.** No live action, reservation or clock. [TR75 was consumed and R8 expired](../APP013_P08_SA1_IT1_R8_EXPIRED_UNEXECUTED_20261221.md). The prior reservation ends at **8:51:22 a.m. Eastern on December 21**. That is the earliest possible fresh owner decision, never an appointment. The owner can choose a later time. No scope deviation.
+**TR76 is unscheduled. IT1-R9 is available for advance review. Both decisions are empty.** No live action, reservation or clock. [TR75 was consumed and R8 expired](../APP013_P08_SA1_IT1_R8_EXPIRED_UNEXECUTED_20261221.md). The prior reservation ends at **8:51:22 a.m. Eastern on December 21**. This remains the default approval boundary. The [optional early closure](EARLY_CLOSURE_REVIEW.md) is prepared only. It requires a separate owner decision, verified terminal evidence and a committed closure before a fresh TR76 decision. The original end remains recorded in earliestApproval. No scope deviation.
 
 ## Read before starting a session
 
@@ -30,7 +30,7 @@ R8 approval was first observed 631 seconds after purge. Owner submission time is
 
 ## Verify without execution
 
-1. Confirm [session](TR76_REVIEW.json) SHA-256 `b6845097030e9d976b39977c9c56d3913acb56fec216bc995244c2b904c26ae1` and [package](../APP013_P08_SA1_IT1_R9_EXECUTION_PACKAGE_20261220.json) SHA-256 `122d40d233bb8218cd1dd31d9d636519cd1e2c7f82c8a69f66a1a790d9435eaf`. The 20261220 file suffix identifies the retained contract revision. Compare the [unbound operator](../APP013_P08_SA1_IT1_R9_OPERATOR_TEMPLATE_20261220.py.txt) functions `advance_terms`, `credential_proof` and `interval` and the [independent closeout](../APP013_P08_SA1_IT1_R9_CLOSEOUT_20261220.py.txt). Never bind or run the operator for review.
+1. Confirm [session](TR76_REVIEW.json) SHA-256 `8aab4c30656aa01a835dff159c2ce2a93ddb9643dc22ad0f366644fa1f83ccc8` and [package](../APP013_P08_SA1_IT1_R9_EXECUTION_PACKAGE_20261220.json) SHA-256 `0a7c76a13a3dbe78997b34a9f804e7e3f67facbbb161b9111329b1b101840133`. The 20261220 file suffix identifies the retained contract revision. Compare the [unbound operator](../APP013_P08_SA1_IT1_R9_OPERATOR_TEMPLATE_20261220.py.txt) functions `advance_terms`, `credential_proof` and `interval` and the [independent closeout](../APP013_P08_SA1_IT1_R9_CLOSEOUT_20261220.py.txt). Never bind or run the operator for review.
 2. In the focused governance root, before any actual records exist, reproduce the offline checks below. Expect UNTIMED_REVIEW_ONLY, null decisions and start, reserved false, and both comparisons silent.
 
 ```sh
