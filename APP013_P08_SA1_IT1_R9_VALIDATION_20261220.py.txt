@@ -1,0 +1,394 @@
+"""Offline IT1-R9 verification. No decision, reservation, credential or plan is published."""
+import datetime
+import fcntl
+import io
+import json
+import os
+import runpy
+import sys
+import uuid
+from contextlib import nullcontext, redirect_stdout
+from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import patch
+
+G = Path(__file__).resolve().parent
+sys.path.insert(0, str(G/'APP013_P08_SA1_COORDINATED_20261219'))
+import session_review as offline
+from session_review import c, t
+
+P = 'APP013_P08_SA1_IT1_R9_'
+C = 'APP013_P08_TR76_'
+DAY = '_20261220'
+BASE = 'f4bc741794a8a40876fbb50a6357a94dffa6b055'
+T = int(c.timestamp('2027-01-02T00:01:37Z'))
+review, credential, cleanup, renewal = (letter*40 for letter in 'abcd')
+UID, NUMBER = '123456789012345678901', '123456789012'
+source = G/(P+'OPERATOR_TEMPLATE'+DAY+'.py.txt')
+purger = G/(P+'CLOSEOUT'+DAY+'.py.txt')
+raw_package = c.local_bytes(G/(P+'EXECUTION_PACKAGE'+DAY+'.json'))
+package = c.strict_json(raw_package,1048576)
+worker = runpy.run_path(str(source))
+stamp = worker['stamp']
+checks = []
+
+
+def refuse(label, code, fn, *args):
+    offline.refused(code,fn,*args)
+    checks.append(label)
+
+
+def fixture():
+    key = str(uuid.uuid4())
+    ids = {k:str(uuid.uuid5(uuid.UUID(key),'SA1/'+k)) for k in ('credential','renewal','BUILD_QUALIFY','BUILD')}
+    session = dict(sessionId=key, operations=ids, owner=worker['OWNER'], externalActionAuthorized=False,
+                   advanceIam=worker['advance_terms'](ids['renewal']),
+                   decision=None,renewalPackageSha256=c.digest(raw_package), attendanceSecondsAfterStart=7200,
+                   leadSeconds=120, sourceCommit=package['sourceCommit'])
+    plan = dict(operationId=ids['renewal'],packageSha256=c.digest(raw_package),start=stamp(T+300),
+                qualificationStart=stamp(T+1980),buildStart=stamp(T+3420),expiry=stamp(T+6960))
+    scope = c.strict_json(c.local_bytes(G/('APP013_P08_TR75_SCOPE'+DAY+'.json')),1048576)
+    files = {}
+    for kind,pin in [('OPERATOR_TEMPLATE','operatorTemplateSha256'),('CLOSEOUT','closeoutSha256')]:
+        raw = c.local_bytes(G/('APP013_P08_TR75_'+kind+DAY+'.py.txt'))
+        fresh = raw.replace(b'TR75',b'TR76').replace(b'tr75',b'tr76')
+        scope[pin] = c.digest(fresh)
+        files[C+kind+DAY+'.py.txt'] = fresh
+    w = {k:stamp(T+n) for k,n in dict(start=0,cutoff=60,closeoutEnd=180,purgeEnd=240,
+                                       validThrough=3060,reachableUntilIfConfirmed=7200).items()}
+    scope.update(operationId=ids['credential'],reservation='owner-renewal-tr76-'+key,
+                 earliestStart=w['start'],boundWindow=w,recordedAt=stamp(T-120),approvedAt=stamp(T-135),
+                 earliestStartBasis='Recorded TR76 decision plus 120 seconds, frozen once.',reviewSha256=c.digest(session))
+    choice = {k:scope[k] for k in ('owner','approvedAt','sourceCommit','operationId','reviewSha256','reservation')}
+    choice.update({k:w[k] for k in ('start','cutoff','closeoutEnd','purgeEnd','validThrough')})
+    choice.update(decision=scope['authority'],approvalScope='TR76_ONCE_ONLY',scopeSha256=c.digest(scope),
+                  externalActionAuthorized=True,noOverlapConfirmed=True,approvalRecordedAt=stamp(T-120),
+                  reachableFrom=stamp(T-120),reachableUntil=stamp(T+7200))
+    def old(kind):
+        return c.strict_json(c.local_bytes(G/('APP013_P08_TR75_'+kind+DAY+'.json')))
+    result = dict(old('RESULT'),operationId=ids['credential'],decisionCommit=credential,scopeSha256=c.digest(scope),
+                  completedAt=stamp(T+1),validThrough=w['validThrough'])
+    closed = dict(old('LOCAL_CLOSEOUT'),operationId=ids['credential'],completedAt=stamp(T+60))
+    decision = dict(approvedAt=stamp(T+442),approvalRecordedAt=stamp(T+462),recordedMonotonicNs=1000000000,
+                    owner=worker['OWNER'],decision='APPROVE_EXACT_IT1_R9_RENEWAL_ONCE',approvalScope='IT1_R9_ONCE_ONLY',
+                    externalActionAuthorized=True,noOverlapConfirmed=True,retry=False,approvedSpendUsd=0,
+                    scopeSha256=c.digest(plan),operationId=ids['renewal'],expiry=plan['expiry'],
+                    reachableFrom=stamp(T-120),reachableUntil=stamp(T+7200),sourceCommit=package['sourceCommit'],
+                    review=review,credentialCloseout=cleanup,credentialProofSha256=c.digest(result),
+                    credentialCloseoutSha256=c.digest(closed),sessionSha256=c.digest(session),
+                    entry=dict(first=stamp(T+582),stopExclusive=stamp(T+642),preliminaryStop=stamp(T+822)))
+    objects = {C+'SCOPE':scope,C+'DECISION':choice,C+'REVIEW':session,C+'RESULT':result,
+               C+'LOCAL_CLOSEOUT':closed,P+'PLAN':plan,P+'DECISION':decision}
+    return plan,decision,objects,files
+
+
+class Clock:
+    def __init__(self, start):
+        self.now = start
+        self.elapsed = 1
+
+    def time(self):
+        return self.now
+
+    def monotonic(self):
+        return self.elapsed
+
+    def sleep(self, seconds):
+        self.now += seconds
+        self.elapsed += seconds
+
+
+class Ports:
+    CONFIG_ROOT = 'synthetic-only'
+    token = 'INERT_REHEARSAL_TOKEN_012345'
+
+    def __init__(self, run, mode):
+        self.run, self.clock, self.mode = run, run.clock, mode
+        self.cli_count, self.calls, self.configs = 0, [], 0
+        self.ns = run.ns
+        ns = self.ns
+        uid = UID
+        role = dict(ns['planned_role'](ns['ROLE_CREATION_ID']), name=ns['ROLE'])
+        policy = dict(version=3, etag='fixture', bindings=[
+            ns['binding'](ns['PRIOR_GRANT_ID'], ns['PRIOR_EXPIRY'], 'IT1-R6-'),
+            dict(role='roles/iam.serviceAccountUser', members=['user:other@example.test'])])
+        self.expected = deepcopy(policy)
+        self.expected['bindings'][0] = ns['binding'](run.plan['operationId'],run.plan['expiry'],'IT1-R9-')
+        self.responses = [
+            dict(name='projects/signmons/serviceAccounts/'+t.IDENTITY, projectId='signmons',
+                 email=t.IDENTITY, uniqueId=uid), role,
+            dict(permissions=[p for p in ns['ACCOUNT_PERMISSIONS'] if p != 'iam.serviceAccounts.getAccessToken']),
+            policy, policy, self.expected, role, dict(self.expected,etag='readback'),
+            dict(permissions=list(t.PERMISSIONS['identity']))]
+        if mode == 'identity':
+            self.responses[0]['uniqueId'] = '999999999999'
+        if mode == 'role':
+            self.responses[1] = dict(role, description='changed')
+        if mode == 'null':
+            self.responses[4] = None
+        if mode == 'drift':
+            self.responses[4] = dict(policy, etag='changed')
+
+    def http_deadline(self, seconds):
+        assert seconds == 8
+        return nullcontext()
+
+    def config_snapshot(self, root, env):
+        assert root == self.CONFIG_ROOT
+        self.configs += 1
+        self.clock.sleep(8)
+        return 'synthetic'
+
+    def local_environment_gate(self):
+        self.clock.sleep(8)
+        if self.mode == 'preliminary':
+            self.clock.sleep(self.run.bounds['preliminaryStop'] - self.clock.time())
+
+    def cli(self, argv, deadline, env, limit):
+        assert deadline == self.clock.monotonic()+30 and limit == 65536
+        assert env['CLOUDSDK_CORE_DISABLE_PROMPTS'] == 'true'
+        self.cli_count += 1
+        self.clock.sleep(30)
+        if self.cli_count == 1:
+            assert argv == self.ns['PROJECT_ARGV']
+            if self.mode == 'project':
+                return b'{"projectId":"signmons","projectNumber":"999999999999","lifecycleState":"ACTIVE"}'
+            if self.mode == 'missing':
+                return b'{"projectId":"signmons"}'
+            return c.canonical(dict(projectId='signmons', projectNumber=NUMBER,
+                                    lifecycleState='ACTIVE')).encode()
+        assert self.cli_count == 2 and argv == self.ns['TOKEN_ARGV']
+        return self.token.encode()
+
+    def http(self, method, url, data, headers, deadline, limit):
+        index = len(self.calls)
+        self.calls.append(self.clock.time()-T)
+        assert deadline == self.clock.monotonic()+10 and limit == 65536
+        assert headers['Authorization'] == 'Bearer '+self.token and headers['x-goog-user-project'] == 'signmons'
+        self.clock.sleep(10)
+        if index == 4 and self.mode == 'deadline':
+            self.clock.sleep(self.run.bounds['writeStop']-self.clock.time())
+        if index == 5:
+            assert method == 'POST' and url.endswith('/'+UID+':setIamPolicy')
+            assert c.strict_json(data) == dict(policy=self.expected,updateMask='bindings,etag')
+            if self.mode == 'interrupt':
+                raise KeyboardInterrupt()
+            if self.mode == 'lost_ack':
+                return 200, {}, b'{'
+        else:
+            assert ':setIamPolicy' not in url and ':create' not in url
+        return 200, {}, c.canonical(self.responses[index]).encode()
+
+
+def simulate(folder, mode):
+    plan, decision, objects, files = fixture()
+    clock = Clock(T+462)
+    clock.sleep(179 if mode=='verified' else 120)
+    files.update({name+DAY+'.json':c.canonical(obj).encode() for name,obj in objects.items()})
+    for name,data in files.items():
+        (folder/name).write_bytes(data)
+    raw = files[P+'DECISION'+DAY+'.json']
+    bound = source.read_bytes().replace(b'PENDING_IT1_R9_APPROVAL',renewal.encode(),1)
+    bound = bound.replace(b'PENDING_IT1_R9_APPROVAL',c.digest(raw).encode(),1)
+    path = folder/'synthetic.py'
+    path.write_bytes(bound)
+    ns = runpy.run_path(str(path))['main'].__globals__
+    ns['G'] = folder
+    ns['time'] = clock
+    class Date(datetime.datetime):
+        @classmethod
+        def now(cls,tz=None):
+            return cls.fromtimestamp(clock.time(),tz)
+    ns['datetime'] = SimpleNamespace(datetime=Date,timezone=datetime.timezone)
+    run = SimpleNamespace(clock=clock,plan=plan,ns=ns,bounds=dict(preliminaryStop=T+822,writeStop=T+900))
+    ports = Ports(run,mode)
+    close = runpy.run_path(str(purger))['purge']
+    close.__globals__['time'] = clock
+    root = Path('/private/tmp/signmons-it1-r9-'+plan['operationId'])
+    assert not os.path.lexists(root)
+    actual_local, actual_digest = c.local_bytes, c.digest
+    # Redirect only immutable public review artifacts, never mutable input files.
+    def local(name,*args):
+        p = Path(name)
+        if p.is_relative_to(folder) and p.name not in files and p!=path:
+            p = G/p.relative_to(folder)
+        return actual_local(p,*args)
+    def provenance(rev,name):
+        if rev == BASE:
+            return worker['committed'](rev,name)
+        if rev == review:
+            assert name in {P+k+DAY+s for k,s in [('EXECUTION_PACKAGE','.json'),
+                                                     ('OPERATOR_TEMPLATE','.py.txt'),('CLOSEOUT','.py.txt')]}
+            return actual_local(G/name)
+        permitted = {credential:{C+'SCOPE',C+'REVIEW',C+'DECISION',C+'OPERATOR_TEMPLATE',C+'CLOSEOUT'},
+                     cleanup:{C+'RESULT',C+'LOCAL_CLOSEOUT',C+'REVIEW',C+'SCOPE',P+'PLAN'},
+                     renewal:{P+'DECISION'}}
+        assert name.split(DAY)[0] in permitted[rev]
+        c.need(files[name]==actual_local(folder/name),'R9_SNAPSHOT')
+        return files[name]
+    def receipt(ref):
+        assert ref==dict(commit=renewal,path=P+'DECISION'+DAY+'.json',sha256=actual_digest(raw))
+        return raw
+    # Map only the two known fixture identifiers at the comparison boundary.
+    # Every source, package, history and decision digest uses the real implementation.
+    def identity_digest(value):
+        if value==UID:
+            return t.ACCOUNT_PIN
+        if value==NUMBER:
+            return t.PROJECT_PIN
+        return actual_digest(value)
+    load = t.load
+    def loader(rel,name):
+        if name in ('it1r1_config','it1r1_environment'):
+            return ports
+        return load(rel,name)
+    ns['committed'] = provenance
+    with (patch.object(c,'local_bytes',side_effect=local),patch.object(c,'digest',side_effect=identity_digest),
+          patch.object(c,'read_receipt',side_effect=receipt),patch.object(t,'load',side_effect=loader),
+          patch.object(t,'owned_process',side_effect=ports.cli),patch.object(t,'bounded_http',side_effect=ports.http),
+          patch.object(sys,'argv',[str(path)]),patch.dict(os.environ,{'HOME':'/Users/debynyhanbanks'})):
+        if mode=='verified':
+            credential_gate(ns,objects,files,folder,plan,decision)
+            bad=raw.replace(b'"externalActionAuthorized":true',b'"externalActionAuthorized":false')
+            with patch.object(c,'read_receipt',return_value=bad):
+                refuse('modified decision','R1_AUTHORITY',ns['main'])
+            original=clock.now
+            clock.now+=3
+            refuse('wall jump','R9_CLOCK',ns['main'])
+            clock.now=original
+            assert not root.exists() and not ports.cli_count and not ports.calls
+        if mode=='expiry':
+            verify=c.verify_local
+            def delay():
+                clock.sleep(60)
+                return verify()
+            with patch.object(c,'verify_local',side_effect=delay):
+                refuse('expired during preflight','R1_WINDOW',ns['main'])
+            assert not root.exists() and not ports.cli_count and not ports.calls
+            return
+        out=io.StringIO()
+        with redirect_stdout(out):
+            ns['main']()
+        result=c.strict_json(out.getvalue())
+        assert ports.token not in out.getvalue() and root.exists()
+        if clock.now<T+642:
+            refuse('premature purge '+mode,'R1_WINDOW',close,ns,True)
+            try:
+                ns['main']()
+            except FileExistsError:
+                checks.append('duplicate admission '+mode)
+            else:
+                raise AssertionError('admitted twice')
+            clock.sleep(T+642-clock.now)
+        if mode=='verified':
+            try:
+                close(ns,False)
+            except AssertionError:
+                assert root.exists()
+                checks.append('exit unconfirmed')
+            else:
+                raise AssertionError('missing exit')
+            with (root/'entry.lock').open('r+') as lock:
+                fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                try:
+                    close(ns,True)
+                except BlockingIOError:
+                    checks.append('concurrent purge')
+                else:
+                    raise AssertionError('lock')
+        receipt=close(ns,True)
+        assert not os.path.lexists(root) and result==receipt['result']
+        assert receipt['closeout']['rootAbsent'] and receipt['closeout']['beforePurgeEnd']
+        refuse('replay after purge '+mode,'R1_WINDOW',ns['main'])
+        assert not root.exists() and ports.configs==2 and result['configurationUnchanged'] is True, (mode,result['category'],ports.configs)
+        obs=result['observation']
+        if mode=='verified':
+            assert obs['outcome']=='REPAIR_VERIFIED' and obs['policyWrite']=='ACKNOWLEDGED'
+            assert obs['roleWrite']=='NOT_DISPATCHED' and obs['policyDeltaVerified'] is True
+            assert len(ports.calls)==9 and ports.calls[6]-ports.calls[5]==430
+            assert ports.cli_count==2 and result['writes']==1 and result['onTime'] is True
+            clock.sleep(T+1620-clock.now)
+            refuse('expired cleanup','R1_WINDOW',ns['check_window'],decision,T+300,True)
+            assert ports.calls[5]==767 and ports.calls[6]==1197
+            return dict(entered=641,write=ports.calls[5],readback=ports.calls[6],purged=int(c.timestamp(receipt['closeout']['completedAt']))-T,
+                        cli=ports.cli_count,https=len(ports.calls),roleWrites=0,policyWrites=result['writes'])
+        if mode in ('interrupt','lost_ack'):
+            assert obs['outcome']=='POLICY_WRITE_UNKNOWN' and obs['policyWrite']=='UNKNOWN' and result['writes']==1
+            if mode=='lost_ack':
+                assert obs['policyDeltaVerified'] and all(obs['finalPermissions'].values())
+            assert len(ports.calls)==(6 if mode=='interrupt' else 9)
+        elif mode in ('preliminary','project','missing'):
+            assert result['writes']==0 and ports.cli_count==1 and not ports.calls
+            assert result['category']==('R1_WINDOW' if mode=='preliminary' else 'PROJECT_UNCONFIRMED')
+        else:
+            assert result['writes']==0 and obs['reason']==dict(role='R2_ROLE_DRIFT',identity='R1_ACCOUNT_DRIFT',
+                drift='R1_POLICY_DRIFT',null='R1_READ_UNCONFIRMED',deadline='R1_DISPATCH_CUTOFF')[mode], obs
+
+
+def credential_gate(ns,objects,files,folder,plan,decision):
+    done=T+60
+    S=T+300
+    interval=ns['interval']
+    assert interval(S,decision,done)==(T+582,T+642,T+822)
+    for label,changes,code in [
+        ('before credential purge',dict(approvedAt=stamp(done)),'R9_READINESS'),
+        ('approval after record',dict(approvedAt=stamp(T+463)),'R9_READINESS'),
+        ('inadequate reserve',dict(approvalRecordedAt=stamp(T+540)),'R9_INTERVAL'),
+        ('shifted entry',dict(entry=dict(decision['entry'],first=stamp(T+583))),'R9_INTERVAL'),
+        ('attendance short',dict(reachableUntil=stamp(T+7199)),'R9_READINESS'),
+        ('overlap',dict(noOverlapConfirmed=1),'R9_READINESS')]:
+        refuse(label,code,interval,S,dict(decision,**changes),done)
+    for label,kind,changes,code in [
+        ('credential approval', 'DECISION',dict(externalActionAuthorized=False),'R9_CREDENTIAL_DECISION'),
+        ('credential scope','SCOPE',dict(allowanceUsd=1),'R9_CREDENTIAL_DECISION'),
+        ('IAM scope drift','REVIEW',dict(advanceIam=dict(objects[C+'REVIEW']['advanceIam'],policyWrites=2)),'R9_SESSION'),
+        ('retired session','REVIEW',dict(sessionId=worker['predecessor']()['sessionId']),'R9_SESSION'),
+        ('coverage short','RESULT',dict(validThrough=stamp(T+3059)),'R9_CREDENTIAL_PROOF'),
+        ('unknown credential','RESULT',dict(status='UNKNOWN'),'R9_CREDENTIAL_PROOF'),
+        ('wrong exit type','RESULT',dict(exitCode=False),'R9_CREDENTIAL_PROOF'),
+        ('residual','LOCAL_CLOSEOUT',dict(rootAbsent=False),'R9_CREDENTIAL_PROOF'),
+        ('late purge','LOCAL_CLOSEOUT',dict(completedAt=stamp(T+240)),'R9_CREDENTIAL_PROOF')]:
+        name=C+kind+DAY+'.json'
+        previous=files[name]
+        files[name]=c.canonical(dict(objects[C+kind],**changes)).encode()
+        (folder/name).write_bytes(files[name])
+        refuse(label,code,ns['credential_proof'],plan,decision)
+        files[name]=previous
+        (folder/name).write_bytes(previous)
+    name=C+'RESULT'+DAY+'.json'
+    (folder/name).write_bytes(b'{}')
+    refuse('local receipt substitution','R9_SNAPSHOT',ns['main'])
+    (folder/name).write_bytes(files[name])
+    refuse('extra authority','R9_PROVENANCE',ns['authority'],package,plan,dict(decision,build=True),S)
+    refuse('retry request','R9_PROVENANCE',ns['authority'],package,plan,dict(decision,retry=True),S)
+    refuse('spend request','R9_PROVENANCE',ns['authority'],package,plan,dict(decision,approvedSpendUsd=1),S)
+
+
+def main():
+    assert not any(G.glob(C+'*'))
+    for kind in ('PLAN','DECISION','RESULT','LOCAL_CLOSEOUT'):
+        assert not any(G.glob(P+kind+'_*'))
+    refuse('unbound operator','R9_UNBOUND',worker['preflight'])
+    worker['verify_package'](package)
+    for name in ('accountIdSha256','projectNumberSha256','operatorTemplateSha256','closeoutSha256'):
+        refuse('pin '+name,'R9_PACKAGE',worker['verify_package'],dict(package,**{name:'0'*64}))
+    modes=['verified','expiry','preliminary','project','missing','role','identity','drift','null',
+           'deadline','interrupt','lost_ack']
+    for mode in modes:
+        with TemporaryDirectory(dir='/private/tmp') as tmp:
+            result=simulate(Path(tmp),mode)
+            if mode=='verified':
+                success=result
+    assert len(set(checks))==len(checks)
+    print(json.dumps(dict(execution='OFFLINE_ONLY',release='DISABLED',providerCalls=0,credentialReads=0,
+                          iamWrites=0,externalActionAuthorized=False,approvedSpendUsd=0,actualStart=None,
+                          reviewBase=BASE,sourceCommit=package['sourceCommit'],packageSha256=c.digest(raw_package),
+                          validationSha256=c.digest(c.local_bytes(__file__)),scenarios=modes,refusals=checks,
+                          sourcePins=len(package['sourceFiles']),sdkPins=len(package['sdkFiles']),
+                          simulatedSecondsFromCredentialStart=success),sort_keys=True,indent=2))
+
+
+if __name__=='__main__':
+    main()
