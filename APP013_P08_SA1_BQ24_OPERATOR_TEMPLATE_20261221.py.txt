@@ -1,0 +1,30 @@
+"""BQ24 pending independent owner decision. No call before admission."""
+from pathlib import Path
+import sys
+G=Path('/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery')
+sys.path.insert(0,str(G/'APP013_P08_SA1_COORDINATED_20261219'))
+import qualification_24 as gate
+from qualification_24 import c, builder
+COMMIT='PENDING_EXACT_BQ24_APPROVAL'
+DIGEST='PENDING_EXACT_BQ24_APPROVAL'
+
+
+def main():
+    c.need(__debug__ and sys.flags.isolated and sys.flags.dont_write_bytecode and len(sys.argv)==1,'BQ24_ARGUMENT')
+    c.need(c.matches(r'[a-f0-9]{40}',COMMIT) and c.matches(c.DIGEST,DIGEST),'BQ24_UNBOUND')
+    source=c.local_bytes(G/gate.name('OPERATOR_TEMPLATE','.py.txt'))
+    marker=b'PENDING_EXACT_BQ24_APPROVAL'
+    expected=source.replace(marker,COMMIT.encode(),1).replace(marker,DIGEST.encode(),1)
+    c.need(c.local_bytes(__file__)==expected,'BQ24_OPERATOR')
+    p=gate.admit(COMMIT,DIGEST)
+    result=builder.launch.execute(p,gate.Q)
+    print(c.canonical(result))
+    return 0 if result['status']=='BUILD_PREREQUISITES_QUALIFIED' else 2
+
+
+if __name__=='__main__':
+    try:raise SystemExit(main())
+    except SystemExit:raise
+    except BaseException:
+        print('{"status":"BQ24_REFUSED_OR_UNCONFIRMED"}')
+        raise SystemExit(2)

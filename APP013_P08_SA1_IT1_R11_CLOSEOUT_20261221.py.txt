@@ -1,0 +1,78 @@
+import datetime,fcntl,os,pathlib,stat,time
+
+def observation(o,package,n,writes):
+    if o is None:
+        assert n==writes==0
+        return
+    assert type(o) is dict and set(o)=={'outcome','reason','ledger','accountIdVerified','projectPermissions','accountPermissions',
+        'finalPermissions','roleWrite','policyWrite','roleReadbackMatches','finalRoleMatches','policyDeltaVerified'}
+    assert o['outcome'] in package['outcomes'] and (o['reason'] is None or o['reason'] in package['reasons'])
+    assert all(type(o[k]) is bool for k in ('accountIdVerified','roleReadbackMatches','finalRoleMatches','policyDeltaVerified'))
+    assert o['roleWrite']=='NOT_DISPATCHED' and o['policyWrite'] in package['writeStates']
+    assert int(o['roleWrite']!='NOT_DISPATCHED')+int(o['policyWrite']!='NOT_DISPATCHED')==writes
+    assert type(o['ledger']) is list and len(o['ledger'])<=n
+    for index,row in enumerate(o['ledger']):
+        assert type(row) is dict and set(row)=={'step','httpStatus','category'}
+        assert row['step']==package['steps'][index] and row['category'] in package['wireLabels']
+        assert row['httpStatus'] is None or type(row['httpStatus']) is int and 100<=row['httpStatus']<=599
+    for key in ('projectPermissions','accountPermissions','finalPermissions'):
+        assert type(o[key]) is dict and set(o[key])==set(package[key]) and all(x is None or type(x) is bool for x in o[key].values())
+    if o['outcome']=='REPAIR_VERIFIED':
+        assert o['policyWrite']=='ACKNOWLEDGED' and o['reason'] is None
+        assert n==9 and writes==1 and o['accountIdVerified'] and o['roleReadbackMatches'] and o['finalRoleMatches'] and o['policyDeltaVerified']
+        assert all(x is True for x in o['finalPermissions'].values())
+
+def purge(worker,worker_exited):
+    if not __debug__:
+        raise RuntimeError('Assertions required')
+    c,commit=worker['c'],worker['COMMIT']
+    package,plan,decision,S=worker['preflight'](closeout=True)
+    assert c.digest(c.local_bytes(__file__))==package['closeoutSha256']
+    assert c.matches(c.UUID,plan['operationId']) and c.matches(r'[0-9a-f]{40}',commit)
+    assert decision['decision']=='APPROVE_EXACT_IT1_R11_RENEWAL_ONCE' and decision['expiry']==plan['expiry']
+    assert decision['owner']=='Debynyhan Banks' and decision['noOverlapConfirmed'] is True
+    assert worker_exited is True and decision['scopeSha256']==c.digest(plan)
+    assert decision['externalActionAuthorized'] is True and decision['operationId']==plan['operationId']
+    assert S==c.timestamp(plan['start']) and c.timestamp(decision['entry']['stopExclusive'])<=time.time()<S+1320
+    root=pathlib.Path('/private/tmp/signmons-it1-r11-'+plan['operationId']);s=root.lstat()
+    assert stat.S_ISDIR(s.st_mode) and root.resolve()==root and not root.is_symlink() and s.st_uid==os.getuid() and stat.S_IMODE(s.st_mode)==0o700
+    fd=os.open(root/'entry.lock',os.O_WRONLY|os.O_NOFOLLOW)
+    try:
+        fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        files={p.name for p in root.iterdir()}
+        minimum={'attempt.json','entry.lock','result.json'}
+        assert minimum <= files <= minimum|{'cli-reservation.json'}|{'http-'+str(i)+'.json' for i in range(9)}
+        for name in files:
+            p=root/name;s=p.lstat()
+            assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_uid==os.getuid() and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o600
+        proof={'operationId':plan['operationId'],'scopeSha256':c.digest(plan),'decisionCommit':commit}
+        proof.update(decisionSha256=worker['DECISION_SHA256'],entry=decision['entry'])
+        assert c.strict_json(c.local_bytes(root/'attempt.json'))==proof
+        result=c.strict_json(c.local_bytes(root/'result.json'))
+        assert set(result)==set(proof)|{'phase','category','cliReservations','directHttps','writes','directCacheReads','sql','sdkInternalRequestCount','configurationUnchanged','normalProcessReturn','independentGroupAbsence','completedAt','onTime','observation'}
+        assert all(result[k]==v for k,v in proof.items())
+        assert result['phase'] in ('CONFIGURATION','PROJECT','TOKEN','HTTP') and result['category'] in package['categories']
+        assert type(result['cliReservations']) is int and result['cliReservations'] in (0,1,2)
+        assert result['directCacheReads']==result['sql']==0
+        n=result['directHttps']
+        assert type(n) is int and 0<=n<=9 and (not n or result['cliReservations']==2)
+        calls={'http-'+str(i)+'.json' for i in range(n)}
+        assert files==minimum|calls|({'cli-reservation.json'} if result['cliReservations'] else set())
+        for name in calls:assert c.strict_json(c.local_bytes(root/name))==proof
+        assert type(result['writes']) is int and result['writes']==int(n>=6)
+        observation(result['observation'],package,n,result['writes'])
+        assert result['sdkInternalRequestCount']=='UNKNOWN' and result['independentGroupAbsence']=='NOT_MEASURED'
+        assert all(type(result[k]) is bool for k in ('configurationUnchanged','normalProcessReturn','onTime'))
+        c.timestamp(result['completedAt'])
+        assert ('cli-reservation.json' in files)==(result['cliReservations']>=1)
+        if 'cli-reservation.json' in files:assert c.strict_json(c.local_bytes(root/'cli-reservation.json'))==proof
+        worker['check_window'](decision,S,closeout=True)
+        # Only fixed fields/categories are returned; no raw provider data is retained.
+        for name in sorted(files):(root/name).unlink()
+        root.rmdir();assert not os.path.lexists(root)
+    finally:os.close(fd)
+    now=time.time()
+    return {'result':result,'closeout':{'status':'LOCAL_ROOT_PURGED_AND_ABSENCE_VERIFIED','operationId':plan['operationId'],
+        'decisionSha256':worker['DECISION_SHA256'],'workerExitConfirmed':True,'rootAbsent':True,'completedAt':datetime.datetime.fromtimestamp(now,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'beforeCloseoutEnd':now<S+1260,'beforePurgeEnd':now<S+1320,'sdkCachePreserved':True,'providerCleanupCalls':0,
+        'independentGroupAbsence':'NOT_MEASURED','retry':False}}
