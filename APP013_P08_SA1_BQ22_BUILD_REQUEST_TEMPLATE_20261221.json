@@ -1,0 +1,40 @@
+{
+  "images": [
+    "us-east5-docker.pkg.dev/signmons/signmons/signmons-calldesk-backend:sa1-e63ce141ebea555b9d38235c9dec5139"
+  ],
+  "options": {
+    "logging": "CLOUD_LOGGING_ONLY",
+    "machineType": "E2_STANDARD_2"
+  },
+  "queueTtl": "120s",
+  "serviceAccount": "projects/signmons/serviceAccounts/signmons-build@signmons.iam.gserviceaccount.com",
+  "source": {
+    "storageSource": {
+      "bucket": "signmons_cloudbuild",
+      "generation": "<OWNED_GENERATION>",
+      "object": "source/sa1-e63ce141-ebea-555b-9d38-235c9dec5139.tar.gz"
+    }
+  },
+  "steps": [
+    {
+      "args": [
+        "build",
+        "-t",
+        "us-east5-docker.pkg.dev/signmons/signmons/signmons-calldesk-backend:sa1-e63ce141ebea555b9d38235c9dec5139",
+        "."
+      ],
+      "name": "gcr.io/cloud-builders/docker@sha256:437b6f5371dbf48293e0c5188fb2fe2a3ac2413359b643dcff6d24c099dc7dc6"
+    },
+    {
+      "args": [
+        "push",
+        "us-east5-docker.pkg.dev/signmons/signmons/signmons-calldesk-backend:sa1-e63ce141ebea555b9d38235c9dec5139"
+      ],
+      "name": "gcr.io/cloud-builders/docker@sha256:437b6f5371dbf48293e0c5188fb2fe2a3ac2413359b643dcff6d24c099dc7dc6"
+    }
+  ],
+  "tags": [
+    "sa1-e63ce141ebea555b9d38235c9dec5139"
+  ],
+  "timeout": "1200s"
+}

@@ -1,0 +1,50 @@
+"""Local BQ22 evidence check and private purge only, after both worker exits."""
+from pathlib import Path
+import os, sys, time
+
+sys.path.insert(0,'/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery/evidence/APP-013/p08-sa1-release-local-20261129')
+import contract as c
+import launch
+
+PREFIX='APP013_P08_SA1_BQ22_BUILD_'
+SCOPE='d287dda4b67c7e75e66b33901f1b9685afc81cf2d5dd0e716f678d7985ff2ebf'
+
+def main():
+    c.need(__debug__ and sys.flags.isolated and sys.flags.dont_write_bytecode,'INTERPRETER')
+    c.need(len(sys.argv)==4 and sys.argv[1]=='--both-exits-and-evidence-confirmed','EXIT_REQUIRED')
+    raw=c.local_bytes(c.GOVERNANCE/(PREFIX+'FINAL_PLAN_20261221.json'))
+    c.need(c.digest(raw)==sys.argv[2],'PLAN_DIGEST')
+    p=c.strict_json(raw,1048576)
+    c.need(c.digest({k:v for k,v in p.items() if k!='decision'})==SCOPE,'SCOPE')
+    ref=c.receipt_reference(p['decision'])
+    c.need(ref['path']==PREFIX+'OWNER_DECISION_20261221.json' and c.digest(c.read_receipt(ref))==ref['sha256'],'DECISION')
+    times,_=launch.validate(p,'BUILD_CLOSEOUT')
+    c.need(times['cutoff']<time.time()<times['purgeEnd'],'PURGE_TIME')
+    root=launch.canonical_root(p)
+    expected=dict(operationId=p['operationId'],planSha256=c.digest(p))
+    for label in ('attempt','independent-attempt'):
+        c.need(c.strict_json(c.local_bytes(root/(label+'.json')))==expected,'OWNERSHIP')
+    # Compare the independently retained result before discarding any private proof.
+    data=c.local_bytes(root/'independent-result.json')
+    result=c.strict_json(data)
+    c.need(c.digest(data)==sys.argv[3] and result['operationId']==p['operationId'] and
+           result['independent'] is True and result['execution']=='EXTERNAL','RESULT')
+    c.need(result['status'] in ('BUILT','BUILD_UNCONFIRMED') and not result['residuals'] and
+           set(result['cleanup'])=={'bucket','repository','project'} and
+           all(v in ('VERIFIED_ABSENT','NOT_OWNED') for v in result['cleanup'].values()),'RESIDUAL')
+    counts=dict.fromkeys(p['limits'],0)
+    for idx,path in enumerate(sorted(root.glob('call-*.json')),1):
+        row=c.strict_json(c.local_bytes(path))
+        c.need(path.name==f'call-{idx:04d}.json' and all(row[k]==v for k,v in expected.items())
+               and row['kind']==p['inventory'][row['name']]['kind'] and type(row['cleanup']) is bool
+               and c.matches(c.DIGEST,row['variablesSha256']),'LEDGER')
+        counts[row['kind']]+=1
+    c.need(counts==result['counts'] and sum(counts.values())==result['calls'] and
+           all(n<=p['limits'][k] for k,n in counts.items()),'COUNTS')
+    launch.purge(p,root)
+    c.need(not os.path.lexists(root) and time.time()<times['purgeEnd'],'PURGE_UNCONFIRMED')
+    print(c.canonical(dict(operationId=p['operationId'],rootAbsent=True,providerCleanupCalls=0,
+          counts=counts,independentResultSha256=sys.argv[3],completedAt=int(time.time()))))
+
+if __name__=='__main__':
+    main()

@@ -1,0 +1,57 @@
+"""Pending BQ22 Build review. No default stage, automatic chaining or approval."""
+import os
+from pathlib import Path
+import sys
+import time
+
+B = Path('/Users/debynyhanbanks/Web Projects/signmons-backend-r08-recovery')
+sys.path.insert(0,str(B/'evidence/APP-013/p08-sa1-release-local-20261129'))
+import contract as c
+import launch
+
+PREFIX = 'APP013_P08_SA1_BQ22_BUILD_'
+COMMIT = 'PENDING_BQ22_BUILD_DECISION'
+DECISION_SHA = 'PENDING_BQ22_BUILD_DECISION'
+SCOPE = 'd287dda4b67c7e75e66b33901f1b9685afc81cf2d5dd0e716f678d7985ff2ebf'
+TEMPLATE = PREFIX+'OPERATOR_TEMPLATE_20261221.py.txt'
+CANDIDATE = PREFIX+'PLAN_CANDIDATE_20261221.json'
+DECISION = PREFIX+'OWNER_DECISION_20261221.json'
+FINAL = PREFIX+'FINAL_PLAN_20261221.json'
+
+def main():
+    c.need(__debug__ and sys.flags.isolated and sys.flags.dont_write_bytecode,'INTERPRETER')
+    c.need(sys.argv[1:] in (['BUILD'],['BUILD_CLOSEOUT','--worker-exit-confirmed']),'STAGE')
+    stage=sys.argv[1]
+    ref=c.receipt_reference(dict(commit=COMMIT,path=DECISION,sha256=DECISION_SHA))
+    template=c.local_bytes(c.GOVERNANCE/TEMPLATE)
+    marker=b'PENDING_BQ22_BUILD_DECISION'
+    expected=template.replace(marker,COMMIT.encode(),1).replace(marker,DECISION_SHA.encode(),1)
+    c.need(c.local_bytes(__file__)==expected,'OPERATOR_DRIFT')
+    candidate=c.local_bytes(c.GOVERNANCE/CANDIDATE)
+    c.need(c.digest(candidate)=='db3a879a2861130f460cf2b0f8e068642ff8aff46f656cb48f2ab85a1f9a0c3b','CANDIDATE')
+    plan=c.strict_json(c.local_bytes(c.GOVERNANCE/FINAL),1048576)
+    c.need(c.canonical(plan)==c.canonical(dict(c.strict_json(candidate,1048576),decision=ref)),'FINAL_PLAN')
+    c.need(c.digest({k:v for k,v in plan.items() if k!='decision'})==SCOPE,'SCOPE')
+    times,mode=launch.validate(plan,stage)
+    root=launch.canonical_root(plan)
+    if mode=='run':
+        c.need(not os.path.lexists(root),'EXISTING_ATTEMPT')
+        c.need(times['start']<=time.time()<times['start']+60,'START')
+    else:
+        c.need(root.is_dir() and not root.is_symlink(),'MISSING_ROOT')
+        c.need(not os.path.lexists(root/'independent-attempt.json'),'CLOSEOUT_REPLAY')
+        c.need(times['start']<=time.time()<times['cleanupEnd'],'CLOSEOUT_TIME')
+    # The existing native runner validates committed authority, SDK and source
+    # and reserves the per-operation lock before any provider dispatch.
+    result=launch.execute(plan,stage)
+    print(c.canonical(result))
+    return 0 if result['status']==('BUILD_AWAITING_INDEPENDENT' if mode=='run' else 'BUILT') else 2
+
+if __name__=='__main__':
+    try:
+        raise SystemExit(main())
+    except SystemExit:
+        raise
+    except BaseException:
+        print('{"status":"UNCONFIRMED_CHECK_OWNED_JOURNAL"}')
+        raise SystemExit(2)
