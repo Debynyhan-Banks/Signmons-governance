@@ -1,0 +1,192 @@
+{
+  "approvedSpendUsd": 0,
+  "backend": "3acf9aeded35a8bf49d26bb547a38c2114140e69",
+  "decisionChecks": [
+    "BUILD_QUALIFY",
+    "BUILD",
+    "BUILD_CLOSEOUT"
+  ],
+  "freshSyntheticQualification": true,
+  "incompleteQualificationRejected": true,
+  "liveAuthority": false,
+  "mockUpload": {
+    "bytes": 610521,
+    "dockerfileSha256": "68883cf5acd8bde47ddbe653be054927ad4bd93b8a1eab3a7f13bc60b7406a53",
+    "sha256": "d5a1424c6294187323be9674143c8b51b1ca076dfa1c9904d81748293d81ea8e",
+    "templateSha256": "79f48d6822758d173550ce6aa4d976ffe11910409f8f92d992441a50b527c613"
+  },
+  "packageSha256": "a7a7a73a62fdf1ef7cba0fb67ec2530193e83d26f8f4dcb05aaf0b7abde0a3d4",
+  "providerCalls": 0,
+  "scenarios": {
+    "coverage": {
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 5,
+        "https": 0,
+        "sql": 0
+      },
+      "forwardChanges": [],
+      "purged": true,
+      "replayRejected": true,
+      "simulatedStatus": "BUILD_UNCONFIRMED"
+    },
+    "interrupted": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 22,
+        "https": 29,
+        "sql": 0
+      },
+      "forwardChanges": [
+        "bucket_add",
+        "repository_add",
+        "project_add",
+        "build_token"
+      ],
+      "purged": true,
+      "replayRejected": true,
+      "simulatedStatus": "BUILD_UNCONFIRMED"
+    },
+    "owner": {
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 12,
+        "https": 7,
+        "sql": 0
+      },
+      "forwardChanges": [],
+      "purged": true,
+      "replayRejected": true,
+      "simulatedStatus": "BUILD_UNCONFIRMED"
+    },
+    "policy": {
+      "cleanup": {
+        "bucket": "NOT_OWNED",
+        "project": "NOT_OWNED",
+        "repository": "NOT_OWNED"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 12,
+        "https": 6,
+        "sql": 0
+      },
+      "forwardChanges": [],
+      "purged": true,
+      "replayRejected": true,
+      "simulatedStatus": "BUILD_UNCONFIRMED"
+    },
+    "quota": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 24,
+        "https": 34,
+        "sql": 0
+      },
+      "forwardChanges": [
+        "bucket_add",
+        "repository_add",
+        "project_add",
+        "build_token"
+      ],
+      "purged": true,
+      "replayRejected": true,
+      "simulatedStatus": "BUILD_UNCONFIRMED"
+    },
+    "success": {
+      "cleanup": {
+        "bucket": "VERIFIED_ABSENT",
+        "project": "VERIFIED_ABSENT",
+        "repository": "VERIFIED_ABSENT"
+      },
+      "counts": {
+        "cache": 2,
+        "cli": 24,
+        "https": 43,
+        "sql": 0
+      },
+      "forwardChanges": [
+        "bucket_add",
+        "repository_add",
+        "project_add",
+        "build_token",
+        "upload",
+        "submit"
+      ],
+      "purged": true,
+      "replayRejected": true,
+      "simulatedStatus": "BUILT"
+    }
+  },
+  "staleQualificationRejected": true,
+  "syntheticOnly": true,
+  "testSha256": "c00ec8bb4cfbad3b904d4e553ff3848bf620e189038a720bc4347f62e684c1e0",
+  "timing": {
+    "closedAtRecordOffset": -60,
+    "fullMinuteRecordOffset": -120,
+    "lastOneSecondRecordOffset": -61,
+    "singleReservationAndAdmission": true,
+    "timingRejections": [
+      "early",
+      "cutoff",
+      "clock jump",
+      "wall rollback",
+      "elapsed beyond submission margin",
+      "boolean time",
+      "before policy",
+      "future approval",
+      "late recording",
+      "BQ21 return",
+      "wrong owner",
+      "wrong action",
+      "wrong review_sha256",
+      "missing clear_policy",
+      "missing cleanup_verified",
+      "missing cost_reviewed",
+      "missing no_overlap",
+      "attended_until 3779",
+      "grant_until 3539",
+      "grant_until 3541",
+      "policy_at 80",
+      "cleanup_at -360",
+      "policy_at -1381",
+      "stale",
+      "changed evidence",
+      "altered slot",
+      "new recording",
+      "live plan",
+      "live receipt",
+      "shifted end",
+      "other target",
+      "short qualification",
+      "owner access",
+      "inventory",
+      "recorded in past",
+      "admission replay",
+      "second decision",
+      "other decision",
+      "partial record",
+      "interrupted retry"
+    ]
+  }
+}

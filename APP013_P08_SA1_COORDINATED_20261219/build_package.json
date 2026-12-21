@@ -1,0 +1,163 @@
+{
+  "accountIdSha256": "b5b458d1f327360fc7582a069f7c7e0cd37bd60a1706269ddf30945d602a0b5c",
+  "application": "a33d0bedcc3b1386f5c0cbed438daa6bccadc716",
+  "approvedSpendUsd": 0,
+  "archiveSha256": "b98b4f0f77d44e4f258b29dd140a6111627e4767bc1c9b2fdd624bf1cb58a6bf",
+  "backend": "3acf9aeded35a8bf49d26bb547a38c2114140e69",
+  "billingAccountSha256": "df8c89e72b72b59ac6b06c0a20fa7d5f85a15b5d6d7450ff57a72722be172935",
+  "cleanupReserve": {
+    "cache": 1,
+    "cli": 12,
+    "https": 28
+  },
+  "dependencies": {
+    "p08-https-output-category-local-20261029/source/source-manifest.json": "01bc189ad0c60ba3b7488567b20b2578f36ffb034f8ea4cadaf2bae1583c6c12",
+    "p08-native-entry-local-20261101/source/source-manifest.json": "ec5d8f02031ec0603adfcdb1d9a97c78d8e5b6316d1d7b2c419d781a56b7768d"
+  },
+  "externalActionAuthorized": false,
+  "governanceBase": "bcde1fa8b2ea54c16a08fc3b78317cd854166297",
+  "maxForwardPolls": 164,
+  "ownerPermissions": {
+    "bucket": [
+      "storage.buckets.get",
+      "storage.buckets.getIamPolicy",
+      "storage.buckets.setIamPolicy",
+      "storage.objects.create",
+      "storage.objects.get"
+    ],
+    "identity": [
+      "iam.serviceAccounts.get",
+      "iam.serviceAccounts.actAs",
+      "iam.serviceAccounts.getAccessToken"
+    ],
+    "project": [
+      "cloudbuild.builds.create",
+      "cloudbuild.builds.get",
+      "cloudbuild.builds.list",
+      "cloudbuild.builds.update",
+      "resourcemanager.projects.getIamPolicy",
+      "resourcemanager.projects.setIamPolicy",
+      "serviceusage.services.use"
+    ],
+    "repository": [
+      "artifactregistry.repositories.get",
+      "artifactregistry.repositories.getIamPolicy",
+      "artifactregistry.repositories.setIamPolicy",
+      "artifactregistry.dockerimages.get",
+      "artifactregistry.tags.list",
+      "artifactregistry.tags.get"
+    ]
+  },
+  "pending": {
+    "cleanupAuthority": null,
+    "costReview": null,
+    "credential": null,
+    "decision": null,
+    "generation": null,
+    "policyReview": null,
+    "qualification": null,
+    "renewal": null,
+    "resolvedInputs": null,
+    "session": null,
+    "target": null
+  },
+  "plannerSha256": "c5462d671d5bec5095c1fba224b400450210de2e64505e77606b4e5cb4ada8d0",
+  "previous": {
+    "previousAttendanceEnd": "2026-12-21T14:45:57Z",
+    "previousBindingSha256": "46ab8cd22a2d7465a84fd6229c4051ef6988948ae539f67955d28bbee94cce0e",
+    "previousGrantExpiry": "2026-12-21T14:41:57Z",
+    "previousParser": "R9_POLICY_TARGET",
+    "priorAuthorityReusable": false,
+    "renewalPinsChanged": [
+      "evidence/APP-013/p08-sa1-release-local-20261129/build.py",
+      "evidence/APP-013/p08-sa1-release-local-20261129/launch.py",
+      "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json",
+      "evidence/APP-013/p08-sa1-release-local-20261129/test_release.py",
+      "evidence/APP-013/p08-sa1-release-local-20261129/transport.py"
+    ],
+    "retiredTargetSha256": "976a7db4a6d6f3fd0593063d04f7ac2cf512200efb0be6f3d437c9bfe44c9a71"
+  },
+  "principal": "serviceAccount:signmons-build@signmons.iam.gserviceaccount.com",
+  "projectNumberSha256": "37d4aa0f46ca5b8f0b81b1148bda235a0f4a9a424b6b4638ec993d889563be54",
+  "proposedAllowanceUsd": 1,
+  "proposedRoles": {
+    "bucket": "roles/storage.objectViewer",
+    "conditionalProject": "projects/signmons/roles/SignmonsBuildQuotaUse",
+    "project": "roles/logging.logWriter",
+    "repository": "roles/artifactregistry.writer"
+  },
+  "release": "DISABLED",
+  "request": {
+    "bucket": "gs://signmons_cloudbuild",
+    "createOnly": true,
+    "options": {
+      "logging": "CLOUD_LOGGING_ONLY",
+      "machineType": "E2_STANDARD_2"
+    },
+    "queueTtl": "120s",
+    "repository": "projects/signmons/locations/us-east5/repositories/signmons",
+    "retries": 0,
+    "serviceAccount": "projects/signmons/serviceAccounts/signmons-build@signmons.iam.gserviceaccount.com",
+    "submissions": 1,
+    "timeout": "1200s"
+  },
+  "reviewRequirements": {
+    "cleanup": "REQUIRE_VERIFICATION_BEFORE_GRANTS",
+    "cleanupAuthorityReviewed": null,
+    "ownerRefreshOnce": true,
+    "visibility": "COMPLETE_ALLOW_DENY_NO_CONFLICT"
+  },
+  "sourceManifest": "16335cf4c964facb6e6e3144134d55ed15ae5723e75d69046f4f16de364b8d7b",
+  "stages": {
+    "BUILD": {
+      "descriptors": 36,
+      "inventorySha256": "b89a2f6f6a4b286a97d3dc2c875bf9df15aa7d2c47687e552bb831d078187067",
+      "limits": {
+        "cache": 2,
+        "cli": 40,
+        "https": 220,
+        "sql": 0
+      },
+      "sdkFiles": 1330,
+      "sdkSha256": "ff8a694d6d24e76bd940b03c10b41e630a7fbb5a87215670d8ea88f306194dfe",
+      "secondsFromStart": {
+        "cleanupEnd": 6840,
+        "cutoff": 4620,
+        "normalEnd": 6480,
+        "purgeEnd": 6900,
+        "start": 3420,
+        "workEnd": 6120
+      }
+    },
+    "BUILD_QUALIFY": {
+      "descriptors": 18,
+      "inventorySha256": "c3a5649a7188004a83db5570769d9c36fd72c2dd9f677c63302868e583b59a9a",
+      "limits": {
+        "cache": 1,
+        "cli": 20,
+        "https": 40,
+        "sql": 0
+      },
+      "sdkFiles": 878,
+      "sdkSha256": "bb41c4a591e55b685aa4d320fadb0d095ec8679477d116de3bfe6ca9c61f2015",
+      "secondsFromStart": {
+        "cleanupEnd": 3000,
+        "cutoff": 2040,
+        "normalEnd": 3000,
+        "purgeEnd": 3060,
+        "start": 1980,
+        "workEnd": 2880
+      }
+    }
+  },
+  "status": "LOCAL_REVIEW_ONLY",
+  "timing": {
+    "attendanceEnd": 7200,
+    "decisionLead": 120,
+    "entrySeconds": 60,
+    "grantExpiry": 6960,
+    "maxDecisionAge": 600,
+    "submissionReserve": 1000
+  },
+  "timingSha256": "769868b8b66b8e65ecf16cb5cbe8c86a8cf3ec15d70ec19a166943da18b41a7d"
+}
