@@ -4,6 +4,7 @@
 
 **December 25, 2026 · Current cross-repository state**
 
+- The revised [diagnostic review](APP013_P08_SA1_COORDINATED_20261219/DIAGNOSTIC_REVIEW.md) is ready for owner review. Backend package `9fb796f` proposes inputs for source `572bb3b`. Preserve the disabled binding and all historical pins. Mac installation verification, a feasible operational proposal and fresh decisions are outstanding. No session or connected action follows from this review.
 - The two implementation worktrees use `codex/app013-stripe-recovery-20261225`. Their verified starting revisions are governance `da95227204ed9485e20ba23b864c13dab7080262` and backend `3acf9aeded35a8bf49d26bb547a38c2114140e69` from `codex/p06-r08-recovery-20260918`. Check each actual branch, HEAD, ancestry and working tree. These revisions identify the starting point. They confer no execution authority and do not replace reviewed source pins.
 - Follow the December 25 section of the [3A payment card](APP013_3A_PAYMENT_SECTION_CARD_20261020.md). Sections 1A, 1B, 2A and 2B remain accepted (4/8 walkthrough milestones). Section 3A stays open. Preserve the admitted job and its approved policy.
 - Engineering can implement and verify the approved corrections locally. The next connected evidence is one authorized read of that job with a correlated server outcome, elapsed time and cleanup evidence. Then prove that one signed, matching Sandbox event clears the same job's payment gate exactly once under the existing 3A contract.

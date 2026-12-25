@@ -1,0 +1,89 @@
+{
+  "archive": {
+    "archiveBytes": 616203,
+    "archiveSha256": "8bd131b753c55bb6d10b202ffa08a6d906ca987c9f4f468c60bd96bdab0b5518",
+    "fileCount": 417
+  },
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "authority": {
+    "approvedSpendUsd": 0,
+    "buildDependenciesToReview": [
+      "p08-https-output-category-local-20261029/source/source-manifest.json",
+      "p08-native-entry-local-20261101/source/source-manifest.json"
+    ],
+    "cleanupAuthorityVerified": false,
+    "externalActionAuthorized": false,
+    "historicalApprovalReusable": false,
+    "pendingBuildFields": 11,
+    "priorBackend": "3acf9aeded35a8bf49d26bb547a38c2114140e69",
+    "priorRenewalLocks": 31,
+    "priorReviewSha256": "7621d7cceb5bd3d307fd2c84b5459753ce8485a46184d50d7cf89e1b4955dc87",
+    "priorSessionLocks": 11,
+    "release": "DISABLED",
+    "renewalPinsToReview": [
+      "evidence/APP-013/p08-sa1-release-local-20261129/artifact.py",
+      "evidence/APP-013/p08-sa1-release-local-20261129/build-inputs.json",
+      "evidence/APP-013/p08-sa1-release-local-20261129/contract.py",
+      "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json"
+    ],
+    "sdk": {
+      "distinctPins": 1330,
+      "installedFilesVerified": false,
+      "inventorySha256": "51ea2381c0b5f73bdf929d91e4090c67c43c80403fa1067376ab914f8d8f2c62"
+    }
+  },
+  "evidenceSha256": {
+    "build-inputs.json": "b19fe2a6edcacacf226f39a10ed71e8d48366eb1c8dbc1bff53cb04145f39a84",
+    "line-replacements.json": "b7933126c10cd2891d2039da48cfb9eae99727db28d1c1b6c773929be36f1541",
+    "review.json": "d2a0a887d7e0dddb7f811bd6cd1ed7f83eecb391c782d58d7922640125de5f86"
+  },
+  "governanceSource": "165c89dd7ae392b3066e7b641ff2f028e99c0db9",
+  "packageCommit": "9fb796f7ece584e20309c110b1344b731792ab21",
+  "proposalSha256": "f6fdc2cf100cfb574619103495f96a8eaec2f4ac36153fb9ca8e3c229512bc84",
+  "proposedPaths": 13,
+  "scope": "OFFLINE_REVIEW_ONLY",
+  "timingEstimates": [
+    {
+      "assumptionsSeconds": {
+        "build_record": 0,
+        "build_wait": 1190,
+        "policy_duration": 120,
+        "qualification_duration": 61,
+        "qualification_record": 60,
+        "qualification_wait": 863,
+        "renewal_purge": 909
+      },
+      "result": {
+        "buildEntrySeconds": 60,
+        "externalActionAuthorized": false,
+        "fullBuildEntryMarginSeconds": 117,
+        "policyReady": 2133,
+        "qualificationRecordingMarginSeconds": 28,
+        "qualificationStart": 1952,
+        "scope": "timing estimate only",
+        "stop": null
+      }
+    },
+    {
+      "assumptionsSeconds": {
+        "build_record": 0,
+        "build_wait": 1190,
+        "policy_duration": 120,
+        "qualification_duration": 1079,
+        "qualification_record": 60,
+        "qualification_wait": 863,
+        "renewal_purge": 909
+      },
+      "result": {
+        "buildEntrySeconds": 0,
+        "externalActionAuthorized": false,
+        "fullBuildEntryMarginSeconds": -901,
+        "policyReady": 3151,
+        "qualificationRecordingMarginSeconds": 28,
+        "qualificationStart": 1952,
+        "scope": "timing estimate only",
+        "stop": "build decision expired or submission reserve exhausted"
+      }
+    }
+  ]
+}

@@ -1,5 +1,19 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 25, 2026 · P08 / SA1 revised diagnostic package for review
+
+Debynyhan Banks authorized preparation and verification for review only, with existing security controls intact, no deployment and no paid operations. Start from backend `572bb3bc1f813c4428f68cda0534e260ca8eb3ef` and governance `165c89dd7ae392b3066e7b641ff2f028e99c0db9` on the paired recovery branches. Both matched GitHub. Baseline and paired documentation checks passed before work.
+
+The exact 3A acceptance criterion below still applies. A correlated protected read of the admitted job must precede proof of one correctly signed payment for that same job. The 416-file archive omits the fixes and the native read change invalidates eight manifest chains. TR78 binds the former backend head. This review establishes the revised inputs without changing any active pin or granting execution.
+
+1. In backend `evidence/APP-013/p08-sa1-diagnostic-review-20261225/`, reconstruct both archives from Git with the existing release selection, USTAR and gzip rules. Supply the candidate build inventory and independently check blob, mode, length, hash, exact delta, size and both Dockerfile stages.
+2. Derive and check the eight native and connected manifest projections in isolation. Cover direct and transitive hashes, committed dependency bytes, test bindings and unchanged SDK declarations. Keep originals in place. Bind the two inventories to a review descriptor and a read-only local verifier. Use no dynamic downloads or provider adapters.
+3. Verify disabled release and unchanged SA1 source, coordinated review, cleanup, timing and zero-spend controls. Distinguish declared pins from machine checks. Record reproducible checks, compatibility gaps, recovery, and the next decision in governance and both handoffs. Run isolated Python verification and tamper tests, the 15 deadline cases, timing tests, architecture, frozen baseline, paired consistency, governance tests and both whitespace checks. Exercise missing, altered and substituted inputs, parallel read-only verification and a clean repeat after rejection. There are no application, schema, browser, database or provider changes in this revision.
+
+Engineering owns this local review package. Preserve job, policy, tenant, payment, account and retention boundaries below. Include only source inventories and sanitized evidence. No identity, customer or secret access, live commands, reservation, authority, new timing allowance, release adoption or operational rebaseline. The owner retains separate review, connected action and acceptance decisions. Stop on drift. Discarding the detached candidate leaves the original disabled package intact. Finish when the exact proposed bytes are independently reproducible with the unresolved gates visible. 4/8 accepted, 3A open. No scope deviation.
+
+**Result.** The [diagnostic review](APP013_P08_SA1_COORDINATED_20261219/DIAGNOSTIC_REVIEW.md) records the detached proposal, tests and remaining gates. Projecting the new application also required its release manifest and the HTTPS qualification manifest. The original eight transport-dependent manifests are included. No active source or approval record was replaced.
+
 ## December 25, 2026 · P08 / SA1 implementation within section 3A
 
 Debynyhan Banks requested implementation of the reviewed corrections and agent instructions. The exact same-job acceptance criterion below still controls. Source bases are governance `da95227204ed9485e20ba23b864c13dab7080262` and backend `3acf9aeded35a8bf49d26bb547a38c2114140e69`. Work is isolated on `codex/app013-stripe-recovery-20261225` in both repositories. Implementation and local tests only. No live authority, clock, cost, source rebaseline, deployment, payment, migration, change of scope or acceptance.
