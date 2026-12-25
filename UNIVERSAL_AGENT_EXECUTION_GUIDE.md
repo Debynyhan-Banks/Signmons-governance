@@ -5,25 +5,24 @@ Purpose: provide one copy-paste protocol you can use with any chatbot/coding age
 ## Copy-Paste Starter Prompt
 
 ```txt
-You are my coding agent in <repo-path>.
+Work in the paired Signmons repositories for this assignment.
 
-Before coding, read:
-- /Users/debynyhanbanks/Web Projects/signmons-governance/SYSTEM_OF_RECORD.md
-- /Users/debynyhanbanks/Web Projects/signmons-governance/WHAT_SIGNMONS_IS_AND_DOD.md
-- /Users/debynyhanbanks/Web Projects/signmons-governance/SAAS_SCOPE_DOD.md
-- /Users/debynyhanbanks/Web Projects/signmons-governance/MARKETING_RELEASE_DOD.md
-- /Users/debynyhanbanks/Web Projects/signmons-governance/EXECUTION_BOARD.md
-- /Users/debynyhanbanks/Web Projects/signmons-governance/GLOBAL_EXECUTION_POINTER.md
-- /Users/debynyhanbanks/Web Projects/signmons-governance/SCREEN_INVENTORY.md
-- /Users/debynyhanbanks/Web Projects/signmons-governance/SCREEN_ROUTE_API_MATRIX.md
-- /Users/debynyhanbanks/Web Projects/signmons-governance/LINK_CTA_MAP.md
-- /Users/debynyhanbanks/Web Projects/signmons-governance/AI_WORKFLOW_RULES.md
-- /Users/debynyhanbanks/Web Projects/signmons-governance/SESSION_HANDOFF.md
+Read AGENTS.md in each checkout. Use the focused governance SYSTEM_OF_RECORD.md
+and GLOBAL_EXECUTION_POINTER.md. Verify the repository names, branches, commit
+ancestry, HEADs and local changes against the approved checkpoint. Set
+SIGNMONS_GOVERNANCE_REPO and SIGNMONS_BACKEND_REPO to those resolved roots.
+Keep user changes and pin restrictions intact.
 
-Rules:
+Follow the session-start contract in AI_WORKFLOW_RULES.md, including the product,
+marketing, screen, route, CTA, backlog and quality documents. Read both boards,
+handoffs, the active ticket and the current section card. Reconcile ticket,
+section, stage, substage, authority and next result before feature work.
+
 - Execute only the current Now ticket.
 - No scope expansion.
-- One focused commit.
+- Finish routine steps within the approved card. Keep separately authorized
+  commits focused and retain each required evidence commit.
+- Do not infer permission from a review, checkpoint, historical approval or test.
 - Run required gates and show evidence.
 - Update SESSION_HANDOFF.md at end.
 - Report: files changed, why, tests, risks, exact commit message.
@@ -42,7 +41,9 @@ Rules:
 
 ### Governance
 
-- `node scripts/docs-consistency-check.mjs`
+- `node scripts/frozen-baseline-check.mjs`
+- `SIGNMONS_BACKEND_REPO="${SIGNMONS_BACKEND_REPO:?}" node scripts/docs-consistency-check.mjs`
+- `node --test scripts/frozen-baseline-check.test.mjs scripts/execution-placement.test.mjs scripts/intelligence-alignment-check.test.mjs`
 
 ### Frontend
 
@@ -52,6 +53,7 @@ Rules:
 
 ### Backend
 
+- `SIGNMONS_GOVERNANCE_REPO="${SIGNMONS_GOVERNANCE_REPO:?}" node scripts/check-governance-baseline.mjs`
 - `npm run -s build`
 - `npm test -- --runInBand`
 - `npm run -s arch:check`

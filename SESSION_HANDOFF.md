@@ -1,5 +1,17 @@
 # Session Handoff
 
+**Active checkpoint** `APP-013 / 3A / P08 / SA1` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+
+**December 25, 2026 · Local corrections implemented. Connected proof pending.** Resolve the branch pair and starting revisions from the [governance pointer](GLOBAL_EXECUTION_POINTER.md). Follow [3A payment card](APP013_3A_PAYMENT_SECTION_CARD_20261020.md). Both boards and agent instructions now point to the same payment checkpoint. Preserve 1A, 1B, 2A and 2B (4/8 walkthrough milestones). 3A remains open.
+
+Engineering owns the local changes, tests and timing assessment. The owner retains separate authority over connected diagnostics, provider actions and acceptance. Operator access remains unconfirmed. The next connected result is a correlated read of the admitted job, followed by signed Sandbox payment proof for that job under separate authority. No retry or release is authorized. Record verification outcomes separately from historical test counts. No scope deviation.
+
+**Local checks.** Backend commits `a1e8bfe`, `0904096` and `05e15ab` cover payments, the protected read and CallDesk respectively. The complete backend suite passed 2,749 tests across 135 suites using a synthetic PostgreSQL 18 database, including the normally optional CallDesk tests. The UI passed 170 tests and desktop and mobile recovery checks. All 15 deadline checks passed. In an isolated delayed-response check the protected reader distinguished a 200 from a 401 at 6.749 seconds. The 25 restricted-role database checks passed with an isolated, password-authenticated loopback test adaptation because the Linux sandbox refused Unix socket creation. The checked-in Mac harness retains its private socket requirement. Independent cleanup also passed after interruption. No live payment or cloud service was used.
+
+**Release hold.** Do not launch the December 21 package on this branch. Its source check correctly rejects the changed native transport. Review the dependent manifests, include `src/payments/checkout-attempt.ts` in the fresh application inputs and verify the designated Mac before scheduling anything. The original package and its source pins have not been rewritten. The December 25 payment card records the archive comparison and timing check. Historical attempts retired before this code may lack matching fingerprints. Stop for explicit reconciliation if a previous payment cannot be identified or a late event contradicts confirmed closure.
+
+**Historical evidence follows.** Earlier prompts, dates and approvals do not resume a session.
+
 APP-013 / 3A / P08 / SA1 — December 21, 2026. Debynyhan Banks confirmed “I reviewed and accept” for the operational package at d9bb99138088b9f4877683687fd39822ff890681 (APP013_P08_SA1_COORDINATED_20261219/TR78_REVIEW.md, backend 3acf9ae). Package review complete. HOLD before any live action. No TR78 reservation, live decision, spend or automatic start. BQ23 retired. R10 condition expires at 11:52:54 a.m. Eastern. TR77 remains reserved until 11:56:54 a.m. Eastern. At or after that end, the owner may separately approve TR78 once on demand with 122 minutes available and no other Signmons operator active. Engineering must recheck prerequisites before recording and independently verify credential coverage and cleanup before requesting IT1-R11. Renewal, BQ24, policy and cleanup-access verification and Build each require separate decisions. Live qualification and Build principal access UNKNOWN. Release DISABLED, AUTH_OUTCOME_UNKNOWN, walkthrough 4/8 accepted, 3A OPEN, R1 newly closed 0/27. No scope deviation.
 
 APP-013 / 3A / P08 / SA1 — December 21. Operational review package prepared offline against 37788af and backend 3acf9ae. HOLD for owner review of APP013_P08_SA1_COORDINATED_20261219/TR78_REVIEW.md. No reservation, execution authority, retry, automatic action or spend. BQ23 retired. Preserve R10 expiry at 11:52:54 a.m. Eastern and TR77 end at 11:56:54. Only after that end and separate fresh approval with 122 minutes of uninterrupted attendance could TR78 be recorded. IT1-R11, BQ24, policy and cleanup verification and Build each need distinct decisions. Record BQ24 by credential minute 31 after verified IAM cleanup. Late clearance can still miss this window. Live qualification, Build principal access and later credentials UNKNOWN. Release DISABLED, AUTH_OUTCOME_UNKNOWN, walkthrough 4/8 accepted, 3A OPEN, R1 newly closed 0/27. No scope deviation.
@@ -7709,6 +7721,13 @@ Exact review commands and source/evidence: backend evidence/APP-013/readiness-re
 - Recorded FE-012 implementation context here.
 
 ## Next Actions (Strict Order)
+
+1. Verify the focused repository pair and active checkpoint. Finish the approved local corrections and checks in the [3A payment card](APP013_3A_PAYMENT_SECTION_CARD_20261020.md).
+2. Present feasibility, evidence and the precise outstanding external decision. Retain the hold until the owner has approved each applicable action and engineering has verified its prerequisites.
+3. Under those decisions, correlate one protected read of the admitted job and prove the existing 3A payment criteria. Preserve accepted 2B results and require separate owner acceptance before advancing.
+4. Complete remaining APP-013 criteria before promoting any Next ticket. Keep FE-014 paused.
+
+## Historical next actions after 2B
 
 1. Review COUNTY_FALLBACK_LIVE_GAP_ASSESSMENT.md. Coordinated documentation PRs #28/#22 are already merged into focused branches, not main; do not repeat that merge or alter PR #21 release state.
 2. Preserve accepted 2B/P06-R11/R12 enabled52 evidence. Next is the existing 3A entry inspection and complete source/configuration/test card for Sandbox payment on admitted job 9180bef4-561d-47a0-869f-925e6a3dfd96. Inspect current seams before coding; no replacement payment stack or external action without exact approval. Do not rerun the consumed 2B package.

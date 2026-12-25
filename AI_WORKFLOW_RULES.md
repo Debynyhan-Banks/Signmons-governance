@@ -1,8 +1,10 @@
 # AI Workflow Rules
 
-## Owner-reviewed intelligence dependency alignment (2026-09-12)
+## Active work
 
-Owner reviewed PRs #28/#22 and requested the six-ticket dependency correction. APP-013 remains sole Now (2B). Next: APP-017 → APP-018 → APP-019 → APP-015 → APP-016 → APP-033. BE-001 residual acceptance belongs to APP-013; nothing is marked complete. Older dated Next-empty/proposal-only sections are historical, superseded for sequence and pilot scope only. See INTELLIGENCE_ALIGNMENT_ADOPTION.md. No merge, deployment, feature implementation or training is authorized by this documentation correction.
+Resolve the paired worktrees using the [current pointer](GLOBAL_EXECUTION_POINTER.md) and both `AGENTS.md` files. Verify each repository, branch, starting revision, actual HEAD and working tree before coding. Use the active header for section, stage, substage and authority. Keep local changes and exact operational pins intact.
+
+The owner-reviewed queue from [PRs #28 and #22](INTELLIGENCE_ALIGNMENT_ADOPTION.md) retains the six-ticket dependency order. BE-001 residual acceptance belongs to APP-013. Older dated checkpoint instructions are historical. This guide cannot grant external authority.
 
 ## Session Start Contract
 
@@ -27,9 +29,9 @@ Before coding, the AI agent must read:
 
 - Execute only the current `Now` ticket.
 - No scope expansion.
-- One focused commit per ticket.
+- When commits are authorized, use one focused commit per logical change. Keep required approval, result and independent closeout commits distinct. Preserve immutable evidence and its order.
 - Enforce `QUALITY_GATES.md` before marking ticket complete.
-- Run `node scripts/docs-consistency-check.mjs` for governance PRs.
+- Run `node scripts/docs-consistency-check.mjs` for governance PRs. For cross-repository work supply `SIGNMONS_BACKEND_REPO` and run the backend wrapper with `SIGNMONS_GOVERNANCE_REPO`. A governance-only pass covers no backend files.
 - Archive superseded docs/tickets in the same PR.
 - Update `SESSION_HANDOFF.md` before ending session.
 - Report changed files, rationale, gates, and risks.
@@ -41,7 +43,7 @@ Before coding, the AI agent must read:
 
 ## Cross-Repo Alignment Rules
 
-- Per-repo `EXECUTION_BOARD.md` files must align with `GLOBAL_EXECUTION_POINTER.md`.
+- The global pointer records the active checkpoint. Copy its exact checkpoint line immediately below the title of both boards and handoffs and, during APP-013, the ticket and remaining execution contract. Keep prior evidence below the header. A checkpoint records authority and can never grant it.
 - If any board diverges from the global pointer, fix board state before coding feature work.
 - Demo and contact CTAs must be mapped in both `SCREEN_ROUTE_API_MATRIX.md` and `LINK_CTA_MAP.md`.
 

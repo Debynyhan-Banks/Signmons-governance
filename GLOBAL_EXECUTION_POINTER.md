@@ -1,5 +1,16 @@
 # Global Execution Pointer
 
+**Active checkpoint** `APP-013 / 3A / P08 / SA1` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+
+**December 25, 2026 · Current cross-repository state**
+
+- The two implementation worktrees use `codex/app013-stripe-recovery-20261225`. Their verified starting revisions are governance `da95227204ed9485e20ba23b864c13dab7080262` and backend `3acf9aeded35a8bf49d26bb547a38c2114140e69` from `codex/p06-r08-recovery-20260918`. Check each actual branch, HEAD, ancestry and working tree. These revisions identify the starting point. They confer no execution authority and do not replace reviewed source pins.
+- Follow the December 25 section of the [3A payment card](APP013_3A_PAYMENT_SECTION_CARD_20261020.md). Sections 1A, 1B, 2A and 2B remain accepted (4/8 walkthrough milestones). Section 3A stays open. Preserve the admitted job and its approved policy.
+- Engineering can implement and verify the approved corrections locally. The next connected evidence is one authorized read of that job with a correlated server outcome, elapsed time and cleanup evidence. Then prove that one signed, matching Sandbox event clears the same job's payment gate exactly once under the existing 3A contract.
+- The last covered [TR78 review](APP013_P08_SA1_COORDINATED_20261219/TR78_REVIEW.md) started no session. Operator authentication remains unconfirmed (`AUTH_OUTCOME_UNKNOWN`). No clock, cloud operation, charge, Sandbox action, cloud build, deployment or retry is authorized here. The owner decides each external action and acceptance separately. Recheck changed sources against their approved pins before requesting any connected use.
+
+**Reading earlier evidence.** Dated instructions below describe their own checkpoints. Use this header for current stage and authority, the execution board for the queue and the frozen contract for acceptance. Preserve all approval and expiry records.
+
 APP-013 / 3A / P08 / SA1 — December 21, 2026. Debynyhan Banks confirmed “I reviewed and accept” for the operational package at d9bb99138088b9f4877683687fd39822ff890681 (APP013_P08_SA1_COORDINATED_20261219/TR78_REVIEW.md, backend 3acf9ae). Package review complete. HOLD before any live action. No TR78 reservation, live decision, spend or automatic start. BQ23 retired. R10 condition expires at 11:52:54 a.m. Eastern. TR77 remains reserved until 11:56:54 a.m. Eastern. At or after that end, the owner may separately approve TR78 once on demand with 122 minutes available and no other Signmons operator active. Engineering must recheck prerequisites before recording and independently verify credential coverage and cleanup before requesting IT1-R11. Renewal, BQ24, policy and cleanup-access verification and Build each require separate decisions. Live qualification and Build principal access UNKNOWN. Release DISABLED, AUTH_OUTCOME_UNKNOWN, walkthrough 4/8 accepted, 3A OPEN, R1 newly closed 0/27. No scope deviation.
 
 APP-013 / 3A / P08 / SA1 — December 21. Operational review package prepared offline against 37788af and backend 3acf9ae. HOLD for owner review of APP013_P08_SA1_COORDINATED_20261219/TR78_REVIEW.md. No reservation, execution authority, retry, automatic action or spend. BQ23 retired. Preserve R10 expiry at 11:52:54 a.m. Eastern and TR77 end at 11:56:54. Only after that end and separate fresh approval with 122 minutes of uninterrupted attendance could TR78 be recorded. IT1-R11, BQ24, policy and cleanup verification and Build each need distinct decisions. Record BQ24 by credential minute 31 after verified IAM cleanup. Late clearance can still miss this window. Live qualification, Build principal access and later credentials UNKNOWN. Release DISABLED, AUTH_OUTCOME_UNKNOWN, walkthrough 4/8 accepted, 3A OPEN, R1 newly closed 0/27. No scope deviation.
@@ -7110,7 +7121,7 @@ Purpose: single cross-repo index of active work while keeping per-repo boards.
   - Repo: `signmons-marketing-web-feat-marketing-site`
   - Board: `EXECUTION_BOARD.md`
 
-## Current Pointer (as of 2026-09-12)
+## Program queue
 
 - Program `Now`: `APP-013` (Twilio-backed notification center and transactional customer messaging)
 - Program phase: owner-approved CallDesk-first product execution; `FE-014` is paused, not cancelled
@@ -7120,6 +7131,14 @@ Purpose: single cross-repo index of active work while keeping per-repo boards.
 - Integrated pilot: SIGNMONS_INTELLIGENCE_SPEC.md and MVP_ACCEPTANCE_MATRIX.md; CALLDESK_MVP_PLAN.md retains component evidence and the fixed walkthrough. One approved business, English, online and supervised; commercial availability remains separate. Advance within approved Next only after full Now acceptance and synchronized board/pointer updates, retaining external-action gates.
 
 ### Repo Status
+
+| Repo | Active ticket | State |
+| --- | --- | --- |
+| Governance | APP-013 | See the active checkpoint above |
+| Frontend marketing | FE-014 | Paused |
+| Backend | APP-013 | Follows the same checkpoint and hold |
+
+## Historical repo status from September 12, 2026
 
 | Repo               | Active Ticket                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | State  |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |

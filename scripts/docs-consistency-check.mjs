@@ -43,8 +43,9 @@ for (const file of requiredFiles) {
 const board = mustRead('EXECUTION_BOARD.md');
 const screensDoc = mustRead('SCREEN_INVENTORY.md');
 const pointer = mustRead('GLOBAL_EXECUTION_POINTER.md');
-errors.push(...alignmentErrors(board, pointer, process.env.SIGNMONS_BACKEND_REPO ? mustRead(process.env.SIGNMONS_BACKEND_REPO + '/EXECUTION_BOARD.md') : undefined));
-errors.push(...executionPlacementErrors(pointer, mustRead('SESSION_HANDOFF.md')));
+const handoff = mustRead('SESSION_HANDOFF.md');
+const backend = process.env.SIGNMONS_BACKEND_REPO;
+errors.push(...executionPlacementErrors(pointer, handoff));
 const routeMatrix = mustRead('SCREEN_ROUTE_API_MATRIX.md');
 const ctaMap = mustRead('LINK_CTA_MAP.md');
 
@@ -61,6 +62,13 @@ if (screenIds.size === 0) {
 }
 
 const nowSection = board.match(/## Now([\s\S]*?)(?:\n## |$)/);
+const records = { 'governance handoff': handoff };
+if (/^- \[ \] APP-013\b/m.test(nowSection?.[1] ?? '')) {
+  records['APP-013 ticket'] = mustRead('TICKETS/APP-013.md');
+  records['APP-013 contract'] = mustRead('APP013_REMAINING_EXECUTION_CONTRACT.md');
+}
+if (backend) records['backend handoff'] = mustRead(backend + '/SESSION_HANDOFF.md');
+errors.push(...alignmentErrors(board, pointer, backend ? mustRead(backend + '/EXECUTION_BOARD.md') : undefined, records));
 if (!nowSection) {
   errors.push('[missing-now-section] EXECUTION_BOARD.md is missing a Now section');
 } else {
@@ -151,4 +159,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('docs-consistency-check passed');
+console.log('docs-consistency-check passed (' + (backend ? 'governance and backend' : 'governance only, backend not checked') + ')');

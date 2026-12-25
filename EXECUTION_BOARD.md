@@ -1,5 +1,9 @@
 # Signmons Execution Board
 
+**Active checkpoint** `APP-013 / 3A / P08 / SA1` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+
+**December 25, 2026.** Read the [governance pointer](GLOBAL_EXECUTION_POINTER.md) for the paired worktrees, authority and next observable result. Continue [3A payment card](APP013_3A_PAYMENT_SECTION_CARD_20261020.md) within the existing ticket. Earlier status entries are historical. The approved Now and Next lists below retain their order.
+
 APP-013 / 3A / P08 / SA1 — December 21, 2026. Debynyhan Banks confirmed “I reviewed and accept” for the operational package at d9bb99138088b9f4877683687fd39822ff890681 (APP013_P08_SA1_COORDINATED_20261219/TR78_REVIEW.md, backend 3acf9ae). Package review complete. HOLD before any live action. No TR78 reservation, live decision, spend or automatic start. BQ23 retired. R10 condition expires at 11:52:54 a.m. Eastern. TR77 remains reserved until 11:56:54 a.m. Eastern. At or after that end, the owner may separately approve TR78 once on demand with 122 minutes available and no other Signmons operator active. Engineering must recheck prerequisites before recording and independently verify credential coverage and cleanup before requesting IT1-R11. Renewal, BQ24, policy and cleanup-access verification and Build each require separate decisions. Live qualification and Build principal access UNKNOWN. Release DISABLED, AUTH_OUTCOME_UNKNOWN, walkthrough 4/8 accepted, 3A OPEN, R1 newly closed 0/27. No scope deviation.
 
 APP-013 / 3A / P08 / SA1 — December 21. Operational review package prepared offline against 37788af and backend 3acf9ae. HOLD for owner review of APP013_P08_SA1_COORDINATED_20261219/TR78_REVIEW.md. No reservation, execution authority, retry, automatic action or spend. BQ23 retired. Preserve R10 expiry at 11:52:54 a.m. Eastern and TR77 end at 11:56:54. Only after that end and separate fresh approval with 122 minutes of uninterrupted attendance could TR78 be recorded. IT1-R11, BQ24, policy and cleanup verification and Build each need distinct decisions. Record BQ24 by credential minute 31 after verified IAM cleanup. Late clearance can still miss this window. Live qualification, Build principal access and later credentials UNKNOWN. Release DISABLED, AUTH_OUTCOME_UNKNOWN, walkthrough 4/8 accepted, 3A OPEN, R1 newly closed 0/27. No scope deviation.
@@ -6995,7 +6999,7 @@ Purpose: single active queue for execution.
 ## Now
 
 - [ ] APP-013 Twilio-backed notification center and transactional customer messaging (`SCR-APP-021`, `SCR-APP-022`, `SCR-TECH-005`)
-  - 2B and closeout accepted October 19; current next section 3A. Fixed walkthrough 4/8 accepted, not whole-MVP completion. Preserve enabled52 admitted job and closure evidence; 3A entry card and exact Sandbox approval remain. BE-001 residual proof remains inside full APP-013 acceptance.
+  - 2B and closeout accepted October 19. Preserve the enabled52 admitted job and closure evidence. Continue 3A under the active checkpoint above. Walkthrough acceptance remains 4/8. BE-001 residual proof remains inside full APP-013 acceptance.
 
 ## Next
 
