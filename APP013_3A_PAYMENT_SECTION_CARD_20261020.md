@@ -1,5 +1,12 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 26, 2026 · P08 / SA1 continuous qualification and Build proof
+
+Debynyhan Banks directed continuation from [disabled integration](APP013_P08_SA1_COORDINATED_20261219/DISABLED_PACKAGE.md). Start at governance `697d08717cf0628699f165a88eb38fc70c6d4186`, backend `b127e25ae42586da33ac0c5600edb32e1e34499c` on `codex/app013-stripe-recovery-20261225`. The prior worker qualifies at offset 1,980 while first-run scheduling uses 1,778. Use the approved minimum gap and one receipt through the original target's verified Build and cleanup. Section 3A still requires a separately approved deployment and a protected read of the admitted job, then signed Sandbox proof on that same job.
+
+- Implement a new disposable proof worker and a committed-source path audit in parallel. Lead integrates one virtual timeline, the first-run operator and receipt checks in the coordinated governance directory. Preserve the old exact-gap evidence and test minimum-gap, fixed admission, stale target, source drift, denied access, concurrency, replay, timeout and cleanup. Independent tester verifies the combined result.
+- Use pinned isolated Python and synthetic ports only. Verify installed versus projected paths, rerun timing and integration tests, Node regression, lint, disposable build, architecture, paired governance and whitespace. No UI or database path changes. Engineering owns the implementation and evidence. No live adapter, credential, IAM, provider action, cost, approval, customer data, session, installation or deployment. Withdraw the isolated rehearsal to roll back. Debynyhan retains connected decisions and acceptance. Stop for review. No scope deviation.
+
 ## December 26, 2026 · P08 / SA1 disabled operator integration
 
 Debynyhan Banks directed continuation of [first-run timing](APP013_P08_SA1_COORDINATED_20261219/FIRST_RUN_TIMING.md) into the disabled local package. Governance `cc49474af4edc2606fcd235dea47c5f81bfe402c` and backend `b127e25ae42586da33ac0c5600edb32e1e34499c` on `codex/app013-stripe-recovery-20261225`. The calculator accepts completed synthetic intervals only. Historic credential replay refused a stale backend and cannot bind this projection. Section 3A needs a verified Build and separately authorized deployment before one correlated protected read of the admitted job and separate signed Sandbox proof on the same job.

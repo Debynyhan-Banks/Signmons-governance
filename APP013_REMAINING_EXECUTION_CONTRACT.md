@@ -2,6 +2,10 @@
 
 **Active checkpoint** `APP-013 / 3A / P08 / SA1` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
+**December 26, 2026 · [Continuous qualification and Build rehearsal](APP013_P08_SA1_COORDINATED_20261219/CONTINUOUS_REVIEW.md) ready for review.** On `codex/app013-stripe-recovery-20261225`, backend `b127e25`, one synthetic receipt fed one simulated Build through independent cleanup. Two implementers owned the worker and source audit. The lead integrated the timing gate and evidence. Independent verification passed 17 tests and 213 negative cases after two fixes. No fallback. HOLD before attendance. Engineering still needs matching committed sources for five renewal files and both Build dependencies, operator bindings and authenticated timing enforcement. No live adoption or reused authority. Debynyhan retains separate connected decisions and acceptance. AUTH_OUTCOME_UNKNOWN. The admitted job needs a protected read and separate signed Sandbox proof. Walkthrough 4/8 accepted, 3A open. No scope deviation.
+
+**Earlier checkpoint follows.**
+
 **December 26, 2026 · [Disabled first-run integration](APP013_P08_SA1_COORDINATED_20261219/DISABLED_PACKAGE.md) ready for review.** On `codex/app013-stripe-recovery-20261225`, backend `b127e25`, both 25-field simulations passed. Two implementers handled source binding and timing. The lead integrated the package. Independent testing verified 19 tests and 125 refusals. No fallback. HOLD before attendance. Engineering still needs one consistent qualification-to-Build rehearsal, committed operational bindings and authenticated timing enforcement. No live adoption, session or transferred authority. Debynyhan retains separate connected decisions and acceptance. AUTH_OUTCOME_UNKNOWN. The admitted job needs a protected read and separate signed Sandbox proof. Walkthrough 4/8 accepted, 3A open. No scope deviation.
 
 **Earlier checkpoint follows.**
