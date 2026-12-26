@@ -1,0 +1,341 @@
+{
+  "approvedSpendUsd": 0,
+  "archive": {
+    "archiveBytes": 616203,
+    "archiveSha256": "8bd131b753c55bb6d10b202ffa08a6d906ca987c9f4f468c60bd96bdab0b5518",
+    "fileCount": 417
+  },
+  "automaticRetryAllowed": false,
+  "backendReview": "a7e49284f603c2feddf81751df8c18d01ec43735",
+  "buildDependencies": {
+    "count": 2,
+    "originalSha256": "4acb34675b7dded02c88c2b8e22b854571d28732e490faf2d3247e3db18a2fd5",
+    "proposedSha256": "91260aec328ef36bc7d0165a8a0963cc047e7ce53eb2d37e03c83933a23a082a",
+    "replacements": {
+      "p08-https-output-category-local-20261029/source/source-manifest.json": {
+        "before": "01bc189ad0c60ba3b7488567b20b2578f36ffb034f8ea4cadaf2bae1583c6c12",
+        "proposed": "ad46ebcd8608c82ce7833cedbad716e33ef0c4f248b86c9f6022d5da43c18fdc"
+      },
+      "p08-native-entry-local-20261101/source/source-manifest.json": {
+        "before": "ec5d8f02031ec0603adfcdb1d9a97c78d8e5b6316d1d7b2c419d781a56b7768d",
+        "proposed": "25e77ece199ae0f5029682b7c9a620c6397142309ba2e451725879f3cdd873ad"
+      }
+    }
+  },
+  "candidateSource": "572bb3bc1f813c4428f68cda0534e260ca8eb3ef",
+  "cleanupReserve": {
+    "cache": 1,
+    "cli": 12,
+    "https": 28
+  },
+  "credential": {
+    "attendanceFromRecording": 7320,
+    "lead": 120,
+    "limits": {
+      "cli": 1,
+      "conditionalCacheReads": 1,
+      "directHttps": 0,
+      "providerResourceRequests": 0,
+      "remoteSql": 0,
+      "retry": 0
+    },
+    "offsets": {
+      "cacheCheck": 8,
+      "closeoutEnd": 180,
+      "cutoff": 60,
+      "groupCleanup": 3,
+      "purgeEnd": 240,
+      "sdkRuntime": 60,
+      "validThrough": 3060
+    }
+  },
+  "deadlinesSeconds": {
+    "attendanceEnd": 7200,
+    "buildAnchor": 3420,
+    "buildEntryEndExclusive": 3620,
+    "buildEntryLength": 60,
+    "buildPromptNoEarlierThan": 3000,
+    "buildPurgeBefore": 6900,
+    "buildRecordThroughForFullEntry": 3440,
+    "grantExpiry": 6960,
+    "qualificationPurgeBy": 3060,
+    "qualificationRecordThrough": 1860,
+    "qualificationStartThrough": 1980,
+    "renewalCleanupBefore": 1560
+  },
+  "externalActionAuthorized": false,
+  "forms": {
+    "build": {
+      "decision": null,
+      "externalActionAuthorized": false,
+      "required": {
+        "cleanupRights": null,
+        "costDecision": null,
+        "currentQualification": null,
+        "freshEvidence": null,
+        "inputs": null,
+        "noOverlap": null,
+        "operation": null,
+        "owner": null,
+        "remainingTime": null,
+        "requestTemplate": null,
+        "retentionReview": null,
+        "reviewDigest": null,
+        "session": null,
+        "target": null,
+        "visibility": null,
+        "window": null
+      }
+    },
+    "credential": {
+      "decision": null,
+      "externalActionAuthorized": false,
+      "required": {
+        "accountBinding": null,
+        "attendedThroughCleanup": null,
+        "freshEvidence": null,
+        "freshSourceReview": null,
+        "noOverlap": null,
+        "operation": null,
+        "owner": null,
+        "reviewDigest": null,
+        "session": null,
+        "window": null
+      }
+    },
+    "policy": {
+      "decision": null,
+      "externalActionAuthorized": false,
+      "required": {
+        "freshEvidence": null,
+        "operation": null,
+        "owner": null,
+        "principalAndPermission": null,
+        "qualificationPurge": null,
+        "qualificationReceipt": null,
+        "readScope": null,
+        "reviewDigest": null,
+        "session": null,
+        "window": null
+      }
+    },
+    "qualification": {
+      "decision": null,
+      "externalActionAuthorized": false,
+      "required": {
+        "buildTarget": null,
+        "credentialHorizon": null,
+        "freshEvidence": null,
+        "inventory": null,
+        "operation": null,
+        "owner": null,
+        "renewalPurge": null,
+        "renewalReadback": null,
+        "reviewDigest": null,
+        "session": null,
+        "window": null
+      }
+    },
+    "renewal": {
+      "decision": null,
+      "externalActionAuthorized": false,
+      "required": {
+        "credentialPurge": null,
+        "credentialResult": null,
+        "expiry": null,
+        "freshEvidence": null,
+        "operation": null,
+        "owner": null,
+        "policyDelta": null,
+        "predecessorMatch": null,
+        "reviewDigest": null,
+        "session": null,
+        "window": null
+      }
+    }
+  },
+  "governanceBase": "22f3bf5de35324d73e66e15a91ea9940ebdd7f2e",
+  "installationReview": {
+    "externalActionAuthorized": false,
+    "installedMacFilesChecked": true,
+    "macRuntimeFiles": 20,
+    "macSdkFiles": 1330,
+    "release": "DISABLED",
+    "reviewSha256": "f7ebc6ebea8446b7830948fca525efd5d1889afa105b92bf206da73d3d8e2b7f"
+  },
+  "measurements": null,
+  "ownerPermissions": {
+    "bucket": [
+      "storage.buckets.get",
+      "storage.buckets.getIamPolicy",
+      "storage.buckets.setIamPolicy",
+      "storage.objects.create",
+      "storage.objects.get"
+    ],
+    "identity": [
+      "iam.serviceAccounts.get",
+      "iam.serviceAccounts.actAs",
+      "iam.serviceAccounts.getAccessToken"
+    ],
+    "project": [
+      "cloudbuild.builds.create",
+      "cloudbuild.builds.get",
+      "cloudbuild.builds.list",
+      "cloudbuild.builds.update",
+      "resourcemanager.projects.getIamPolicy",
+      "resourcemanager.projects.setIamPolicy",
+      "serviceusage.services.use"
+    ],
+    "repository": [
+      "artifactregistry.repositories.get",
+      "artifactregistry.repositories.getIamPolicy",
+      "artifactregistry.repositories.setIamPolicy",
+      "artifactregistry.dockerimages.get",
+      "artifactregistry.tags.list",
+      "artifactregistry.tags.get"
+    ]
+  },
+  "pending": {
+    "cleanupAuthority": null,
+    "costReview": null,
+    "credential": null,
+    "decision": null,
+    "generation": null,
+    "policyReview": null,
+    "qualification": null,
+    "renewal": null,
+    "resolvedInputs": null,
+    "session": null,
+    "target": null
+  },
+  "projectionSha256": "f6fdc2cf100cfb574619103495f96a8eaec2f4ac36153fb9ca8e3c229512bc84",
+  "proposedBuildAllowanceUsd": 1,
+  "proposedSourceManifest": "8790a9443fc0447523c45ebde91432f5c47c54a84b4764b3bcb5dbf0effa587b",
+  "release": "DISABLED",
+  "renewal": {
+    "automaticRollback": false,
+    "directHttps": 9,
+    "ownerCliCalls": 2,
+    "permissions": [
+      "iam.serviceAccounts.getAccessToken"
+    ],
+    "policyWrites": 1,
+    "relativeSeconds": {
+      "anchor": 300,
+      "cleanupEnd": 1560,
+      "entryBefore": 660,
+      "expiry": 6960,
+      "purgeEnd": 1620,
+      "recordBefore": 540,
+      "recordFullThrough": 480,
+      "verifyBefore": 1500,
+      "writeBefore": 900
+    },
+    "retry": false,
+    "roleWrites": 0,
+    "serviceAccountTokens": 0,
+    "settleSeconds": 420
+  },
+  "renewalSources": {
+    "count": 31,
+    "originalSha256": "57c72d64cabe78dca8739665e842e78f82255dcc671c41f9a47baa332d853cd3",
+    "proposedSha256": "4963949b2ea2c1279fe1432483871f22d95e3a0ffc2be3939398c1842a80413b",
+    "replacements": {
+      "evidence/APP-013/p08-sa1-release-local-20261129/artifact.py": {
+        "before": "7a0871128d927540179f480f2c3a759ff6ecfaa695332bc0b8efd95598e65933",
+        "proposed": "8b3202d81d8a4523b22aa569fbf297397a91bd5f649ef2ab151b562ef2d7f8a4"
+      },
+      "evidence/APP-013/p08-sa1-release-local-20261129/build-inputs.json": {
+        "before": "5de9123e78453d5215872aad84c48e5401127b67d5e513765b7650bab2442953",
+        "proposed": "b19fe2a6edcacacf226f39a10ed71e8d48366eb1c8dbc1bff53cb04145f39a84"
+      },
+      "evidence/APP-013/p08-sa1-release-local-20261129/contract.py": {
+        "before": "fb92a755bc1ac80e43fe2718a9c436a06004ee9c66871745054d04b533597075",
+        "proposed": "0a0a5f30ab89ae67dfa459e0a30df68885641b4b405ec9ccf1fc6274b1ce4e61"
+      },
+      "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": {
+        "before": "16335cf4c964facb6e6e3144134d55ed15ae5723e75d69046f4f16de364b8d7b",
+        "proposed": "8790a9443fc0447523c45ebde91432f5c47c54a84b4764b3bcb5dbf0effa587b"
+      }
+    }
+  },
+  "request": {
+    "bucket": "gs://signmons_cloudbuild",
+    "createOnly": true,
+    "options": {
+      "logging": "CLOUD_LOGGING_ONLY",
+      "machineType": "E2_STANDARD_2"
+    },
+    "queueTtl": "120s",
+    "repository": "projects/signmons/locations/us-east5/repositories/signmons",
+    "retries": 0,
+    "serviceAccount": "projects/signmons/serviceAccounts/signmons-build@signmons.iam.gserviceaccount.com",
+    "submissions": 1,
+    "timeout": "1200s"
+  },
+  "requirements": {
+    "cleanup": "REQUIRE_VERIFICATION_BEFORE_GRANTS",
+    "cleanupAuthorityReviewed": null,
+    "ownerRefreshOnce": true,
+    "visibility": "COMPLETE_ALLOW_DENY_NO_CONFLICT"
+  },
+  "reusableApproval": false,
+  "roles": {
+    "bucket": "roles/storage.objectViewer",
+    "conditionalProject": "projects/signmons/roles/SignmonsBuildQuotaUse",
+    "project": "roles/logging.logWriter",
+    "repository": "roles/artifactregistry.writer"
+  },
+  "scope": "APP-013 / 3A / P08 / SA1",
+  "stages": {
+    "BUILD": {
+      "descriptors": 36,
+      "inventorySha256": "b89a2f6f6a4b286a97d3dc2c875bf9df15aa7d2c47687e552bb831d078187067",
+      "limits": {
+        "cache": 2,
+        "cli": 40,
+        "https": 220,
+        "sql": 0
+      },
+      "sdkFiles": 1330,
+      "sdkSha256": "ff8a694d6d24e76bd940b03c10b41e630a7fbb5a87215670d8ea88f306194dfe",
+      "secondsFromStart": {
+        "cleanupEnd": 6840,
+        "cutoff": 4620,
+        "normalEnd": 6480,
+        "purgeEnd": 6900,
+        "start": 3420,
+        "workEnd": 6120
+      }
+    },
+    "BUILD_QUALIFY": {
+      "descriptors": 18,
+      "inventorySha256": "c3a5649a7188004a83db5570769d9c36fd72c2dd9f677c63302868e583b59a9a",
+      "limits": {
+        "cache": 1,
+        "cli": 20,
+        "https": 40,
+        "sql": 0
+      },
+      "sdkFiles": 878,
+      "sdkSha256": "bb41c4a591e55b685aa4d320fadb0d095ec8679477d116de3bfe6ca9c61f2015",
+      "secondsFromStart": {
+        "cleanupEnd": 3000,
+        "cutoff": 2040,
+        "normalEnd": 3000,
+        "purgeEnd": 3060,
+        "start": 1980,
+        "workEnd": 2880
+      }
+    }
+  },
+  "status": "HOLD",
+  "timing": {
+    "attendanceEnd": 7200,
+    "decisionLead": 120,
+    "entrySeconds": 60,
+    "grantExpiry": 6960,
+    "maxDecisionAge": 600,
+    "submissionReserve": 1000
+  }
+}

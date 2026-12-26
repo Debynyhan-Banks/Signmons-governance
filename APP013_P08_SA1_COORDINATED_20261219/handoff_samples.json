@@ -1,0 +1,509 @@
+{
+  "approvedSpendUsd": 0,
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "backend": "a7e49284f603c2feddf81751df8c18d01ec43735",
+  "externalActionAuthorized": false,
+  "extraWholeSecondsAtLastEntry": {
+    "cleanupEnd": 400,
+    "cutoff": 140,
+    "normalEnd": 136,
+    "purgeEnd": 400,
+    "workEnd": -40
+  },
+  "governanceBase": "22f3bf5de35324d73e66e15a91ea9940ebdd7f2e",
+  "iterations": [
+    {
+      "cases": [
+        {
+          "case": "success",
+          "forwardPolls": 1,
+          "lateAndReplayRejected": true,
+          "localNs": {
+            "bindAndRender": 121024500,
+            "buildPurge": 4816542,
+            "independentCloseout": 7354084,
+            "primaryWithCleanup": 15536250,
+            "proofAdmission": 7532416,
+            "qualification": 9077750,
+            "qualificationPurge": 3286250,
+            "reviewAndBoundaries": 1278458
+          },
+          "proofRootsAbsent": true,
+          "proofStatus": "BUILT",
+          "residuals": 0,
+          "simulatedSubmissions": 1,
+          "sourceBudgetSeconds": {
+            "independentCleanup": 96,
+            "normalCleanup": 184,
+            "observation": 50,
+            "throughSubmission": 1000
+          },
+          "virtualElapsedSeconds": 420
+        },
+        {
+          "case": "lastPoll",
+          "forwardPolls": 164,
+          "lateAndReplayRejected": true,
+          "localNs": {
+            "bindAndRender": 120694875,
+            "buildPurge": 11072791,
+            "independentCloseout": 16462666,
+            "primaryWithCleanup": 38375916,
+            "proofAdmission": 7462292,
+            "qualification": 5313083,
+            "qualificationPurge": 4207208,
+            "reviewAndBoundaries": 1222625
+          },
+          "proofRootsAbsent": true,
+          "proofStatus": "BUILT",
+          "residuals": 0,
+          "simulatedSubmissions": 1,
+          "sourceBudgetSeconds": {
+            "independentCleanup": 96,
+            "normalCleanup": 184,
+            "observation": 1680,
+            "throughSubmission": 1000
+          },
+          "virtualElapsedSeconds": 1756.0
+        },
+        {
+          "case": "permissionDenied",
+          "forwardPolls": 0,
+          "lateAndReplayRejected": true,
+          "localNs": {
+            "bindAndRender": 120013833,
+            "buildPurge": 2900625,
+            "independentCloseout": 3773792,
+            "primaryWithCleanup": 4857625,
+            "proofAdmission": 7465000,
+            "qualification": 5672250,
+            "qualificationPurge": 2993125,
+            "reviewAndBoundaries": 1232792
+          },
+          "proofRootsAbsent": true,
+          "proofStatus": "BUILD_UNCONFIRMED",
+          "residuals": 0,
+          "simulatedSubmissions": 0,
+          "sourceBudgetSeconds": {},
+          "virtualElapsedSeconds": 0
+        },
+        {
+          "case": "interrupted",
+          "forwardPolls": 0,
+          "lateAndReplayRejected": true,
+          "localNs": {
+            "bindAndRender": 124898292,
+            "buildPurge": 7399917,
+            "independentCloseout": 9845375,
+            "primaryWithCleanup": 11504166,
+            "proofAdmission": 8861375,
+            "qualification": 5465000,
+            "qualificationPurge": 3079625,
+            "reviewAndBoundaries": 1457292
+          },
+          "proofRootsAbsent": true,
+          "proofStatus": "BUILD_UNCONFIRMED",
+          "residuals": 0,
+          "simulatedSubmissions": 0,
+          "sourceBudgetSeconds": {},
+          "virtualElapsedSeconds": 420
+        },
+        {
+          "case": "capsFirst",
+          "forwardPolls": 164,
+          "lateAndReplayRejected": true,
+          "localNs": {
+            "bindAndRender": 122095708,
+            "buildPurge": 10136542,
+            "independentCloseout": 16978875,
+            "primaryWithCleanup": 36937542,
+            "proofAdmission": 7335416,
+            "qualification": 6614375,
+            "qualificationPurge": 3277459,
+            "reviewAndBoundaries": 1242584
+          },
+          "proofRootsAbsent": true,
+          "proofStatus": "BUILT",
+          "residuals": 0,
+          "simulatedSubmissions": 1,
+          "sourceBudgetSeconds": {
+            "independentCleanup": 96,
+            "normalCleanup": 184,
+            "observation": 1680,
+            "throughSubmission": 1000
+          },
+          "virtualElapsedSeconds": 2960
+        },
+        {
+          "case": "capsLast",
+          "forwardPolls": 164,
+          "lateAndReplayRejected": true,
+          "localNs": {
+            "bindAndRender": 120993916,
+            "buildPurge": 9883041,
+            "independentCloseout": 16851167,
+            "primaryWithCleanup": 36268750,
+            "proofAdmission": 7732125,
+            "qualification": 5781917,
+            "qualificationPurge": 2948459,
+            "reviewAndBoundaries": 1230708
+          },
+          "proofRootsAbsent": true,
+          "proofStatus": "BUILD_UNCONFIRMED",
+          "residuals": 0,
+          "simulatedSubmissions": 1,
+          "sourceBudgetSeconds": {},
+          "virtualElapsedSeconds": 2950
+        }
+      ],
+      "formWriteReadbackNs": {
+        "build": 116209,
+        "credential": 141583,
+        "policy": 118000,
+        "qualification": 116500,
+        "renewal": 123583
+      },
+      "mirrorAndArchiveNs": 611441875,
+      "outerRootAbsent": true,
+      "staticChecksNs": 491558750,
+      "totalNs": 2351089625
+    },
+    {
+      "cases": [
+        {
+          "case": "success",
+          "forwardPolls": 1,
+          "lateAndReplayRejected": true,
+          "localNs": {
+            "bindAndRender": 120673416,
+            "buildPurge": 4842958,
+            "independentCloseout": 7918542,
+            "primaryWithCleanup": 15774833,
+            "proofAdmission": 7184250,
+            "qualification": 9269333,
+            "qualificationPurge": 3113167,
+            "reviewAndBoundaries": 1271667
+          },
+          "proofRootsAbsent": true,
+          "proofStatus": "BUILT",
+          "residuals": 0,
+          "simulatedSubmissions": 1,
+          "sourceBudgetSeconds": {
+            "independentCleanup": 96,
+            "normalCleanup": 184,
+            "observation": 50,
+            "throughSubmission": 1000
+          },
+          "virtualElapsedSeconds": 420
+        },
+        {
+          "case": "lastPoll",
+          "forwardPolls": 164,
+          "lateAndReplayRejected": true,
+          "localNs": {
+            "bindAndRender": 120396792,
+            "buildPurge": 9964209,
+            "independentCloseout": 17123292,
+            "primaryWithCleanup": 37086667,
+            "proofAdmission": 7377667,
+            "qualification": 5468791,
+            "qualificationPurge": 3970208,
+            "reviewAndBoundaries": 1232750
+          },
+          "proofRootsAbsent": true,
+          "proofStatus": "BUILT",
+          "residuals": 0,
+          "simulatedSubmissions": 1,
+          "sourceBudgetSeconds": {
+            "independentCleanup": 96,
+            "normalCleanup": 184,
+            "observation": 1680,
+            "throughSubmission": 1000
+          },
+          "virtualElapsedSeconds": 1756.0
+        },
+        {
+          "case": "permissionDenied",
+          "forwardPolls": 0,
+          "lateAndReplayRejected": true,
+          "localNs": {
+            "bindAndRender": 120438917,
+            "buildPurge": 3092750,
+            "independentCloseout": 3960333,
+            "primaryWithCleanup": 5269041,
+            "proofAdmission": 7117166,
+            "qualification": 5840333,
+            "qualificationPurge": 2945083,
+            "reviewAndBoundaries": 1274708
+          },
+          "proofRootsAbsent": true,
+          "proofStatus": "BUILD_UNCONFIRMED",
+          "residuals": 0,
+          "simulatedSubmissions": 0,
+          "sourceBudgetSeconds": {},
+          "virtualElapsedSeconds": 0
+        },
+        {
+          "case": "interrupted",
+          "forwardPolls": 0,
+          "lateAndReplayRejected": true,
+          "localNs": {
+            "bindAndRender": 121004167,
+            "buildPurge": 4134625,
+            "independentCloseout": 7570625,
+            "primaryWithCleanup": 9600417,
+            "proofAdmission": 7152084,
+            "qualification": 5117959,
+            "qualificationPurge": 2831125,
+            "reviewAndBoundaries": 1233334
+          },
+          "proofRootsAbsent": true,
+          "proofStatus": "BUILD_UNCONFIRMED",
+          "residuals": 0,
+          "simulatedSubmissions": 0,
+          "sourceBudgetSeconds": {},
+          "virtualElapsedSeconds": 420
+        },
+        {
+          "case": "capsFirst",
+          "forwardPolls": 164,
+          "lateAndReplayRejected": true,
+          "localNs": {
+            "bindAndRender": 120651750,
+            "buildPurge": 9587542,
+            "independentCloseout": 17174042,
+            "primaryWithCleanup": 36762500,
+            "proofAdmission": 7330375,
+            "qualification": 5544875,
+            "qualificationPurge": 3423583,
+            "reviewAndBoundaries": 1369166
+          },
+          "proofRootsAbsent": true,
+          "proofStatus": "BUILT",
+          "residuals": 0,
+          "simulatedSubmissions": 1,
+          "sourceBudgetSeconds": {
+            "independentCleanup": 96,
+            "normalCleanup": 184,
+            "observation": 1680,
+            "throughSubmission": 1000
+          },
+          "virtualElapsedSeconds": 2960
+        },
+        {
+          "case": "capsLast",
+          "forwardPolls": 164,
+          "lateAndReplayRejected": true,
+          "localNs": {
+            "bindAndRender": 120244541,
+            "buildPurge": 9978541,
+            "independentCloseout": 16664833,
+            "primaryWithCleanup": 35848459,
+            "proofAdmission": 7006875,
+            "qualification": 5979875,
+            "qualificationPurge": 3130666,
+            "reviewAndBoundaries": 1219250
+          },
+          "proofRootsAbsent": true,
+          "proofStatus": "BUILD_UNCONFIRMED",
+          "residuals": 0,
+          "simulatedSubmissions": 1,
+          "sourceBudgetSeconds": {},
+          "virtualElapsedSeconds": 2950
+        }
+      ],
+      "formWriteReadbackNs": {
+        "build": 145625,
+        "credential": 377000,
+        "policy": 142209,
+        "qualification": 146750,
+        "renewal": 154292
+      },
+      "mirrorAndArchiveNs": 496785708,
+      "outerRootAbsent": true,
+      "staticChecksNs": 295624875,
+      "totalNs": 1985939292
+    },
+    {
+      "cases": [
+        {
+          "case": "success",
+          "forwardPolls": 1,
+          "lateAndReplayRejected": true,
+          "localNs": {
+            "bindAndRender": 121302584,
+            "buildPurge": 4826375,
+            "independentCloseout": 7699667,
+            "primaryWithCleanup": 15718750,
+            "proofAdmission": 7667042,
+            "qualification": 9665542,
+            "qualificationPurge": 3275708,
+            "reviewAndBoundaries": 1278792
+          },
+          "proofRootsAbsent": true,
+          "proofStatus": "BUILT",
+          "residuals": 0,
+          "simulatedSubmissions": 1,
+          "sourceBudgetSeconds": {
+            "independentCleanup": 96,
+            "normalCleanup": 184,
+            "observation": 50,
+            "throughSubmission": 1000
+          },
+          "virtualElapsedSeconds": 420
+        },
+        {
+          "case": "lastPoll",
+          "forwardPolls": 164,
+          "lateAndReplayRejected": true,
+          "localNs": {
+            "bindAndRender": 158641791,
+            "buildPurge": 10347708,
+            "independentCloseout": 20328042,
+            "primaryWithCleanup": 37144541,
+            "proofAdmission": 7729833,
+            "qualification": 5200500,
+            "qualificationPurge": 4293000,
+            "reviewAndBoundaries": 1763333
+          },
+          "proofRootsAbsent": true,
+          "proofStatus": "BUILT",
+          "residuals": 0,
+          "simulatedSubmissions": 1,
+          "sourceBudgetSeconds": {
+            "independentCleanup": 96,
+            "normalCleanup": 184,
+            "observation": 1680,
+            "throughSubmission": 1000
+          },
+          "virtualElapsedSeconds": 1756.0
+        },
+        {
+          "case": "permissionDenied",
+          "forwardPolls": 0,
+          "lateAndReplayRejected": true,
+          "localNs": {
+            "bindAndRender": 121006750,
+            "buildPurge": 2839708,
+            "independentCloseout": 3632375,
+            "primaryWithCleanup": 5158667,
+            "proofAdmission": 7311583,
+            "qualification": 5755542,
+            "qualificationPurge": 2902833,
+            "reviewAndBoundaries": 1261667
+          },
+          "proofRootsAbsent": true,
+          "proofStatus": "BUILD_UNCONFIRMED",
+          "residuals": 0,
+          "simulatedSubmissions": 0,
+          "sourceBudgetSeconds": {},
+          "virtualElapsedSeconds": 0
+        },
+        {
+          "case": "interrupted",
+          "forwardPolls": 0,
+          "lateAndReplayRejected": true,
+          "localNs": {
+            "bindAndRender": 120998667,
+            "buildPurge": 4361500,
+            "independentCloseout": 10702500,
+            "primaryWithCleanup": 9394459,
+            "proofAdmission": 7275125,
+            "qualification": 5169041,
+            "qualificationPurge": 2853042,
+            "reviewAndBoundaries": 1262541
+          },
+          "proofRootsAbsent": true,
+          "proofStatus": "BUILD_UNCONFIRMED",
+          "residuals": 0,
+          "simulatedSubmissions": 0,
+          "sourceBudgetSeconds": {},
+          "virtualElapsedSeconds": 420
+        },
+        {
+          "case": "capsFirst",
+          "forwardPolls": 164,
+          "lateAndReplayRejected": true,
+          "localNs": {
+            "bindAndRender": 121314667,
+            "buildPurge": 10019291,
+            "independentCloseout": 16450166,
+            "primaryWithCleanup": 36771375,
+            "proofAdmission": 7546375,
+            "qualification": 5642625,
+            "qualificationPurge": 3575333,
+            "reviewAndBoundaries": 1229792
+          },
+          "proofRootsAbsent": true,
+          "proofStatus": "BUILT",
+          "residuals": 0,
+          "simulatedSubmissions": 1,
+          "sourceBudgetSeconds": {
+            "independentCleanup": 96,
+            "normalCleanup": 184,
+            "observation": 1680,
+            "throughSubmission": 1000
+          },
+          "virtualElapsedSeconds": 2960
+        },
+        {
+          "case": "capsLast",
+          "forwardPolls": 164,
+          "lateAndReplayRejected": true,
+          "localNs": {
+            "bindAndRender": 120294042,
+            "buildPurge": 9905417,
+            "independentCloseout": 16534875,
+            "primaryWithCleanup": 35912916,
+            "proofAdmission": 7240833,
+            "qualification": 5614333,
+            "qualificationPurge": 3020541,
+            "reviewAndBoundaries": 1243250
+          },
+          "proofRootsAbsent": true,
+          "proofStatus": "BUILD_UNCONFIRMED",
+          "residuals": 0,
+          "simulatedSubmissions": 1,
+          "sourceBudgetSeconds": {},
+          "virtualElapsedSeconds": 2950
+        }
+      ],
+      "formWriteReadbackNs": {
+        "build": 133000,
+        "credential": 194625,
+        "policy": 134500,
+        "qualification": 141334,
+        "renewal": 153916
+      },
+      "mirrorAndArchiveNs": 499075125,
+      "outerRootAbsent": true,
+      "staticChecksNs": 291160542,
+      "totalNs": 2032158958
+    }
+  ],
+  "liveMeasurements": null,
+  "mode": "OFFLINE_ONLY",
+  "packetSha256": "c78920692677ff0ce1478fc9552cd52219213270c2ca9c5e5cde597323f0c6dd",
+  "providerCalls": 0,
+  "rangeNs": {
+    "binding": [
+      120013833,
+      158641791
+    ],
+    "fiveBlankForms": [
+      615875,
+      965876
+    ],
+    "wholeIteration": [
+      1985939292,
+      2351089625
+    ]
+  },
+  "release": "DISABLED",
+  "reviewerSha256": "745fffdeb1749e810abdeeedaa4e8a5cfbace7fbd7b1b3f282bc6c5217346823",
+  "scope": "APP-013 / 3A / P08 / SA1",
+  "session": null,
+  "status": "HOLD",
+  "stressStop": "BUILD_DEADLINE_workEnd",
+  "workerSha256": "b3389f18c2fe2b0c4531125ea3dd2254339441d17d474fc061343c967914d0c4"
+}
