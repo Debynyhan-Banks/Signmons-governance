@@ -1,5 +1,13 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 26, 2026 · P08 / SA1 executable authentication diagnostic
+
+Debynyhan Banks requested executable diagnostic preparation under the revised timing approach with parallel local engineering, before another live session. Use backend `6698b5e0788689798c11ab3a41ca27ebc09c468c` and governance `46870c0808e48baf09a09e9bb841bb9b6326dad5` on `codex/app013-stripe-recovery-20261225`. Preserve the reviewed application and release locks. The prior proposal verifies inputs but cannot exercise and correlate the protected read. The same-job 3A criterion below remains fixed. Distinguish a guard outcome from later job processing before the separate signed Sandbox test.
+
+- Backend workers own disjoint modules under `evidence/APP-013/p08-auth-diagnostic-20261226/`. Reuse the actual staging diagnostic emitter, protected-read deadline and request guard. Exercise one read with isolated synthetic transport and fake Firebase. Correlate a minimal sanitized evidence envelope for the exact scoped operation, revision, job, attempt, guard events, status, elapsed time and cleanup. Reject ambiguous, stale, replayed and malformed inputs. No tokens, raw logs, customer identifiers or live transport in saved evidence.
+- Governance worker owns the timing preflight and tests in `APP013_P08_SA1_COORDINATED_20261219/`. Recheck the revised timing, delays, decision freshness, full entry and cleanup through the last deadline. Block absent measurements. Lead owns integration, committed source checks, offline command, tests, sanitized evidence and handoffs.
+- Run isolated tests, time and scope boundary cases, concurrency and cleanup refusal, existing diagnostic and protected-read suites, lint, disposable build, architecture, governance and whitespace checks. No UI or database change. Rollback by withdrawing the detached commands. No historical substitutions or release changes. Stop for review. No authority to start a session, contact providers, read credentials, deploy, use Stripe, bill, retry, change customer data or operate on production. No scope deviation.
+
 ## December 26, 2026 · P08 / SA1 parallel engineering and diagnostic proposal
 
 Debynyhan Banks approved the combined local workflow and diagnostic preparation package only. Start with governance `465bae3d2cb4e3e97c479a054d7aa9319a35a0ff` and backend `9fb796f7ece584e20309c110b1344b731792ab21` on `codex/app013-stripe-recovery-20261225`. Both match the remote. Preserve the exact 3A criterion below. The next connected result remains one correlated protected read of the admitted job, followed separately by proof that a matching signed Sandbox payment clears that same job's gate exactly once.

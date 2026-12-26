@@ -1,0 +1,218 @@
+{
+  "approvedSpendUsd": 0,
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "automaticRetryAllowed": false,
+  "backendDiagnostic": "a7e49284f603c2feddf81751df8c18d01ec43735",
+  "candidateSource": "572bb3bc1f813c4428f68cda0534e260ca8eb3ef",
+  "connectedReadObserved": false,
+  "decision": null,
+  "execution": "LOCAL_ONLY",
+  "externalActionAuthorized": false,
+  "governanceInputs": "46870c0808e48baf09a09e9bb841bb9b6326dad5",
+  "historicalApprovalReusable": false,
+  "installation": {
+    "externalActionAuthorized": false,
+    "installedMacFilesChecked": true,
+    "macRuntimeFiles": 20,
+    "macSdkFiles": 1330,
+    "release": "DISABLED",
+    "reviewSha256": "f7ebc6ebea8446b7830948fca525efd5d1889afa105b92bf206da73d3d8e2b7f"
+  },
+  "operationalBindingPrepared": false,
+  "privateRootPurged": true,
+  "projectionSha256": "f6fdc2cf100cfb574619103495f96a8eaec2f4ac36153fb9ca8e3c229512bc84",
+  "providerCleanupVerified": false,
+  "release": "DISABLED",
+  "scope": "APP-013 / 3A / P08 / SA1",
+  "session": null,
+  "start": null,
+  "status": "HOLD",
+  "syntheticGuard": {
+    "authentication": "AUTH_OUTCOME_UNKNOWN",
+    "externalActionAuthorized": false,
+    "mode": "SYNTHETIC_ONLY",
+    "providerCalls": 0,
+    "release": "DISABLED",
+    "results": {
+      "accepted": {
+        "category": "ACCEPTED",
+        "elapsedMs": 6740,
+        "httpStatus": 200,
+        "outcome": "GUARD_ACCEPTED"
+      },
+      "missing": {
+        "outcome": "AUTH_OUTCOME_UNKNOWN"
+      },
+      "postGuard": {
+        "category": "ACCEPTED",
+        "elapsedMs": 6740,
+        "httpStatus": 500,
+        "outcome": "POST_GUARD_FAILURE"
+      },
+      "refused": {
+        "category": "TOKEN_REVOKED",
+        "elapsedMs": 6740,
+        "httpStatus": 401,
+        "outcome": "GUARD_REFUSED"
+      },
+      "timeout": {
+        "outcome": "AUTH_OUTCOME_UNKNOWN"
+      }
+    },
+    "workerRootsPurged": 5
+  },
+  "syntheticNative": {
+    "authOnly": true,
+    "authSetup": 780,
+    "cleanupReserve": 660,
+    "disposableMirrorPurged": true,
+    "latestAdmissionExclusive": 660,
+    "manifestSha256": "25e77ece199ae0f5029682b7c9a620c6397142309ba2e451725879f3cdd873ad",
+    "nativeTests": 6,
+    "openingVerified": false,
+    "postSettle": 600,
+    "purgeReserve": 120,
+    "release": "DISABLED",
+    "settle": 420,
+    "simulatedStartOffset": 480
+  },
+  "timing": {
+    "approvedSpendUsd": 0,
+    "deadlinesSeconds": {
+      "attendanceEnd": 7200,
+      "buildAnchor": 3420,
+      "buildEntryEndExclusive": 3620,
+      "buildEntryLength": 60,
+      "buildPromptNoEarlierThan": 3000,
+      "buildPurgeBefore": 6900,
+      "buildRecordThroughForFullEntry": 3440,
+      "grantExpiry": 6960,
+      "qualificationPurgeBy": 3060,
+      "qualificationRecordThrough": 1860,
+      "qualificationStartThrough": 1980,
+      "renewalCleanupBefore": 1560
+    },
+    "externalActionAuthorized": false,
+    "fullWindow": false,
+    "measuredEvidenceRequired": true,
+    "observationsVerified": false,
+    "offsetsSeconds": {},
+    "reason": "MEASUREMENTS_MISSING",
+    "release": "DISABLED",
+    "requiredDurationFields": [
+      "buildCleanup",
+      "buildObservation",
+      "buildPublish",
+      "buildPurge",
+      "buildRecord",
+      "buildResponse",
+      "buildSubmission",
+      "credentialPublish",
+      "credentialPurge",
+      "credentialRecord",
+      "independentCleanup",
+      "policyReview",
+      "qualificationCleanup",
+      "qualificationPublish",
+      "qualificationPurge",
+      "qualificationRecord",
+      "qualificationResponse",
+      "qualificationWork",
+      "renewalPrechecks",
+      "renewalPublish",
+      "renewalPurge",
+      "renewalRecord",
+      "renewalResponse",
+      "renewalVerification",
+      "renewalWriteResponse"
+    ],
+    "simulated": {
+      "complete": {
+        "fullWindow": true,
+        "offsetsSeconds": {
+          "buildCleanup": 6479,
+          "buildPrompt": 3000,
+          "buildPurge": 6899,
+          "buildRecorded": 3180,
+          "buildWorkEnd": 6119,
+          "credentialPurge": 239,
+          "credentialWorkEnd": 130,
+          "independentCleanup": 6839,
+          "lastBuildEntry": 3479,
+          "policyReady": 2782,
+          "qualificationPurge": 2662,
+          "qualificationPurgeDeadline": 2663,
+          "qualificationStart": 1583,
+          "renewalFirst": 539,
+          "renewalLast": 598,
+          "renewalPurge": 1223,
+          "renewalRecorded": 419,
+          "submitReserveEnd": 4479,
+          "verificationEnd": 1178,
+          "writeOffset": 688
+        },
+        "reason": "MODEL_FIT_ONLY"
+      },
+      "latePurge": {
+        "fullWindow": false,
+        "offsetsSeconds": {
+          "buildCleanup": 6479,
+          "buildPrompt": 3000,
+          "buildPurge": 6900,
+          "buildRecorded": 3180,
+          "buildWorkEnd": 6119,
+          "credentialPurge": 239,
+          "credentialWorkEnd": 130,
+          "independentCleanup": 6839,
+          "lastBuildEntry": 3479,
+          "policyReady": 2782,
+          "qualificationPurge": 2662,
+          "qualificationPurgeDeadline": 2663,
+          "qualificationStart": 1583,
+          "renewalFirst": 539,
+          "renewalLast": 598,
+          "renewalPurge": 1223,
+          "renewalRecorded": 419,
+          "submitReserveEnd": 4479,
+          "verificationEnd": 1178,
+          "writeOffset": 688
+        },
+        "reason": "BUILD_DEADLINE_purgeEnd"
+      },
+      "lateRenewal": {
+        "fullWindow": false,
+        "offsetsSeconds": {
+          "credentialPurge": 239,
+          "credentialWorkEnd": 130,
+          "renewalFirst": 601,
+          "renewalLast": 660,
+          "renewalRecorded": 481
+        },
+        "reason": "RENEWAL_DECISION"
+      },
+      "partialBuild": {
+        "fullWindow": false,
+        "offsetsSeconds": {
+          "buildPrompt": 3261,
+          "buildRecorded": 3441,
+          "credentialPurge": 239,
+          "credentialWorkEnd": 130,
+          "lastBuildEntry": 3620,
+          "policyReady": 3261,
+          "qualificationPurge": 2662,
+          "qualificationPurgeDeadline": 2663,
+          "qualificationStart": 1583,
+          "renewalFirst": 539,
+          "renewalLast": 598,
+          "renewalPurge": 1223,
+          "renewalRecorded": 419,
+          "verificationEnd": 1178,
+          "writeOffset": 688
+        },
+        "reason": "only a partial build entry window fits"
+      }
+    },
+    "status": "HOLD"
+  },
+  "timingSourceSha256": "e578dca56c4c681ec1fbd63b2999293dff5e54256ed2c697b4f5584c7fcb882e"
+}
