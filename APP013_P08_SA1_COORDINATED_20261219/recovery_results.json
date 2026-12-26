@@ -1,0 +1,157 @@
+{
+  "approvedSpendUsd": 0,
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "automaticRetryAllowed": false,
+  "boundSimulationSha256": "3567d5b8f0e1faf38d4b67d980a3bebbdea1114a5ed8b67548042900ec586e13",
+  "candidateCommit": "566de6765a5a1735cd2ada3293ab40e347a46863",
+  "cases": {
+    "cleanupExpiry": {
+      "buildAdopted": false,
+      "cleanupReplay": "RECOVERY_CONSUMED",
+      "cleanupSeconds": 90,
+      "evidence": {
+        "appendedCalls": 8,
+        "execution": "PROOF_ONLY",
+        "forwardRetryAllowed": false,
+        "grantsAbsent": true,
+        "newForwardCalls": 0,
+        "newRemovals": 0,
+        "previousCalls": 195,
+        "providerCleanupVerified": false,
+        "residuals": 0,
+        "sameOperation": true,
+        "samePlan": true,
+        "sourceVerified": true,
+        "status": "BUILT",
+        "totalCalls": 203
+      },
+      "forwardRestart": "CLAIM_CONSUMED",
+      "originalStop": "TIMEOUT",
+      "privateFixtureRemoved": true,
+      "purgedAt": 6299,
+      "start": 6149,
+      "state": {
+        "cleanupStillRequired": false,
+        "externalActionAuthorized": false,
+        "forwardRetryAllowed": false,
+        "status": "RECOVERED"
+      }
+    },
+    "cleanupInterrupt": {
+      "buildAdopted": false,
+      "cleanupReplay": "RECOVERY_CONSUMED",
+      "cleanupSeconds": 90,
+      "evidence": {
+        "appendedCalls": 8,
+        "execution": "PROOF_ONLY",
+        "forwardRetryAllowed": false,
+        "grantsAbsent": true,
+        "newForwardCalls": 0,
+        "newRemovals": 0,
+        "previousCalls": 195,
+        "providerCleanupVerified": false,
+        "residuals": 0,
+        "sameOperation": true,
+        "samePlan": true,
+        "sourceVerified": true,
+        "status": "BUILT",
+        "totalCalls": 203
+      },
+      "forwardRestart": "CLAIM_CONSUMED",
+      "originalStop": "INTERRUPTED",
+      "privateFixtureRemoved": true,
+      "purgedAt": 6209,
+      "start": 6059,
+      "state": {
+        "cleanupStillRequired": false,
+        "externalActionAuthorized": false,
+        "forwardRetryAllowed": false,
+        "status": "RECOVERED"
+      }
+    },
+    "observationExpiry": {
+      "buildAdopted": false,
+      "cleanupReplay": "RECOVERY_CONSUMED",
+      "cleanupSeconds": 228,
+      "evidence": {
+        "appendedCalls": 17,
+        "execution": "PROOF_ONLY",
+        "forwardRetryAllowed": false,
+        "grantsAbsent": true,
+        "newForwardCalls": 0,
+        "newRemovals": 3,
+        "previousCalls": 44,
+        "providerCleanupVerified": false,
+        "residuals": 0,
+        "sameOperation": true,
+        "samePlan": true,
+        "sourceVerified": false,
+        "status": "BUILD_UNCONFIRMED",
+        "totalCalls": 61
+      },
+      "forwardRestart": "CLAIM_CONSUMED",
+      "originalStop": "TIMEOUT",
+      "privateFixtureRemoved": true,
+      "purgedAt": 6157,
+      "start": 5869,
+      "state": {
+        "cleanupStillRequired": false,
+        "externalActionAuthorized": false,
+        "forwardRetryAllowed": false,
+        "status": "RECOVERED"
+      }
+    },
+    "observationInterrupt": {
+      "buildAdopted": false,
+      "cleanupReplay": "RECOVERY_CONSUMED",
+      "cleanupSeconds": 228,
+      "evidence": {
+        "appendedCalls": 17,
+        "execution": "PROOF_ONLY",
+        "forwardRetryAllowed": false,
+        "grantsAbsent": true,
+        "newForwardCalls": 0,
+        "newRemovals": 3,
+        "previousCalls": 44,
+        "providerCleanupVerified": false,
+        "residuals": 0,
+        "sameOperation": true,
+        "samePlan": true,
+        "sourceVerified": false,
+        "status": "BUILD_UNCONFIRMED",
+        "totalCalls": 61
+      },
+      "forwardRestart": "CLAIM_CONSUMED",
+      "originalStop": "INTERRUPTED",
+      "privateFixtureRemoved": true,
+      "purgedAt": 4777,
+      "start": 4489,
+      "state": {
+        "cleanupStillRequired": false,
+        "externalActionAuthorized": false,
+        "forwardRetryAllowed": false,
+        "status": "RECOVERED"
+      }
+    }
+  },
+  "clock": "SYNTHETIC",
+  "decision": null,
+  "externalActionAuthorized": false,
+  "governanceBase": "6fe060eb605304be8345cb519a9d690b09ce76b3",
+  "historicalApprovalReusable": false,
+  "liveMeasurements": null,
+  "liveOperatorInstalled": false,
+  "modules": {
+    "recovery_claim.py": "f0ddc82012dbfab52e1b147f53be8f13ba6ca1e98bed434449dbd668f2ed24ee",
+    "recovery_evidence.py": "7401ec2fd7fea0a049cbc7f31bdc2d51b0619c048729e03c83ef9c82e77fc3c5",
+    "recovery_review.py": "53b34d5bc203eccb68463ba5034203a9e2866671fd75f6a95a194f9d8721bb19",
+    "recovery_worker.py": "3b1f0b0b055e498285d0bfdcb66f8dc4dccc5a1d6e9dd9cc3cf8a8e3c708167d"
+  },
+  "packageSha256": "d14e9e6c47442af412e8a89ee92f625a4deffdf66fc6a5b240e8c3cf6ca8edf4",
+  "providerCalls": 0,
+  "providerCleanupVerified": false,
+  "release": "DISABLED",
+  "scope": "DISPOSABLE_FIXTURE_ONLY",
+  "session": null,
+  "status": "HOLD"
+}

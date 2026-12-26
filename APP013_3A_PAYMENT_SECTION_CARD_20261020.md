@@ -1,5 +1,12 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 26, 2026 · P08 / SA1 cleanup-only recovery
+
+Debynyhan Banks directed continuation from [interruption review](APP013_P08_SA1_COORDINATED_20261219/INTERRUPTION_REVIEW.md) at governance `6fe060eb605304be8345cb519a9d690b09ce76b3` and backend `566de6765a5a1735cd2ada3293ab40e347a46863` on `codex/app013-stripe-recovery-20261225`. Four stopped cases retain cleanup duties. A verified Build and separately approved deployment still precede the admitted job's protected read and separate signed Sandbox proof.
+
+- Reuse the original stopped synthetic attempts, exact candidate, private claim, grant ownership checks, cumulative ledger and closeout budget. Two implementers own the exclusive cleanup claim and evidence validation with tests. Lead integrates process handoff, cleanup-only dispatch, verification and purge. Independent tester challenges the combined result. Check observation and independent cleanup interruptions and expiries. Reject drift, concurrency, stale claims, duplicate removal, incomplete readback and forward retry. Preserve uncertainty and refuse success on incomplete evidence.
+- Coordinated governance directory only. Synthetic ports, virtual clocks and private disposable files. No live authority, credentials, IAM, customer data, deployments, provider calls, charges or installation. No browser or database change. Run pinned Python -IB recovery and prior regression checks, Node, lint, disposable build, architecture, paired governance and whitespace. Engineering owns the evidence. Debynyhan retains connected decisions and acceptance. Withdraw this standalone proof to roll back. Stop for review. No scope deviation.
+
 ## December 26, 2026 · P08 / SA1 interruption and restart enforcement
 
 Debynyhan Banks directed continuation from [disabled operator review](APP013_P08_SA1_COORDINATED_20261219/BOUND_REVIEW.md) on `codex/app013-stripe-recovery-20261225`, governance `519369478de31a414ca34316f26aa499273b4a09`, backend `566de6765a5a1735cd2ada3293ab40e347a46863`. The five boundaries use simulated times and have no cross-process claim. The same admitted job still needs a verified Build, separately authorized deployment, protected read and separate signed Sandbox proof.
