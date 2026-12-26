@@ -1,0 +1,429 @@
+{
+  "adopted": false,
+  "allCapsForecast": {
+    "fullWindow": true,
+    "latestFullMinuteRecord": 3300,
+    "offsets": {
+      "buildCleanup": 6439,
+      "buildExtraWholeSeconds": {
+        "cleanupEnd": 40,
+        "cutoff": 40,
+        "normalEnd": 40,
+        "purgeEnd": 40,
+        "workEnd": 40
+      },
+      "buildPrompt": 3037,
+      "buildPurge": 6859,
+      "buildPurgeStart": 6799,
+      "buildPurgeWait": 0,
+      "buildRecorded": 3277,
+      "buildWorkEnd": 6079,
+      "credentialPurge": 239,
+      "credentialWorkEnd": 130,
+      "independentCleanup": 6799,
+      "lastBuildEntry": 3479,
+      "policyReady": 3037,
+      "qualificationPurge": 2857,
+      "qualificationPurgeDeadline": 2858,
+      "qualificationStart": 1778,
+      "renewalFirst": 599,
+      "renewalLast": 658,
+      "renewalPurge": 1358,
+      "renewalRecorded": 479,
+      "submitReserveEnd": 4579,
+      "verificationEnd": 1298,
+      "writeOffset": 808
+    },
+    "operatorEntrySeconds": 60,
+    "postQualificationBudget": 443,
+    "purgeOffset": 6859,
+    "qualificationRecordSlack": 202,
+    "reason": "MODEL_FIT_ONLY",
+    "recordSlack": 23,
+    "remainingWholeSeconds": {
+      "cleanupEnd": 40,
+      "cutoff": 40,
+      "normalEnd": 40,
+      "purgeEnd": 40,
+      "workEnd": 40
+    },
+    "renewalRecordSlack": 1,
+    "submissionExtraSeconds": 40,
+    "verificationExtraSeconds": 40
+  },
+  "approvedSpendUsd": 0,
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "automaticRetryAllowed": false,
+  "backendReview": "0bc93273cc4d7832ec5bc09fbfb06ec759ccac64",
+  "budgets": {
+    "buildCleanup": {
+      "kind": "WORK_RESERVE",
+      "sourceAllowanceSeconds": 360,
+      "stopSeconds": 360
+    },
+    "buildObservation": {
+      "kind": "WORK_RESERVE",
+      "sourceAllowanceSeconds": 1396,
+      "stopSeconds": 1500
+    },
+    "buildPublish": {
+      "kind": "HANDOFF_STOP",
+      "sourceAllowanceSeconds": null,
+      "stopSeconds": 119
+    },
+    "buildPurge": {
+      "kind": "WORK_RESERVE",
+      "sourceAllowanceSeconds": 60,
+      "stopSeconds": 60
+    },
+    "buildRecord": {
+      "kind": "HANDOFF_STOP",
+      "sourceAllowanceSeconds": null,
+      "stopSeconds": 120
+    },
+    "buildResponse": {
+      "kind": "HANDOFF_STOP",
+      "sourceAllowanceSeconds": null,
+      "stopSeconds": 120
+    },
+    "buildSubmission": {
+      "kind": "WORK_RESERVE",
+      "sourceAllowanceSeconds": 1000,
+      "stopSeconds": 1100
+    },
+    "credentialPublish": {
+      "kind": "HANDOFF_STOP",
+      "sourceAllowanceSeconds": null,
+      "stopSeconds": 119
+    },
+    "credentialPurge": {
+      "kind": "WORK_RESERVE",
+      "sourceAllowanceSeconds": null,
+      "stopSeconds": 239
+    },
+    "credentialRecord": {
+      "kind": "HANDOFF_STOP",
+      "sourceAllowanceSeconds": null,
+      "stopSeconds": 120
+    },
+    "independentCleanup": {
+      "kind": "WORK_RESERVE",
+      "sourceAllowanceSeconds": 360,
+      "stopSeconds": 360
+    },
+    "policyReview": {
+      "kind": "HANDOFF_STOP",
+      "sourceAllowanceSeconds": null,
+      "stopSeconds": 180
+    },
+    "qualificationCleanup": {
+      "kind": "WORK_RESERVE",
+      "sourceAllowanceSeconds": null,
+      "stopSeconds": 120
+    },
+    "qualificationPublish": {
+      "kind": "HANDOFF_STOP",
+      "sourceAllowanceSeconds": null,
+      "stopSeconds": 119
+    },
+    "qualificationPurge": {
+      "kind": "WORK_RESERVE",
+      "sourceAllowanceSeconds": null,
+      "stopSeconds": 60
+    },
+    "qualificationRecord": {
+      "kind": "HANDOFF_STOP",
+      "sourceAllowanceSeconds": null,
+      "stopSeconds": 120
+    },
+    "qualificationResponse": {
+      "kind": "HANDOFF_STOP",
+      "sourceAllowanceSeconds": null,
+      "stopSeconds": 180
+    },
+    "qualificationWork": {
+      "kind": "WORK_RESERVE",
+      "sourceAllowanceSeconds": null,
+      "stopSeconds": 840
+    },
+    "renewalPrechecks": {
+      "kind": "WORK_RESERVE",
+      "sourceAllowanceSeconds": 126,
+      "stopSeconds": 150
+    },
+    "renewalPublish": {
+      "kind": "HANDOFF_STOP",
+      "sourceAllowanceSeconds": null,
+      "stopSeconds": 119
+    },
+    "renewalPurge": {
+      "kind": "WORK_RESERVE",
+      "sourceAllowanceSeconds": null,
+      "stopSeconds": 60
+    },
+    "renewalRecord": {
+      "kind": "HANDOFF_STOP",
+      "sourceAllowanceSeconds": null,
+      "stopSeconds": 120
+    },
+    "renewalResponse": {
+      "kind": "HANDOFF_STOP",
+      "sourceAllowanceSeconds": null,
+      "stopSeconds": 120
+    },
+    "renewalVerification": {
+      "kind": "WORK_RESERVE",
+      "sourceAllowanceSeconds": 38,
+      "stopSeconds": 60
+    },
+    "renewalWriteResponse": {
+      "kind": "WORK_RESERVE",
+      "sourceAllowanceSeconds": 10,
+      "stopSeconds": 10
+    }
+  },
+  "decision": null,
+  "externalActionAuthorized": false,
+  "fixturePrerequisites": {
+    "buildCleanup": [
+      "ownedChangesAbsent",
+      "workerExited"
+    ],
+    "buildObservation": [
+      "terminalSuccess",
+      "sourceVerified",
+      "registryVerified"
+    ],
+    "buildPurge": [
+      "rootAbsent"
+    ],
+    "buildRecord": [
+      "separateDecision",
+      "costReviewed",
+      "noOverlap"
+    ],
+    "buildSubmission": [
+      "coverageBeyondPurge",
+      "ownerPermissions",
+      "ownedSubmission"
+    ],
+    "credentialPurge": [
+      "credentialCoverage",
+      "workerExited",
+      "rootAbsent"
+    ],
+    "credentialRecord": [
+      "separateDecision",
+      "attendanceThroughCleanup",
+      "noOverlap"
+    ],
+    "independentCleanup": [
+      "independentReadback",
+      "noResiduals",
+      "workerExited"
+    ],
+    "policyReview": [
+      "separateDecision",
+      "visibility",
+      "cleanupAccess",
+      "noOverlap"
+    ],
+    "qualificationCleanup": [
+      "workerExited",
+      "noResiduals"
+    ],
+    "qualificationPurge": [
+      "rootAbsent"
+    ],
+    "qualificationRecord": [
+      "separateDecision",
+      "noOverlap"
+    ],
+    "qualificationWork": [
+      "targetMatches",
+      "qualified",
+      "coverageThroughPurge"
+    ],
+    "renewalPrechecks": [
+      "predecessorMatches",
+      "roleUnchanged",
+      "policyFresh"
+    ],
+    "renewalPurge": [
+      "workerExited",
+      "rootAbsent"
+    ],
+    "renewalRecord": [
+      "separateDecision",
+      "noOverlap"
+    ],
+    "renewalVerification": [
+      "settleComplete",
+      "deltaVerified",
+      "permissionsVerified"
+    ],
+    "renewalWriteResponse": [
+      "writeAcknowledged"
+    ]
+  },
+  "governanceBase": "ddedb68024237ad971e54dd54e6485ff91e18bcb",
+  "liveMeasurements": null,
+  "measurementGate": "MEASUREMENTS_MISSING",
+  "mode": "OFFLINE_PROPOSAL_ONLY",
+  "oneMillisecondOver": {
+    "buildCleanup": "BUDGET_EXCEEDED",
+    "buildObservation": "BUDGET_EXCEEDED",
+    "buildPublish": "BUDGET_EXCEEDED",
+    "buildPurge": "BUDGET_EXCEEDED",
+    "buildRecord": "BUDGET_EXCEEDED",
+    "buildResponse": "BUDGET_EXCEEDED",
+    "buildSubmission": "BUDGET_EXCEEDED",
+    "credentialPublish": "BUDGET_EXCEEDED",
+    "credentialPurge": "BUDGET_EXCEEDED",
+    "credentialRecord": "BUDGET_EXCEEDED",
+    "independentCleanup": "BUDGET_EXCEEDED",
+    "policyReview": "BUDGET_EXCEEDED",
+    "qualificationCleanup": "BUDGET_EXCEEDED",
+    "qualificationPublish": "BUDGET_EXCEEDED",
+    "qualificationPurge": "BUDGET_EXCEEDED",
+    "qualificationRecord": "BUDGET_EXCEEDED",
+    "qualificationResponse": "BUDGET_EXCEEDED",
+    "qualificationWork": "BUDGET_EXCEEDED",
+    "renewalPrechecks": "BUDGET_EXCEEDED",
+    "renewalPublish": "BUDGET_EXCEEDED",
+    "renewalPurge": "BUDGET_EXCEEDED",
+    "renewalRecord": "BUDGET_EXCEEDED",
+    "renewalResponse": "BUDGET_EXCEEDED",
+    "renewalVerification": "BUDGET_EXCEEDED",
+    "renewalWriteResponse": "BUDGET_EXCEEDED"
+  },
+  "order": [
+    "credentialRecord",
+    "credentialPublish",
+    "credentialPurge",
+    "renewalResponse",
+    "renewalRecord",
+    "renewalPublish",
+    "renewalPrechecks",
+    "renewalWriteResponse",
+    "renewalVerification",
+    "renewalPurge",
+    "qualificationResponse",
+    "qualificationRecord",
+    "qualificationPublish",
+    "qualificationWork",
+    "qualificationCleanup",
+    "qualificationPurge",
+    "policyReview",
+    "buildResponse",
+    "buildRecord",
+    "buildPublish",
+    "buildSubmission",
+    "buildObservation",
+    "buildCleanup",
+    "independentCleanup",
+    "buildPurge"
+  ],
+  "prefixesChecked": 26,
+  "providerCalls": 0,
+  "release": "DISABLED",
+  "reviewSha256": "2ac5cbd17dd4d6ee2ee2dcb3000d4e62a4f7de115c2c9f5eb0eab63ecbfcf857",
+  "ruleSha256": "6edb5cd95c5fe39b159426892d15448cf685e811b94830f32ecc1c4cb0c9bf7e",
+  "scope": "APP-013 / 3A / P08 / SA1",
+  "session": null,
+  "status": "HOLD",
+  "syntheticPartialExample": {
+    "approvedSpendUsd": 0,
+    "authentication": "AUTH_OUTCOME_UNKNOWN",
+    "automaticRetryAllowed": false,
+    "decision": null,
+    "externalActionAuthorized": false,
+    "liveMeasurements": null,
+    "projection": {
+      "fullWindow": true,
+      "latestFullMinuteRecord": 3300,
+      "offsets": {
+        "buildCleanup": 6439,
+        "buildExtraWholeSeconds": {
+          "cleanupEnd": 40,
+          "cutoff": 40,
+          "normalEnd": 40,
+          "purgeEnd": 40,
+          "workEnd": 40
+        },
+        "buildPrompt": 3000,
+        "buildPurge": 6859,
+        "buildPurgeStart": 6799,
+        "buildPurgeWait": 0,
+        "buildRecorded": 3240,
+        "buildWorkEnd": 6079,
+        "credentialPurge": 131,
+        "credentialWorkEnd": 130,
+        "independentCleanup": 6799,
+        "lastBuildEntry": 3479,
+        "policyReady": 2867,
+        "qualificationPurge": 2687,
+        "qualificationPurgeDeadline": 2688,
+        "qualificationStart": 1608,
+        "renewalFirst": 429,
+        "renewalLast": 488,
+        "renewalPurge": 1188,
+        "renewalRecorded": 309,
+        "submitReserveEnd": 4579,
+        "verificationEnd": 1128,
+        "writeOffset": 638
+      },
+      "operatorEntrySeconds": 60,
+      "postQualificationBudget": 613,
+      "purgeOffset": 6859,
+      "qualificationRecordSlack": 372,
+      "reason": "MODEL_FIT_ONLY",
+      "recordSlack": 60,
+      "remainingWholeSeconds": {
+        "cleanupEnd": 40,
+        "cutoff": 40,
+        "normalEnd": 40,
+        "purgeEnd": 40,
+        "workEnd": 40
+      },
+      "renewalRecordSlack": 171,
+      "submissionExtraSeconds": 40,
+      "verificationExtraSeconds": 40
+    },
+    "providerCalls": 0,
+    "reason": "SYNTHETIC_FIT_ONLY",
+    "release": "DISABLED",
+    "remainingFields": [
+      "renewalPublish",
+      "renewalPrechecks",
+      "renewalWriteResponse",
+      "renewalVerification",
+      "renewalPurge",
+      "qualificationResponse",
+      "qualificationRecord",
+      "qualificationPublish",
+      "qualificationWork",
+      "qualificationCleanup",
+      "qualificationPurge",
+      "policyReview",
+      "buildResponse",
+      "buildRecord",
+      "buildPublish",
+      "buildSubmission",
+      "buildObservation",
+      "buildCleanup",
+      "independentCleanup",
+      "buildPurge"
+    ],
+    "session": null,
+    "status": "HOLD",
+    "stopForward": true,
+    "syntheticElapsedMs": {
+      "credentialPublish": 119000,
+      "credentialPurge": 60000,
+      "credentialRecord": 120000,
+      "renewalRecord": 57001,
+      "renewalResponse": 120000
+    }
+  }
+}
