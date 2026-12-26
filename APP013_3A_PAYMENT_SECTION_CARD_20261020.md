@@ -1,5 +1,13 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 26, 2026 · P08 / SA1 disabled source candidate
+
+Debynyhan Banks directed continuation of [continuous review](APP013_P08_SA1_COORDINATED_20261219/CONTINUOUS_REVIEW.md) at governance `47ab516aae5fbdfa43923e6ddf4f79c04ac961f5`, backend `b127e25ae42586da33ac0c5600edb32e1e34499c` on `codex/app013-stripe-recovery-20261225`. The audit found five renewal differences and both Build dependencies missing from the historical combination. Section 3A needs a verified Build and separately authorized deployment before the same admitted job's protected read and separate signed Sandbox proof.
+
+- Commit the reviewed 14 changed files under `evidence/APP-013/p08-disabled-candidate-20261226/tree/` in the backend. Use the same commit's unchanged paths for the rest. Require exact file identity, disabled release binding, complete transitive manifest links, 31/31 renewal files and 2/2 Build dependencies. Preserve every historical path and pin. No installation.
+- Two implementers own candidate source validation and dependency verification respectively. Lead materializes the pinned bytes, integrates Git verification, repeats the continuous rehearsal and native diagnostic in a disposable mirror using those committed inputs and records evidence here. Independent tester checks the combined result. Reject incomplete inventories, link or authority drift, path substitution and altered sources. Reuse the earlier clock, one-use, concurrency, timeout and cleanup regressions. Run pinned Python -IB checks, Node regressions, lint, disposable backend build, architecture, paired governance and whitespace gates. No UI or database path changes.
+- Only local synthetic identities and receipts. No live operator, credentials, provider calls, configuration, customer data, scheduling, charges, rollout or acceptance. Engineering owns this proof. Debynyhan retains separate connected decisions. Withdraw the standalone candidate and review to roll back. Stop for review. No scope deviation.
+
 ## December 26, 2026 · P08 / SA1 continuous qualification and Build proof
 
 Debynyhan Banks directed continuation from [disabled integration](APP013_P08_SA1_COORDINATED_20261219/DISABLED_PACKAGE.md). Start at governance `697d08717cf0628699f165a88eb38fc70c6d4186`, backend `b127e25ae42586da33ac0c5600edb32e1e34499c` on `codex/app013-stripe-recovery-20261225`. The prior worker qualifies at offset 1,980 while first-run scheduling uses 1,778. Use the approved minimum gap and one receipt through the original target's verified Build and cleanup. Section 3A still requires a separately approved deployment and a protected read of the admitted job, then signed Sandbox proof on that same job.

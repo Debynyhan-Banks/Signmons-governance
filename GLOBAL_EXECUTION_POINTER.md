@@ -2,6 +2,10 @@
 
 **Active checkpoint** `APP-013 / 3A / P08 / SA1` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
+**December 26, 2026 · [Committed disabled candidate](APP013_P08_SA1_COORDINATED_20261219/CANDIDATE_REVIEW.md) ready for review.** Backend `566de67` on `codex/app013-stripe-recovery-20261225` matches all 31 renewal sources and both Build dependencies in a separate candidate. Two implementers verified candidate files and manifest links. The lead assembled the candidate and integrated the continuous and native rehearsals. Independent retesting passed 18 tests and 323 negative cases after the destination safeguard was added. No fallback. HOLD before attendance. Engineering still needs operator and closeout bindings to this candidate and authenticated timing enforcement. Historical releases unchanged. No connected authority. Debynyhan retains separate connected decisions and acceptance. AUTH_OUTCOME_UNKNOWN. Protected read and signed Sandbox proof on the same admitted job remain open. Walkthrough 4/8 accepted, 3A open. No scope deviation.
+
+**Earlier checkpoint follows.**
+
 **December 26, 2026 · [Continuous qualification and Build rehearsal](APP013_P08_SA1_COORDINATED_20261219/CONTINUOUS_REVIEW.md) ready for review.** On `codex/app013-stripe-recovery-20261225`, backend `b127e25`, one synthetic receipt fed one simulated Build through independent cleanup. Two implementers owned the worker and source audit. The lead integrated the timing gate and evidence. Independent verification passed 17 tests and 213 negative cases after two fixes. No fallback. HOLD before attendance. Engineering still needs matching committed sources for five renewal files and both Build dependencies, operator bindings and authenticated timing enforcement. No live adoption or reused authority. Debynyhan retains separate connected decisions and acceptance. AUTH_OUTCOME_UNKNOWN. The admitted job needs a protected read and separate signed Sandbox proof. Walkthrough 4/8 accepted, 3A open. No scope deviation.
 
 **Earlier checkpoint follows.**
