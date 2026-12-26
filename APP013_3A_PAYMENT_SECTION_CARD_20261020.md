@@ -1,5 +1,12 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 26, 2026 · P08 / SA1 disabled operator and closeout binding
+
+Debynyhan Banks directed continuation of [committed candidate review](APP013_P08_SA1_COORDINATED_20261219/CANDIDATE_REVIEW.md) on `codex/app013-stripe-recovery-20261225` at governance `66a6f81612b46ba4608938a9a5b88c8bd4771bee`, backend `566de6765a5a1735cd2ada3293ab40e347a46863`. The candidate replay verifies the mirror around its whole run. It lacks an operator and closeout check at each execution and purge boundary tying the same operation and plan to that exact commit and path map. A verified Build and separately approved deployment still precede the admitted job's protected read and separate signed Sandbox proof.
+
+- Two implementers own source binding and independent cleanup evidence validation with negative tests. Lead integrates the existing disabled operator, timeline, launch and purge in the coordinated directory. Check the committed candidate and pinned evidence, synthetic receipts, primary and independent results, source locations, deadlines, and post-purge absence. Reject stale and mixed identities, duplicate execution, reordered or late entries, uncertain cleanup and drift. Preserve independent cleanup duties on failure. Independent tester verifies the combined result.
+- Use only pinned Python -IB, synthetic ports and disposable private roots. Run earlier candidate, operator, timing, concurrency, cleanup, diagnostic and backend regressions, lint, disposable build, architecture, paired governance and whitespace. No UI or database changes. No live adapter, installer, credentials, provider, session, customer data, deployment, spend or transferred approvals. Engineering owns this binding. Debynyhan retains separate connected decisions and acceptance. Withdraw the standalone binding and proof to roll back. Stop for review. No scope deviation.
+
 ## December 26, 2026 · P08 / SA1 disabled source candidate
 
 Debynyhan Banks directed continuation of [continuous review](APP013_P08_SA1_COORDINATED_20261219/CONTINUOUS_REVIEW.md) at governance `47ab516aae5fbdfa43923e6ddf4f79c04ac961f5`, backend `b127e25ae42586da33ac0c5600edb32e1e34499c` on `codex/app013-stripe-recovery-20261225`. The audit found five renewal differences and both Build dependencies missing from the historical combination. Section 3A needs a verified Build and separately authorized deployment before the same admitted job's protected read and separate signed Sandbox proof.
