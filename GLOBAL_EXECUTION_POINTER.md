@@ -2,6 +2,12 @@
 
 **Active checkpoint** `APP-013 / 3A / P08 / SA1` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
+**December 26, 2026 · Parallel local work and diagnostic proposal ready for review.** The lead integrates one approved card. The designated Mac verified 20 runtime and 1,330 SDK files against the December 25 review. The [proposal](APP013_P08_SA1_COORDINATED_20261219/OPERATIONAL_PROPOSAL.md) binds the revised 417-file archive, four renewal replacements and two dependency replacements for source `572bb3b` in backend review `9fb796f`. No execution authority. HOLD for owner review. Engineering must establish new operational bindings and measured timing through cleanup before proposing a session. No historical approval transfers. A correlated protected read still precedes separate signed Sandbox evidence on the same job. AUTH_OUTCOME_UNKNOWN. Walkthrough 4/8 accepted, 3A open. No scope deviation.
+
+Use the paired `codex/app013-stripe-recovery-20261225` worktrees and the [December 26 card](APP013_3A_PAYMENT_SECTION_CARD_20261020.md). Preserve the historical revisions below. The current package is local review only. No live operator, cloud actions, Stripe activity, billing, retries or release are authorized.
+
+**Earlier checkpoint follows.**
+
 **December 25, 2026 · Current cross-repository state**
 
 - The revised [diagnostic review](APP013_P08_SA1_COORDINATED_20261219/DIAGNOSTIC_REVIEW.md) is ready for owner review. Backend package `9fb796f` proposes inputs for source `572bb3b`. Preserve the disabled binding and all historical pins. Mac installation verification, a feasible operational proposal and fresh decisions are outstanding. No session or connected action follows from this review.

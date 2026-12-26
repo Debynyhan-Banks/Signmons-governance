@@ -1,0 +1,596 @@
+{
+  "approvedSpendUsd": 0,
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "automaticRetryAllowed": false,
+  "backendReview": "9fb796f7ece584e20309c110b1344b731792ab21",
+  "buildDependencies": {
+    "count": 2,
+    "originalSha256": "4acb34675b7dded02c88c2b8e22b854571d28732e490faf2d3247e3db18a2fd5",
+    "proposedSha256": "91260aec328ef36bc7d0165a8a0963cc047e7ce53eb2d37e03c83933a23a082a",
+    "replacements": {
+      "p08-https-output-category-local-20261029/source/source-manifest.json": {
+        "before": "01bc189ad0c60ba3b7488567b20b2578f36ffb034f8ea4cadaf2bae1583c6c12",
+        "proposed": "ad46ebcd8608c82ce7833cedbad716e33ef0c4f248b86c9f6022d5da43c18fdc"
+      },
+      "p08-native-entry-local-20261101/source/source-manifest.json": {
+        "before": "ec5d8f02031ec0603adfcdb1d9a97c78d8e5b6316d1d7b2c419d781a56b7768d",
+        "proposed": "25e77ece199ae0f5029682b7c9a620c6397142309ba2e451725879f3cdd873ad"
+      }
+    }
+  },
+  "candidateSource": "572bb3bc1f813c4428f68cda0534e260ca8eb3ef",
+  "cleanupAuthorityVerified": false,
+  "decision": null,
+  "externalActionAuthorized": false,
+  "governanceReview": "465bae3d2cb4e3e97c479a054d7aa9319a35a0ff",
+  "historicalApprovalReusable": false,
+  "image": null,
+  "installation": {
+    "externalActionAuthorized": false,
+    "installedMacFilesChecked": true,
+    "macRuntimeFiles": 20,
+    "macSdkFiles": 1330,
+    "release": "DISABLED",
+    "reviewSha256": "f7ebc6ebea8446b7830948fca525efd5d1889afa105b92bf206da73d3d8e2b7f"
+  },
+  "localSources": {
+    "decision_timing.py": "26da2452b1d8c25e93fd60b7d0f2fc5ee6c63aa0ddcf653a2e30c345387250d2",
+    "operational_proposal.py": "a942c72d76e1e191e210514ca57d92fcd62a4a07bf8d291f0384849d8209c86f"
+  },
+  "measuredDurations": null,
+  "projectionRecords": {
+    "build-inputs.json": "b19fe2a6edcacacf226f39a10ed71e8d48366eb1c8dbc1bff53cb04145f39a84",
+    "line-replacements.json": "b7933126c10cd2891d2039da48cfb9eae99727db28d1c1b6c773929be36f1541",
+    "review.json": "d2a0a887d7e0dddb7f811bd6cd1ed7f83eecb391c782d58d7922640125de5f86"
+  },
+  "projectionSha256": "f6fdc2cf100cfb574619103495f96a8eaec2f4ac36153fb9ca8e3c229512bc84",
+  "proposedSourceManifest": "8790a9443fc0447523c45ebde91432f5c47c54a84b4764b3bcb5dbf0effa587b",
+  "release": "DISABLED",
+  "renewalSources": {
+    "count": 31,
+    "originalSha256": "57c72d64cabe78dca8739665e842e78f82255dcc671c41f9a47baa332d853cd3",
+    "proposedSha256": "4963949b2ea2c1279fe1432483871f22d95e3a0ffc2be3939398c1842a80413b",
+    "replacements": {
+      "evidence/APP-013/p08-sa1-release-local-20261129/artifact.py": {
+        "before": "7a0871128d927540179f480f2c3a759ff6ecfaa695332bc0b8efd95598e65933",
+        "proposed": "8b3202d81d8a4523b22aa569fbf297397a91bd5f649ef2ab151b562ef2d7f8a4"
+      },
+      "evidence/APP-013/p08-sa1-release-local-20261129/build-inputs.json": {
+        "before": "5de9123e78453d5215872aad84c48e5401127b67d5e513765b7650bab2442953",
+        "proposed": "b19fe2a6edcacacf226f39a10ed71e8d48366eb1c8dbc1bff53cb04145f39a84"
+      },
+      "evidence/APP-013/p08-sa1-release-local-20261129/contract.py": {
+        "before": "fb92a755bc1ac80e43fe2718a9c436a06004ee9c66871745054d04b533597075",
+        "proposed": "0a0a5f30ab89ae67dfa459e0a30df68885641b4b405ec9ccf1fc6274b1ce4e61"
+      },
+      "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": {
+        "before": "16335cf4c964facb6e6e3144134d55ed15ae5723e75d69046f4f16de364b8d7b",
+        "proposed": "8790a9443fc0447523c45ebde91432f5c47c54a84b4764b3bcb5dbf0effa587b"
+      }
+    }
+  },
+  "requires": [
+    "new committed operational bindings and fresh identifiers",
+    "measured decision and cleanup margins through full entry",
+    "separate owner decisions for every connected step"
+  ],
+  "reviewedControls": {
+    "cleanupReserve": {
+      "cache": 1,
+      "cli": 12,
+      "https": 28
+    },
+    "clocks": {
+      "attendanceEnd": 7200,
+      "decisionLead": 120,
+      "entrySeconds": 60,
+      "grantExpiry": 6960,
+      "maxDecisionAge": 600,
+      "submissionReserve": 1000
+    },
+    "limits": {
+      "BUILD": {
+        "cache": 2,
+        "cli": 40,
+        "https": 220,
+        "sql": 0
+      },
+      "BUILD_QUALIFY": {
+        "cache": 1,
+        "cli": 20,
+        "https": 40,
+        "sql": 0
+      }
+    },
+    "pending": {
+      "cleanupAuthority": null,
+      "costReview": null,
+      "credential": null,
+      "decision": null,
+      "generation": null,
+      "policyReview": null,
+      "qualification": null,
+      "renewal": null,
+      "resolvedInputs": null,
+      "session": null,
+      "target": null
+    },
+    "priorBuildSha256": "a7a7a73a62fdf1ef7cba0fb67ec2530193e83d26f8f4dcb05aaf0b7abde0a3d4",
+    "priorRenewalSha256": "d7621fec48fa887a19aed5248b3fba7c190fd826594e868725f407c7d0dc127a",
+    "requirements": {
+      "cleanup": "REQUIRE_VERIFICATION_BEFORE_GRANTS",
+      "cleanupAuthorityReviewed": null,
+      "ownerRefreshOnce": true,
+      "visibility": "COMPLETE_ALLOW_DENY_NO_CONFLICT"
+    }
+  },
+  "scope": "APP-013 / 3A / P08 / SA1",
+  "session": null,
+  "sourceArchive": {
+    "archiveBytes": 616203,
+    "archiveSha256": "8bd131b753c55bb6d10b202ffa08a6d906ca987c9f4f468c60bd96bdab0b5518",
+    "fileCount": 417
+  },
+  "sourceTree": "0d58aa64bd9387bd5ac577a80bae190cc9e32c05",
+  "start": null,
+  "status": "LOCAL_PROPOSAL_ONLY",
+  "timing": {
+    "credentialThroughCleanup": [
+      {
+        "buildPurgeDeadline": 6900,
+        "buildRecorded": 3180,
+        "credentialEntry": 59,
+        "credentialPurge": 239,
+        "credentialStartLead": 120,
+        "credentialWorkEnd": 130,
+        "handoff": {
+          "buildPrompt": 3000,
+          "fullWindow": true,
+          "qualificationDuration": 1079,
+          "renewalPurge": 1223,
+          "result": {
+            "buildEntrySeconds": 60,
+            "externalActionAuthorized": false,
+            "fullBuildEntryMarginSeconds": 140,
+            "policyReady": 2782,
+            "qualificationRecordingMarginSeconds": 457,
+            "qualificationStart": 1583,
+            "scope": "timing estimate only",
+            "stop": null
+          }
+        },
+        "independentPurgeSeconds": 45,
+        "lastBuildEntry": 3479,
+        "policySeconds": 120,
+        "qualificationDuration": 1079,
+        "qualificationPurgeDeadline": 2663,
+        "recordingSeconds": 60,
+        "renewalFirst": 539,
+        "renewalLast": 598,
+        "renewalPrechecks": 90,
+        "renewalPurge": 1223,
+        "renewalRecorded": 419,
+        "responseSeconds": 120,
+        "simulatedOnly": true,
+        "stop": null,
+        "submitReserveEnd": 4479,
+        "verificationEnd": 1178,
+        "verificationSeconds": 60,
+        "writeOffset": 688,
+        "writeResponse": 10
+      },
+      {
+        "buildPurgeDeadline": 6900,
+        "buildRecorded": 3180,
+        "credentialEntry": 59,
+        "credentialPurge": 239,
+        "credentialStartLead": 120,
+        "credentialWorkEnd": 130,
+        "handoff": {
+          "buildPrompt": 3000,
+          "fullWindow": true,
+          "qualificationDuration": 1079,
+          "renewalPurge": 1223,
+          "result": {
+            "buildEntrySeconds": 60,
+            "externalActionAuthorized": false,
+            "fullBuildEntryMarginSeconds": 140,
+            "policyReady": 2962,
+            "qualificationRecordingMarginSeconds": 457,
+            "qualificationStart": 1583,
+            "scope": "timing estimate only",
+            "stop": null
+          }
+        },
+        "independentPurgeSeconds": 45,
+        "lastBuildEntry": 3479,
+        "policySeconds": 300,
+        "qualificationDuration": 1079,
+        "qualificationPurgeDeadline": 2663,
+        "recordingSeconds": 60,
+        "renewalFirst": 539,
+        "renewalLast": 598,
+        "renewalPrechecks": 90,
+        "renewalPurge": 1223,
+        "renewalRecorded": 419,
+        "responseSeconds": 120,
+        "simulatedOnly": true,
+        "stop": null,
+        "submitReserveEnd": 4479,
+        "verificationEnd": 1178,
+        "verificationSeconds": 60,
+        "writeOffset": 688,
+        "writeResponse": 10
+      },
+      {
+        "credentialEntry": 59,
+        "credentialPurge": 239,
+        "credentialStartLead": 120,
+        "credentialWorkEnd": 130,
+        "independentPurgeSeconds": 45,
+        "policySeconds": 300,
+        "qualificationDuration": 1079,
+        "recordingSeconds": 60,
+        "renewalFirst": 719,
+        "renewalLast": 778,
+        "renewalPrechecks": 90,
+        "renewalRecorded": 599,
+        "responseSeconds": 300,
+        "simulatedOnly": true,
+        "stop": "renewal decision",
+        "verificationSeconds": 60,
+        "writeResponse": 10
+      }
+    ],
+    "deadlinesSeconds": {
+      "attendanceEnd": 7200,
+      "buildAnchor": 3420,
+      "buildEntryEndExclusive": 3620,
+      "buildEntryLength": 60,
+      "buildPromptNoEarlierThan": 3000,
+      "buildPurgeBefore": 6900,
+      "buildRecordThroughForFullEntry": 3440,
+      "grantExpiry": 6960,
+      "qualificationPurgeBy": 3060,
+      "qualificationRecordThrough": 1860,
+      "qualificationStartThrough": 1980,
+      "renewalCleanupBefore": 1560
+    },
+    "externalActionAuthorized": false,
+    "historical": {
+      "fast": {
+        "buildEntrySeconds": 60,
+        "externalActionAuthorized": false,
+        "fullBuildEntryMarginSeconds": 117,
+        "policyReady": 2133,
+        "qualificationRecordingMarginSeconds": 28,
+        "qualificationStart": 1952,
+        "scope": "timing estimate only",
+        "stop": null
+      },
+      "slow": {
+        "buildEntrySeconds": 0,
+        "externalActionAuthorized": false,
+        "fullBuildEntryMarginSeconds": -901,
+        "policyReady": 3151,
+        "qualificationRecordingMarginSeconds": 28,
+        "qualificationStart": 1952,
+        "scope": "timing estimate only",
+        "stop": "build decision expired or submission reserve exhausted"
+      }
+    },
+    "measuredEvidenceRequired": true,
+    "profiles": [
+      {
+        "blocked": 0,
+        "cases": [
+          {
+            "buildPrompt": 3000,
+            "fullWindow": true,
+            "qualificationDuration": 61,
+            "renewalPurge": 909,
+            "result": {
+              "buildEntrySeconds": 60,
+              "externalActionAuthorized": false,
+              "fullBuildEntryMarginSeconds": 140,
+              "policyReady": 1450,
+              "qualificationRecordingMarginSeconds": 771,
+              "qualificationStart": 1269,
+              "scope": "timing estimate only",
+              "stop": null
+            }
+          },
+          {
+            "buildPrompt": 3000,
+            "fullWindow": true,
+            "qualificationDuration": 1079,
+            "renewalPurge": 909,
+            "result": {
+              "buildEntrySeconds": 60,
+              "externalActionAuthorized": false,
+              "fullBuildEntryMarginSeconds": 140,
+              "policyReady": 2468,
+              "qualificationRecordingMarginSeconds": 771,
+              "qualificationStart": 1269,
+              "scope": "timing estimate only",
+              "stop": null
+            }
+          },
+          {
+            "buildPrompt": 3000,
+            "fullWindow": true,
+            "qualificationDuration": 61,
+            "renewalPurge": 1235,
+            "result": {
+              "buildEntrySeconds": 60,
+              "externalActionAuthorized": false,
+              "fullBuildEntryMarginSeconds": 140,
+              "policyReady": 1776,
+              "qualificationRecordingMarginSeconds": 445,
+              "qualificationStart": 1595,
+              "scope": "timing estimate only",
+              "stop": null
+            }
+          },
+          {
+            "buildPrompt": 3000,
+            "fullWindow": true,
+            "qualificationDuration": 1079,
+            "renewalPurge": 1235,
+            "result": {
+              "buildEntrySeconds": 60,
+              "externalActionAuthorized": false,
+              "fullBuildEntryMarginSeconds": 140,
+              "policyReady": 2794,
+              "qualificationRecordingMarginSeconds": 445,
+              "qualificationStart": 1595,
+              "scope": "timing estimate only",
+              "stop": null
+            }
+          },
+          {
+            "buildPrompt": 3000,
+            "fullWindow": true,
+            "qualificationDuration": 61,
+            "renewalPurge": 1559,
+            "result": {
+              "buildEntrySeconds": 60,
+              "externalActionAuthorized": false,
+              "fullBuildEntryMarginSeconds": 140,
+              "policyReady": 2100,
+              "qualificationRecordingMarginSeconds": 121,
+              "qualificationStart": 1919,
+              "scope": "timing estimate only",
+              "stop": null
+            }
+          },
+          {
+            "buildPrompt": 3118,
+            "fullWindow": true,
+            "qualificationDuration": 1079,
+            "renewalPurge": 1559,
+            "result": {
+              "buildEntrySeconds": 60,
+              "externalActionAuthorized": false,
+              "fullBuildEntryMarginSeconds": 140,
+              "policyReady": 3118,
+              "qualificationRecordingMarginSeconds": 121,
+              "qualificationStart": 1919,
+              "scope": "timing estimate only",
+              "stop": null
+            }
+          }
+        ],
+        "fullWindows": 6,
+        "policySeconds": 120,
+        "recordingSeconds": 60,
+        "responseSeconds": 120
+      },
+      {
+        "blocked": 1,
+        "cases": [
+          {
+            "buildPrompt": 3000,
+            "fullWindow": true,
+            "qualificationDuration": 61,
+            "renewalPurge": 909,
+            "result": {
+              "buildEntrySeconds": 60,
+              "externalActionAuthorized": false,
+              "fullBuildEntryMarginSeconds": 140,
+              "policyReady": 1630,
+              "qualificationRecordingMarginSeconds": 771,
+              "qualificationStart": 1269,
+              "scope": "timing estimate only",
+              "stop": null
+            }
+          },
+          {
+            "buildPrompt": 3000,
+            "fullWindow": true,
+            "qualificationDuration": 1079,
+            "renewalPurge": 909,
+            "result": {
+              "buildEntrySeconds": 60,
+              "externalActionAuthorized": false,
+              "fullBuildEntryMarginSeconds": 140,
+              "policyReady": 2648,
+              "qualificationRecordingMarginSeconds": 771,
+              "qualificationStart": 1269,
+              "scope": "timing estimate only",
+              "stop": null
+            }
+          },
+          {
+            "buildPrompt": 3000,
+            "fullWindow": true,
+            "qualificationDuration": 61,
+            "renewalPurge": 1235,
+            "result": {
+              "buildEntrySeconds": 60,
+              "externalActionAuthorized": false,
+              "fullBuildEntryMarginSeconds": 140,
+              "policyReady": 1956,
+              "qualificationRecordingMarginSeconds": 445,
+              "qualificationStart": 1595,
+              "scope": "timing estimate only",
+              "stop": null
+            }
+          },
+          {
+            "buildPrompt": 3000,
+            "fullWindow": true,
+            "qualificationDuration": 1079,
+            "renewalPurge": 1235,
+            "result": {
+              "buildEntrySeconds": 60,
+              "externalActionAuthorized": false,
+              "fullBuildEntryMarginSeconds": 140,
+              "policyReady": 2974,
+              "qualificationRecordingMarginSeconds": 445,
+              "qualificationStart": 1595,
+              "scope": "timing estimate only",
+              "stop": null
+            }
+          },
+          {
+            "buildPrompt": 3000,
+            "fullWindow": true,
+            "qualificationDuration": 61,
+            "renewalPurge": 1559,
+            "result": {
+              "buildEntrySeconds": 60,
+              "externalActionAuthorized": false,
+              "fullBuildEntryMarginSeconds": 140,
+              "policyReady": 2280,
+              "qualificationRecordingMarginSeconds": 121,
+              "qualificationStart": 1919,
+              "scope": "timing estimate only",
+              "stop": null
+            }
+          },
+          {
+            "buildPrompt": 3298,
+            "fullWindow": false,
+            "qualificationDuration": 1079,
+            "renewalPurge": 1559,
+            "result": {
+              "buildEntrySeconds": 22,
+              "externalActionAuthorized": false,
+              "fullBuildEntryMarginSeconds": -38,
+              "policyReady": 3298,
+              "qualificationRecordingMarginSeconds": 121,
+              "qualificationStart": 1919,
+              "scope": "timing estimate only",
+              "stop": "only a partial build entry window fits"
+            }
+          }
+        ],
+        "fullWindows": 5,
+        "policySeconds": 300,
+        "recordingSeconds": 60,
+        "responseSeconds": 120
+      },
+      {
+        "blocked": 3,
+        "cases": [
+          {
+            "buildPrompt": 3000,
+            "fullWindow": true,
+            "qualificationDuration": 61,
+            "renewalPurge": 909,
+            "result": {
+              "buildEntrySeconds": 60,
+              "externalActionAuthorized": false,
+              "fullBuildEntryMarginSeconds": 80,
+              "policyReady": 1750,
+              "qualificationRecordingMarginSeconds": 591,
+              "qualificationStart": 1389,
+              "scope": "timing estimate only",
+              "stop": null
+            }
+          },
+          {
+            "buildPrompt": 3000,
+            "fullWindow": true,
+            "qualificationDuration": 1079,
+            "renewalPurge": 909,
+            "result": {
+              "buildEntrySeconds": 60,
+              "externalActionAuthorized": false,
+              "fullBuildEntryMarginSeconds": 80,
+              "policyReady": 2768,
+              "qualificationRecordingMarginSeconds": 591,
+              "qualificationStart": 1389,
+              "scope": "timing estimate only",
+              "stop": null
+            }
+          },
+          {
+            "buildPrompt": 3000,
+            "fullWindow": true,
+            "qualificationDuration": 61,
+            "renewalPurge": 1235,
+            "result": {
+              "buildEntrySeconds": 60,
+              "externalActionAuthorized": false,
+              "fullBuildEntryMarginSeconds": 80,
+              "policyReady": 2076,
+              "qualificationRecordingMarginSeconds": 265,
+              "qualificationStart": 1715,
+              "scope": "timing estimate only",
+              "stop": null
+            }
+          },
+          {
+            "buildPrompt": 3094,
+            "fullWindow": false,
+            "qualificationDuration": 1079,
+            "renewalPurge": 1235,
+            "result": {
+              "buildEntrySeconds": 46,
+              "externalActionAuthorized": false,
+              "fullBuildEntryMarginSeconds": -14,
+              "policyReady": 3094,
+              "qualificationRecordingMarginSeconds": 265,
+              "qualificationStart": 1715,
+              "scope": "timing estimate only",
+              "stop": "only a partial build entry window fits"
+            }
+          },
+          {
+            "buildPrompt": null,
+            "fullWindow": false,
+            "qualificationDuration": 61,
+            "renewalPurge": 1559,
+            "result": {
+              "externalActionAuthorized": false,
+              "qualificationRecordingMarginSeconds": -59,
+              "scope": "timing estimate only",
+              "stop": "qualification decision timing"
+            }
+          },
+          {
+            "buildPrompt": null,
+            "fullWindow": false,
+            "qualificationDuration": 1079,
+            "renewalPurge": 1559,
+            "result": {
+              "externalActionAuthorized": false,
+              "qualificationRecordingMarginSeconds": -59,
+              "scope": "timing estimate only",
+              "stop": "qualification decision timing"
+            }
+          }
+        ],
+        "fullWindows": 3,
+        "policySeconds": 300,
+        "recordingSeconds": 60,
+        "responseSeconds": 300
+      }
+    ],
+    "release": "DISABLED",
+    "scope": "OFFLINE_TIMING_ESTIMATES_ONLY"
+  },
+  "upload": null
+}

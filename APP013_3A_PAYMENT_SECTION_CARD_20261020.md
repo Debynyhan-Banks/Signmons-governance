@@ -1,5 +1,16 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 26, 2026 · P08 / SA1 parallel engineering and diagnostic proposal
+
+Debynyhan Banks approved the combined local workflow and diagnostic preparation package only. Start with governance `465bae3d2cb4e3e97c479a054d7aa9319a35a0ff` and backend `9fb796f7ece584e20309c110b1344b731792ab21` on `codex/app013-stripe-recovery-20261225`. Both match the remote. Preserve the exact 3A criterion below. The next connected result remains one correlated protected read of the admitted job, followed separately by proof that a matching signed Sandbox payment clears that same job's gate exactly once.
+
+The December 25 review lacks a designated Mac result and a feasible handoff under slow conditions. The prior schedule can lose the full entry minute by 901 seconds. The old automation does not assign concurrent work. Engineering will finish these items in one local package.
+
+1. Align both AGENTS.md files, AI_WORKFLOW_RULES.md, UNIVERSAL_AGENT_EXECUTION_GUIDE.md and the existing continuation prompt. One lead integrates disjoint tasks on one approved card. Test consistency, holds, handoff and review responsibilities. Preserve the schedule, acceptance and owner decisions.
+2. Use verify_diagnostic.py and assess_handoff.py to verify the Mac installation and generate a detached, zero-authority operational proposal in APP013_P08_SA1_COORDINATED_20261219. Bind the two source commits, proposed archive, renewal and dependency replacements, historical guards and timing inputs. Test both early and late decisions, slow cleanup, blocked entry, drift, replay and missing authority. Keep old artifacts intact. Report assumptions, current holds and the next observable result.
+3. Run isolated Python tests, pinned Mac verification, both baseline checks, governance and protected-read tests, architecture, lint, build and whitespace checks as applicable. No UI or database changes. Preserve existing customer, policy, identity and retention boundaries. Store only sanitized local evidence. One lead publishes the checked files and aligned handoffs. Rollback removes the new isolated proposal and restores the prior instructions. Do not alter locks or release bindings.
+4. No live session, credentials, SQL, provider access, IAM, cloud Build, deployment, payment, customer operation, billing, retry, spend or external authority. Stop for owner review. Any material change to these limits requires its own decision. No scope deviation.
+
 ## December 25, 2026 · P08 / SA1 revised diagnostic package for review
 
 Debynyhan Banks authorized preparation and verification for review only, with existing security controls intact, no deployment and no paid operations. Start from backend `572bb3bc1f813c4428f68cda0534e260ca8eb3ef` and governance `165c89dd7ae392b3066e7b641ff2f028e99c0db9` on the paired recovery branches. Both matched GitHub. Baseline and paired documentation checks passed before work.
