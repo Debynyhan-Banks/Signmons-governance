@@ -1,0 +1,74 @@
+{
+  "approvedSpendUsd": 0,
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "externalActionAuthorized": false,
+  "historicalApprovalReusable": false,
+  "historicalSeconds": {
+    "TR76": {
+      "buildDispatched": false,
+      "buildRecord": 28,
+      "credentialRecord": 68,
+      "policyConsentToVisible": 29,
+      "policyRefreshToVisible": 6,
+      "qualificationDispatched": true,
+      "qualificationPurgeToBuildRecord": 1238,
+      "qualificationPurgeToPolicyConsent": 1060,
+      "qualificationStartToPurge": 61,
+      "qualificationStartToReceipt": 13,
+      "remainingToRevisedQualificationRecord": 360,
+      "renewalFirstToResult": 426,
+      "renewalPurge": 1,
+      "renewalPurgeToQualificationConsent": 707,
+      "renewalRecord": 112,
+      "renewalResponse": 74,
+      "startToBuildRecord": 3279,
+      "startToCredentialPurge": 60,
+      "startToCredentialResult": 2,
+      "startToQualificationConsent": 1500,
+      "startToRenewalPurge": 793
+    },
+    "TR77": {
+      "buildDispatched": false,
+      "credentialRecord": 61,
+      "qualificationDispatched": false,
+      "qualificationObservedAfterCutoff": 616,
+      "remainingToRevisedQualificationRecord": -796,
+      "renewalFirstToResult": 425,
+      "renewalPurge": 10,
+      "renewalPurgeToQualificationConsent": 1887,
+      "renewalRecord": 57,
+      "renewalResponse": 97,
+      "startToCredentialPurge": 60,
+      "startToCredentialResult": 1,
+      "startToQualificationConsent": 2656,
+      "startToRenewalPurge": 769
+    }
+  },
+  "history": "e0be2ec798589fe7ce52be5050fcd03eddb48b03",
+  "measurements": null,
+  "missingBuildDurations": [
+    "buildSubmission",
+    "buildObservation",
+    "buildCleanup",
+    "independentCleanup",
+    "buildPurge"
+  ],
+  "release": "DISABLED",
+  "scope": "APP-013 / 3A / P08 / SA1",
+  "sensitivityOnlySeconds": {
+    "entryOnlyRecordThrough": 3440,
+    "historicalConsentDelayBeyondSampleBudget": {
+      "TR76": 70,
+      "TR77": 1250
+    },
+    "observedPurgeToRecordMinusSampleBudget": 600,
+    "observedRecordMinusSampleLimit": -21,
+    "sampleMaximumAfterPrompt": 300,
+    "samplePurgeExtraSeconds": 0,
+    "sampleQualificationRecordBudget": 637,
+    "sampleRecordThrough": 3300
+  },
+  "session": null,
+  "status": "HOLD",
+  "timingSourceSha256": "856c9b8a056b6f294f5bfca70a86a8e5c063a467c1c40b66ae65f253e9333b25"
+}

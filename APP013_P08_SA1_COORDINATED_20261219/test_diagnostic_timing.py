@@ -115,6 +115,30 @@ class TimingTest(unittest.TestCase):
                                      ('buildPurge', 61, 'purgeEnd')]:
             self.assertEqual(self.evaluate(**{key:duration})['reason'], 'BUILD_DEADLINE_' + limit)
 
+    def test_native_purge_opening_and_write_bound(self):
+        early = self.evaluate(buildObservation=1, buildCleanup=1, independentCleanup=1, buildPurge=1)
+        self.assertTrue(early['fullWindow'])
+        self.assertEqual(early['offsetsSeconds']['buildPurgeStart'], 4621)
+        self.assertEqual(early['offsetsSeconds']['buildPurgeWait'], 139)
+        self.assertEqual(early['offsetsSeconds']['buildPurge'], 4622)
+        self.assertTrue(self.evaluate(renewalWriteResponse=10)['fullWindow'])
+        for delay in [11, 100]:
+            self.assertEqual(self.evaluate(renewalWriteResponse=delay)['reason'], 'RENEWAL_WRITE_WINDOW')
+
+    def test_entry_is_insufficient_without_duration_margins(self):
+        record = self.evaluate(buildResponse=240)
+        self.assertTrue(record['fullWindow'])
+        self.assertEqual(record['offsetsSeconds']['latestBuildRecordByDurations'], 3300)
+        self.assertEqual(record['offsetsSeconds']['buildRecordSlack'], 0)
+        self.assertEqual(record['offsetsSeconds']['buildExtraWholeSeconds']['purgeEnd'], 0)
+        for changes in [dict(buildResponse=241), dict(policyReview=459)]:
+            late = self.evaluate(**changes)
+            self.assertEqual(late['offsetsSeconds']['buildRecordSlack'], -1)
+            self.assertFalse(late['fullWindow'])
+        self.assertTrue(self.evaluate(policyReview=458)['fullWindow'])
+        self.assertIsNone(self.evaluate(buildPurge=61)['offsetsSeconds']['latestBuildRecordByDurations'])
+        self.assertEqual(self.evaluate(buildObservation=1)['offsetsSeconds']['latestBuildRecordByDurations'], 3440)
+
     def test_drift_and_repeat(self):
         with patch.dict(check.PINS, {'operational_proposal.json':'0'*64}):
             with self.assertRaisesRegex(ValueError, 'TIMING_SOURCE_DRIFT'):

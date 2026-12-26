@@ -1,5 +1,7 @@
 # APP-013 / 3A / P08 / SA1 authentication diagnostic
 
+See the [updated timing review](TIMING_MARGINS.md) for the December 21 observations and revised recording and cleanup limits. The original local review follows.
+
 **December 26, 2026 · Local review ready · External actions on hold · Release disabled**
 
 The [section card](../APP013_3A_PAYMENT_SECTION_CARD_20261020.md) keeps the same job and payment gate. Three local workers prepared the guard exercise, event correlation and timing checks. The lead verified the combined result in the paired worktrees on `codex/app013-stripe-recovery-20261225`. No live session, provider traffic, Stripe operation, charge, configuration change or deployment. No scope deviation.
@@ -15,7 +17,7 @@ python3 -I -B test_auth_diagnostic.py
 python3 -I -B test_diagnostic_timing.py
 ```
 
-Expect `Offline diagnostic verified. HOLD. AUTH_OUTCOME_UNKNOWN.` and 6 plus 9 passing tests. Use `--rehearse` in place of `--check` to print a fresh anonymous record to stdout. There is no launch option. Review backend commit `a7e49284f603c2feddf81751df8c18d01ec43735` under `evidence/APP-013/p08-auth-diagnostic-20261226`. From the backend root run `node --test evidence/APP-013/p08-auth-diagnostic-20261226/*.test.mjs`.
+Expect `Offline diagnostic verified. HOLD. AUTH_OUTCOME_UNKNOWN.` and 6 plus 11 passing tests. Use `--rehearse` in place of `--check` to print a fresh anonymous record to stdout. There is no launch option. Review backend commit `a7e49284f603c2feddf81751df8c18d01ec43735` under `evidence/APP-013/p08-auth-diagnostic-20261226`. From the backend root run `node --test evidence/APP-013/p08-auth-diagnostic-20261226/*.test.mjs`.
 
 The [command](auth_diagnostic.py) checks its backend files, guard inputs and previous [proposal](OPERATIONAL_PROPOSAL.md) against fixed commits. It repeats the checks of 20 runtime and 1,330 SDK files by content. It never invokes the SDK. The backend mirror reconstructs the 417-file archive and projected manifests from source `572bb3b`. Both installed policy modules must match the prior review. The native manifest in the result is distinct from the SA1 release manifest. Existing input maps, release, operator and receipts remain untouched.
 

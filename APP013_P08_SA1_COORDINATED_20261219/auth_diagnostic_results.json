@@ -131,14 +131,25 @@
         "fullWindow": true,
         "offsetsSeconds": {
           "buildCleanup": 6479,
+          "buildExtraWholeSeconds": {
+            "cleanupEnd": 0,
+            "cutoff": 140,
+            "normalEnd": 0,
+            "purgeEnd": 0,
+            "workEnd": 0
+          },
           "buildPrompt": 3000,
           "buildPurge": 6899,
+          "buildPurgeStart": 6839,
+          "buildPurgeWait": 0,
+          "buildRecordSlack": 120,
           "buildRecorded": 3180,
           "buildWorkEnd": 6119,
           "credentialPurge": 239,
           "credentialWorkEnd": 130,
           "independentCleanup": 6839,
           "lastBuildEntry": 3479,
+          "latestBuildRecordByDurations": 3300,
           "policyReady": 2782,
           "qualificationPurge": 2662,
           "qualificationPurgeDeadline": 2663,
@@ -157,14 +168,25 @@
         "fullWindow": false,
         "offsetsSeconds": {
           "buildCleanup": 6479,
+          "buildExtraWholeSeconds": {
+            "cleanupEnd": 0,
+            "cutoff": 140,
+            "normalEnd": 0,
+            "purgeEnd": -1,
+            "workEnd": 0
+          },
           "buildPrompt": 3000,
           "buildPurge": 6900,
+          "buildPurgeStart": 6839,
+          "buildPurgeWait": 0,
+          "buildRecordSlack": null,
           "buildRecorded": 3180,
           "buildWorkEnd": 6119,
           "credentialPurge": 239,
           "credentialWorkEnd": 130,
           "independentCleanup": 6839,
           "lastBuildEntry": 3479,
+          "latestBuildRecordByDurations": null,
           "policyReady": 2782,
           "qualificationPurge": 2662,
           "qualificationPurgeDeadline": 2663,
@@ -194,10 +216,12 @@
         "fullWindow": false,
         "offsetsSeconds": {
           "buildPrompt": 3261,
+          "buildRecordSlack": -141,
           "buildRecorded": 3441,
           "credentialPurge": 239,
           "credentialWorkEnd": 130,
           "lastBuildEntry": 3620,
+          "latestBuildRecordByDurations": 3300,
           "policyReady": 3261,
           "qualificationPurge": 2662,
           "qualificationPurgeDeadline": 2663,
@@ -214,5 +238,5 @@
     },
     "status": "HOLD"
   },
-  "timingSourceSha256": "e578dca56c4c681ec1fbd63b2999293dff5e54256ed2c697b4f5584c7fcb882e"
+  "timingSourceSha256": "856c9b8a056b6f294f5bfca70a86a8e5c063a467c1c40b66ae65f253e9333b25"
 }

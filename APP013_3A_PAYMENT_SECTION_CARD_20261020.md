@@ -1,5 +1,13 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 26, 2026 · P08 / SA1 timing margins before attendance
+
+Debynyhan Banks agreed to establish realistic timing margins before scheduling another session. Start at governance `e0be2ec798589fe7ce52be5050fcd03eddb48b03` and backend `a7e49284f603c2feddf81751df8c18d01ec43735` on `codex/app013-stripe-recovery-20261225`. The existing same-job acceptance criterion is unchanged. A protected read with a correlated server outcome must precede the signed Sandbox proof that clears the admitted job's gate exactly once. The prior rehearsal has no measured durations and cannot prove a full window. The two December 21 receipt chains have observable boundaries but no executed Build.
+
+- Reconcile TR76/R9/BQ22 and TR77/R10/BQ23 against the committed plans. Record elapsed intervals, missing measurements and relative margins only. Keep approvals, identity data, IDs and operator inputs out of the report. No cross-session synthesis of a complete run.
+- Use the existing timing model, qualification terms and build package. Correct the modeled R11 write bound and SA1 purge opening, show the last full-duration Build recording separately from admission, and test historical delay sensitivity. Integrate the revised timing pin with the local diagnostic. Preserve the original review in Git. Publish a reproducible timing report, tests and handoffs in governance. Backend behavior stays fixed.
+- Run isolated Python boundary, missing-data, source drift, concurrency and recovery checks, the auth diagnostic replay, governance, architecture and whitespace checks. No UI, database, service or release change. Rollback by withdrawing the revised local review at this checkpoint. Engineering owns timing evidence. Debynyhan retains acceptance and every separate connected decision. No session, reservation, credentials, providers, spend, deployment or automatic retry. Stop for review with missing inputs visible. No scope deviation.
+
 ## December 26, 2026 · P08 / SA1 executable authentication diagnostic
 
 Debynyhan Banks requested executable diagnostic preparation under the revised timing approach with parallel local engineering, before another live session. Use backend `6698b5e0788689798c11ab3a41ca27ebc09c468c` and governance `46870c0808e48baf09a09e9bb841bb9b6326dad5` on `codex/app013-stripe-recovery-20261225`. Preserve the reviewed application and release locks. The prior proposal verifies inputs but cannot exercise and correlate the protected read. The same-job 3A criterion below remains fixed. Distinguish a guard outcome from later job processing before the separate signed Sandbox test.

@@ -18,7 +18,7 @@ GOVERNANCE = '46870c0808e48baf09a09e9bb841bb9b6326dad5'
 DIAGNOSTIC = 'a7e49284f603c2feddf81751df8c18d01ec43735'
 PREFIX = 'evidence/APP-013/p08-auth-diagnostic-20261226/'
 FILES = ["admission.py","mirror.py","correlate.mjs","correlate.test.mjs","exercise.mjs","exercise.test.mjs","diagnostic.mjs","diagnostic.test.mjs"]
-TIMING = 'e578dca56c4c681ec1fbd63b2999293dff5e54256ed2c697b4f5584c7fcb882e'
+TIMING = '856c9b8a056b6f294f5bfca70a86a8e5c063a467c1c40b66ae65f253e9333b25'
 OUT = HERE/'auth_diagnostic_results.json'
 
 

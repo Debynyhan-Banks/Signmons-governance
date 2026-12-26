@@ -7,7 +7,7 @@ Publish runs from recording through committed preparation. CredentialPurge
 is elapsed from credential start, policyReview includes the separate policy
 and cleanup access decision and verification. All other work, cleanup and
 purge durations are sequential increments from the last allowed entry.
-Exclude the fixed 420s settlement wait from renewalVerification. Timing fit
+Use renewalWriteResponse for the single bounded HTTP call. Exclude the fixed 420s settlement wait from renewalVerification. Timing fit
 never proves the origin of observations or grants permission.
 """
 import argparse
@@ -126,7 +126,11 @@ def model(m, session, terms, package):
             or recorded + m['renewalPublish'] >= first or last > approved + rules['maxDecisionAge']):
         return finish('RENEWAL_DECISION')
     write = last + m['renewalPrechecks']
-    verified = write + m['renewalWriteResponse'] + renewal['settleSeconds'] + m['renewalVerification']
+    # R11 operator template, HTTP deadline and propagation reserve.
+    settled = write + m['renewalWriteResponse'] + renewal['settleSeconds']
+    if m['renewalWriteResponse'] > 10 or settled + 30 >= iam['verifyBefore']:
+        return finish('RENEWAL_WRITE_WINDOW')
+    verified = settled + m['renewalVerification']
     done = verified + m['renewalPurge']
     offsets.update(writeOffset=write, verificationEnd=verified, renewalPurge=done)
     if (write >= min(first + 240, iam['writeBefore'] - 50)
@@ -136,7 +140,8 @@ def model(m, session, terms, package):
     q = terms['stageOffsets']
     q_work = entry - 1 + m['qualificationWork']
     q_cleanup = q_work + m['qualificationCleanup']
-    duration = q_cleanup + m['qualificationPurge']
+    # Native launch.purge requires strictly after cutoff, including fast workers.
+    duration = max(q_cleanup, q['cutoff'] + 1) + m['qualificationPurge']
     if not (entry == q['cutoff'] and q_work < q['workEnd'] and q_cleanup < q['cleanupEnd']
             and q['cutoff'] < duration < q['purgeEnd']):
         return finish('QUALIFICATION_CLEANUP')
@@ -162,6 +167,20 @@ def model(m, session, terms, package):
     recorded = prompt + m['buildResponse'] + m['buildRecord']
     first = max(stage['start'], recorded + rules['decisionLead'])
     last = first + entry - 1
+    # Latest possible record given the submitted durations, before freshness
+    # and publication checks. Every stage must finish strictly before its end.
+    totals = {}
+    elapsed = 0
+    for key, seconds in [('cutoff', max(m['buildSubmission'], rules['submissionReserve'])),
+                         ('workEnd', m['buildObservation']), ('normalEnd', m['buildCleanup']),
+                         ('cleanupEnd', m['independentCleanup']), ('purgeEnd', m['buildPurge'])]:
+        elapsed += seconds
+        totals[key] = stage[key] - elapsed - entry - rules['decisionLead']
+    latest = min(totals.values())
+    feasible = (latest + rules['decisionLead'] >= stage['start']
+                and stage['cutoff'] + 1 + m['buildPurge'] < stage['purgeEnd'])
+    offsets.update(latestBuildRecordByDurations=latest if feasible else None,
+                   buildRecordSlack=latest-recorded if feasible else None)
     result = decision.timing.assess(*args, prompt - ready + m['buildResponse'], *records)
     offsets.update(buildPrompt=prompt, buildRecorded=recorded, lastBuildEntry=last)
     if result['stop'] is not None:
@@ -173,11 +192,14 @@ def model(m, session, terms, package):
     observed = submitted + m['buildObservation']
     normal = observed + m['buildCleanup']
     independent = normal + m['independentCleanup']
-    purged = independent + m['buildPurge']
+    purge_start = max(independent, stage['cutoff'] + 1)
+    purged = purge_start + m['buildPurge']
+    offsets.update(buildPurgeStart=purge_start, buildPurgeWait=purge_start-independent)
     offsets.update(submitReserveEnd=submitted, buildWorkEnd=observed, buildCleanup=normal,
                    independentCleanup=independent, buildPurge=purged)
-    for actual, key in [(submitted, 'cutoff'), (observed, 'workEnd'), (normal, 'normalEnd'),
-                        (independent, 'cleanupEnd'), (purged, 'purgeEnd')]:
+    ends = dict(cutoff=submitted, workEnd=observed, normalEnd=normal, cleanupEnd=independent, purgeEnd=purged)
+    offsets['buildExtraWholeSeconds'] = {key: stage[key] - value - 1 for key, value in ends.items()}
+    for key, actual in ends.items():
         if actual >= stage[key]:
             return finish('BUILD_DEADLINE_' + key)
     if not (stage['purgeEnd'] < iam['expiry'] == rules['grantExpiry']
