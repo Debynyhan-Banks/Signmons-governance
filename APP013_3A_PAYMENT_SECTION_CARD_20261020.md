@@ -1,5 +1,12 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 26, 2026 · P08 / SA1 interruption and restart enforcement
+
+Debynyhan Banks directed continuation from [disabled operator review](APP013_P08_SA1_COORDINATED_20261219/BOUND_REVIEW.md) on `codex/app013-stripe-recovery-20261225`, governance `519369478de31a414ca34316f26aa499273b4a09`, backend `566de6765a5a1735cd2ada3293ab40e347a46863`. The five boundaries use simulated times and have no cross-process claim. The same admitted job still needs a verified Build, separately authorized deployment, protected read and separate signed Sandbox proof.
+
+- Connect pending clock checks and a private one-use claim to the disabled operator. Two implementers own elapsed-time checks and restart records with tests. Lead integrates the pinned candidate and runs fresh processes through success, interruption during observation and cleanup, and expiry. Independent tester verifies the combined result. Require single admission, refusal on replay, drift, invalid records, missed deadlines and mixed identities. Preserve cleanup obligations until the checked independent result and local purge. No restarting forward work.
+- Reuse synthetic ports, virtual clocks and disposable directories only. No installed operator, real session, live clock adoption, credentials, customer data, external action, deployment or spend. Run pinned Python -IB tests, earlier operator, closeout, timing, candidate and diagnostic regressions, Node, lint, disposable build, architecture, governance and whitespace. No UI or database changes. Engineering owns evidence in the coordinated directory. Debynyhan retains acceptance and connected decisions. Withdraw the standalone integration to roll back. Stop for review. No scope deviation.
+
 ## December 26, 2026 · P08 / SA1 disabled operator and closeout binding
 
 Debynyhan Banks directed continuation of [committed candidate review](APP013_P08_SA1_COORDINATED_20261219/CANDIDATE_REVIEW.md) on `codex/app013-stripe-recovery-20261225` at governance `66a6f81612b46ba4608938a9a5b88c8bd4771bee`, backend `566de6765a5a1735cd2ada3293ab40e347a46863`. The candidate replay verifies the mirror around its whole run. It lacks an operator and closeout check at each execution and purge boundary tying the same operation and plan to that exact commit and path map. A verified Build and separately approved deployment still precede the admitted job's protected read and separate signed Sandbox proof.

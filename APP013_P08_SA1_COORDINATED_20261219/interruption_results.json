@@ -1,0 +1,129 @@
+{
+  "approvedSpendUsd": 0,
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "automaticRetryAllowed": false,
+  "boundSimulationSha256": "3567d5b8f0e1faf38d4b67d980a3bebbdea1114a5ed8b67548042900ec586e13",
+  "candidateCommit": "566de6765a5a1735cd2ada3293ab40e347a46863",
+  "cases": {
+    "cleanupExpiry": {
+      "privateFixtureRemoved": true,
+      "restart": "CLAIM_CONSUMED",
+      "result": {
+        "cleanupStillRequired": true,
+        "field": "independentCleanup",
+        "reason": "TIMEOUT"
+      },
+      "state": {
+        "cleanupStillRequired": true,
+        "externalActionAuthorized": false,
+        "forwardRetryAllowed": false,
+        "status": "CLAIMED"
+      }
+    },
+    "cleanupInterrupt": {
+      "privateFixtureRemoved": true,
+      "restart": "CLAIM_CONSUMED",
+      "result": {
+        "cleanupStillRequired": true,
+        "field": "independentCleanup",
+        "reason": "INTERRUPTED"
+      },
+      "state": {
+        "cleanupStillRequired": true,
+        "externalActionAuthorized": false,
+        "forwardRetryAllowed": false,
+        "status": "CLAIMED"
+      }
+    },
+    "complete": {
+      "privateFixtureRemoved": true,
+      "restart": "CLAIM_CONSUMED",
+      "result": {
+        "reason": "SYNTHETIC_COMPLETE",
+        "samples": {
+          "buildCleanup": 14,
+          "buildObservation": 137,
+          "buildPublish": 1,
+          "buildPurge": 1,
+          "buildRecord": 1,
+          "buildResponse": 1,
+          "buildSubmission": 43,
+          "credentialPublish": 1,
+          "credentialPurge": 1,
+          "credentialRecord": 1,
+          "independentCleanup": 9,
+          "policyReview": 1,
+          "qualificationCleanup": 1,
+          "qualificationPublish": 1,
+          "qualificationPurge": 1,
+          "qualificationRecord": 1,
+          "qualificationResponse": 1,
+          "qualificationWork": 26,
+          "renewalPrechecks": 1,
+          "renewalPublish": 1,
+          "renewalPurge": 1,
+          "renewalRecord": 1,
+          "renewalResponse": 1,
+          "renewalVerification": 1,
+          "renewalWriteResponse": 1
+        }
+      },
+      "state": {
+        "cleanupStillRequired": false,
+        "externalActionAuthorized": false,
+        "forwardRetryAllowed": false,
+        "status": "COMPLETE"
+      }
+    },
+    "observationExpiry": {
+      "privateFixtureRemoved": true,
+      "restart": "CLAIM_CONSUMED",
+      "result": {
+        "cleanupStillRequired": true,
+        "field": "buildObservation",
+        "reason": "TIMEOUT"
+      },
+      "state": {
+        "cleanupStillRequired": true,
+        "externalActionAuthorized": false,
+        "forwardRetryAllowed": false,
+        "status": "CLAIMED"
+      }
+    },
+    "observationInterrupt": {
+      "privateFixtureRemoved": true,
+      "restart": "CLAIM_CONSUMED",
+      "result": {
+        "cleanupStillRequired": true,
+        "field": "buildObservation",
+        "reason": "INTERRUPTED"
+      },
+      "state": {
+        "cleanupStillRequired": true,
+        "externalActionAuthorized": false,
+        "forwardRetryAllowed": false,
+        "status": "CLAIMED"
+      }
+    }
+  },
+  "clock": "SYNTHETIC",
+  "decision": null,
+  "externalActionAuthorized": false,
+  "governanceBase": "519369478de31a414ca34316f26aa499273b4a09",
+  "historicalApprovalReusable": false,
+  "liveMeasurements": null,
+  "liveOperatorInstalled": false,
+  "modules": {
+    "interruption_review.py": "aa41bad099d07935c3cdd305823dcfbf2d8ad49386e1692609d5072399d2e045",
+    "interruption_worker.py": "f1fd94784a6eb18368d82ab2018876c70d26c342b9f2a413b59088024dce88eb",
+    "pending_clock.py": "0934807295de5259136c543401b040a32dbf15cd519776eb48966125e401c75c",
+    "restart_claim.py": "85b72a9038e69c8525145158acc9fa689398d2d1544ac2e69c37065d382cd4df"
+  },
+  "packageSha256": "56f164b27a207f68445a4276834ea89e53a3090d2940d8de7354891f8f8f90e9",
+  "providerCalls": 0,
+  "providerCleanupVerified": false,
+  "release": "DISABLED",
+  "scope": "DISPOSABLE_FIXTURE_ONLY",
+  "session": null,
+  "status": "HOLD"
+}
