@@ -1,5 +1,13 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 26, 2026 · P08 / SA1 disabled operator integration
+
+Debynyhan Banks directed continuation of [first-run timing](APP013_P08_SA1_COORDINATED_20261219/FIRST_RUN_TIMING.md) into the disabled local package. Governance `cc49474af4edc2606fcd235dea47c5f81bfe402c` and backend `b127e25ae42586da33ac0c5600edb32e1e34499c` on `codex/app013-stripe-recovery-20261225`. The calculator accepts completed synthetic intervals only. Historic credential replay refused a stale backend and cannot bind this projection. Section 3A needs a verified Build and separately authorized deployment before one correlated protected read of the admitted job and separate signed Sandbox proof on the same job.
+
+- Integrate the rule into a disabled local operator with current committed review inputs and a separate projected tree identity. Bind existing integrated, polling and first-run evidence. Retain disabled release, blank operational identities and no live adapter. Never install or alter historic operators, attest absent measurements or bypass source checks.
+- Split local implementation between source binding and an isolated in-memory operator rehearsal in the coordinated governance directory. Check elapsed time at each simulated dispatch and completion, pending timeouts, immutable order, wrong evidence, replay, overlap and cleanup. Lead wires results, tests, review and handoff. Independent tester verifies the combined change. Run pinned isolated Python, focused Node, lint, disposable build, governance, architecture and whitespace checks. No UI or database change.
+- No live access, real identity or data, external approvals, installation, provider calls, spend or deployment. Remove the standalone integration to roll back. Engineering owns implementation and remaining live readiness. Debynyhan retains acceptance and every separate connected decision. Stop for review. No scope deviation.
+
 ## December 26, 2026 · P08 / SA1 first-run timing rule
 
 Debynyhan Banks directed local preparation and testing of the [first-run proposal](APP013_P08_SA1_COORDINATED_20261219/INTEGRATED_REVIEW.md). Governance `ddedb68024237ad971e54dd54e6485ff91e18bcb` and backend `0bc93273cc4d7832ec5bc09fbfb06ec759ccac64` on `codex/app013-stripe-recovery-20261225`. All 25 current intervals are absent, including five for the unexecuted Build. Review whether future budgets can be separated from elapsed evidence while preserving the original minute and cleanup. Section 3A requires a verified Build and separately authorized deployment before a correlated protected read of the admitted job, followed by signed Sandbox proof clearing that same job's gate once.

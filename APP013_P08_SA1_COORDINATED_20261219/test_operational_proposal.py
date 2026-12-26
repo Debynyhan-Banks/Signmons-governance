@@ -18,7 +18,11 @@ def agreement(docs):
         block = [line for line in text.splitlines() if line.startswith('- One lead resolves')]
         op.need(len(block) == 1, 'LEAD')
         rules = text[text.index(block[0]):].split('\n\n', 1)[0]
-        for term in ('one approved card', 'disjoint', 'disposable', 'origin/<branch>',
+        for term in ('every approved local change within the sole Now ticket', 'one card',
+                     'two parallel implementers and one independent tester',
+                     'exclusive file ownership', 'implementation work concurrently',
+                     'tester who did not implement the change', 'combined result',
+                     'any fallback reason', 'disposable', 'origin/<branch>',
                      'stripe-best-practices', 'stripe-docs', 'required gates',
                      'Only the lead updates handoffs', 'No concurrent live workers'):
             op.need(term in rules, 'RULE')
@@ -35,7 +39,12 @@ class TestProposal(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'RULE'):
             agreement([*docs[:-1], docs[-1].replace('No concurrent live workers', '')])
         with self.assertRaisesRegex(ValueError, 'DRIFT'):
-            agreement([*docs[:-1], docs[-1].replace('disjoint', 'disjoint or shared')])
+            agreement([*docs[:-1], docs[-1].replace('exclusive file ownership',
+                                                    'exclusive file ownership or shared writes')])
+        for term in ('exclusive file ownership', 'two parallel implementers',
+                     'tester who did not implement the change', 'any fallback reason'):
+            with self.subTest(term=term), self.assertRaisesRegex(ValueError, 'RULE'):
+                agreement([doc.replace(term, '') for doc in docs])
 
     def test_detached_inputs(self):
         p = json.loads(op.OUT.read_bytes())
