@@ -1,0 +1,25 @@
+{
+  "approvalOrder": [
+    "credential",
+    "renewal",
+    "BUILD_QUALIFY",
+    "policy",
+    "BUILD"
+  ],
+  "approvedSpendUsd": 0,
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "base": "3dc423f9f3a841075ac9933133020dcc80aa6d7d",
+  "execution": "SYNTHETIC_ONLY",
+  "externalActionAuthorized": false,
+  "modules": {
+    "corrected_access.py": "e1cd65bfed639a1b587f017f1af0a1a93ebbd225913e424c8aac6a315c5dd29e",
+    "corrected_credential.py": "6b89e17b66dce87c174d75c202e29d87501d84dd07be23c9261fdd3842f50b28",
+    "corrected_renewal.py": "d27eccbba5ed2a37a68a3f6b612f7822ee9c60f97d4b4d0c8c2607b4a52af66b"
+  },
+  "priorSha256": "fd933474232ebf8ef973982bb8ce640bc0b475b445f2abd574c0f77be4b3e893",
+  "providerCalls": 0,
+  "release": "DISABLED",
+  "session": null,
+  "status": "HOLD",
+  "toolCommit": "0a1e6261b257cd28288d006642678f87eb693a1f"
+}
