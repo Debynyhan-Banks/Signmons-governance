@@ -1,0 +1,24 @@
+{
+  "approvedSpendUsd": 0,
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "base": "470bf9c830b05993d307129d7c8c2e498444cf75",
+  "externalActionAuthorized": false,
+  "modules": {
+    "supervised_entry.py": "70a49e150ec14119805cb87dfa7f8074ee912166d63a323596fcc6eae916ae9a",
+    "supervised_native.py": "74b30d4d8cc86a6aecf8df0746022a8f99a5c4a7e28ead6ccc90d097cfc924f6",
+    "supervised_records.py": "7a5d450b5003de1f3f96c42fd725eba893d6adf316c3ed56830c25d910ec50f5"
+  },
+  "order": [
+    "credential",
+    "renewal",
+    "BUILD_QUALIFY",
+    "policy",
+    "BUILD"
+  ],
+  "priorSha256": "124a16ae579f9092f6b990af3e0dd20d9d103a8a3bc81dd810fe27d520628cac",
+  "providerCalls": 0,
+  "release": "DISABLED",
+  "session": null,
+  "status": "HOLD",
+  "toolCommit": "0a1e6261b257cd28288d006642678f87eb693a1f"
+}
