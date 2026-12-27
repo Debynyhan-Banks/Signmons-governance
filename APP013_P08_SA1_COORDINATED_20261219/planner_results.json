@@ -1,0 +1,182 @@
+{
+  "applicationSource": "572bb3bc1f813c4428f68cda0534e260ca8eb3ef",
+  "approvedSpendUsd": 0,
+  "archive": {
+    "archiveBytes": 616203,
+    "archiveSha256": "8bd131b753c55bb6d10b202ffa08a6d906ca987c9f4f468c60bd96bdab0b5518",
+    "fileCount": 417
+  },
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "checkout": "signmons-backend-sa1-stage-20261227",
+  "decisionOrder": [
+    "credential",
+    "renewal",
+    "BUILD_QUALIFY",
+    "policy",
+    "BUILD"
+  ],
+  "externalActionAuthorized": false,
+  "governanceInput": "8f53ae2dd999a1a8e3909677174b11a35e5b2751",
+  "liveOperatorInstalled": false,
+  "modules": {
+    "execution_planner.py": "5c62cfb4ad58dd519b988e54b91d54f290ffc0e8357f41c09dc2bb726eb9d8db",
+    "planner_access.py": "41f0ada30753cdeddecdbfd725cca7949799a87998e3e2650c3279e335cc2bc9",
+    "planner_build.py": "f4e8b78f6a9b6587cee7f791488b2a8f3293d2b884dc6b87f0d7cc589193657d"
+  },
+  "providerCalls": 0,
+  "release": "DISABLED",
+  "reviewSha256": "6d8d43c5b9e6d8c474cac40f1e86e007145449db655780d2711cb1bd139a0954",
+  "reviews": {
+    "BUILD": {
+      "decision": null,
+      "name": "BUILD",
+      "previousReviewSha256": "1a1fd032b7a40a6b39554eedbbb5f4b5b35e2752fc0640e7366567f223d6fe13",
+      "requestSha256": "8be8b4452cdc13477cfda204fd531680b43ad409b937d2136bf45dde09eaa49b",
+      "requiredEvidence": [
+        "cleanupRights",
+        "costDecision",
+        "currentQualification",
+        "freshEvidence",
+        "inputs",
+        "noOverlap",
+        "operation",
+        "owner",
+        "remainingTime",
+        "requestTemplate",
+        "retentionReview",
+        "reviewDigest",
+        "session",
+        "target",
+        "visibility",
+        "window"
+      ]
+    },
+    "BUILD_QUALIFY": {
+      "decision": null,
+      "name": "BUILD_QUALIFY",
+      "previousReviewSha256": "e8fdecbb263ff40e3a28f1008b864db77939026d833fff1abdbd12d2ddd52d6f",
+      "requestSha256": "20c24db6c69a05092876b01dbd8c90fb13b29fcb7b7dcb25513c741ec21b085c",
+      "requiredEvidence": [
+        "buildTarget",
+        "credentialHorizon",
+        "freshEvidence",
+        "inventory",
+        "operation",
+        "owner",
+        "renewalPurge",
+        "renewalReadback",
+        "reviewDigest",
+        "session",
+        "window"
+      ]
+    },
+    "credential": {
+      "decision": null,
+      "name": "credential",
+      "previousReviewSha256": null,
+      "requestSha256": "4a410767d56f5226e664536d19b517ce0e2e24bf3d8d8b13151c46c2cb07c616",
+      "requiredEvidence": [
+        "accountBinding",
+        "attendedThroughCleanup",
+        "freshEvidence",
+        "freshSourceReview",
+        "noOverlap",
+        "operation",
+        "owner",
+        "reviewDigest",
+        "session",
+        "window"
+      ],
+      "sources": {
+        "checkout": "signmons-backend-sa1-stage-20261227",
+        "dependenciesSha256": "47e5219ea7041372529d350b751f4f16a5eed09771e791d78d879c8575442c4c",
+        "qualifiedFiles": 12,
+        "sdkFilesRead": false,
+        "toolCommit": "0a1e6261b257cd28288d006642678f87eb693a1f"
+      }
+    },
+    "policy": {
+      "decision": null,
+      "name": "policy",
+      "previousReviewSha256": "f698dcd4cd6ffcdf4d0e01f00466c2ef24b8bd2a1db2750e87cd5e7dd7f458b6",
+      "requestSha256": "b65875219a408025534e5660f367a23e88fdab0af9f4569b4e4756f198967a28",
+      "requiredEvidence": [
+        "freshEvidence",
+        "operation",
+        "owner",
+        "principalAndPermission",
+        "qualificationPurge",
+        "qualificationReceipt",
+        "readScope",
+        "reviewDigest",
+        "session",
+        "window"
+      ]
+    },
+    "renewal": {
+      "decision": null,
+      "name": "renewal",
+      "previousReviewSha256": "bba50f36d80c8a260e341cf9d1548e1b4c82f06744b5e4bd4a9d317e88d6ad1f",
+      "requestSha256": "0766d43d83628d5b9bda10810779bb7e5223f202cc5c6b06263ce6a5c884bbc5",
+      "requiredEvidence": [
+        "credentialPurge",
+        "credentialResult",
+        "expiry",
+        "freshEvidence",
+        "operation",
+        "owner",
+        "policyDelta",
+        "predecessorMatch",
+        "reviewDigest",
+        "session",
+        "window"
+      ]
+    }
+  },
+  "routes": {
+    "BUILD": {
+      "cleanup": {
+        "planSha256": "e77ca734fc2fa51c9c9ccd82d25f643fb6e3473fea93298466873d95322055e9",
+        "refusal": "MISSING_AUTHORITY"
+      },
+      "forward": {
+        "planSha256": "5dc321afbd427d59050e9c8a704ee22cdf0d07b8d4e5207f64b19eb61f83512b",
+        "refusal": "MISSING_AUTHORITY"
+      }
+    },
+    "BUILD_QUALIFY": {
+      "cleanup": {
+        "planSha256": "9d7c03e61b172d63e2a6252daeabc49a6c960fda0725a22f184ffa735f7df7c6",
+        "refusal": "MISSING_AUTHORITY"
+      },
+      "forward": {
+        "planSha256": "0df62f922cb8678e5f67237bf337f7416797abc7a1f120e58672031ca4955897",
+        "refusal": "MISSING_AUTHORITY"
+      }
+    },
+    "credential": {
+      "cleanup": {
+        "planSha256": "dc8ab4dbecb35b20c3f93c200980e21bd5a1f995eeb4ca3164695c7e733a30de",
+        "refusal": "MISSING_AUTHORITY"
+      },
+      "forward": {
+        "planSha256": "6be79df6bb19821557cc53355fc90e5a729febcabeb44764b69c15fa7f38a5a7",
+        "refusal": "MISSING_AUTHORITY"
+      }
+    },
+    "renewal": {
+      "cleanup": {
+        "planSha256": "23060ce56dc14cd175874f55f31176425b43aa8aaacb33a38b31d02d97007bf8",
+        "refusal": "MISSING_AUTHORITY"
+      },
+      "forward": {
+        "planSha256": "df5aec0949432725c225ef787802a88b690189c2d7e140c0c008c8d8cbf4fcce",
+        "refusal": "MISSING_AUTHORITY"
+      }
+    }
+  },
+  "session": null,
+  "stageSha256": "4fa25245f501095e49cc977145c7751a2362c45a567cf8fc738cbe7105619d00",
+  "status": "HOLD",
+  "toolCommit": "0a1e6261b257cd28288d006642678f87eb693a1f"
+}
