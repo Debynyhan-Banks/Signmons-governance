@@ -1,0 +1,113 @@
+{
+  "applicationSource": "572bb3bc1f813c4428f68cda0534e260ca8eb3ef",
+  "approvedSpendUsd": 0,
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "cleanupPerformed": false,
+  "decisionOrder": [
+    "credential",
+    "renewal",
+    "BUILD_QUALIFY",
+    "policy",
+    "BUILD"
+  ],
+  "externalActionAuthorized": false,
+  "governanceInput": "659c31531b6a90124751402ae064889e5bfae218",
+  "historicalTemplates": {
+    "APP013_P08_SA1_IT1_R11_CLOSEOUT_20261221.py.txt": "173eb5629a162405700b23d5536f52d672d97ff9d05c3526daf9a082b11fd8bd",
+    "APP013_P08_SA1_IT1_R11_OPERATOR_TEMPLATE_20261221.py.txt": "ba3c1da95a87d969d93e417c3d0fe4d972779d9f1598cf41bc84c5121b4e14a3",
+    "APP013_P08_TR75_CLOSEOUT_20261220.py.txt": "c9bda0b9a6302700de502fc211fecedf3cbb415f0493f3c11adada0e71ffb759",
+    "APP013_P08_TR75_OPERATOR_TEMPLATE_20261220.py.txt": "a6a3a1ed1b20752e191fe3f4df1d9371742a874e7364de077d038446f9dabfb3"
+  },
+  "liveOperatorInstalled": false,
+  "modules": {
+    "operator_access.py": "661b9856b5eedb181c7e44ff20297deae720bdeb384578ff6b7ac89832f89565",
+    "operator_build.py": "005e11af22ebbeae1c80c4360dc7c900dbdc05e3772adb25ce1bc75992ed985f",
+    "operator_entry.py": "755fb98366e97d48e78bf07a926332187d33362e64510baa451fab7c8afd4d2a"
+  },
+  "plannerSha256": "bdb0e9024848e7e952f85f049b7d53eeb4b488ce989d052ea93a2904d1a17e09",
+  "providerCalls": 0,
+  "release": "DISABLED",
+  "reviewSha256": "6d8d43c5b9e6d8c474cac40f1e86e007145449db655780d2711cb1bd139a0954",
+  "routes": {
+    "BUILD": {
+      "cleanup": {
+        "admitted": false,
+        "handler": "operator_build",
+        "planSha256": "e77ca734fc2fa51c9c9ccd82d25f643fb6e3473fea93298466873d95322055e9",
+        "refusals": {
+          "launch.execute:BUILD_CLOSEOUT": "STAGE_IDENTITY",
+          "launch.purge:BUILD": "STAGE_IDENTITY"
+        }
+      },
+      "forward": {
+        "admitted": false,
+        "handler": "operator_build",
+        "planSha256": "5dc321afbd427d59050e9c8a704ee22cdf0d07b8d4e5207f64b19eb61f83512b",
+        "refusals": {
+          "launch.execute:BUILD": "STAGE_IDENTITY"
+        }
+      }
+    },
+    "BUILD_QUALIFY": {
+      "cleanup": {
+        "admitted": false,
+        "handler": "operator_build",
+        "planSha256": "9d7c03e61b172d63e2a6252daeabc49a6c960fda0725a22f184ffa735f7df7c6",
+        "refusals": {
+          "launch.purge:BUILD_QUALIFY": "STAGE_IDENTITY"
+        }
+      },
+      "forward": {
+        "admitted": false,
+        "handler": "operator_build",
+        "planSha256": "0df62f922cb8678e5f67237bf337f7416797abc7a1f120e58672031ca4955897",
+        "refusals": {
+          "launch.execute:BUILD_QUALIFY": "STAGE_IDENTITY"
+        }
+      }
+    },
+    "credential": {
+      "cleanup": {
+        "admitted": false,
+        "handler": "operator_access",
+        "planSha256": "dc8ab4dbecb35b20c3f93c200980e21bd5a1f995eeb4ca3164695c7e733a30de",
+        "refusals": {
+          "authority.committed": "COMMITTED_REFERENCE",
+          "credential_closeout.worker_exit": "WORKER_EXIT_UNCONFIRMED"
+        }
+      },
+      "forward": {
+        "admitted": false,
+        "handler": "operator_access",
+        "planSha256": "6be79df6bb19821557cc53355fc90e5a729febcabeb44764b69c15fa7f38a5a7",
+        "refusals": {
+          "authority.committed": "COMMITTED_REFERENCE"
+        }
+      }
+    },
+    "renewal": {
+      "cleanup": {
+        "admitted": false,
+        "handler": "operator_access",
+        "planSha256": "23060ce56dc14cd175874f55f31176425b43aa8aaacb33a38b31d02d97007bf8",
+        "refusals": {
+          "contract.read_receipt": "RECEIPT_REFERENCE",
+          "renewal_closeout.worker_exit": "WORKER_EXIT_UNCONFIRMED",
+          "renewal_preflight.binding": "R11_UNBOUND"
+        }
+      },
+      "forward": {
+        "admitted": false,
+        "handler": "operator_access",
+        "planSha256": "df5aec0949432725c225ef787802a88b690189c2d7e140c0c008c8d8cbf4fcce",
+        "refusals": {
+          "contract.read_receipt": "RECEIPT_REFERENCE",
+          "renewal_preflight.binding": "R11_UNBOUND"
+        }
+      }
+    }
+  },
+  "session": null,
+  "status": "HOLD",
+  "toolCommit": "0a1e6261b257cd28288d006642678f87eb693a1f"
+}
