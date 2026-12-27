@@ -1,0 +1,40 @@
+{
+  "approvedSpendUsd": 0,
+  "attendedSha256": "2d3a70b8dbebca84b7dfa001f493a13173292c106c248bd6cb890fd05e65632a",
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "base": "c49829df2b9f7b663a0cd13dbe0480ac0b805e4f",
+  "externalActionAuthorized": false,
+  "modes": {
+    "BUILD": [
+      "forward",
+      "closeout",
+      "purge"
+    ],
+    "BUILD_QUALIFY": [
+      "forward",
+      "purge"
+    ],
+    "credential": [
+      "forward",
+      "purge"
+    ],
+    "policy": [
+      "forward"
+    ],
+    "renewal": [
+      "forward",
+      "purge"
+    ]
+  },
+  "modules": {
+    "integrated_access.py": "52425a1832aa8819394a1ccd814293a1fbfb52391b75ecefd2f877ab903a9e77",
+    "integrated_dispatch.py": "c0eac6333cd946d0d0809f5482334348a0a388e0b71cd38d1e7b248e3120c5f4",
+    "integrated_records.py": "ac4907bb5bb906f941efd6f56c997e78e85f06f5b6b5115470f1a26794809512",
+    "integrated_worker.py": "5b19534854e32c6baaf648ba4918bdc1f8d52863c2a9c5145c0301633b632d34"
+  },
+  "providerCalls": 0,
+  "release": "DISABLED",
+  "session": null,
+  "status": "HOLD",
+  "toolCommit": "0a1e6261b257cd28288d006642678f87eb693a1f"
+}
