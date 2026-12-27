@@ -1,0 +1,37 @@
+{
+  "applicationSource": "572bb3bc1f813c4428f68cda0534e260ca8eb3ef",
+  "approvedSpendUsd": 0,
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "externalActionAuthorized": false,
+  "governanceInput": "08ec972e46751c3ef951c070f6a1aad804ccebe5",
+  "modules": {
+    "attended_clock.py": "1bfe89b61858dcc54950ff91fe0c0ae7e1ca042a79a05318225c8c6d5ceae0d1",
+    "attended_operator.py": "464e259bc98a6f0bbb3657fb5ff937da4c7e77f92e03095c54ee5da25c86bc5f",
+    "attended_recovery.py": "89ed43e8c5818eb87e0f850aa7c8718bf949dd18d8f3463f31976aee6a05b186"
+  },
+  "operationSha256": "1ffe47bdc6dddcb2ebcabd6434056bac9422a2b9eb30328342e8e533d7e886ba",
+  "providerCalls": 0,
+  "release": "DISABLED",
+  "reviewSha256": "6d8d43c5b9e6d8c474cac40f1e86e007145449db655780d2711cb1bd139a0954",
+  "sdkInventory": {
+    "BUILD": "ff8a694d6d24e76bd940b03c10b41e630a7fbb5a87215670d8ea88f306194dfe",
+    "BUILD_QUALIFY": "bb41c4a591e55b685aa4d320fadb0d095ec8679477d116de3bfe6ca9c61f2015"
+  },
+  "session": null,
+  "stageOrder": [
+    "credential",
+    "renewal",
+    "BUILD_QUALIFY",
+    "policy",
+    "BUILD"
+  ],
+  "stages": {
+    "BUILD": "8be8b4452cdc13477cfda204fd531680b43ad409b937d2136bf45dde09eaa49b",
+    "BUILD_QUALIFY": "20c24db6c69a05092876b01dbd8c90fb13b29fcb7b7dcb25513c741ec21b085c",
+    "credential": "4a410767d56f5226e664536d19b517ce0e2e24bf3d8d8b13151c46c2cb07c616",
+    "policy": "b65875219a408025534e5660f367a23e88fdab0af9f4569b4e4756f198967a28",
+    "renewal": "0766d43d83628d5b9bda10810779bb7e5223f202cc5c6b06263ce6a5c884bbc5"
+  },
+  "status": "HOLD",
+  "toolCommit": "0a1e6261b257cd28288d006642678f87eb693a1f"
+}
