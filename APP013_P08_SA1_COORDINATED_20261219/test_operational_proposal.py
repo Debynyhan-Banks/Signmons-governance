@@ -22,7 +22,17 @@ def agreement(docs):
                      'two parallel implementers and one independent tester',
                      'exclusive file ownership', 'implementation work concurrently',
                      'tester who did not implement the change', 'combined result',
-                     'any fallback reason', 'disposable', 'origin/<branch>',
+                     'any fallback reason',
+                     'Multiagent development is mandatory',
+                     'report the blocker and hold completion',
+                     'without repeated approval prompts',
+                     'No moving finish lines',
+                     'without evidence of an acceptance blocker',
+                     'demonstrated failure of existing controls',
+                     'After two consecutive checkpoints',
+                     'stop further engineering and escalate',
+                     'cannot reset the count',
+                     'Keep every required live decision separate', 'disposable', 'origin/<branch>',
                      'stripe-best-practices', 'stripe-docs', 'required gates',
                      'Only the lead updates handoffs', 'No concurrent live workers'):
             op.need(term in rules, 'RULE')
@@ -42,7 +52,17 @@ class TestProposal(unittest.TestCase):
             agreement([*docs[:-1], docs[-1].replace('exclusive file ownership',
                                                     'exclusive file ownership or shared writes')])
         for term in ('exclusive file ownership', 'two parallel implementers',
-                     'tester who did not implement the change', 'any fallback reason'):
+                     'tester who did not implement the change', 'any fallback reason',
+                     'Multiagent development is mandatory',
+                     'report the blocker and hold completion',
+                     'without repeated approval prompts',
+                     'No moving finish lines',
+                     'without evidence of an acceptance blocker',
+                     'demonstrated failure of existing controls',
+                     'After two consecutive checkpoints',
+                     'stop further engineering and escalate',
+                     'cannot reset the count',
+                     'Keep every required live decision separate'):
             with self.subTest(term=term), self.assertRaisesRegex(ValueError, 'RULE'):
                 agreement([doc.replace(term, '') for doc in docs])
 

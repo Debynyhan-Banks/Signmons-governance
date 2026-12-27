@@ -1,0 +1,168 @@
+{
+  "approvedSpendUsd": 0,
+  "archive": {
+    "archiveBytes": 616203,
+    "archiveSha256": "8bd131b753c55bb6d10b202ffa08a6d906ca987c9f4f468c60bd96bdab0b5518",
+    "fileCount": 417
+  },
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "automaticRetryAllowed": false,
+  "backendBase": "566de6765a5a1735cd2ada3293ab40e347a46863",
+  "buildDependencyMatches": 2,
+  "decision": null,
+  "decisionsRequired": {
+    "build": [
+      "cleanupRights",
+      "costDecision",
+      "currentQualification",
+      "freshEvidence",
+      "inputs",
+      "noOverlap",
+      "operation",
+      "owner",
+      "remainingTime",
+      "requestTemplate",
+      "retentionReview",
+      "reviewDigest",
+      "session",
+      "target",
+      "visibility",
+      "window"
+    ],
+    "credential": [
+      "accountBinding",
+      "attendedThroughCleanup",
+      "freshEvidence",
+      "freshSourceReview",
+      "noOverlap",
+      "operation",
+      "owner",
+      "reviewDigest",
+      "session",
+      "window"
+    ],
+    "policy": [
+      "freshEvidence",
+      "operation",
+      "owner",
+      "principalAndPermission",
+      "qualificationPurge",
+      "qualificationReceipt",
+      "readScope",
+      "reviewDigest",
+      "session",
+      "window"
+    ],
+    "qualification": [
+      "buildTarget",
+      "credentialHorizon",
+      "freshEvidence",
+      "inventory",
+      "operation",
+      "owner",
+      "renewalPurge",
+      "renewalReadback",
+      "reviewDigest",
+      "session",
+      "window"
+    ],
+    "renewal": [
+      "credentialPurge",
+      "credentialResult",
+      "expiry",
+      "freshEvidence",
+      "operation",
+      "owner",
+      "policyDelta",
+      "predecessorMatch",
+      "reviewDigest",
+      "session",
+      "window"
+    ]
+  },
+  "descriptors": {
+    "authentication": "74f471a030d088a35313de5dd3367bdad8cfaa42708b9b80292a1a25f8330da8",
+    "build": "95df0c9f8e6b0789e7b959917238cf3a01575c41508a38f78fd6295b6675aaaf",
+    "credential": "782a32bc370d6c0fdaafba231740b46ffe087bf39db0d163e951ab64619f24f9",
+    "policy": "b65875219a408025534e5660f367a23e88fdab0af9f4569b4e4756f198967a28",
+    "qualification": "adb3498319e619122168b475027fb6b5b9b3d1cae9cb1558187b0b5a8ff1f0c5",
+    "renewal": "836d03a61835b7a3d423dcb6ef98d2c137e08851e13c1da87141407192b781e3"
+  },
+  "externalActionAuthorized": false,
+  "formsSha256": "06d6ff8f5a946dd766912757afd318795cd10cde77e25df7b1293a0db4a29d2d",
+  "governanceInput": "3d9154f1ba4acb0e3f2274b7c2a50c3b7dc2919f",
+  "historicalApprovalReusable": false,
+  "links": {
+    "candidateLinks": 53,
+    "manifests": 10,
+    "nativeLinks": 389,
+    "sa1Links": 24,
+    "totalLinks": 413,
+    "unchangedFiles": 104,
+    "unchangedLinks": 360
+  },
+  "liveMeasurements": null,
+  "liveOperatorInstalled": false,
+  "modules": {
+    "local_package.py": "94d270dca6a7fac4d91e3a1e4cf244562f1462c987a7679c36005dc05b9eb009",
+    "package_clock.py": "437ab04b40ade0ca13994a041a183b41c3f839b52c2e3275c3fa4edda078f914",
+    "package_handoff.py": "bcb07cbb91cdde60a5288f7bd1edebd4b013349adf22545fd2ef80ecbcfc5b0e",
+    "package_worker.py": "854c9ea932d37721fe2090e101234702f9161a58182342f5ca3037f3866dea80"
+  },
+  "nativeFiles": {
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-read-source-manifest.json": "cfe962027fb63bf3c3cef9af03fa3c6554b4be1b6d146cb1ad8db69a185a728c",
+    "evidence/APP-013/p08-connected-packet-20261110/account-containment-source-manifest.json": "5b9bd7c72cb4c4a65c1bda890c4a64658cc08727b9bd4572ed8b0c6744c626c1",
+    "evidence/APP-013/p08-connected-packet-20261110/iq1-source-manifest.json": "f90c80150a6e77b303c8d0a67cd78193748a0bb5c549a2074112e484694c1188",
+    "evidence/APP-013/p08-connected-packet-20261110/sq1-source-manifest.json": "edfb508e8f2721a04f0613585f83c1c8235059b39cecff5e324c2527d29ef8b3",
+    "evidence/APP-013/p08-connected-packet-20261110/vm2-source-manifest.json": "1201cf57f99fd6f4df9677acca089c5a9fc6822a25a4893063fda7c5e3abd030",
+    "evidence/APP-013/p08-https-output-category-local-20261029/source/source-manifest.json": "5e9f5b71f5fea324a6df58ac62e97f9b084912db5194f4b9bf362bac4d8cff3d",
+    "evidence/APP-013/p08-key-correction-20261110/source-manifest.json": "f2134d7fcc962228b24da7a807b666baad2f02162ba25137fbc8d6659c2007ed",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/source-manifest.json": "26301220fc6b4b2fc7bf52bc4a69c193196897241b89a6f99d486f70e7075637",
+    "evidence/APP-013/p08-native-entry-local-20261101/source/test-manifest.json": "1885c2c04fd251cd84c271f15fa39749c10caaa4ba1a12b6252bb2c0bf20806e",
+    "evidence/APP-013/p08-sa1-release-local-20261129/artifact.py": "8b3202d81d8a4523b22aa569fbf297397a91bd5f649ef2ab151b562ef2d7f8a4",
+    "evidence/APP-013/p08-sa1-release-local-20261129/build-inputs.json": "b19fe2a6edcacacf226f39a10ed71e8d48366eb1c8dbc1bff53cb04145f39a84",
+    "evidence/APP-013/p08-sa1-release-local-20261129/build.py": "5043e3a1b40135f4bd5eb126a063a706813b136a457093d05e84eba72ef5efe6",
+    "evidence/APP-013/p08-sa1-release-local-20261129/contract.py": "0a0a5f30ab89ae67dfa459e0a30df68885641b4b405ec9ccf1fc6274b1ce4e61",
+    "evidence/APP-013/p08-sa1-release-local-20261129/source-manifest.json": "2aedfef71856f52716837ba5b131f73135a1ff657312500c8d2ec7745f9e4852"
+  },
+  "patchSha256": "a2cd6dd83587c623171de43b7af2e0c42198f4b3a4c2a868df216829c3d648f9",
+  "projectedGitTree": "5d1b04d950771a3c78ced98f30dd4de8d0fd5d54",
+  "providerCalls": 0,
+  "providerCleanupVerified": false,
+  "recoveredFixtures": {
+    "cleanupExpiry": {
+      "cleanupReplayRefused": true,
+      "fixtureRemoved": true,
+      "forwardCalls": 0,
+      "forwardReplayRefused": true,
+      "status": "BUILT"
+    },
+    "cleanupInterrupt": {
+      "cleanupReplayRefused": true,
+      "fixtureRemoved": true,
+      "forwardCalls": 0,
+      "forwardReplayRefused": true,
+      "status": "BUILT"
+    },
+    "observationExpiry": {
+      "cleanupReplayRefused": true,
+      "fixtureRemoved": true,
+      "forwardCalls": 0,
+      "forwardReplayRefused": true,
+      "status": "BUILD_UNCONFIRMED"
+    },
+    "observationInterrupt": {
+      "cleanupReplayRefused": true,
+      "fixtureRemoved": true,
+      "forwardCalls": 0,
+      "forwardReplayRefused": true,
+      "status": "BUILD_UNCONFIRMED"
+    }
+  },
+  "release": "DISABLED",
+  "renewalMatches": 31,
+  "scope": "LOCAL_ONLY",
+  "session": null,
+  "status": "HOLD",
+  "toolCommit": null
+}
