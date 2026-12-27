@@ -1,0 +1,836 @@
+{
+  "applicationSource": "572bb3bc1f813c4428f68cda0534e260ca8eb3ef",
+  "approvedSpendUsd": 0,
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "base": "6e276b3f865b995dda3cc6dfd8215e1cf09e19d0",
+  "blockers": [
+    "ACCESS_DISPATCH_DISABLED",
+    "NATIVE_SUPERVISION_MISSING",
+    "POLICY_OBSERVATION_REQUIRED",
+    "HANDOFF_DURATIONS_UNVERIFIED"
+  ],
+  "externalActionAuthorized": false,
+  "handoffDelaysMeasured": false,
+  "handoffSensitivity": [
+    {
+      "lastPolicyFinish": 3299,
+      "lastPrimaryFinish": 6478,
+      "policySecondsFromLatestEntry": 59,
+      "policyToRecordSeconds": 1,
+      "primarySecondsFromLatestEntry": 2999,
+      "primaryToCloseoutSeconds": 1
+    },
+    {
+      "lastPolicyFinish": 3270,
+      "lastPrimaryFinish": 6449,
+      "policySecondsFromLatestEntry": 30,
+      "policyToRecordSeconds": 30,
+      "primarySecondsFromLatestEntry": 2970,
+      "primaryToCloseoutSeconds": 30
+    },
+    {
+      "lastPolicyFinish": 3240,
+      "lastPrimaryFinish": 6419,
+      "policySecondsFromLatestEntry": 0,
+      "policyToRecordSeconds": 60,
+      "primarySecondsFromLatestEntry": 2940,
+      "primaryToCloseoutSeconds": 60
+    },
+    {
+      "lastPolicyFinish": 3180,
+      "lastPrimaryFinish": 6359,
+      "policySecondsFromLatestEntry": -60,
+      "policyToRecordSeconds": 120,
+      "primarySecondsFromLatestEntry": 2880,
+      "primaryToCloseoutSeconds": 120
+    }
+  ],
+  "interruption": {
+    "automaticProgression": false,
+    "automaticRetry": false,
+    "automaticRollback": false,
+    "caseDefaults": {
+      "authenticated": true,
+      "exclusiveOwner": true,
+      "exitVerified": true,
+      "ledgerComplete": true,
+      "noOverlap": true,
+      "purgeVerified": false,
+      "sameBinding": true,
+      "withinWindow": true,
+      "writeUncertain": false
+    },
+    "cases": {
+      "buildWriteUnknown": {
+        "changes": {
+          "writeUncertain": true
+        },
+        "disposition": "NATIVE_CLOSEOUT_UNWIRED",
+        "markers": [
+          "FORWARD",
+          "BUILD_CLOSEOUT.ready"
+        ],
+        "stage": "BUILD"
+      },
+      "changedSourceOrDecision": {
+        "changes": {
+          "sameBinding": false
+        },
+        "disposition": "RECONCILE_BINDING_OR_AUTHENTICATION",
+        "markers": [
+          "FORWARD",
+          "PURGE.ready"
+        ],
+        "stage": "renewal"
+      },
+      "concurrentClaim": {
+        "changes": {
+          "exclusiveOwner": false
+        },
+        "disposition": "OWNERSHIP_STOP",
+        "markers": [
+          "FORWARD",
+          "PURGE.ready"
+        ],
+        "stage": "credential"
+      },
+      "exitUnknown": {
+        "changes": {
+          "exitVerified": false
+        },
+        "disposition": "WORKER_EXIT_UNKNOWN",
+        "markers": [
+          "FORWARD"
+        ],
+        "stage": "credential"
+      },
+      "expired": {
+        "changes": {
+          "withinWindow": false
+        },
+        "disposition": "EXPIRED_OR_CLOCK_UNCERTAIN",
+        "markers": [
+          "FORWARD",
+          "PURGE.ready"
+        ],
+        "stage": "credential"
+      },
+      "missingCloseoutSuffix": {
+        "changes": {
+          "ledgerComplete": false
+        },
+        "disposition": "PARTIAL_OR_CHANGED_LEDGER",
+        "markers": [
+          "FORWARD",
+          "BUILD_CLOSEOUT.ready",
+          "BUILD_CLOSEOUT",
+          "PURGE.ready"
+        ],
+        "stage": "BUILD"
+      },
+      "missingResult": {
+        "changes": {
+          "ledgerComplete": false
+        },
+        "disposition": "PARTIAL_OR_CHANGED_LEDGER",
+        "markers": [
+          "FORWARD"
+        ],
+        "stage": "renewal"
+      },
+      "noClaim": {
+        "changes": {},
+        "disposition": "NO_RECOVERY_CLAIM",
+        "markers": [],
+        "stage": "credential"
+      },
+      "otherOperator": {
+        "changes": {
+          "noOverlap": false
+        },
+        "disposition": "OVERLAP_STOP",
+        "markers": [
+          "FORWARD",
+          "PURGE.ready"
+        ],
+        "stage": "renewal"
+      },
+      "removalInterrupted": {
+        "changes": {},
+        "disposition": "PURGE_CONSUMED_RECONCILE",
+        "markers": [
+          "FORWARD",
+          "PURGE.ready",
+          "PURGE"
+        ],
+        "stage": "credential"
+      },
+      "removalVerified": {
+        "changes": {
+          "purgeVerified": true
+        },
+        "disposition": "LOCAL_PURGE_CONFIRMED_CHECK_COMPLETION",
+        "markers": [
+          "FORWARD",
+          "PURGE.ready",
+          "PURGE"
+        ],
+        "stage": "credential"
+      },
+      "sealedWrongKey": {
+        "changes": {
+          "authenticated": false
+        },
+        "disposition": "RECONCILE_BINDING_OR_AUTHENTICATION",
+        "markers": [
+          "FORWARD",
+          "PURGE.ready"
+        ],
+        "stage": "credential"
+      },
+      "tailDeletion": {
+        "changes": {
+          "ledgerComplete": false
+        },
+        "disposition": "PARTIAL_OR_CHANGED_LEDGER",
+        "markers": [
+          "FORWARD",
+          "PURGE.ready"
+        ],
+        "stage": "renewal"
+      },
+      "writeUnknownAfterRemoval": {
+        "changes": {
+          "purgeVerified": true,
+          "writeUncertain": true
+        },
+        "disposition": "LOCAL_PURGE_CONFIRMED_PROVIDER_UNKNOWN",
+        "markers": [
+          "FORWARD",
+          "PURGE.ready",
+          "PURGE"
+        ],
+        "stage": "renewal"
+      },
+      "writeUnknownBeforeSeal": {
+        "changes": {
+          "writeUncertain": true
+        },
+        "disposition": "UNSEALED_NO_RESTART",
+        "markers": [
+          "FORWARD"
+        ],
+        "stage": "renewal"
+      },
+      "writeUnknownSealed": {
+        "changes": {
+          "writeUncertain": true
+        },
+        "disposition": "LOCAL_PURGE_ONLY",
+        "markers": [
+          "FORWARD",
+          "PURGE.ready"
+        ],
+        "stage": "renewal"
+      }
+    },
+    "cleanupReplay": false,
+    "externalActionAuthorized": false,
+    "forwardReplay": false,
+    "limits": {
+      "build": "Independent closeout precedes purge. Require identical prefix, independent result and cleanup-only suffix.",
+      "credential": "Require leader reaped and group absent. Preserve the SDK cache and authenticated completion marker.",
+      "exit": "Supervisor must verify return, process group absence and matching output before sealing.",
+      "handoff": "Same reviewed binding, key, clock continuity, parent markers, owner and complete sealed ledger.",
+      "native": "Qualification and Build lack supervised dispatch. Claim consumption alone performs no action.",
+      "policy": "One forward claim and fresh reviewed observation. No purge or repeat observation.",
+      "purge": "Verified removal requires the sealed claim, matching inventory, worker exit and absent root.",
+      "reconciliation": "Preserve incomplete evidence for separate review. Local removal never proves provider success.",
+      "renewal": "Independent group absence is NOT_MEASURED. An uncertain write may have taken effect.",
+      "source": "operational_access.execute/recover, attended_recovery._step, integrated_dispatch._sealed",
+      "window": "Both clocks must fit the cleanup phase. Late removal cannot establish timely completion."
+    },
+    "stageOrder": [
+      "credential",
+      "renewal",
+      "BUILD_QUALIFY",
+      "policy",
+      "BUILD"
+    ],
+    "stages": {
+      "BUILD": {
+        "interruptedAfter": {
+          "BUILD_CLOSEOUT": "CLOSEOUT_CONSUMED_NO_PURGE_HANDOFF",
+          "BUILD_CLOSEOUT.ready": "NATIVE_CLOSEOUT_UNWIRED",
+          "FORWARD": "UNSEALED_NO_RESTART",
+          "PURGE": "PURGE_CONSUMED_RECONCILE",
+          "PURGE.ready": "NATIVE_PURGE_UNWIRED"
+        },
+        "markers": [
+          "FORWARD",
+          "BUILD_CLOSEOUT.ready",
+          "BUILD_CLOSEOUT",
+          "PURGE.ready",
+          "PURGE"
+        ],
+        "supervisedRecoverySource": null
+      },
+      "BUILD_QUALIFY": {
+        "interruptedAfter": {
+          "FORWARD": "UNSEALED_NO_RESTART",
+          "PURGE": "PURGE_CONSUMED_RECONCILE",
+          "PURGE.ready": "NATIVE_PURGE_UNWIRED"
+        },
+        "markers": [
+          "FORWARD",
+          "PURGE.ready",
+          "PURGE"
+        ],
+        "supervisedRecoverySource": null
+      },
+      "credential": {
+        "interruptedAfter": {
+          "FORWARD": "UNSEALED_NO_RESTART",
+          "PURGE": "PURGE_CONSUMED_RECONCILE",
+          "PURGE.ready": "LOCAL_PURGE_ONLY"
+        },
+        "markers": [
+          "FORWARD",
+          "PURGE.ready",
+          "PURGE"
+        ],
+        "supervisedRecoverySource": "operational_access.recover"
+      },
+      "policy": {
+        "interruptedAfter": {
+          "FORWARD": "REVIEW_EXISTING_OBSERVATION_ONLY"
+        },
+        "markers": [
+          "FORWARD"
+        ],
+        "supervisedRecoverySource": null
+      },
+      "renewal": {
+        "interruptedAfter": {
+          "FORWARD": "UNSEALED_NO_RESTART",
+          "PURGE": "PURGE_CONSUMED_RECONCILE",
+          "PURGE.ready": "LOCAL_PURGE_ONLY"
+        },
+        "markers": [
+          "FORWARD",
+          "PURGE.ready",
+          "PURGE"
+        ],
+        "supervisedRecoverySource": "operational_access.recover"
+      }
+    },
+    "status": "HOLD"
+  },
+  "modules": {
+    "activation_package.py": "a422e67522e8e5e3d85ba7c440c303f0bee160671d7fe62c38d1189fc8352dc8",
+    "activation_recovery.py": "09a82870c701bb915133f3358d256c3edfd7f8e1d64ccd97728f7d82acef6712",
+    "activation_timing.py": "1e7fcb42e0d5f509abf242f33f120c4d067b229e9179e1a04c81f33378db181e"
+  },
+  "nativeSources": {
+    "committedFiles": 52,
+    "externalActionAuthorized": false,
+    "firstRefusal": null,
+    "release": "DISABLED",
+    "restorationCheckout": "signmons-backend-r08-recovery",
+    "restorationFiles": 20,
+    "restorationLockSha256": "28f5e9ecb42c864a671c20cbc4217da1b5b3ef022441dc5ded06d8b0e7100880",
+    "sourcePinsSha256": "c5392ecadcb2174f38e579ec3db09e39288a99b7ccfaf82f8375e9e211ab95b0",
+    "status": "VERIFIED",
+    "validators": [
+      "contract.verify_local",
+      "authority.verify_sources",
+      "qualification.model.verify_local_manifest",
+      "qualification.model.verify_locked_sources"
+    ]
+  },
+  "policyReview": {
+    "cloudArtifacts": "RETAIN_REVIEWED_EXISTING_POLICY",
+    "permission": "serviceusage.services.use",
+    "principal": "serviceAccount:signmons-build@signmons.iam.gserviceaccount.com",
+    "priorObservationReusable": false,
+    "procedureSha256": "1064be90e6634dea422d73e507231f71b8b6ced1ea9390f04b4174f1909a4765",
+    "proposedRoles": {
+      "bucket": "roles/storage.objectViewer",
+      "conditionalProject": "projects/signmons/roles/SignmonsBuildQuotaUse",
+      "project": "roles/logging.logWriter",
+      "repository": "roles/artifactregistry.writer"
+    },
+    "requiredOwnerPermissions": {
+      "bucket": [
+        "storage.buckets.get",
+        "storage.buckets.getIamPolicy",
+        "storage.buckets.setIamPolicy",
+        "storage.objects.create",
+        "storage.objects.get"
+      ],
+      "identity": [
+        "iam.serviceAccounts.get",
+        "iam.serviceAccounts.actAs",
+        "iam.serviceAccounts.getAccessToken"
+      ],
+      "project": [
+        "cloudbuild.builds.create",
+        "cloudbuild.builds.get",
+        "cloudbuild.builds.list",
+        "cloudbuild.builds.update",
+        "resourcemanager.projects.getIamPolicy",
+        "resourcemanager.projects.setIamPolicy",
+        "serviceusage.services.use"
+      ],
+      "repository": [
+        "artifactregistry.repositories.get",
+        "artifactregistry.repositories.getIamPolicy",
+        "artifactregistry.repositories.setIamPolicy",
+        "artifactregistry.dockerimages.get",
+        "artifactregistry.tags.list",
+        "artifactregistry.tags.get"
+      ]
+    },
+    "resource": "//cloudresourcemanager.googleapis.com/projects/signmons",
+    "termsSha256": "3be8d9e18aee63ddadbd184ce89a8f76fcd8005fd1ab74dc2e6e65c4e4698b30"
+  },
+  "priorSha256": "e3dd12d1d05b486fa45ad403c7b777c801e7c1f9553841d575cfde007f3f8b4b",
+  "providerCalls": 0,
+  "publishedInventory": {
+    "distinctPaths": 1330,
+    "installedVerified": false,
+    "publishedOnly": true,
+    "stages": {
+      "BUILD": {
+        "files": 1330,
+        "sha256": "51ea2381c0b5f73bdf929d91e4090c67c43c80403fa1067376ab914f8d8f2c62"
+      },
+      "BUILD_QUALIFY": {
+        "files": 878,
+        "sha256": "b2e31fb93750f7686c7b5a0d76fcdae2081b161e7aeacab6a2171be852a9826c"
+      },
+      "credential": {
+        "files": 1326,
+        "sha256": "1b82cbe0f491351a526591b5c2aa282bed7f42e121887f7b11f1088170e2ade3"
+      },
+      "renewal": {
+        "files": 882,
+        "sha256": "449ef88abe38f0bbe1db72532f2cf35027a87cdd7701661f5ff2e5f9ae912060"
+      }
+    }
+  },
+  "readyForAttendance": false,
+  "release": "DISABLED",
+  "reviewSha256": "6d8d43c5b9e6d8c474cac40f1e86e007145449db655780d2711cb1bd139a0954",
+  "reviewedSourceSha256": {
+    "attended_clock.py": "1bfe89b61858dcc54950ff91fe0c0ae7e1ca042a79a05318225c8c6d5ceae0d1",
+    "attended_operator.py": "464e259bc98a6f0bbb3657fb5ff937da4c7e77f92e03095c54ee5da25c86bc5f",
+    "attended_recovery.py": "89ed43e8c5818eb87e0f850aa7c8718bf949dd18d8f3463f31976aee6a05b186",
+    "corrected_access.py": "e1cd65bfed639a1b587f017f1af0a1a93ebbd225913e424c8aac6a315c5dd29e",
+    "corrected_credential.py": "6b89e17b66dce87c174d75c202e29d87501d84dd07be23c9261fdd3842f50b28",
+    "corrected_renewal.py": "d27eccbba5ed2a37a68a3f6b612f7822ee9c60f97d4b4d0c8c2607b4a52af66b",
+    "integrated_access.py": "52425a1832aa8819394a1ccd814293a1fbfb52391b75ecefd2f877ab903a9e77",
+    "integrated_dispatch.py": "c0eac6333cd946d0d0809f5482334348a0a388e0b71cd38d1e7b248e3120c5f4",
+    "integrated_records.py": "ac4907bb5bb906f941efd6f56c997e78e85f06f5b6b5115470f1a26794809512",
+    "integrated_worker.py": "5b19534854e32c6baaf648ba4918bdc1f8d52863c2a9c5145c0301633b632d34",
+    "operation_state.py": "f0a4d1766093459195fd8a2d7f835d8ea6ea5cae9a963ca1470d53d476f0fee1",
+    "operational_access.py": "6e680b624adcbe1b518c540b9fbaf1324cf2f77feb7fd9fe42e2fc1f10b477dd",
+    "operational_credential.py": "26a72ba5a67c6ea6fb434b9cc16892338a29993b22de9c4234e385b123556d13",
+    "operational_renewal.py": "46538ab8ccf0880de6aa1d7c4dce0d43943f746810ca80ee7736e141df179a06",
+    "review_controls.py": "95b3b3d4b087482938692f9d6f51bfe6ed4f581f98133ffbc549cf718d0b1ddc",
+    "stage_native.py": "443cedb96608f2f3f4d86afe1c562d4ba68911745b0fa0602ed814595d8203bf"
+  },
+  "session": null,
+  "stages": [
+    {
+      "action": "APPROVE_TR1_CREDENTIAL_RENEWAL_SDK_RETRY_CACHE_AND_CLEANUP",
+      "approval": null,
+      "completionGroup": [
+        "RESULT",
+        "PURGE"
+      ],
+      "decision": null,
+      "decisionGroup": [
+        "DECISION",
+        "APPROVAL",
+        "RESPONSE"
+      ],
+      "dispatchAvailable": false,
+      "limits": {
+        "cli": 1,
+        "conditionalCacheReads": 1,
+        "directHttps": 0,
+        "providerResourceRequests": 0,
+        "remoteSql": 0,
+        "retry": 0
+      },
+      "modes": [
+        "forward",
+        "purge"
+      ],
+      "oneUse": true,
+      "priorStage": null,
+      "proposedAllowanceUsd": 0,
+      "requestSha256": "4a410767d56f5226e664536d19b517ce0e2e24bf3d8d8b13151c46c2cb07c616",
+      "required": [
+        "accountBinding",
+        "attendedThroughCleanup",
+        "freshEvidence",
+        "freshSourceReview",
+        "noOverlap",
+        "operation",
+        "owner",
+        "reviewDigest",
+        "session",
+        "window"
+      ],
+      "retry": false,
+      "route": "DISABLED_CREDENTIAL",
+      "stage": "credential"
+    },
+    {
+      "action": "APPROVE_EXACT_IT1_RENEWAL_ONCE",
+      "approval": null,
+      "completionGroup": [
+        "RESULT",
+        "PURGE"
+      ],
+      "decision": null,
+      "decisionGroup": [
+        "DECISION",
+        "APPROVAL",
+        "RESPONSE"
+      ],
+      "dispatchAvailable": false,
+      "limits": {
+        "directHttps": 9,
+        "ownerCliCalls": 2,
+        "policyWrites": 1,
+        "roleWrites": 0,
+        "serviceAccountTokens": 0,
+        "settleSeconds": 420
+      },
+      "modes": [
+        "forward",
+        "purge"
+      ],
+      "oneUse": true,
+      "priorStage": "credential",
+      "proposedAllowanceUsd": 0,
+      "requestSha256": "0766d43d83628d5b9bda10810779bb7e5223f202cc5c6b06263ce6a5c884bbc5",
+      "required": [
+        "credentialPurge",
+        "credentialResult",
+        "expiry",
+        "freshEvidence",
+        "operation",
+        "owner",
+        "policyDelta",
+        "predecessorMatch",
+        "reviewDigest",
+        "session",
+        "window"
+      ],
+      "retry": false,
+      "route": "DISABLED_RENEWAL",
+      "stage": "renewal"
+    },
+    {
+      "action": "APPROVE_EXACT_SA1_BUILD_QUALIFY",
+      "approval": null,
+      "completionGroup": [
+        "RESULT",
+        "PURGE",
+        "RECEIPT"
+      ],
+      "decision": null,
+      "decisionGroup": [
+        "DECISION",
+        "APPROVAL",
+        "RESPONSE"
+      ],
+      "dispatchAvailable": false,
+      "limits": {
+        "cache": 1,
+        "cli": 20,
+        "https": 40,
+        "sql": 0
+      },
+      "modes": [
+        "forward",
+        "purge"
+      ],
+      "oneUse": true,
+      "priorStage": "renewal",
+      "proposedAllowanceUsd": 0,
+      "requestSha256": "20c24db6c69a05092876b01dbd8c90fb13b29fcb7b7dcb25513c741ec21b085c",
+      "required": [
+        "buildTarget",
+        "credentialHorizon",
+        "freshEvidence",
+        "inventory",
+        "operation",
+        "owner",
+        "renewalPurge",
+        "renewalReadback",
+        "reviewDigest",
+        "session",
+        "window"
+      ],
+      "retry": false,
+      "route": "NATIVE_INSPECTION_ONLY",
+      "stage": "BUILD_QUALIFY"
+    },
+    {
+      "action": "APPROVE_READ_ONLY_POLICY_AND_CLEANUP_ACCESS_ONCE",
+      "approval": null,
+      "completionGroup": [
+        "RESULT"
+      ],
+      "decision": null,
+      "decisionGroup": [
+        "DECISION",
+        "APPROVAL",
+        "RESPONSE"
+      ],
+      "dispatchAvailable": false,
+      "limits": {
+        "permission": "serviceusage.services.use",
+        "readOnly": true,
+        "requirements": {
+          "cleanup": "REQUIRE_VERIFICATION_BEFORE_GRANTS",
+          "cleanupAuthorityReviewed": null,
+          "ownerRefreshOnce": true,
+          "visibility": "COMPLETE_ALLOW_DENY_NO_CONFLICT"
+        }
+      },
+      "modes": [
+        "forward"
+      ],
+      "oneUse": true,
+      "priorStage": "BUILD_QUALIFY",
+      "proposedAllowanceUsd": 0,
+      "requestSha256": "b65875219a408025534e5660f367a23e88fdab0af9f4569b4e4756f198967a28",
+      "required": [
+        "freshEvidence",
+        "operation",
+        "owner",
+        "principalAndPermission",
+        "qualificationPurge",
+        "qualificationReceipt",
+        "readScope",
+        "reviewDigest",
+        "session",
+        "window"
+      ],
+      "retry": false,
+      "route": "HUMAN_OBSERVATION_REQUIRED",
+      "stage": "policy"
+    },
+    {
+      "action": "APPROVE_EXACT_SA1_BUILD",
+      "approval": null,
+      "completionGroup": [
+        "RESULT",
+        "INDEPENDENT",
+        "PURGE"
+      ],
+      "decision": null,
+      "decisionGroup": [
+        "DECISION",
+        "APPROVAL",
+        "RESPONSE"
+      ],
+      "dispatchAvailable": false,
+      "limits": {
+        "cache": 2,
+        "cli": 40,
+        "https": 220,
+        "sql": 0
+      },
+      "modes": [
+        "forward",
+        "closeout",
+        "purge"
+      ],
+      "oneUse": true,
+      "priorStage": "policy",
+      "proposedAllowanceUsd": 1,
+      "requestSha256": "8be8b4452cdc13477cfda204fd531680b43ad409b937d2136bf45dde09eaa49b",
+      "required": [
+        "cleanupRights",
+        "costDecision",
+        "currentQualification",
+        "freshEvidence",
+        "inputs",
+        "noOverlap",
+        "operation",
+        "owner",
+        "remainingTime",
+        "requestTemplate",
+        "retentionReview",
+        "reviewDigest",
+        "session",
+        "target",
+        "visibility",
+        "window"
+      ],
+      "retry": false,
+      "route": "NATIVE_INSPECTION_ONLY",
+      "stage": "BUILD"
+    }
+  ],
+  "status": "HOLD",
+  "timing": {
+    "actualDurationsKnown": false,
+    "arithmeticFit": true,
+    "constraints": [
+      "Seconds relative to credential start. Deadlines and purge openings use the latest admissible start.",
+      "Both clocks must lie inside the same half-open window, with at most 2 seconds of drift.",
+      "Prior verified completion < approval <= recording. Start + 59 <= approval + 600.",
+      "Credential coverage must extend strictly past 3060. Entry windows last 60 seconds.",
+      "Only confirmed access purge before cleanupEnd can advance. Later local removal still requires reconciliation.",
+      "Publish before start except policy. Policy publication and verification share the entry minute.",
+      "Renewal starts at max(300, recording + 120). Preliminary checks before min(start + 240, 850).",
+      "Write before 900. Acknowledgment + 420 + 30 < 1500. Verify before 1500.",
+      "720 <= renewal purge < 1560. Qualification starts at max(purge + 360, recording + 120).",
+      "Qualification start + 1080 <= 3060 and qualification start + 1080 + 360 <= 3420.",
+      "Policy recording + 60 <= 3300. Policy verified < Build approval. 3000 <= Build approval <= recording <= 3300.",
+      "Build entry + 1000 < 4620. Primary exit, handoff and independent entry all before 6480.",
+      "Independent exit before 6840. Purge after cutoff and before 6900. No borrowing from cleanup.",
+      "If the remaining review, work or cleanup cannot fit, stop forward action and retain required cleanup."
+    ],
+    "credentialAttendanceFrom": -120,
+    "externalActionAuthorized": false,
+    "handoffs": {
+      "BUILD": {
+        "afterLastSuccess": 3299,
+        "extraWholeSecondsAfterStrictOrder": 0,
+        "secondsToLatestRecord": 1
+      },
+      "BUILD_QUALIFY": {
+        "afterLastSuccess": 1559,
+        "extraWholeSecondsAfterStrictOrder": 300,
+        "secondsToLatestRecord": 301
+      },
+      "policy": {
+        "afterLastSuccess": 3059,
+        "extraWholeSecondsAfterStrictOrder": 180,
+        "secondsToLatestRecord": 181
+      },
+      "renewal": {
+        "afterLastSuccess": 179,
+        "extraWholeSecondsAfterStrictOrder": 300,
+        "secondsToLatestRecord": 301
+      }
+    },
+    "limitsOnly": true,
+    "stages": {
+      "BUILD": {
+        "approvalFloor": 3000,
+        "attendanceEnd": 7200,
+        "attendanceExtraBeyondRequiredTail": 0,
+        "cleanupEndExclusive": 6840,
+        "closeoutAndPurgeReserve": 420,
+        "closeoutFirst": 3480,
+        "closeoutStopExclusive": 6480,
+        "cutoffExclusive": 4620,
+        "earliestApprovalAtLatestHandoff": 3300,
+        "earliestStart": 3420,
+        "entryStopExclusive": 3480,
+        "extraWholeSecondsBeforeSubmissionCutoff": 140,
+        "grantExpiry": 6960,
+        "grantTail": 60,
+        "handoffAfterLastPrimarySecond": 0,
+        "independentReserve": 360,
+        "lastSuccess": 6899,
+        "latestApproval": 3300,
+        "latestRecord": 3300,
+        "latestStart": 3420,
+        "normalEndExclusive": 6480,
+        "purgeEndExclusive": 6900,
+        "purgeFirst": 4621,
+        "purgeReserve": 60,
+        "submissionReserve": 1000,
+        "workEndExclusive": 6120
+      },
+      "BUILD_QUALIFY": {
+        "cleanupEndExclusive": 3000,
+        "coverageSlackAtLatestStart": 0,
+        "coverageThrough": 3060,
+        "cutoffExclusive": 2040,
+        "earliestApprovalAtLatestHandoff": 1560,
+        "earliestStart": 1080,
+        "entryStopExclusive": 2040,
+        "gapSlackAtLatestStart": 0,
+        "lastSuccess": 3059,
+        "latestApproval": 1860,
+        "latestRecord": 1860,
+        "latestStart": 1980,
+        "latestStartMinusMinimumStartAfterLastRenewal": 61,
+        "normalEndExclusive": 3000,
+        "normalSecondsFromStart": 1020,
+        "purgeEndExclusive": 3060,
+        "purgeFirst": 2041,
+        "purgeSecondsFromStart": 1080,
+        "workEndExclusive": 2880,
+        "workSecondsFromStart": 900
+      },
+      "credential": {
+        "cleanupEndExclusive": 180,
+        "cutoffExclusive": 60,
+        "earliestApprovalAtLatestHandoff": -541,
+        "earliestStart": 0,
+        "entryStopExclusive": 60,
+        "extraWholeSecondsAfterLatestEntryAndWork": 49,
+        "lastSuccess": 179,
+        "latestApproval": -120,
+        "latestRecord": -120,
+        "latestStart": 0,
+        "normalEndExclusive": 180,
+        "purgeEndExclusive": 240,
+        "purgeFirst": 60,
+        "workEndExclusive": 180
+      },
+      "policy": {
+        "cleanupEndExclusive": 3300,
+        "cutoffExclusive": 3300,
+        "earliestApprovalAtLatestHandoff": 3060,
+        "earliestStart": 1142,
+        "entryStopExclusive": 3300,
+        "lastFinishAllowingSeparateApprovalAndRecordSeconds": 3298,
+        "lastSuccess": 3299,
+        "latestApproval": 3240,
+        "latestRecord": 3240,
+        "latestStart": 3240,
+        "normalEndExclusive": 3300,
+        "publicationAndVerificationSharedSeconds": 60,
+        "purgeEndExclusive": null,
+        "purgeFirst": null,
+        "qualificationPurgeToBuildRecord": 241,
+        "workEndExclusive": 3300
+      },
+      "renewal": {
+        "cleanupEndExclusive": 1560,
+        "cutoffExclusive": 900,
+        "earliestApprovalAtLatestHandoff": 180,
+        "earliestPurgeForQualification": 720,
+        "earliestStart": 300,
+        "entryStopExclusive": 660,
+        "lastSuccess": 1559,
+        "latestApproval": 480,
+        "latestRecord": 480,
+        "latestStart": 600,
+        "minimumSettle": 420,
+        "normalEndExclusive": 1500,
+        "preliminaryStopExclusive": 840,
+        "purgeEndExclusive": 1620,
+        "purgeFirst": 660,
+        "workEndExclusive": 1500,
+        "writeReserveExtraAtLatestEntry": 0
+      }
+    },
+    "status": "HOLD"
+  },
+  "toolCommit": "0a1e6261b257cd28288d006642678f87eb693a1f"
+}
