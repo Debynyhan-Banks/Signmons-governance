@@ -1,0 +1,60 @@
+{
+  "approvedSpendUsd": 0,
+  "authentication": "AUTH_OUTCOME_UNKNOWN",
+  "committedProofDecisions": 5,
+  "disposableStateRemoved": true,
+  "execution": "PROOF_ONLY",
+  "externalActionAuthorized": false,
+  "governanceInput": "bc94c24d41a4247a3f577917efcfee949450b440",
+  "independentPurges": 4,
+  "modules": {
+    "operation_access.py": "21dd8f3985bb0e9bdb59ff578e949358c0b8621343e8fa15d38eef22ea408e86",
+    "operation_build.py": "553c846b6e89c2bcacd214c6e930fc65bbd132965ae83d39827c64ee905ebfd4",
+    "operation_entry.py": "e0df4254691cb2317a9c5f1f375d155cf3cfbddf2944c0bd598d38cb62b46917",
+    "operation_state.py": "f0a4d1766093459195fd8a2d7f835d8ea6ea5cae9a963ca1470d53d476f0fee1",
+    "operation_worker.py": "95a6f99952b9b8f69a6bc33c489375508a9e2eb92b05173aae7d5e549de81ffb"
+  },
+  "proofReadback": {
+    "grantsAbsent": true,
+    "registryDigestVerified": true,
+    "sourceVerified": true
+  },
+  "providerCalls": 0,
+  "release": "DISABLED",
+  "reviewSha256": "6d8d43c5b9e6d8c474cac40f1e86e007145449db655780d2711cb1bd139a0954",
+  "routes": {
+    "BUILD": {
+      "cleanup": "BUILT",
+      "finished": 4655,
+      "purged": 6365,
+      "status": "BUILD_AWAITING_INDEPENDENT"
+    },
+    "BUILD_QUALIFY": {
+      "cleanup": "QUALIFICATION_PURGED",
+      "finished": 2017,
+      "purged": 2857,
+      "status": "BUILD_PREREQUISITES_QUALIFIED"
+    },
+    "credential": {
+      "cleanup": "LOCAL_ROOT_PURGED_AND_ABSENCE_VERIFIED",
+      "finished": 72,
+      "purged": 150,
+      "status": "VALID_THROUGH_CUTOFF"
+    },
+    "policy": {
+      "finished": 2951,
+      "status": "POLICY_VERIFIED"
+    },
+    "renewal": {
+      "cleanup": "LOCAL_ROOT_PURGED_AND_ABSENCE_VERIFIED",
+      "finished": 1001,
+      "purged": 1418,
+      "status": "REPAIR_VERIFIED"
+    }
+  },
+  "simulatedSubmissions": 1,
+  "source": "572bb3bc1f813c4428f68cda0534e260ca8eb3ef",
+  "status": "HOLD",
+  "toolCommit": "0a1e6261b257cd28288d006642678f87eb693a1f",
+  "workerProcesses": 9
+}
