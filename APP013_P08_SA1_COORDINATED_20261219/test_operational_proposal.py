@@ -10,6 +10,15 @@ sys.path.insert(0, str(HERE))
 import operational_proposal as op
 
 BACKEND = HERE.parent.parent / 'signmons-backend-r08-recovery'
+PROGRESS_RULES = (
+    'Before work and at handoff', 'next observable result', 'first unproven step',
+    'evidence that would change the decision', 'last two engineering checkpoints',
+    'across sessions and branches', 'local fixes from connected evidence and owner acceptance',
+    'blocker and evidence are unchanged', 'skip repeat work',
+    'no authorized action that can change the result', 'report once and stop',
+    'without another packet, commit or approval prompt', 'without connected progress',
+    'exact resolution', 'resume only that scope',
+)
 
 
 def agreement(docs):
@@ -18,7 +27,8 @@ def agreement(docs):
         block = [line for line in text.splitlines() if line.startswith('- One lead resolves')]
         op.need(len(block) == 1, 'LEAD')
         rules = text[text.index(block[0]):].split('\n\n', 1)[0]
-        for term in ('every approved local change within the sole Now ticket', 'one card',
+        for term in (*PROGRESS_RULES,
+                     'every approved local change within the sole Now ticket', 'one card',
                      'two parallel implementers and one independent tester',
                      'exclusive file ownership', 'implementation work concurrently',
                      'tester who did not implement the change', 'combined result',
@@ -51,7 +61,8 @@ class TestProposal(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'DRIFT'):
             agreement([*docs[:-1], docs[-1].replace('exclusive file ownership',
                                                     'exclusive file ownership or shared writes')])
-        for term in ('exclusive file ownership', 'two parallel implementers',
+        for term in (*PROGRESS_RULES,
+                     'exclusive file ownership', 'two parallel implementers',
                      'tester who did not implement the change', 'any fallback reason',
                      'Multiagent development is mandatory',
                      'report the blocker and hold completion',

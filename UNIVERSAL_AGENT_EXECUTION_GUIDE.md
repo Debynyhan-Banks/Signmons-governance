@@ -1,79 +1,42 @@
 # Universal Agent Execution Guide
 
-Purpose: provide one copy-paste protocol you can use with any chatbot/coding agent.
-
-## Copy-Paste Starter Prompt
+## Starter prompt
 
 ```txt
-Work in the paired Signmons repositories for this assignment.
+Work in the paired Signmons repositories. Follow both AGENTS.md files,
+governance SYSTEM_OF_RECORD.md and AI_WORKFLOW_RULES.md. Fetch both origins.
+Verify branches, ancestry, revisions and local changes. Set SIGNMONS_GOVERNANCE_REPO
+and SIGNMONS_BACKEND_REPO to the resolved roots. Preserve edits and pins.
 
-Read AGENTS.md in each checkout. Use the focused governance SYSTEM_OF_RECORD.md
-and GLOBAL_EXECUTION_POINTER.md. Verify the repository names, branches, commit
-ancestry, HEADs and local changes against the approved checkpoint. Set
-SIGNMONS_GOVERNANCE_REPO and SIGNMONS_BACKEND_REPO to those resolved roots.
-Keep user changes and pin restrictions intact.
+Reconcile GLOBAL_EXECUTION_POINTER.md, boards, handoffs, the Now ticket,
+current card, execution contract, relevant DATA_CONTRACTS.md and receipts.
+Resolve differences in section, stage, substage, authority or evidence.
+Consult product, marketing, screen, route, CTA and backlog references
+only when relevant to the work or a conflict.
 
-Follow the session-start contract in AI_WORKFLOW_RULES.md, including the product,
-marketing, screen, route, CTA, backlog and quality documents. Read both boards,
-handoffs, the active ticket and the current section card. Reconcile ticket,
-section, stage, substage, authority and next result before feature work.
+- One lead resolves both focused worktrees and compares each fetched origin/<branch> to HEAD. Work on one card.
+- Before work and at handoff, name the next observable result, first unproven step and evidence that would change the decision. Compare the last two engineering checkpoints across sessions and branches. Separate local fixes from connected evidence and owner acceptance.
+- If the blocker and evidence are unchanged, skip repeat work. With no authorized action that can change the result, report once and stop without another packet, commit or approval prompt. After two consecutive checkpoints without connected progress, stop further engineering and escalate to Debynyhan Banks with evidence, alternatives and the smallest decision. Tests, documents, renaming and reviews cannot reset the count. Record the owner’s exact resolution and resume only that scope.
+- Complete approved local work through verification without repeated approval prompts. No moving finish lines or standalone rehearsals without evidence of an acceptance blocker. Require demonstrated failure of existing controls and prior owner approval for a new security subsystem.
+- Multiagent development is mandatory for every approved local change within the sole Now ticket. Assign two parallel implementers and one independent tester when divisible. Give writers exclusive file ownership and run implementation work concurrently. Otherwise use one writer or sequence assignments. Use disposable synthetic data.
+- Reserve a tester who did not implement the change. Test the combined result and repeat affected checks after fixes. If independent testing is unavailable, report the blocker and hold completion. Record assignments, checks and any fallback reason. Only the lead updates handoffs, reviews all diffs, verifies required gates and makes authorized commits and pushes.
+- Use stripe-best-practices or stripe-docs for Stripe integration or API questions. No concurrent live workers. End delegation before live work. Keep every required live decision separate.
 
-- One lead resolves both worktrees from the current assignment and governance pointer. Fetch and compare each focused branch with its explicit `origin/<branch>` even when no upstream is configured. Resolve drift before assigning work.
-- Multiagent development is mandatory for every approved local change within the sole Now ticket. Use one integration lead, two parallel implementers and one independent tester when work is divisible. Keep everyone on one card.
-- Give each implementer a concrete deliverable, exclusive file ownership, agreed interfaces and focused checks. Assign independent implementation work concurrently whenever possible. Analysis alone does not fulfill an implementation assignment. Each implementer reports changed files, checks and unresolved risks to the lead.
-- Reserve a tester who did not implement the change. The tester prepares cases during implementation, then runs relevant positive, negative and regression checks on the combined result. Report commands, results and blockers to the lead. After fixes, repeat affected checks against the final integration.
-- For indivisible changes, use one writer and a separate independent tester. If constrained, sequence assignments while preserving independent review. If independent testing is unavailable, report the blocker and hold completion. Record assignments, verification, limitations and any fallback reason in the handoff. Never present self-review as independent.
-- Use synthetic data and isolated, disposable test outputs. Workers must leave shared state, credentials, locks, provider systems and customer data untouched. For Stripe integration or API questions, use the relevant `stripe-best-practices` or `stripe-docs` skill within the approved access limits. A skill grants no authority.
-- The lead reviews each diff and verifies evidence against the exact sources, dependencies, environment and command. Cite matching prior evidence as historical. Rerun affected checks and all required gates on the integrated result. Only the lead updates handoffs, commits or pushes when authorized.
-- Escalate conflicts, scope changes and missing authority to the lead. Continue independent authorized work and ask the owner only for unresolved decisions. No concurrent live workers. End all delegated tasks before any separately authorized live session. Preserve each approval, timing, cleanup, cost and release constraint.
-- Complete routine implementation and verification within one owner-approved local package without repeated approval prompts. Fix its observable connected objective, acceptance criteria and exit tests before coding. Reuse verified work. No moving finish lines or standalone rehearsal cycles without evidence of an acceptance blocker. A new security subsystem requires a demonstrated failure of existing controls and an approved change request before implementation.
-- Before starting and at each handoff, compare the last two completed engineering checkpoints on this objective, across branches and sessions. Cite the connected evidence gained or record none. After two consecutive checkpoints without progress on the connected journey, stop further engineering and escalate to Debynyhan Banks with the blocker, alternatives and smallest decision. Tests, documentation, source preparation and renamed tasks cannot reset the count. Record the owner’s resolution and its exact scope before resuming. Stop again at the approved finish or any unresolved material blocker.
-- Prepare static reviews together. Use on-demand starts only within the reviewed timing rules and after fresh evidence confirms enough time through independent cleanup. Keep every required live decision separate. Never convert a local approval, time estimate or completed rehearsal into connected authority.
+Keep the approved scope. Preserve timing, cleanup, cost and release limits.
+Confirm a usable entry and time through independent cleanup before requesting
+attendance. Reviews, skills, tests and old decisions grant no live authority.
 
-- Execute only the current Now ticket.
-- No scope expansion.
-- Finish routine steps within the approved card. Keep separately authorized
-  commits focused and retain each required evidence commit.
-- Do not infer permission from a review, checkpoint, historical approval or test.
-- Run required gates and show evidence.
-- Update SESSION_HANDOFF.md at end.
-- Report: files changed, why, tests, risks, exact commit message.
+For changed work, run applicable gates, update SESSION_HANDOFF.md once and
+report files, rationale, evidence, risks and next result. Include exact commit
+messages and hashes when authorized. Preserve separate evidence commits.
+Move the ticket only after full acceptance and approved promotion.
 ```
 
-## Session Workflow (Strict)
+## Checks for changed work
 
-1. Verify global pointer and repo board alignment.
-2. Confirm exactly one `Now` ticket.
-3. Implement only that ticket.
-4. Run required gates.
-5. Capture evidence artifacts.
-6. Move ticket state only after evidence passes.
+Use the paired baseline, consistency, governance, architecture and whitespace commands in `AGENTS.md`. Apply `QUALITY_GATES.md` for the affected work. Documentation alone uses documentation, architecture and whitespace checks.
 
-## Mandatory Commands By Repo
-
-### Governance
-
-- `node scripts/frozen-baseline-check.mjs`
-- `SIGNMONS_BACKEND_REPO="${SIGNMONS_BACKEND_REPO:?}" node scripts/docs-consistency-check.mjs`
-- `node --test scripts/frozen-baseline-check.test.mjs scripts/execution-placement.test.mjs scripts/intelligence-alignment-check.test.mjs`
-
-### Frontend
-
-- `npm run -s build`
-- `npm run -s lint`
-- `npm test -- --runInBand`
-
-### Backend
-
-- `SIGNMONS_GOVERNANCE_REPO="${SIGNMONS_GOVERNANCE_REPO:?}" node scripts/check-governance-baseline.mjs`
-- `npm run -s build`
-- `npm test -- --runInBand`
-- `npm run -s arch:check`
-
-## Non-Negotiable Constraints
-
-- No dead CTA links on public pages.
-- Contact conversion must persist to backend (email minimum).
-- Demo conversion must run live API flow.
-- Docs must not contradict `SYSTEM_OF_RECORD.md`.
-- Superseded docs/tickets must be archived in the same PR.
+- Frontend changes — `npm run -s build`, `npm run -s lint`, `npm test -- --runInBand`.
+- Backend changes — `npm run -s build`, `npm test -- --runInBand`, `npm run -s arch:check` and applicable lint.
+- Public conversion changes — verify working CTA links, backend contact persistence including email at minimum, and the demo’s live API flow under separate authority.
+- Archive superseded documents and tickets in the same PR.
