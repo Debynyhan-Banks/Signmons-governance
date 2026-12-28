@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-28",
+  "stage": "APP-013 / 3A / P08 / SA1",
+  "sourceParents": {
+    "governance": "8c1a0003c02dd3349eb4e6e0496ac914655bdcc6",
+    "backend": "8de63fdfd29903295dffaef8ae16149e492ea824"
+  },
+  "sha256": {
+    "local_operator.py": "fe406f768ef75c2b7a66e220dc73f43ecb643bf9ed48dc8a49719182605a894f",
+    "operator_history.py": "64a57b8efa7f120cef0e1e79fbe0c4392008b9c9038d25ef2186938185c01016",
+    "local_native.py": "a96247a4dfd7830e21ab41a9ddb28112d1024859cd381bb1fe90607a4d8fe227",
+    "test_local_operator.py": "f9a800174b8cdd3cbb4095d85602d4c2f74cde6e506f069b76f26ae6cd05587d",
+    "test_operator_history.py": "4eff06474a7e3b166fe47426349b2b0cf61cc4f77dd47650300552d332c5c839",
+    "timing-review.mjs": "aca8a07f11e3a9ecce87317cb02c0da382268ccd144bd612f798931f8de87e87",
+    "timing-review.test.mjs": "0bfbfaa8b92da06c4aba0a3652eafaf32cb91462e91b047b7922da94fce75845"
+  },
+  "synthetic": {
+    "approvedSpendUsd": 0,
+    "authentication": "AUTH_OUTCOME_UNKNOWN",
+    "disposableRootsAbsent": true,
+    "disposalMs": 9,
+    "elapsedMs": 60420,
+    "execution": "SYNTHETIC_ONLY",
+    "externalActionAuthorized": false,
+    "groups": 5,
+    "historyGitCalls": 196,
+    "providerCalls": 0,
+    "records": 27,
+    "release": "DISABLED",
+    "setupMs": 9040,
+    "simulatedSubmissions": 1,
+    "stages": {
+      "BUILD": {
+        "archiveMs": 9715,
+        "elapsedMs": 13604,
+        "gitCalls": 33,
+        "handoffMs": {
+          "closeout": 6,
+          "purge": 7
+        },
+        "phaseMs": {
+          "closeout": 312,
+          "forward": 517,
+          "purge": 314
+        },
+        "publicationMs": 378,
+        "sourceMs": 1315,
+        "throughDecisionMs": 2204
+      },
+      "BUILD_QUALIFY": {
+        "elapsedMs": 2269,
+        "gitCalls": 33,
+        "handoffMs": {
+          "purge": 4
+        },
+        "phaseMs": {
+          "forward": 172,
+          "purge": 171
+        },
+        "publicationMs": 288,
+        "sourceMs": 1414,
+        "throughDecisionMs": 1621
+      },
+      "credential": {
+        "elapsedMs": 2186,
+        "gitCalls": 36,
+        "publicationMs": 315,
+        "sourceMs": 1425,
+        "throughDecisionMs": 1647
+      },
+      "policy": {
+        "elapsedMs": 30833,
+        "gitCalls": 33,
+        "observationAvailableMs": 53440,
+        "observationMs": 29004,
+        "publicationMs": 269,
+        "remainingMs": 29167,
+        "sourceMs": 1349,
+        "throughDecisionMs": 1557
+      },
+      "renewal": {
+        "elapsedMs": 2313,
+        "gitCalls": 36,
+        "publicationMs": 287,
+        "sourceMs": 1595,
+        "throughDecisionMs": 1823
+      }
+    },
+    "status": "HOLD",
+    "terminalReadback": true
+  },
+  "independentTerminalSimulation": {
+    "elapsedMs": 32106,
+    "setupMs": 9345,
+    "policyMs": 2657,
+    "answerMs": 756,
+    "policyRemainingMs": 57343,
+    "archiveMs": 9020,
+    "closeoutMs": 328,
+    "purgeMs": 311,
+    "historyGitCalls": 196,
+    "groups": 5,
+    "records": 27,
+    "terminalReadback": true,
+    "disposableRootsAbsent": true,
+    "simulatedSubmissions": 1,
+    "providerCalls": 0,
+    "approvedSpendUsd": 0
+  },
+  "connectedEvidence": null,
+  "acceptanceChanged": false
+}
