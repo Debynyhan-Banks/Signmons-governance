@@ -1,4 +1,4 @@
-"""Disabled attended credential and renewal sources. Only static review is available."""
+"""Credential and renewal workers for a single supervised decision."""
 import fcntl
 import json
 import os
@@ -10,6 +10,8 @@ import time
 HERE = Path(__file__).resolve().parent
 if __name__=='__main__':
     sys.path.insert(0,str(HERE))
+import attended_activation as admission
+import reviewed_sources as sources
 import corrected_access as previous
 from corrected_access import a, access, digest, encode, h, need, supervisor, _reader
 
@@ -22,7 +24,9 @@ STAGES = ('credential','renewal')
 
 
 def require_dispatch():
-    """No input, environment setting or recorded approval enables this revision."""
+    """No standalone worker, background automation, replay or recovery entry."""
+    if admission.allowed(sys._getframe(1).f_code):
+        return
     raise ValueError('DISPATCH_DISABLED')
 
 
@@ -45,7 +49,7 @@ def manifest():
         read(HERE.name+'/'+name)
     plans = a.load_inputs()[0]
     pins = {name:digest(_inventory(name,plans[name]['forward'])) for name in STAGES}
-    return dict(base=BASE,priorSha256=PRIOR,modules={k:digest((HERE/k).read_bytes()) for k in FILES},
+    return dict(base=BASE,priorSha256=PRIOR,modules={k:digest(sources.historical(k) if k==FILES[0] else (HERE/k).read_bytes()) for k in FILES},
                 toolCommit=NATIVE.COMMIT,inventory=pins,installationVerified=False,
                 stages=list(STAGES),release='DISABLED',status='HOLD',providerCalls=0,
                 externalActionAuthorized=False,session=None,approvedSpendUsd=0,
@@ -196,7 +200,7 @@ def _child():
     need(sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode and __debug__
          and Path.cwd()==NATIVE.ROOT,'ISOLATION')
     os.umask(0o077)
-    data = h._object(sys.stdin.buffer.read(65537))
+    data = admission.packet()
     a.require_fields(data,'session name mode head bindingSha256 key ledgerSha256')
     name,mode,key = data['name'],data['mode'],bytes.fromhex(data['key'])
     need(mode in ('forward','purge') and len(key)==32 and any(key),'CHILD')
@@ -204,6 +208,7 @@ def _child():
     need(sys.version_info[:3]==(3,14,2) and sys.platform=='darwin'
          and Path(sys.executable).resolve()==Path(sys.modules['transport'].PYTHON),'RUNTIME')
     need(data['head']==head and digest(task)==data['bindingSha256'],'CHANGED_INPUT')
+    admission.check_child(task)
     sys.path.insert(0,str(NATIVE.ROOT/NATIVE.SA1))
     gate = _clock(task)
     if mode=='forward':
@@ -227,11 +232,13 @@ def _spawn(session,task,mode,head,key,ledger=None):
     need(len(raw)<=65536,'SIZE')
     env = dict(NATIVE.ENV,HOME='/Users/debynyhanbanks',PATH='/usr/bin:/bin:/opt/homebrew/bin',
                LANG='en_US.UTF-8',PYTHONDONTWRITEBYTECODE='1')
-    start = gate('entry' if mode=='forward' else 'purge')
+    phase = 'entry' if mode=='forward' else 'purge'
+    gate(phase)
     with subprocess.Popen([sys.executable,'-IBS',str(HERE/'operational_access.py'),'--child'],
             env=env,cwd=NATIVE.ROOT,start_new_session=True,stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,stderr=subprocess.PIPE) as child:
-        result = supervisor._collect(child,raw,deadline-start)
+        admission.issue(child.pid,task,raw)
+        result = supervisor._collect(child,raw,deadline-gate(phase))
     need(result.pop('taskSha256')==digest(task) and result.pop('mode')==mode,'CHILD_RESULT')
     return result
 
@@ -304,6 +311,7 @@ def execute(session,name,key):
     require_dispatch()
     need(type(key) is bytes and len(key)==32 and any(key),'KEY')
     task,prior,head,_ = _resolve(session,name)
+    admission.match(session,task,key)
     gate = _clock(task)
     gate('entry')
     folder,root = _paths(task)
@@ -336,11 +344,11 @@ def recover(session,name,key):
 def main(args):
     need(sys.flags.isolated and sys.dont_write_bytecode and __debug__,'ISOLATION')
     if args==['--child']:
-        require_dispatch()
-        try:
-            _child()
-        except BaseException:
-            raise SystemExit(1) from None
+        with admission.child('operational_access.py'):
+            try:
+                _child()
+            except BaseException:
+                raise SystemExit(1) from None
         return
     need(args in (['--review'],['--check']),'DISPATCH_DISABLED')
     data = a.prior.op.planner.encode(manifest())
@@ -348,7 +356,7 @@ def main(args):
         sys.stdout.buffer.write(data)
     else:
         need(data==OUTPUT.read_bytes(),'DRIFT')
-        print('Operational sources match. Dispatch disabled. No session. HOLD.')
+        print('Historical access manifest and replacement pins verified. No session. HOLD.')
 
 
 if __name__=='__main__':

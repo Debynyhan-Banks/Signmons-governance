@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 if __name__=='__main__':
     sys.path.insert(0,str(HERE))
 import supervised_entry as s
+import reviewed_sources as sources
 import local_native
 from supervised_entry import a, h, need, digest, encode, previous, records, supervisor
 from operator_history import Snapshot
@@ -54,7 +55,11 @@ class Sources:
              and self.head==a.git('rev-parse','HEAD') and self._local()==self.local,'SOURCE_CHANGED')
         read = s._reader(HERE.parent,BASE)
         for path in self.paths:
-            read(path)
+            name = Path(path).name
+            if name in (s.FILES[0],s.activation.FILES[0],s.access.FILES[0]):
+                sources.historical(name)
+            else:
+                read(path)
         s.N._checkout(s.N.ROOT,s.N.COMMIT)
 
 

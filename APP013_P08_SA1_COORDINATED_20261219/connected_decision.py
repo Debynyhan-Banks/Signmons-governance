@@ -79,6 +79,96 @@ def _prior(session, name, previous, qualification):
         need(qualification is None, 'UNEXPECTED_RECEIPT')
 
 
+def _terms(name, plans, origin):
+    # Deliberately select only public identities, resources and ceilings.
+    # Native plans also hold paths, command vectors and large inventories.
+    build = plans['BUILD']['forward']
+    f = plans[name]['forward'] if name != 'policy' else build
+    cfg = build['request']
+    principal = f['ownerPrincipal'] if name in ('credential','renewal') else f['nativeInputs']['ownerPrincipal']
+    account = build['principal']
+    need(cfg['serviceAccount'].endswith('/'+account.removeprefix('serviceAccount:'))
+         and plans['renewal']['forward']['target'] == account.removeprefix('serviceAccount:')
+         and principal == plans['credential']['forward']['ownerPrincipal'], 'ACCOUNT')
+    lines = ['Owner account  '+principal]
+    if name == 'credential':
+        limits, times = f['limits'], f['relativeSeconds']
+        return lines + [
+            f"Up to {limits['cli']} CLI call and {limits['conditionalCacheReads']} conditional cache read. "
+            f"{limits['directHttps']} direct HTTPS calls. No IAM or resource changes.",
+            'The SDK may refresh below 55 minutes, retry internally and update its persistent cache.',
+            'Internal request count is unknown. Discard output and preserve the SDK cache.',
+            f"Confirm validity beyond origin + {times['validThrough']}s and cleanup before +{times['closeoutEnd']}s."]
+    lines.append('Build identity  '+account)
+    if name == 'renewal':
+        old = f['expectedPredecessor']
+        return lines + [
+            f"Replace only {old['condition']['title']} for {', '.join(old['members'])}.",
+            f"{f['role']} grants {', '.join(f['permissions'])} until {a.stamp(origin+f['relativeSeconds']['expiry'])}.",
+            f"At most {f['ownerCliCalls']} CLI, {f['directHttps']} direct HTTPS, {f['policyWrites']} policy write, "
+            f"{f['roleWrites']} role writes and {f['serviceAccountTokens']} service account tokens.",
+            f"Write before {a.stamp(origin+f['relativeSeconds']['writeBefore'])}. Allow {f['timing']['settle']}s to settle.",
+            f"Verify before {a.stamp(origin+f['relativeSeconds']['verifyBefore'])}. "
+            f"Finish cleanup before {a.stamp(origin+f['relativeSeconds']['cleanupEnd'])}.",
+            'An uncertain write can persist. No automatic rollback. SDK retries and cache updates may occur.']
+    lines.extend(['Project  '+cfg['serviceAccount'].split('/')[1], 'Bucket  '+cfg['bucket'], 'Repository  '+cfg['repository']])
+    checks = sum(len(permissions) for permissions in f['ownerPermissions'].values())
+    if name == 'policy':
+        return lines + [
+            'Check serviceusage.services.use on //cloudresourcemanager.googleapis.com/projects/signmons.',
+            f"One fresh read after claim. Confirm complete visibility and {checks} owner cleanup permissions.",
+            'Stop for unknowns, conflicting policy or missing evidence. No IAM edit or Build.',
+            f"Reply before recording + {60-RESERVE}s. Reserve {RESERVE}s for verified publication."]
+    limits, offsets = f['limits'], f['offsets']
+    lines += [
+        f"Up to {limits['cli']} CLI, {limits['https']} direct HTTPS, {limits['cache']} cache "
+        f"{'read' if limits['cache']==1 else 'reads'}, {limits['sql']} SQL.",
+        'SDK authentication, internal retries and persistent cache updates may occur.']
+    if name == 'BUILD_QUALIFY':
+        return lines + [
+            f"Read project, billing, services, storage, IAM, registry and {checks} owner permissions.",
+            'Read only. No provider changes or Build. Credential coverage applies only to qualification.',
+            f"Finish work before start + {offsets['workEnd']}s and purge before start + {offsets['purgeEnd']}s."]
+    roles = f['roles']
+    start = origin + plans['BUILD_QUALIFY']['forward']['timing']['buildAnchor']
+    return lines + [
+        'Check complete policy visibility and cleanup authority. Stop unless both are verified.',
+        f"Refresh owner once and verify {checks} permissions before edits. Allow {f['settleSeconds']}s to settle.",
+        f"Grant {roles['bucket']} across the bucket, {roles['repository']} on the repository",
+        f"and {roles['project']} on the project. These grants do not expire automatically.",
+        f"Grant {roles['conditionalProject']} from {a.stamp(start)} until {a.stamp(start+offsets['purgeEnd'])}.",
+        'Quota access can enable other activity. Expiry leaves the policy row.',
+        'Source commit  '+f['sourceCommit'],
+        f"One 600s Build identity token. Upload once, create only. Submit {cfg['submissions']} Build "
+        f"({cfg['options']['machineType']}, queue {cfg['queueTtl']}, timeout {cfg['timeout']}).",
+        f"Submit before {a.stamp(start+offsets['cutoff'])}. Cancel only the identified Build once if needed.",
+        f"Up to {f['maxForwardPolls']} forward polls. Primary exit before {a.stamp(start+offsets['normalEnd'])}.",
+        f"Independently verify digest and grant removal before {a.stamp(start+offsets['cleanupEnd'])}.",
+        f"Purge local files before {a.stamp(start+offsets['purgeEnd'])}.",
+        'Uncertain writes may persist. Retained source, images, logs and transfers can incur continuing costs.',
+        'The allowance cannot cap the invoice. No deployment or release.']
+
+
+def describe(shown):
+    """Render the exact human terms bound by reply(), without internal prompt or clock data."""
+    lines = [f"{shown['stage']} for {shown['owner']}   USD {shown['approvedAllowanceUsd']} allowance",
+             'Session  '+shown['session'], 'Operation  '+shown['operationId'],
+             'Build target  '+shown['targetOperationId']]
+    if shown['previousOperation'] is not None:
+        prior_stage = a.ORDER[a.ORDER.index(shown['stage'])-1]
+        lines.append('Check previous '+prior_stage+' operation  '+shown['previousOperation']+' completed at '+a.stamp(shown['prior']))
+    lines.extend(['Review  '+shown['review'], 'Request SHA-256  '+shown['requestSha256'], *shown['terms']])
+    if shown['origin'] is not None:
+        lines.append('Origin  '+a.stamp(shown['origin'])+'   Last recording second  '+a.stamp(shown['latestRecorded']))
+    lines.extend([shown['startRule']+'. Offsets in seconds. Entry lasts 60s.',
+                  'Recording uses the response time. Answer within 600s and before expiry. One operation. No retry.',
+                  'Confirm 122 minutes of sole attendance from credential approval'
+                  + (' through '+shown['reachableThrough'] if shown['origin'] is not None else '')+'.',
+                  'Stop for overlap, a mismatch or unverified evidence. No other action is approved.'])
+    need(all(line.isascii() and line.isprintable() for line in lines), 'DISPLAY')
+    return '\n'.join(lines)
+
+
 def _preview(session, name, inputs, previous, prior, qualification, origin, issued, mono, challenge):
     first, last = bounds(name, origin, prior)
     need(type(issued) is type(mono) is int and min(issued, mono) > 0
@@ -93,7 +183,12 @@ def _preview(session, name, inputs, previous, prior, qualification, origin, issu
     request = build['policy'] if name == 'policy' else plans[name]
     pin = summary['reviews'][name]['requestSha256']
     need(digest(request) == pin and digest(summary['reviews']) == summary['reviewSha256'], 'REQUEST')
-    preview = dict(owner=a.OWNER, session=session['session'], operationId=session['operations'][name],
+    # Displayed cross-stage resource identities must come from the same review.
+    need(all(digest(plans[k]) == summary['reviews'][k]['requestSha256']
+             for k in a.ORDER if k != 'policy'), 'DISPLAY_SOURCE')
+    previous_id = None if not previous else session['operations'][a.ORDER[a.ORDER.index(name)-1]]
+    preview = dict(terms=_terms(name, plans, origin), previousOperation=previous_id,
+        owner=a.OWNER, session=session['session'], operationId=session['operations'][name],
         targetOperationId=session['operations']['BUILD'], stage=name, action=a.ACTIONS[name],
         sessionSha256=digest(session), review=session['review'], reviewSha256=summary['reviewSha256'],
         requestSha256=pin, priorEvidenceSha256=digest(previous), prior=prior, origin=origin,

@@ -1,4 +1,4 @@
-"""One attended decision at a time. Only the disposable proof path is enabled."""
+"""One attended decision at a time. Entry restricted to the connected operator."""
 import os
 from pathlib import Path
 import subprocess
@@ -9,6 +9,8 @@ import time
 HERE = Path(__file__).resolve().parent
 if __name__=='__main__':
     sys.path.insert(0,str(HERE))
+import attended_activation as admission
+import reviewed_sources as sources
 import activation_package as activation
 import operational_access as access
 import supervised_native as native
@@ -26,13 +28,15 @@ N = access.NATIVE
 def manifest():
     read = _reader(HERE.parent,BASE)
     def source(name):
+        if name==activation.FILES[0]:
+            return sources.historical(name)
         return read(HERE.name+'/'+name)
     prior = source(activation.OUTPUT.name)
     need(digest(prior)==PRIOR and prior==a.prior.op.planner.encode(activation.manifest()),'ACTIVATION')
     for name in (*activation.FILES,*FIXTURES):
         source(name)
     return dict(base=BASE,priorSha256=PRIOR,toolCommit=N.COMMIT,
-                modules={name:digest((HERE/name).read_bytes()) for name in FILES},
+                modules={name:digest(sources.historical(name) if name==FILES[0] else (HERE/name).read_bytes()) for name in FILES},
                 order=list(a.ORDER),release='DISABLED',status='HOLD',authentication='AUTH_OUTCOME_UNKNOWN',
                 session=None,approvedSpendUsd=0,externalActionAuthorized=False,providerCalls=0)
 
@@ -68,7 +72,7 @@ def _child():
     need(sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode and __debug__
          and Path.cwd()==N.ROOT,'ISOLATION')
     os.umask(0o077)
-    data = h._object(sys.stdin.buffer.read(65537))
+    data = admission.packet()
     a.require_fields(data,'session name mode head key taskSha256')
     task,head,_ = _resolve(data['session'],data['name'])
     mode,key = data['mode'],bytes.fromhex(data['key'])
@@ -78,6 +82,7 @@ def _child():
     sys.path.insert(0,str(N.ROOT/N.SA1))
     need(sys.version_info[:3]==(3,14,2) and sys.platform=='darwin'
          and Path(sys.executable).resolve()==Path(sys.modules['transport'].PYTHON),'RUNTIME')
+    admission.check_child(task)
     result = native.run_external(task,mode,key)
     sys.stdout.buffer.write(encode(dict(result,taskSha256=digest(task),mode=mode)))
 
@@ -121,6 +126,7 @@ def _spawn(session,task,mode,key,head):
     with subprocess.Popen([sys.executable,'-IBS',str(HERE/'supervised_entry.py'),'--child'],
             cwd=N.ROOT,env=env,start_new_session=True,stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,stderr=subprocess.PIPE) as child:
+        admission.issue(child.pid,task,data)
         reply = supervisor._collect(child,data,max(0,remaining-(time.monotonic()-started)))
     need(reply.pop('taskSha256')==digest(task) and reply.pop('mode')==mode,'WORKER_OUTPUT')
     a.require_fields(reply,'resultSha256 handoff')
@@ -203,6 +209,7 @@ def _group(session,name,bundle):
 def _publication(session,task,key,rows=None):
     """Bind every committed predecessor to its private, authenticated completion group."""
     require_dispatch()
+    admission.match(session,task,key)
     b = task['binding']
     link = None
     with h._directory(_folder(b).parent,True) as fd:
@@ -230,18 +237,17 @@ def _publication(session,task,key,rows=None):
 
 
 def attended(session,name,key,observe=None):
-    """Future operator boundary. No external action can be enabled by arguments."""
+    """The policy decision uses the operator’s own terminal, never a callback."""
     require_dispatch()
     need(type(key) is bytes and len(key)==32 and any(key) and name in a.ORDER
-         and (callable(observe) if name=='policy' else observe is None),'ENTRY')
+         and name!='policy' and observe is None,'ENTRY')
     task,head,launch = _resolve(session,name)
+    admission.match(session,task,key)
     a.clock.check(name,task['window'],task['window']['recorded'],task['recordedNs'],'forward')
     if name!='credential':
         _publication(session,task,key)
     if name in access.STAGES:
         bundle = access.execute(session,name,key)
-    elif name=='policy':
-        bundle = records.policy_attended(session,observe,key)
     else:
         bundle = _native(session,task,key,head,launch)
     rows = _group(session,name,bundle)
@@ -422,11 +428,11 @@ def proof(source_ms):
 def main(args):
     need(sys.flags.isolated and sys.dont_write_bytecode and __debug__,'ISOLATION')
     if args==['--child']:
-        require_dispatch()
-        try:
-            _child()
-        except BaseException:
-            raise SystemExit(1) from None
+        with admission.child('supervised_entry.py'):
+            try:
+                _child()
+            except BaseException:
+                raise SystemExit(1) from None
         return
     need(args in (['--review'],['--check'],['--local-proof']),'LOCAL_ONLY')
     start = time.monotonic_ns()
@@ -442,7 +448,7 @@ def main(args):
         sys.stdout.buffer.write(a.prior.op.planner.encode(dict(result=result,measurements=metrics)))
         need(metrics['localHandoffsFit'],'LOCAL_TIMING')
     else:
-        print('Five-stage supervisor verified. Live dispatch disabled. HOLD.')
+        print('Historical supervisor manifest and replacement pins verified. No session. HOLD.')
 
 
 if __name__=='__main__':

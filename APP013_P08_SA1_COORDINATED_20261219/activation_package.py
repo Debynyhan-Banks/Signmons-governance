@@ -7,6 +7,7 @@ HERE = Path(__file__).resolve().parent
 if __name__=='__main__':
     sys.path.insert(0,str(HERE))
 
+import reviewed_sources as sources
 import activation_recovery as recovery
 import activation_timing as timing
 import operational_access as access
@@ -109,6 +110,8 @@ def manifest():
     records = a.Records(BASE)
     read = _reader(HERE.parent,BASE)
     def source(name):
+        if name==access.FILES[0]:
+            return sources.historical(name)
         return read(HERE.name+'/'+name)
     prior = source(access.OUTPUT.name)
     encode = a.prior.op.planner.encode
@@ -136,7 +139,7 @@ def manifest():
     return dict(base=BASE,priorSha256=PRIOR,reviewSha256=summary['reviewSha256'],
         applicationSource=summary['applicationSource'],toolCommit=native.COMMIT,
         nativeSources=verified,publishedInventory=inventory,reviewedSourceSha256=controls_sha,
-        modules={name:digest((HERE/name).read_bytes()) for name in FILES},
+        modules={name:digest(sources.historical(name) if name==FILES[0] else (HERE/name).read_bytes()) for name in FILES},
         policyReview=policy_review(read,f,t),stages=gates,timing=clock,interruption=interrupt,
         handoffSensitivity=[handoff_limits(clock['stages'],delay,delay) for delay in (1,30,60,120)],
         handoffDelaysMeasured=False,status='HOLD',release='DISABLED',authentication='AUTH_OUTCOME_UNKNOWN',
@@ -153,7 +156,7 @@ def main(args):
         sys.stdout.buffer.write(data)
     else:
         need(OUTPUT.read_bytes()==data,'PACKAGE_DRIFT')
-        print('Five decision gates checked. HOLD. No activation, session or dispatch.')
+        print('Historical decision package and replacement pins verified. HOLD. No session.')
 
 
 if __name__=='__main__':

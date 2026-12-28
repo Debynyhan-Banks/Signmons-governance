@@ -190,6 +190,68 @@ class Decisions(unittest.TestCase):
                 else:
                     blocking.assert_not_called()
 
+
+    def test_owner_can_read_limits_prior_operation_and_timing_without_private_data(self):
+        plans = self.inputs[0]
+        build = plans['BUILD']['forward']
+        old = plans['renewal']['forward']['expectedPredecessor']
+        required = [
+            ['1 CLI call', '1 conditional cache read', '55 minutes', 'persistent cache', '3060s'],
+            [old['condition']['title'], *old['members'], old['role'], 'iam.serviceAccounts.getAccessToken',
+             '2 CLI', '9 direct HTTPS', '1 policy write', '0 role writes', a.stamp(O+6960), 'No automatic rollback'],
+            ['20 CLI', '40 direct HTTPS', '1 cache read', '0 SQL', 'No provider changes', '1080s'],
+            ['serviceusage.services.use', '//cloudresourcemanager.googleapis.com/projects/signmons',
+             'complete visibility', 'unknowns', '45s', '15s'],
+            ['40 CLI', '220 direct HTTPS', '2 cache reads', '0 SQL', *build['roles'].values(),
+             'do not expire automatically', 'cannot cap the invoice', 'continuing costs', build['sourceCommit'],
+             a.stamp(O+3420), a.stamp(O+6900), 'sole attendance'],
+        ]
+        for i, name in enumerate(a.ORDER):
+            shown = self.intent(i)['preview']
+            text = d.describe(shown)
+            self.assertLessEqual(len(text.splitlines()), 35)
+            self.assertTrue(all(len(line) <= 125 for line in text.splitlines()))
+            self.assertNotRegex(text, r"(/Users/|/private/|argv|challenge|issuedNs|issuedMonotonicNs|sdkReview|Bearer)")
+            self.assertNotIn(shown['challenge'], text)
+            fields = [a.OWNER, self.session['session'], self.session['review'], self.session['operations'][name],
+                      'USD '+str(int(i==4))+' allowance', '122 minutes', 'unverified evidence', 'No retry',
+                      plans['credential']['forward']['ownerPrincipal'], shown['requestSha256'], *required[i]]
+            if i:
+                fields += [self.session['operations'][a.ORDER[i-1]], a.stamp(O+7200),
+                           a.stamp(shown['latestRecorded']), build['principal']]
+            if i >= 2:
+                fields += [build['request']['bucket'], build['request']['repository'], '21 ']
+            for field in fields:
+                with self.subTest(stage=name, field=field):
+                    self.assertIn(field, text)
+
+    def test_owner_terms_bound_even_if_rehashed_or_taken_from_another_stage(self):
+        for i in range(5):
+            intent = self.intent(i)
+            shown = intent['preview']
+            shown['terms'] = self.intent((i+1)%5)['preview']['terms']
+            self.assertNotEqual(intent['text'], d.reply(shown))
+            intent['text'] = d.reply(shown)
+            with self.assertRaisesRegex(ValueError, 'PREVIEW'):
+                self.prepare(i, intent)
+        intent = self.intent(1)
+        intent['preview']['previousOperation'] = self.session['operations']['policy']
+        intent['text'] = d.reply(intent['preview'])
+        with self.assertRaisesRegex(ValueError, 'PREVIEW'):
+            self.prepare(1, intent)
+
+    def test_cross_stage_display_pin_and_control_characters(self):
+        plans = deepcopy(self.inputs[0])
+        plans['BUILD']['forward']['request']['bucket'] = 'changed'
+        args = list(self.args(2))
+        args[2] = (plans, *self.inputs[1:])
+        with patch.object(d,'_sample',return_value=sample(1600)), self.assertRaisesRegex(ValueError,'DISPLAY_SOURCE'):
+            d.preview(*args, origin=O)
+        shown = self.intent(0)['preview']
+        shown['terms'].append('untrusted\nline')
+        with self.assertRaisesRegex(ValueError, 'DISPLAY'):
+            d.describe(shown)
+
     def test_foreign_policy_question_never_prompts(self):
         task, request = self.policy()
         for key in request:

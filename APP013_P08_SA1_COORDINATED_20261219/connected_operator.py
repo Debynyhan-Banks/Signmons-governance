@@ -1,11 +1,10 @@
-"""Attended operator wiring. The pinned dispatch gate remains closed.
+"""Attended operator wiring. Live stages require separate in-person decisions.
 
 --check only reads public source and Git metadata. There is no CLI fixture,
 key, response file, stage selector, recovery switch or release override.
 """
 from contextlib import contextmanager
 import fcntl
-import json
 import os
 from pathlib import Path
 import select
@@ -17,6 +16,8 @@ HERE = Path(__file__).resolve().parent
 if __name__=='__main__':
     sys.path.insert(0,str(HERE))
 
+import attended_activation as gate
+import reviewed_sources as sources
 import connected_decision as decision
 from focused_history import FOCUSED, History
 import supervised_entry as s
@@ -34,13 +35,17 @@ def check_sources(review):
     """Bind both the original source chain and the reviewed connection."""
     need(HERE.parent==FOCUSED and a.git('rev-parse','HEAD').strip()==a.revision(review).encode()
          and a.git('rev-parse','origin/'+a.BRANCH).strip()==review.encode(),'REVIEW_HEAD')
+    sources.verify(review,initial=True)
     reader = a.Records(review)
     need(BASE in reader.line[1:] and reader.head==review,'ANCESTRY')
     read = s._reader(FOCUSED,review)
     prior = s._reader(FOCUSED,BASE)
     for name in (*s.FILES,*s.access.FILES,*s.FIXTURES,s.OUTPUT.name,'operator_history.py'):
         path = HERE.name+'/'+name
-        need(read(path)==prior(path),'SUPERVISOR_SOURCE')
+        if name in ('supervised_entry.py','operational_access.py'):
+            need(read(path)==sources.compare(name),'SUPERVISOR_SOURCE')
+        else:
+            need(read(path)==prior(path),'SUPERVISOR_SOURCE')
     for name in FILES:
         read(HERE.name+'/'+name)
     need(digest(s.OUTPUT.read_bytes())==SUPERVISED and
@@ -138,7 +143,7 @@ def _confirm(shown):
                     (shown['latestRecorded']+1)*NS if shown['latestRecorded'] is not None else 2**63)
         return (until-high)/NS
     message = ('Review this one action with '+a.OWNER+'. Confirm the reviewed request, attendance and no overlap.\n'
-               +ACTIONS[shown['stage']]+'\n'+json.dumps(shown,sort_keys=True,indent=2)
+               +ACTIONS[shown['stage']]+'\n'+decision.describe(shown)
                +'\nOnly the present owner may enter '+decision.reply(shown)+'. Any other answer stops.')
     return terminal(message,remaining)
 
@@ -188,6 +193,7 @@ class Operator:
         need(self.chain==digest(self.completed),'HISTORY_DRIFT')
         need(digest([self.session,self.inputs[:3]])==self.pin,'PIN_DRIFT')
         if self.history.root==FOCUSED:
+            sources.verify(self.history.review)
             read = s._reader(FOCUSED,self.history.review)
             for name in (*FILES,*s.FILES,*s.access.FILES,s.OUTPUT.name):
                 read(HERE.name+'/'+name)
@@ -259,13 +265,14 @@ class Operator:
     def _worker(self,task):
         s.require_dispatch()
         need(self.history.root==FOCUSED and self.base==TMP,'OPERATIONAL_ROOT')
-        name = task['binding']['name']
-        if name!='policy':
-            return s.attended(self.session,name,self.key)
-        s._publication(self.session,task,self.key)
-        bundle = self._policy(task)
-        s._publication(self.session,task,self.key,s._group(self.session,name,bundle))
-        return bundle
+        with gate.stage(self.session,task,self.key,self.history.head):
+            name = task['binding']['name']
+            if name!='policy':
+                return s.attended(self.session,name,self.key)
+            s._publication(self.session,task,self.key)
+            bundle = self._policy(task)
+            s._publication(self.session,task,self.key,s._group(self.session,name,bundle))
+            return bundle
 
     def step(self,name):
         need(not self.stopped and len(self.completed)<len(a.ORDER),'STOPPED')
@@ -328,11 +335,10 @@ class Operator:
 
 
 def attended(review):
-    """Activation remains a separate owner decision. No effects before the pinned gate."""
-    s.require_dispatch()
+    """No permissions until the owner confirms attendance on the terminal."""
+    gate.entry(review)
     inputs = check_sources(review)
-    common = (FOCUSED.parent/'signmons-governance'/'.git')
-    with exclusive(common):
+    with exclusive(gate.COMMON):
         expected = 'ATTEND '+review+' '+os.urandom(8).hex()
         start = time.monotonic()
         message = ('The operator must independently verify '+a.OWNER+' is present as decision maker and '
@@ -341,16 +347,22 @@ def attended(review):
                    'Confirm only those facts with '+expected)
         need(terminal(message,lambda:600-(time.monotonic()-start))==expected,'ATTENDANCE')
         session = session_record(review,inputs[1])
-        history = History(FOCUSED,review,session['session'])
-        operator = Operator(history,session,inputs,TMP)
-        try:
-            for name in a.ORDER:
-                operator.step(name)
-                print('Read back',name,history.head,flush=True)
-            return operator.finish()
-        finally:
-            operator.stopped = True
-            operator.key = None
+        with gate.operator(session):
+            return _session(review,session,inputs)
+
+
+def _session(review,session,inputs):
+    s.require_dispatch()
+    history = History(FOCUSED,review,session['session'])
+    operator = Operator(history,session,inputs,TMP)
+    try:
+        for name in a.ORDER:
+            operator.step(name)
+            print('Read back',name,history.head,flush=True)
+        return operator.finish()
+    finally:
+        operator.stopped = True
+        operator.key = None
 
 
 def main(args):
@@ -360,7 +372,7 @@ def main(args):
         check_sources(review)
         # A fixed sentinel for the read-only unused-path check. Never create a session.
         History(FOCUSED,review,'00000000-0000-4000-8000-000000000000').verify()
-        print('Focused sources and history verified. Dispatch disabled. No session. HOLD.')
+        print('Focused activation sources and history verified. No session or live authority. HOLD.')
         return
     if len(args)==2 and args[0]=='--attend':
         return attended(args[1])
