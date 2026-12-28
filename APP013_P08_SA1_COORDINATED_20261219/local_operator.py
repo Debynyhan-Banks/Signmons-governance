@@ -56,7 +56,7 @@ class Sources:
         read = s._reader(HERE.parent,BASE)
         for path in self.paths:
             name = Path(path).name
-            if name in (s.FILES[0],s.activation.FILES[0],s.access.FILES[0]):
+            if name in (*s.FILES[:2],s.activation.FILES[0],s.access.FILES[0]):
                 sources.historical(name)
             else:
                 read(path)

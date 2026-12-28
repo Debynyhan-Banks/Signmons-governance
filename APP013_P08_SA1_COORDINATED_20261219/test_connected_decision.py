@@ -12,7 +12,7 @@ import connected_decision as d
 from test_attended_operator import Fixture, O, TIMES, a
 
 NS = a.clock.NS
-ANSWER = ' MISSING PERMITS PERMITS COMPLETE_ALLOW_DENY_NO_CONFLICT VERIFIED\n'
+ANSWER = ' 21111\n'
 
 
 def sample(offset):
@@ -156,8 +156,9 @@ class Decisions(unittest.TestCase):
 
     def test_partial_repeated_stale_or_unknown_observation_is_never_accepted(self):
         task, request = self.policy()
-        for line in ('', ANSWER.rstrip(), ANSWER+'x', ANSWER*2, ANSWER.replace('MISSING','UNKNOWN'),
-                     ANSWER.replace('PERMITS','DENY'), ANSWER.replace('VERIFIED','UNCONFIRMED')):
+        for line in ('', ANSWER.rstrip(), ANSWER+'x', ANSWER*2, ' 21110\n',
+                     ' 2111\n', ' 21113\n', ' 21111\r\n', ' 21111\n\n',
+                     ' MISSING PERMITS PERMITS COMPLETE_ALLOW_DENY_NO_CONFLICT VERIFIED\n'):
             with patch.object(d,'_sample',return_value=sample(2902)), \
                     patch.object(d,'_prompt',side_effect=lambda r,c,t:(c+line).encode()), \
                     self.assertRaisesRegex(ValueError, 'OBSERVATION'):
@@ -173,7 +174,85 @@ class Decisions(unittest.TestCase):
                 d.observer(task, request)
 
 
+    def test_all_243_policy_combinations_require_the_exact_five_findings(self):
+        from itertools import product
+        task, request = self.policy()
+        counts = dict(unknown=0, conflict=0, verified=0)
+        with patch.object(d, '_sample', return_value=sample(2902)):
+            for digits in product('012', repeat=5):
+                code = ''.join(digits)
+                def answer(target, challenge, remaining):
+                    return (challenge+' '+code+'\n').encode('ascii')
+                with self.subTest(code=code), patch.object(d, '_prompt', side_effect=answer) as prompt:
+                    if '0' in code:
+                        with self.assertRaisesRegex(ValueError, '^OBSERVATION_UNKNOWN$'):
+                            d.observer(task, request)
+                        counts['unknown'] += 1
+                    elif code != '21111':
+                        with self.assertRaisesRegex(ValueError, '^POLICY$'):
+                            d.observer(task, request)
+                        counts['conflict'] += 1
+                    else:
+                        result = d.observer(task, request)
+                        self.assertEqual(result['status'], 'POLICY_VERIFIED')
+                        self.assertEqual(result['qualificationSha256'], request['qualificationSha256'])
+                        counts['verified'] += 1
+                    prompt.assert_called_once()
+        self.assertEqual(counts, dict(unknown=211, conflict=31, verified=1))
+
+    def test_five_answers_are_required_and_all_conflicts_refused(self):
+        task, request = self.policy()
+        for i, answer in enumerate('21111'):
+            for other in '012':
+                if answer == other:
+                    continue
+                wrong = ANSWER[:i+1]+other+ANSWER[i+2:]
+                with self.subTest(row=i+1, choice=other), patch.object(d,'_sample',return_value=sample(2902)), \
+                        patch.object(d,'_prompt',side_effect=lambda r,c,t:(c+wrong).encode()) as prompt, \
+                        self.assertRaisesRegex(ValueError,'OBSERVATION_UNKNOWN|POLICY'):
+                    d.observer(task, request)
+                prompt.assert_called_once()
+
+    def test_rerouted_or_stale_challenge_and_duplicate_input_refused(self):
+        task, request = self.policy()
+        seen = []
+        def answer(r,c,t):
+            seen.append(c)
+            return (seen[0]+ANSWER).encode()
+        with patch.object(d,'_sample',return_value=sample(2902)), patch.object(d,'_prompt',side_effect=answer):
+            result = d.observer(task, request)
+            with self.assertRaisesRegex(ValueError,'OBSERVATION'):
+                d.observer(task, request)
+        self.assertNotEqual(seen[0],seen[1])
+        self.assertNotIn(seen[0], json.dumps(result))
+        self.assertEqual(result['allow'],'MISSING')
+        self.assertEqual(result['deny'],result['boundary'])
+        self.assertEqual(result['visibility'],'COMPLETE_ALLOW_DENY_NO_CONFLICT')
+        self.assertIs(result['cleanupAuthorityReviewed'],True)
+        self.assertEqual(result['deny'],'PERMITS')
+
+    def test_visible_policy_choices_show_resources_and_all_permissions_without_default(self):
+        _, request = self.policy()
+        challenge = '0123456789abcdef'
+        message = d._question(request,challenge)
+        for key in ('principal','resource','permission','qualificationSha256'):
+            self.assertIn(request[key],message)
+        for values in request['ownerPermissions'].values():
+            for value in values:
+                self.assertIn(value,message)
+        for field in ('Granted','Missing','Permits','Blocks','Complete and clear',
+                      'Incomplete or conflicting','Verified','Failed or incomplete','0 for unknown',
+                      'one space and five digits','All 21 owner permissions'):
+            self.assertIn(field,message)
+        self.assertNotIn(ANSWER.strip(),message)
+        self.assertEqual(message.count(challenge),1)
+        changed = deepcopy(request)
+        changed['ownerPermissions']['identity'].pop()
+        with self.assertRaisesRegex(ValueError,'PERMISSIONS'):
+            d._question(changed,challenge)
+
     def test_terminal_refuses_queued_extra_lost_and_late_input(self):
+        _, request = self.policy()
         empty, ready = ([],[],[]), ([7],[],[])
         for events, error, expected in (([ready],None,'TERMINAL'), ([empty,empty],None,'TIMEOUT'),
                 ([empty,ready,ready],None,'EXTRA_INPUT'), ([empty,ready],BlockingIOError,None)):
@@ -184,7 +263,7 @@ class Decisions(unittest.TestCase):
                 stdin.fileno.return_value = 7
                 stdout.fileno.return_value = 8
                 with self.assertRaisesRegex(ValueError,expected) if expected else self.assertRaises(BlockingIOError):
-                    d._prompt({}, 'synthetic', lambda:0.1)
+                    d._prompt(request, '0123456789abcdef', lambda:0.1)
                 if read.called:
                     self.assertEqual([call.args for call in blocking.call_args_list], [(7,False),(7,True)])
                 else:
@@ -204,7 +283,8 @@ class Decisions(unittest.TestCase):
              'complete visibility', 'unknowns', '45s', '15s'],
             ['40 CLI', '220 direct HTTPS', '2 cache reads', '0 SQL', *build['roles'].values(),
              'do not expire automatically', 'cannot cap the invoice', 'continuing costs', build['sourceCommit'],
-             a.stamp(O+3420), a.stamp(O+6900), 'sole attendance'],
+             'Reserve 90s', 'Both cleanup windows retain 360s', 'outcome unknown',
+             *[a.stamp(O+n) for n in (3420,4530,6030,6390,6480,6840,6900)], 'sole attendance'],
         ]
         for i, name in enumerate(a.ORDER):
             shown = self.intent(i)['preview']

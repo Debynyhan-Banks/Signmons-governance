@@ -9,6 +9,7 @@ import time
 HERE = Path(__file__).resolve().parent
 if __name__=='__main__':
     sys.path.insert(0,str(HERE))
+import build_reserve
 import attended_activation as admission
 import reviewed_sources as sources
 import activation_package as activation
@@ -36,7 +37,7 @@ def manifest():
     for name in (*activation.FILES,*FIXTURES):
         source(name)
     return dict(base=BASE,priorSha256=PRIOR,toolCommit=N.COMMIT,
-                modules={name:digest(sources.historical(name) if name==FILES[0] else (HERE/name).read_bytes()) for name in FILES},
+                modules={name:digest(sources.historical(name) if name in FILES[:2] else (HERE/name).read_bytes()) for name in FILES},
                 order=list(a.ORDER),release='DISABLED',status='HOLD',authentication='AUTH_OUTCOME_UNKNOWN',
                 session=None,approvedSpendUsd=0,externalActionAuthorized=False,providerCalls=0)
 
@@ -190,6 +191,10 @@ def _native(session,task,key,head,launch):
         private[kind] = proof
     need(reply['resultSha256'] is None and not os.path.lexists(root),'PURGE_UNKNOWN')
     try:
+        # Late primary exit blocks acceptance, never independent cleanup or
+        # purge. Collection retains the outer timeout to avoid killing cleanup.
+        if b['name']=='BUILD':
+            build_reserve.primary_exit(task['window'],access.access._timestamp(private['RESULT']['finished']))
         rows = _rows(task,private,root,end)
         return supervisor.completion(session,b['name'],rows,dict(private,PURGE=rows['PURGE']),key=key)
     except (KeyError,TypeError,ValueError,AttributeError):

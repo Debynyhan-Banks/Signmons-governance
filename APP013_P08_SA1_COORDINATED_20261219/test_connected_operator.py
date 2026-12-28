@@ -1,6 +1,8 @@
 """Contract integration. No guard changes, private user state or provider actions."""
 from copy import deepcopy
 import os
+import io
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -14,6 +16,10 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import connected_operator as op
 from connected_operator import a, h, encode, digest, decision, NS
 from test_attended_operator import Fixture, TIMES, O
+
+
+# Keep the real question rendering, line framing and observer in the elapsed test.
+REAL_PROMPT = decision._prompt
 
 
 class Clock:
@@ -143,7 +149,7 @@ class Connection(unittest.TestCase):
     def findings(self,request,challenge,remaining):
         self.clock.offset += 29
         self.assertGreater(remaining(),0)
-        return (challenge+' MISSING PERMITS PERMITS COMPLETE_ALLOW_DENY_NO_CONFLICT VERIFIED\n').encode()
+        return (challenge+' 21111\n').encode()
 
     def make(self):
         def tmp(prefix):
@@ -220,9 +226,29 @@ class Connection(unittest.TestCase):
         for module in (a.clock,h,decision,op):
             self.enterContext(patch.object(module,'time',clock))
         def delayed(request,challenge,remaining):
-            self.assertGreater(remaining(),29)
-            time.sleep(29)
-            return (challenge+' MISSING PERMITS PERMITS COMPLETE_ALLOW_DENY_NO_CONFLICT VERIFIED\n').encode()
+            # No real TTY. The fake reader sees only the displayed challenge,
+            # and cannot reply until the operator has shown all five questions.
+            class Output(io.StringIO):
+                def fileno(self):
+                    return 8
+            output = Output()
+            def read(fd,size):
+                self.assertEqual((fd,size),(7,257))
+                message = output.getvalue()
+                self.assertIn('All 21 owner permissions',message)
+                code = re.search(r'^Challenge  ([a-f0-9]{16})$',message,re.MULTILINE)
+                self.assertIsNotNone(code)
+                self.assertGreater(remaining(),29)
+                time.sleep(29)
+                return (code.group(1)+' 21111\n').encode()
+            with patch.object(decision.sys,'stdin') as stdin, patch.object(decision.sys,'stdout',output), \
+                 patch.object(decision.os,'isatty',return_value=True), patch.object(decision.os,'get_blocking',return_value=True), \
+                 patch.object(decision.os,'set_blocking'), patch.object(decision.os,'read',side_effect=read) as read_once, \
+                 patch.object(decision.select,'select',side_effect=[([],[],[]),([7],[],[]),([],[],[])]):
+                stdin.fileno.return_value = 7
+                raw = REAL_PROMPT(request,challenge,remaining)
+                read_once.assert_called_once()
+                return raw
         with patch.object(decision,'_prompt',side_effect=delayed):
             runner.step('policy')
         elapsed = (time.monotonic_ns()-start)/NS

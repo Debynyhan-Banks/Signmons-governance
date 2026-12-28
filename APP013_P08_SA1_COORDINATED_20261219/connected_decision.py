@@ -6,12 +6,12 @@ Only the two current clocks are bound at receipt. The pinned clock.window and
 scope builders transform that relative approval into the original wire format.
 The supervisor owns replay prevention, durable claims and final readback.
 """
-import json
 import os
 import re
 import select
 import sys
 import time
+from textwrap import wrap
 
 import attended_operator as a
 import integrated_access as access
@@ -129,6 +129,8 @@ def _terms(name, plans, origin):
             f"Read project, billing, services, storage, IAM, registry and {checks} owner permissions.",
             'Read only. No provider changes or Build. Credential coverage applies only to qualification.',
             f"Finish work before start + {offsets['workEnd']}s and purge before start + {offsets['purgeEnd']}s."]
+    from build_reserve import limits as build_limits
+    bounds = build_limits(origin)
     roles = f['roles']
     start = origin + plans['BUILD_QUALIFY']['forward']['timing']['buildAnchor']
     return lines + [
@@ -141,10 +143,12 @@ def _terms(name, plans, origin):
         'Source commit  '+f['sourceCommit'],
         f"One 600s Build identity token. Upload once, create only. Submit {cfg['submissions']} Build "
         f"({cfg['options']['machineType']}, queue {cfg['queueTtl']}, timeout {cfg['timeout']}).",
-        f"Submit before {a.stamp(start+offsets['cutoff'])}. Cancel only the identified Build once if needed.",
-        f"Up to {f['maxForwardPolls']} forward polls. Primary exit before {a.stamp(start+offsets['normalEnd'])}.",
-        f"Independently verify digest and grant removal before {a.stamp(start+offsets['cleanupEnd'])}.",
-        f"Purge local files before {a.stamp(start+offsets['purgeEnd'])}.",
+        f"Submit before {a.stamp(bounds['cutoff'])}. Cancel only the identified Build once if needed.",
+        f"Up to {f['maxForwardPolls']} forward polls. Stop forward work before {a.stamp(bounds['workEnd'])}.",
+        f"Primary exit before {a.stamp(bounds['normalEnd'])}. Reserve 90s for handoff.",
+        f"Independent cleanup must start before {a.stamp(bounds['closeoutStartBy'])}. Both cleanup windows retain 360s.",
+        f"Verify digest and grant removal before {a.stamp(bounds['cleanupEnd'])}. Purge before {a.stamp(bounds['purgeEnd'])}.",
+        'Earlier local limits may stop work sooner and leave the outcome unknown.',
         'Uncertain writes may persist. Retained source, images, logs and transfers can incur continuing costs.',
         'The allowance cannot cap the invoice. No deployment or release.']
 
@@ -265,14 +269,55 @@ def prepare(session, name, inputs, previous, prior, qualification, intent):
             for kind, row in zip(TRIPLE, (body, approval, response), strict=True)}
 
 
+# Each entry binds a question, its two displayed choices and the existing
+# result fields. Unknown is always 0. A nonmatching set cannot be published.
+FINDINGS = (
+    ('Allow grants access?', 'Granted', 'Missing', 'allow', 'GRANTED', 'MISSING'),
+    ('Deny permits access?', 'Permits', 'Blocks', 'deny', 'PERMITS', 'BLOCKS'),
+    ('Boundary permits access?', 'Permits', 'Blocks', 'boundary', 'PERMITS', 'BLOCKS'),
+    ('Full visibility without conflict?', 'Complete and clear', 'Incomplete or conflicting',
+     'visibility', 'COMPLETE_ALLOW_DENY_NO_CONFLICT', 'UNCONFIRMED'),
+    ('All 21 owner permissions checked?', 'Verified', 'Failed or incomplete',
+     'cleanupAuthorityReviewed', True, False),
+)
+
+
+def _question(request, challenge):
+    permissions = request['ownerPermissions']
+    need({key:len(values) for key,values in permissions.items()}
+         == dict(project=7, bucket=5, repository=6, identity=3), 'PERMISSIONS')
+    lines = ['Use fresh observations for this attempt only.',
+             'Build identity  '+request['principal'], 'Resource  '+request['resource'],
+             'Permission  '+request['permission'], 'Qualification SHA-256  '+request['qualificationSha256'],
+             'Check the current qualification and owner cleanup permissions.']
+    for group, values in permissions.items():
+        lines += wrap(group+'  '+', '.join(values), width=100, subsequent_indent='    ')
+    lines += ['Choose one digit per row. Use 0 for unknown on any row. No defaults or retry.',
+              '    Finding                            1                    2']
+    for i, (label, first, second, *_) in enumerate(FINDINGS, 1):
+        lines.append(f'{i}.  {label:<35}{first:<21}{second}')
+    lines += ['Enter the challenge, one space and five digits in row order, then press Enter.',
+              'Challenge  '+challenge]
+    need(all(line.isascii() and line.isprintable() for line in lines), 'DISPLAY')
+    return '\n'.join(lines)
+
+
+def _findings(raw, challenge):
+    need(type(raw) is bytes and len(raw)==23 and raw[:17]==(challenge+' ').encode()
+         and re.fullmatch(b'[012]{5}\n', raw[17:]), 'OBSERVATION')
+    answers = raw[17:22]
+    need(b'0' not in answers, 'OBSERVATION_UNKNOWN')
+    return {key:(first if answer==ord('1') else second)
+            for answer, (_,_,_,key,first,second) in zip(answers,FINDINGS,strict=True)}
+
+
 def _prompt(request, challenge, remaining):
     """No preloaded reply, redirection, second attempt or unbounded read."""
     fd = sys.stdin.fileno()
     need(os.isatty(fd) and os.isatty(sys.stdout.fileno())
          and not select.select([fd], [], [], 0)[0], 'TERMINAL')
-    print('Review the exact policy and owner cleanup permissions.', json.dumps(request, sort_keys=True),
-          '\nEnter the challenge, allow, deny, boundary, visibility and cleanup finding.',
-          '\nChallenge', challenge, flush=True)
+    message = _question(request, challenge)
+    print(f'Observation time left at display  {remaining():.1f}s', message, sep='\n', flush=True)
     need(select.select([fd], [], [], remaining())[0], 'TIMEOUT')
     # Readiness can disappear. A competing reader must never strand this
     # operation past the deadline. Restore the terminal even on interruption.
@@ -314,15 +359,15 @@ def observer(task, request):
         need(wait < left, 'TIMEOUT')
         time.sleep(wait/NS)
         need(sample()[0]//NS > wall//NS, 'CLOCK')
-    challenge = os.urandom(8).hex()
+    # Bind a fresh nonce to this claim's operation, receipt, decision and
+    # question. The terminal answer is not retained in the result.
+    challenge = digest([os.urandom(16).hex(), b, request])[:16]
     raw = _prompt(request, challenge, remaining)
     done = sample()[0]//NS
-    need(type(raw) is bytes and raw == (challenge+' MISSING PERMITS PERMITS '
-         'COMPLETE_ALLOW_DENY_NO_CONFLICT VERIFIED\n').encode(), 'OBSERVATION')
+    finding = _findings(raw, challenge)
     result = {k:b[k] for k in ('operationId','decisionCommit','decisionSha256','scopeSha256')}
     result.update({k:request[k] for k in ('principal','resource','permission','qualificationSha256')})
-    result.update(execution='EXTERNAL', status='POLICY_VERIFIED', completedAt=a.stamp(done),
-        allow='MISSING', deny='PERMITS', boundary='PERMITS', visibility='COMPLETE_ALLOW_DENY_NO_CONFLICT',
-        cleanupAuthorityReviewed=True)
+    result.update(execution='EXTERNAL', status='POLICY_VERIFIED', completedAt=a.stamp(done), **finding)
+    # Check the actual chosen values under the unchanged policy verifier.
     route(result)
     return result

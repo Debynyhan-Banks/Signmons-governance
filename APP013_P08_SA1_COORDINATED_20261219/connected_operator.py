@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 if __name__=='__main__':
     sys.path.insert(0,str(HERE))
 
+import build_reserve
 import attended_activation as gate
 import reviewed_sources as sources
 import connected_decision as decision
@@ -42,7 +43,7 @@ def check_sources(review):
     prior = s._reader(FOCUSED,BASE)
     for name in (*s.FILES,*s.access.FILES,*s.FIXTURES,s.OUTPUT.name,'operator_history.py'):
         path = HERE.name+'/'+name
-        if name in ('supervised_entry.py','operational_access.py'):
+        if name in ('supervised_entry.py','supervised_native.py','operational_access.py'):
             need(read(path)==sources.compare(name),'SUPERVISOR_SOURCE')
         else:
             need(read(path)==prior(path),'SUPERVISOR_SOURCE')
@@ -153,7 +154,9 @@ def _validate(task,rows,history,inputs):
     name = b['name']
     need(set(rows)==set(FINAL[name]),'INCOMPLETE')
     if name=='BUILD':
-        return _build(p,b,w,rows,inputs[3].c)
+        done = _build(p,b,w,rows,inputs[3].c)
+        build_reserve.primary_exit(w,s.access.access._timestamp(rows['RESULT']['completedAt']))
+        return done
     ref = task['packet']['stages'][-1]['decision']
     body = h._object(history.read(ref,a.filename(b['session'],name,'DECISION'),history.review))
     done = a.completion(name,p,ref,body,w,rows['RESULT'],rows.get('PURGE'),inputs[0],inputs[3].c)

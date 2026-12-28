@@ -11,8 +11,15 @@ import attended_operator as a
 from review_controls import digest, need
 
 HERE = Path(__file__).resolve().parent
-BASE = '8a12c7221ed5f00b6f54e6de106f15a10d623a0a'
-OUTPUT = HERE/'activation_sources.json'
+ORIGINAL = '8a12c7221ed5f00b6f54e6de106f15a10d623a0a'
+BASE = '45c9eff2675ef93f8dc694a90a0f2d675dc3cfe4'
+ACTIVATION = 'activation_sources.json'
+ACTIVATION_SHA = 'd1a8277291bc48fa0c1e9ff097b02afa0e369dd878ec0f0f474d76b8bdbd83c7'
+OUTPUT = HERE/'handoff_sources.json'
+ADDED = frozenset(('build_reserve.py','test_build_reserve.py'))
+DELTA = ADDED | {'connected_decision.py','test_connected_decision.py','connected_operator.py',
+                 'test_connected_operator.py','supervised_entry.py','supervised_native.py',
+                 'local_operator.py','reviewed_sources.py','test_reviewed_sources.py'}
 CHANGES = ('operational_access','supervised_entry','activation_package','connected_operator',
            'connected_decision','local_operator')
 NEW = frozenset(prefix+n+'.py' for n in ('reviewed_sources','attended_activation')
@@ -20,10 +27,10 @@ NEW = frozenset(prefix+n+'.py' for n in ('reviewed_sources','attended_activation
 REPLACED = frozenset(prefix+n+'.py' for n in CHANGES for prefix in ('','test_'))
 
 
-def _git(root,*args):
+def _git(root,*args,raw=b''):
     try:
         op = subprocess.run(['/usr/bin/git','--no-replace-objects','-c','core.fsmonitor=false',*args],
-            cwd=root,env=a.prior.native.ENV,capture_output=True,timeout=10,input=b'')
+            cwd=root,env=a.prior.native.ENV,capture_output=True,timeout=10,input=raw)
     except (OSError,subprocess.TimeoutExpired):
         raise ValueError('REVIEW_GIT') from None
     need(op.returncode==0,'REVIEW_GIT')
@@ -38,22 +45,29 @@ def _file(path):
     return path.read_bytes()
 
 
-def _manifest(here,base):
-    raw = _file(here/OUTPUT.name)
+def _manifest(raw,base,required,allowed):
     data = json.loads(raw)
     need(type(data) is dict and data.keys()=={'base','modules'} and data['base']==base
-         and type(data['modules']) is dict and NEW<=data['modules'].keys()<=NEW|REPLACED
+         and type(data['modules']) is dict and required<=data['modules'].keys()<=allowed
          and all(type(pin) is str and re.fullmatch(r'[0-9a-f]{64}',pin)
                  for pin in data['modules'].values()),'ACTIVATION_MANIFEST')
     need(digest(raw.removesuffix(b'\n'))==digest(data),'NONCANONICAL')
-    return data
+    return data['modules']
+
+
+def _pins(here,base):
+    raw = _file(here/ACTIVATION)
+    need(digest(raw)==ACTIVATION_SHA,'ACTIVATION_PIN')
+    return (_manifest(raw,ORIGINAL,NEW,NEW|REPLACED),
+            _manifest(_file(here/OUTPUT.name),base,DELTA,DELTA))
 
 
 def compare(name):
     """Check current replacement bytes, including before the activation commit."""
-    need(name in NEW|REPLACED,'ACTIVATION_NAME')
+    need(name in NEW|REPLACED|DELTA,'ACTIVATION_NAME')
     raw = _file(HERE/name)
-    pins = _manifest(HERE,BASE)['modules']
+    previous,delta = _pins(HERE,BASE)
+    pins = previous | delta
     if name in pins:
         need(digest(raw)==pins[name],'ACTIVATION_HASH')
     else:
@@ -63,9 +77,9 @@ def compare(name):
 
 def historical(name):
     """Rebuild only an old comparison. Current activation bytes remain checked."""
-    need(name in REPLACED,'HISTORICAL_NAME')
+    need(name in REPLACED or name=='supervised_native.py','HISTORICAL_NAME')
     compare(name)
-    return _git(HERE.parent,'show',BASE+':'+HERE.name+'/'+name)
+    return _git(HERE.parent,'show',ORIGINAL+':'+HERE.name+'/'+name)
 
 
 def _tree(here,revision):
@@ -80,11 +94,31 @@ def _tree(here,revision):
     return result
 
 
+def _prior(here,base,pins):
+    # Verify the first transition independently, including files superseded again.
+    original,prior = _tree(here,ORIGINAL),_tree(here,base)
+    added = NEW|{ACTIVATION}
+    need(not added.intersection(original) and prior.keys()==original.keys()|added,'PRIOR_SET')
+    hashes = pins | {ACTIVATION:ACTIVATION_SHA}
+    need({k for k in prior if prior[k]!=original.get(k)}==hashes.keys(),'PRIOR_DELTA')
+    query = ''.join(prior[k]+'\n' for k in hashes).encode()
+    blobs = _git(here.parent,'cat-file','--batch',raw=query)
+    for name,pin in hashes.items():
+        header,_,blobs = blobs.partition(b'\n')
+        fields = header.split()
+        need(len(fields)==3 and fields[:2]==[prior[name].encode(),b'blob'],'PRIOR_BLOB')
+        size = int(fields[2])
+        need(0<=size<=1048576 and blobs[size:size+1]==b'\n' and digest(blobs[:size])==pin,'PRIOR_HASH')
+        blobs = blobs[size+1:]
+    need(not blobs,'PRIOR_BLOB')
+    return prior
+
+
 def _candidate(here,base,review=None):
-    data = _manifest(here,base)
-    prior = _tree(here,base)
+    previous,delta = _pins(here,base)
+    prior = _prior(here,base,previous)
     names = {p.name for p in here.iterdir() if p.suffix in ('.py','.json')}
-    need(names==prior.keys()|NEW|{OUTPUT.name} and not NEW.intersection(prior)
+    need(names==prior.keys()|ADDED|{OUTPUT.name} and not ADDED.intersection(prior)
          and OUTPUT.name not in prior,'SOURCE_SET')
     current,changed = {},{}
     for name in names:
@@ -92,10 +126,10 @@ def _candidate(here,base,review=None):
         current[name] = hashlib.sha1(b'blob %d\0'%len(raw)+raw,usedforsecurity=False).hexdigest()
         if name!=OUTPUT.name and current[name]!=prior.get(name):
             changed[name] = digest(raw)
-    need(changed==data['modules'],'ACTIVATION_DRIFT')
+    need(changed==delta,'ACTIVATION_DRIFT')
     if review is not None:
         need(current==_tree(here,review),'REVIEW_BYTES')
-    return data
+    return dict(base=base,modules=previous|delta)
 
 
 def candidate():
@@ -147,7 +181,8 @@ def _verify(here,base,review,initial):
     need(not _git(root,'for-each-ref','--count=1','refs/replace/') and
          _git(root,'rev-parse','--is-shallow-repository').strip()==b'false','REPOSITORY')
     need(type(initial) is bool and (not initial or head==review) and
-         _git(root,'rev-list','--parents','-1',review).decode().split()==[review,base],'REVIEW_PARENT')
+         _git(root,'rev-list','--parents','--first-parent','-2',review).decode().split()==
+         [review,base,base,ORIGINAL],'REVIEW_PARENT')
     if head!=review:
         _suffix(root,review,head)
     data = _candidate(here,base,review)

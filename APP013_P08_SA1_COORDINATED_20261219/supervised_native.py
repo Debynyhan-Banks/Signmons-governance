@@ -1,4 +1,4 @@
-"""Isolated proof workers. Native external execution has a separate unconditional hold."""
+"""Isolated proof workers and the guarded, single-decision native entry."""
 import json
 import os
 from pathlib import Path
@@ -11,6 +11,7 @@ from uuid import UUID
 HERE = Path(__file__).resolve().parent
 if __name__=='__main__':
     sys.path.insert(0,str(HERE))
+import build_reserve
 import corrected_access as controls
 import operation_build as proof
 import operation_worker
@@ -28,7 +29,7 @@ def run_external(task,mode,key):
     b,w,p = task['binding'],task['window'],task['plan']
     name = b['name']
     need(name in a.NATIVE and mode in supervisor.worker.MODES[name],'NATIVE_ROUTE')
-    c,launch,_ = proof.routes._modules()
+    c,launch,transport = proof.routes._modules()
     supervisor.worker.inspect_task(dict(binding=b,window=w,plan=p,packet=task['packet'],mode=mode))
     folder = Path('/private/tmp')/('signmons-attended-'+b['session'])/b['operationId']
     root = launch.canonical_root(p)
@@ -47,7 +48,30 @@ def run_external(task,mode,key):
         check()
         need(not os.path.lexists(root),'PURGE')
         return dict(resultSha256=None,handoff=handoff)
-    result = launch.execute(p,h.CLOSE if mode=='closeout' else name)
+    if name==QUAL:
+        result = launch.execute(p,name)
+    else:
+        # Follow the pinned launcher construction here so the primary can stop
+        # earlier without changing the reviewed plan, grants or cleanup scope.
+        import build
+        need(name=='BUILD' and p['execution']=='EXTERNAL' and mode in ('forward','closeout')
+             and Path(build.__file__)==c.HERE/'build.py' and build.Operation is launch.Operation
+             and build.t is transport and build.c is c,'BUILD_SOURCE')
+        _,route = launch.validate(p,h.CLOSE if mode=='closeout' else name)
+        ports = transport.NativeTransport(p,route)
+        operation = None
+        try:
+            if mode=='forward':
+                check()
+                root.mkdir(mode=0o700)
+            operation = build.Build(p,ports,root,mode=route)
+            build_reserve.after_setup(operation,task,mode)
+            result = operation.run() if mode=='forward' else operation.closeout()
+        finally:
+            if operation is None:
+                ports.close()
+            else:
+                operation.close()
     file = 'independent-result.json' if mode=='closeout' else 'result.json'
     need(result['execution']=='EXTERNAL' and result['operationId']==b['operationId']
          and result['independent'] is (mode=='closeout')
