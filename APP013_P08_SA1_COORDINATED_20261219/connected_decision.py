@@ -1,0 +1,233 @@
+"""On-demand attended decisions. No Git, account or provider operations.
+
+The caller verifies the focused session and preceding records, shows the exact
+preview, authenticates the owner, and obtains a separate response for one stage.
+Only the two current clocks are bound at receipt. The pinned clock.window and
+scope builders transform that relative approval into the original wire format.
+The supervisor owns replay prevention, durable claims and final readback.
+"""
+import json
+import os
+import re
+import select
+import sys
+import time
+
+import attended_operator as a
+import integrated_access as access
+from integrated_records import TRIPLE, FINAL
+from operation_state import encode
+from review_controls import digest, need
+
+NS = a.clock.NS
+RESERVE = 15
+START = {
+    'credential': 'origin = recording + 120, start = origin',
+    'renewal': 'start = max(origin + 300, recording + 120)',
+    'BUILD_QUALIFY': 'start = max(previous purge + 360, recording + 120)',
+    'policy': 'start = recording, includes observation and verified publication',
+    'BUILD': 'start = origin + 3420',
+}
+
+
+def _sample():
+    return time.time_ns(), time.monotonic_ns()
+
+
+def bounds(name, origin, prior):
+    """Inclusive valid recording seconds, independent of the current prompt."""
+    need(type(name) is str and name in a.ORDER, 'STAGE')
+    if name == 'credential':
+        need(origin is None and prior is None, 'ORIGIN')
+        return None, None
+    need(type(origin) is type(prior) is int and min(origin, prior) > 0, 'ORIGIN')
+    first = max(prior + 1, origin + 3000 if name == 'BUILD' else origin)
+    # Qualification needs 120s lead then 1080s through purge within coverage.
+    last = origin + dict(renewal=480, BUILD_QUALIFY=3060-120-1080, policy=3240, BUILD=3300)[name]
+    need(first <= last, 'EXPIRED')
+    for second in (first, last):
+        a.clock.window(name, origin, second, second, prior)
+    return first, last
+
+
+def _reference(ref, sid, stage, kind):
+    a.require_fields(ref, 'path commit sha256')
+    need(ref['path'] == a.filename(sid, stage, kind)
+         and a.revision(ref['commit']) != '0'*40 and type(ref['sha256']) is str
+         and re.fullmatch('[0-9a-f]{64}', ref['sha256']) and ref['sha256'] != '0'*64, 'REFERENCE')
+
+
+def _prior(session, name, previous, qualification):
+    sid = session['session']
+    if name == 'credential':
+        need(previous is None, 'PREVIOUS')
+    else:
+        stage = a.ORDER[a.ORDER.index(name)-1]
+        kinds = TRIPLE + FINAL[stage]
+        a.require_fields(previous, ' '.join(k.lower() for k in kinds))
+        for k in kinds:
+            ref = previous[k.lower()]
+            _reference(ref, sid, stage, k)
+            need(ref['commit'] == previous['decision' if k in TRIPLE else 'result']['commit'], 'PRIOR_COMMIT')
+        need(previous['decision']['commit'] != previous['result']['commit'], 'PRIOR_ORDER')
+    if name == 'BUILD':
+        ref, q = qualification
+        _reference(ref, sid, 'BUILD_QUALIFY', 'RECEIPT')
+        need(ref['sha256'] == digest(q) and q['operationId'] == session['operations']['BUILD_QUALIFY']
+             and q['targetOperationId'] == session['operations']['BUILD'], 'QUALIFICATION')
+    else:
+        need(qualification is None, 'UNEXPECTED_RECEIPT')
+
+
+def _preview(session, name, inputs, previous, prior, qualification, origin, issued, mono, challenge):
+    first, last = bounds(name, origin, prior)
+    need(type(issued) is type(mono) is int and min(issued, mono) > 0
+         and type(challenge) is str and re.fullmatch('[0-9a-f]{32}', challenge), 'PROMPT')
+    if first is not None:
+        need(first <= issued//NS <= last, 'RECORDING_WINDOW')
+    plans, summary = inputs[:2]
+    need(a.revision(session['review']) != '0'*40, 'REVIEW')
+    a.check_session(session, session['review'], summary)
+    _prior(session, name, previous, qualification)
+    build = plans['BUILD']['forward']
+    request = build['policy'] if name == 'policy' else plans[name]
+    pin = summary['reviews'][name]['requestSha256']
+    need(digest(request) == pin and digest(summary['reviews']) == summary['reviewSha256'], 'REQUEST')
+    preview = dict(owner=a.OWNER, session=session['session'], operationId=session['operations'][name],
+        targetOperationId=session['operations']['BUILD'], stage=name, action=a.ACTIONS[name],
+        sessionSha256=digest(session), review=session['review'], reviewSha256=summary['reviewSha256'],
+        requestSha256=pin, priorEvidenceSha256=digest(previous), prior=prior, origin=origin,
+        challenge=challenge, issuedNs=issued, issuedMonotonicNs=mono,
+        earliestRecorded=first, latestRecorded=last, promptValidSeconds=600,
+        recording='Receipt UTC second is both approval and recording. All offsets are seconds.',
+        startRule=START[name], entrySeconds=60, clockSha256=digest(a.modules()),
+        reachableFrom='recording' if origin is None else a.stamp(origin-120),
+        reachableThrough='recording + 7320' if origin is None else a.stamp(origin+7200),
+        coverageThrough='origin + 3060' if origin is None else a.stamp(origin+3060),
+        grantExpiry='origin + 6960' if origin is None else a.stamp(origin+6960),
+        oneUse=True, retry=False, noOverlapConfirmed=True, approvedAllowanceUsd=int(name == 'BUILD'))
+    if name == 'BUILD':
+        need(type(build['proposedAllowanceUsd']) is int and build['proposedAllowanceUsd'] == 1, 'ALLOWANCE')
+        preview.update(qualificationSha256=digest(qualification),
+            coordinatedReview=dict(visibility='COMPLETE_ALLOW_DENY_NO_CONFLICT',
+                cleanup='REQUIRE_VERIFICATION_BEFORE_GRANTS', cleanupAuthorityReviewed=True,
+                role=build['roles']['conditionalProject'], principal=build['principal'],
+                quotaStart=a.stamp(origin+3420), quotaEnd=a.stamp(origin+6900),
+                accountIdSha256=build['accountIdSha256'], ownerRefreshOnce=True))
+    return preview
+
+
+def preview(session, name, inputs, previous, prior, qualification, origin=None):
+    """Show before obtaining the owner's exact reply. No future decision bytes."""
+    return _preview(session, name, inputs, previous, prior, qualification, origin,
+                    *_sample(), os.urandom(16).hex())
+
+
+def reply(display):
+    """The short prompt identifies this exact displayed scope. Never infer assent."""
+    return 'APPROVE ONCE ' + digest(display)[:16]
+
+
+def prepare(session, name, inputs, previous, prior, qualification, intent):
+    """Return the canonical three records for independent committed replay."""
+    wall, mono = _sample()
+    a.require_fields(intent, 'preview text affirmativeReviewed')
+    shown = intent['preview']
+    need(type(shown) is dict and intent['affirmativeReviewed'] is True
+         and type(intent['text']) is str and intent['text'] == reply(shown), 'OWNER_INTENT')
+    origin = shown['origin']
+    issued, first_mono = shown['issuedNs'], shown['issuedMonotonicNs']
+    expected = _preview(session, name, inputs, previous, prior, qualification, origin,
+                        issued, first_mono, shown['challenge'])
+    a.exact(shown, expected, 'PREVIEW')
+    elapsed = wall-issued, mono-first_mono
+    need(type(wall) is type(mono) is int and min(elapsed) >= 0 and max(elapsed) < 600*NS
+         and abs(elapsed[0]-elapsed[1]) <= 2*NS, 'PROMPT_CLOCK')
+    recorded = wall//NS
+    if name == 'credential':
+        origin = recorded+120
+    w = a.clock.window(name, origin, recorded, recorded, prior)
+    plan = a.scope(inputs, session, name, w, qualification)
+    scope = digest({k:v for k,v in plan.items() if k != 'decision'})
+    sid, op = session['session'], expected['operationId']
+    body = dict(owner=a.OWNER, operationId=op, decision=a.ACTIONS[name],
+                externalActionAuthorized=True, scopeSha256=scope)
+    if name == 'BUILD':
+        body['coordinatedReview'] = expected['coordinatedReview']
+    a.verify_decision(name, plan, body, inputs[0])
+    response = dict(owner=a.OWNER, text=intent['text'], session=sid, operationId=op,
+        action=a.ACTIONS[name], approvedAt=a.stamp(recorded), scopeSha256=scope,
+        disposition='APPROVED_ONCE', affirmativeReviewed=True)
+    approval = {k:expected[k] for k in ('owner','session','operationId','targetOperationId','stage',
+        'oneUse','retry','noOverlapConfirmed','review','reviewSha256','sessionSha256','requestSha256',
+        'priorEvidenceSha256','approvedAllowanceUsd')}
+    approval.update(approvedAt=a.stamp(recorded), recordedAt=a.stamp(recorded),
+        recordedMonotonicNs=mono, reachableFrom=a.stamp(origin-120), reachableThrough=a.stamp(origin+7200),
+        scopeSha256=scope, decisionSha256=digest(body), window=w,
+        ownerResponseSha256=digest(response['text'].encode()))
+    a.approval(approval, name, session, inputs[1], previous, scope, w, dict(sha256=digest(body)))
+    return {a.filename(sid, name, kind):encode(row)
+            for kind, row in zip(TRIPLE, (body, approval, response), strict=True)}
+
+
+def _prompt(request, challenge, remaining):
+    """No preloaded reply, redirection, second attempt or unbounded read."""
+    fd = sys.stdin.fileno()
+    need(os.isatty(fd) and os.isatty(sys.stdout.fileno())
+         and not select.select([fd], [], [], 0)[0], 'TERMINAL')
+    print('Review the exact policy and owner cleanup permissions.', json.dumps(request, sort_keys=True),
+          '\nEnter the challenge, allow, deny, boundary, visibility and cleanup finding.',
+          '\nChallenge', challenge, flush=True)
+    need(select.select([fd], [], [], remaining())[0], 'TIMEOUT')
+    # Readiness can disappear. A competing reader must never strand this
+    # operation past the deadline. Restore the terminal even on interruption.
+    blocking = os.get_blocking(fd)
+    try:
+        os.set_blocking(fd, False)
+        raw = os.read(fd, 257)
+    finally:
+        os.set_blocking(fd, blocking)
+    need(not select.select([fd], [], [], 0)[0], 'EXTRA_INPUT')
+    return raw
+
+
+def observer(task, request):
+    """Called only after the supervisor claim. The supervisor independently verifies the result."""
+    b, w, mono = task['binding'], task['window'], task['recordedNs']
+    need(b['name'] == 'policy' and b['expiresNs'] == mono+60*NS, 'POLICY_BINDING')
+    route = access.route(b, w, task['plan'], 'forward', None, packet=task['packet'])
+    a.exact(request, route.args[0]['request'], 'REQUEST')
+    previous = [w['recorded']*NS, mono]
+
+    def sample():
+        wall, current = _sample()
+        a.clock.evaluate('policy', w, w['recorded'], mono, 'forward', wall, current)
+        need(wall >= previous[0] and current >= previous[1], 'CLOCK')
+        previous[:] = wall, current
+        left = min(w['stop']*NS-wall, b['expiresNs']-current) - RESERVE*NS
+        need(left > 0, 'TIMEOUT')
+        return wall, left
+
+    def remaining():
+        return sample()[1]/NS
+
+    # The signed claim carries nanoseconds while completedAt carries whole
+    # seconds. Never round a fast reply up into a future observation.
+    wall, left = sample()
+    if wall % NS:
+        wait = NS-wall%NS
+        need(wait < left, 'TIMEOUT')
+        time.sleep(wait/NS)
+        need(sample()[0]//NS > wall//NS, 'CLOCK')
+    challenge = os.urandom(8).hex()
+    raw = _prompt(request, challenge, remaining)
+    done = sample()[0]//NS
+    need(type(raw) is bytes and raw == (challenge+' MISSING PERMITS PERMITS '
+         'COMPLETE_ALLOW_DENY_NO_CONFLICT VERIFIED\n').encode(), 'OBSERVATION')
+    result = {k:b[k] for k in ('operationId','decisionCommit','decisionSha256','scopeSha256')}
+    result.update({k:request[k] for k in ('principal','resource','permission','qualificationSha256')})
+    result.update(execution='EXTERNAL', status='POLICY_VERIFIED', completedAt=a.stamp(done),
+        allow='MISSING', deny='PERMITS', boundary='PERMITS', visibility='COMPLETE_ALLOW_DENY_NO_CONFLICT',
+        cleanupAuthorityReviewed=True)
+    route(result)
+    return result
