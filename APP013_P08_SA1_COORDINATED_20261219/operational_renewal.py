@@ -38,6 +38,39 @@ def _stamp(policy,build,content=False):
     return build.project_stamp(policy,content_only=content)
 
 
+def _predecessor(template,available,identities):
+    """Resolve from closed public records only. Never select a row by role or date."""
+    from datetime import datetime
+    import renewal_history as history
+    from review_controls import need
+
+    prior = history.current(template)
+    need(type(available) is int and available>=history.closed_until(),'PRIOR_SESSION_OPEN')
+    need(not history.retired_ids().intersection(identities),'RETIRED_OPERATION')
+    condition = prior['condition']
+    stamp = condition['expression'].removeprefix("request.time < timestamp('").removesuffix("')")
+    expires = int(datetime.fromisoformat(stamp).timestamp())
+    need(condition['expression']=="request.time < timestamp('"+stamp+"')"
+         and expires<=available and prior['members']==template['members']
+         and prior['role']==template['role'] and prior!=template,'PREDECESSOR')
+    return prior
+
+
+def _effective(ctx):
+    """Validate the original request first. Only its expired binding can advance."""
+    import corrected_renewal as checked
+    from review_controls import need
+
+    w,template = checked._context(ctx)
+    b = ctx['binding']
+    ids = (b['session'],b['operationId'],b['targetOperationId'])
+    prior = _predecessor(template['expectedPredecessor'],w['origin']-120,ids)
+    need(template['expiry']==checked.a.stamp(w['grantExpiry']) and
+         template['role']==prior['role'] and template['policyWrites']==1
+         and template['roleWrites']==template['serviceAccountTokens']==0,'RENEWAL_LIMITS')
+    return w,dict(template,expectedPredecessor=prior)
+
+
 def _replace(policy,f,op,build):
     """Only the exact, previously verified expired row may be replaced."""
     from copy import deepcopy
@@ -92,7 +125,7 @@ def run(ctx,reserve,gate):
     import transport as t
     import build
 
-    w,f = checked._context(ctx)
+    w,f = _effective(ctx)
     native = checked.a.prior.native
     base = native.ROOT/native.SA1
     need(__debug__ and sys.flags.isolated and sys.flags.dont_write_bytecode and sys.flags.no_site
@@ -106,7 +139,7 @@ def run(ctx,reserve,gate):
          and f['expectedPredecessor']['members']==['user:'+c.OWNER]
          and f['permissions']==['iam.serviceAccounts.getAccessToken']
          and f['projectArgv'][0]==f['tokenArgv'][0]==t.GCLOUD,'R11_IDENTITY')
-    seal = digest(ctx)
+    seal = digest([ctx,f])
     gate('entry')
     acl = t.load('p08-narrow-access-check-local-20261101/source/access_check.py','r11_config')
     restore = t.load('p08-restoration-local-20261028/source/restore.py','r11_environment')
@@ -128,7 +161,7 @@ def run(ctx,reserve,gate):
 
     def check(phase):
         need(not cancelled or phase=='cleanup','INTERRUPTED')
-        need(digest(ctx)==seal,'CONTEXT_CHANGED')
+        need(digest([ctx,f])==seal,'CONTEXT_CHANGED')
         return gate(phase)
 
     def request(step,method,url,body=None):

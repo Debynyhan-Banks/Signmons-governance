@@ -26,6 +26,38 @@ def simulated(query):
     return 200,wire(reply)
 
 
+def staged_build():
+    native = a.prior.native
+    base = native.ROOT/native.SA1
+    sys.path.insert(0,str(base))
+    try:
+        import build
+    finally:
+        sys.path.pop(0)
+    assert Path(build.__file__)==base/'build.py'
+    return build
+
+
+def renewal_projection(task):
+    import operational_renewal as renewal
+    ctx = op.s.previous.route(task,'forward')
+    raw = encode(ctx)
+    w,effective = renewal._effective(ctx)
+    assert encode(ctx)==raw and w==task['window']
+    return ctx,effective
+
+
+def proposal(task):
+    # Only the pure row comparison. No SDK, worker execution or policy access.
+    import operational_renewal as renewal
+    ctx,f = renewal_projection(task)
+    b = ctx['binding']
+    prior = f['expectedPredecessor']
+    assert prior!=ctx['forward']['expectedPredecessor']
+    before = dict(version=3,etag='fixture-only',bindings=[prior])
+    return renewal._replace(before,f,b['operationId'],staged_build())
+
+
 class Clock:
     offset = -120
 
@@ -53,6 +85,8 @@ class Synthetic(op.Operator):
             folder = self.folder/b['operationId']
             folder.mkdir(mode=0o700)
             h.reserve(folder,b,self.key)
+            if name=='renewal':
+                self.renewed = proposal(task)
             rows = self.fixture_rows(task)
             self.ledger(task,rows,folder)
             bundle = {a.filename(sid,name,k):encode(v) for k,v in rows.items()}
@@ -170,6 +204,43 @@ class Connection(unittest.TestCase):
         runner.policy_source = Mock(side_effect=simulated)
         return runner
 
+    def test_only_exact_verified_binding_can_be_replaced(self):
+        import operational_renewal as renewal
+        source = Fixture(self.inputs)
+        packet = source.packet_at(1)
+        task = op.s._task(source,packet,self.inputs)
+        ctx,f = renewal_projection(task)
+        template = ctx['forward']
+        op_id = task['binding']['operationId']
+        prior = f['expectedPredecessor']
+        old = template['expectedPredecessor']
+        self.assertEqual(f,dict(template,expectedPredecessor=prior))
+        self.assertEqual(prior,decision.predecessor(self.inputs[0],O-120,()))
+        other = dict(role='roles/example',members=['user:other@example.invalid'])
+        policy = dict(version=3,etag='disposable',bindings=[other,prior])
+        original = deepcopy(policy)
+        build = staged_build()
+        # The old worker fails on the last verified row. The correction replaces only it.
+        with self.assertRaisesRegex(ValueError,'R11_POLICY_TARGET'):
+            renewal._replace(policy,template,op_id,build)
+        updated = renewal._replace(policy,f,op_id,build)
+        self.assertEqual(policy,original)
+        changed = dict(prior,condition=dict(title='IT1-R11-'+op_id,
+                       expression="request.time < timestamp('"+a.stamp(O+6960)+"')"))
+        self.assertEqual(updated,dict(policy,bindings=[other,changed]))
+        for rows in ([],[old],[prior,prior],[prior,old],[changed],
+                     [dict(prior,role='roles/wrong')],[dict(prior,members=other['members'])],
+                     [dict(prior,condition=dict(prior['condition'],expression='expired'))],
+                     [dict(prior,condition=dict(prior['condition'],title='other'))]):
+            with self.subTest(rows=rows),self.assertRaises(ValueError):
+                renewal._replace(dict(policy,bindings=rows),f,op_id,build)
+        for field,value in (('expectedPredecessor',prior),('permissions',[]),('role','other'),
+                            ('expiry',a.stamp(O+6961)),('target','other@example.invalid')):
+            tampered = deepcopy(ctx)
+            tampered['forward'][field] = value
+            with self.subTest(field=field),self.assertRaises(ValueError):
+                renewal._effective(tampered)
+
     def test_guard_precedes_all_effects(self):
         with patch.object(op,'check_sources',side_effect=AssertionError), \
              patch.object(op,'session_record',side_effect=AssertionError), \
@@ -193,6 +264,9 @@ class Connection(unittest.TestCase):
         self.assertEqual(len(runner.history.line),12)
         self.assertEqual(len(runner.history._refs),27)
         self.assertEqual(len(runner.completed),5)
+        grant = runner.renewed['bindings'][0]
+        self.assertEqual(grant['condition']['title'],'IT1-R11-'+runner.session['operations']['renewal'])
+        self.assertIn(a.stamp(O+6960),grant['condition']['expression'])
         self.assertEqual(runner.completed[3][0]['window']['start'],O+2900)
         self.assertEqual(runner.completed[4][0]['window']['prior'],O+2900)
         self.assertIs(type(runner)._policy,op.Operator._policy)

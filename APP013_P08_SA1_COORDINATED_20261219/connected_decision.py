@@ -79,7 +79,12 @@ def _prior(session, name, previous, qualification):
         need(qualification is None, 'UNEXPECTED_RECEIPT')
 
 
-def _terms(name, plans, origin):
+def predecessor(plans, available, identities):
+    from operational_renewal import _predecessor
+    return _predecessor(plans['renewal']['forward']['expectedPredecessor'], available, identities)
+
+
+def _terms(name, plans, origin, prior_row, operation):
     # Deliberately select only public identities, resources and ceilings.
     # Native plans also hold paths, command vectors and large inventories.
     build = plans['BUILD']['forward']
@@ -101,9 +106,11 @@ def _terms(name, plans, origin):
             f"Confirm validity beyond origin + {times['validThrough']}s and cleanup before +{times['closeoutEnd']}s."]
     lines.append('Build identity  '+account)
     if name == 'renewal':
-        old = f['expectedPredecessor']
         return lines + [
-            f"Replace only {old['condition']['title']} for {', '.join(old['members'])}.",
+            f"Replace only {prior_row['condition']['title']} for {', '.join(prior_row['members'])}.",
+            f"Require the recorded condition  {prior_row['condition']['expression']}",
+            f"Verified binding SHA-256  {digest(prior_row)}",
+            f"New binding  IT1-R11-{operation}. Stop on any mismatch. No fallback.",
             f"{f['role']} grants {', '.join(f['permissions'])} until {a.stamp(origin+f['relativeSeconds']['expiry'])}.",
             f"At most {f['ownerCliCalls']} CLI, {f['directHttps']} direct HTTPS, {f['policyWrites']} policy write, "
             f"{f['roleWrites']} role writes and {f['serviceAccountTokens']} service account tokens.",
@@ -165,7 +172,8 @@ def describe(shown):
     if shown['previousOperation'] is not None:
         prior_stage = a.ORDER[a.ORDER.index(shown['stage'])-1]
         lines.append('Check previous '+prior_stage+' operation  '+shown['previousOperation']+' completed at '+a.stamp(shown['prior']))
-    lines.extend(['Review  '+shown['review'], 'Request SHA-256  '+shown['requestSha256'], *shown['terms']])
+    label = 'Template SHA-256  ' if shown['stage']=='renewal' else 'Request SHA-256  '
+    lines.extend(['Review  '+shown['review'], label+shown['requestSha256'], *shown['terms']])
     if shown['origin'] is not None:
         lines.append('Origin  '+a.stamp(shown['origin'])+'   Last recording second  '+a.stamp(shown['latestRecorded']))
     lines.extend([shown['startRule']+'. Offsets in seconds. Entry lasts 60s.',
@@ -195,7 +203,14 @@ def _preview(session, name, inputs, previous, prior, qualification, origin, issu
     need(all(digest(plans[k]) == summary['reviews'][k]['requestSha256']
              for k in a.ORDER if k != 'policy'), 'DISPLAY_SOURCE')
     previous_id = None if not previous else session['operations'][a.ORDER[a.ORDER.index(name)-1]]
-    preview = dict(terms=_terms(name, plans, origin), previousOperation=previous_id,
+    # Retain the frozen template. Bind the resolved row and new title to the
+    # displayed one-use challenge and rederive them when preparing the decision.
+    prior_row = None
+    if name in ('credential', 'renewal'):
+        available = issued//NS if origin is None else origin-120
+        prior_row = predecessor(plans, available, (session['session'], *session['operations'].values()))
+    terms = _terms(name, plans, origin, prior_row, session['operations'][name])
+    preview = dict(terms=terms, previousOperation=previous_id,
         owner=a.OWNER, session=session['session'], operationId=session['operations'][name],
         targetOperationId=session['operations']['BUILD'], stage=name, action=a.ACTIONS[name],
         sessionSha256=digest(session), review=session['review'], reviewSha256=summary['reviewSha256'],

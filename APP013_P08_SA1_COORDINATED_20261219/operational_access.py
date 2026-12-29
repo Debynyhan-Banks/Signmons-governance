@@ -49,7 +49,9 @@ def manifest():
         read(HERE.name+'/'+name)
     plans = a.load_inputs()[0]
     pins = {name:digest(_inventory(name,plans[name]['forward'])) for name in STAGES}
-    return dict(base=BASE,priorSha256=PRIOR,modules={k:digest(sources.historical(k) if k==FILES[0] else (HERE/k).read_bytes()) for k in FILES},
+    historical = (FILES[0],'operational_renewal.py')
+    modules = {k:digest(sources.historical(k) if k in historical else (HERE/k).read_bytes()) for k in FILES}
+    return dict(base=BASE,priorSha256=PRIOR,modules=modules,
                 toolCommit=NATIVE.COMMIT,inventory=pins,installationVerified=False,
                 stages=list(STAGES),release='DISABLED',status='HOLD',providerCalls=0,
                 externalActionAuthorized=False,session=None,approvedSpendUsd=0,

@@ -25,6 +25,13 @@ HANDOFF_SHA = '1c639e05f3afd77a4f2043f2a753dc3e5d3746f52affaf05ba36892911070fc1'
 STOPPED = '87036bade58ef615908f09b3207d6f91576ca93e'
 POLICY_BASE = '6dd6eb57427cf1be82dbf60fc90906fdf0fdd920'
 POLICY_OUTPUT = HERE/'policy_sources.json'
+POLICY_SHA = '628f232c289c0f24ceb4c0c287aec9c1319919ec02e080c411b7ede830356c9e'
+RENEWAL_BASE = '00130a59e3ee7ebdf99a49413b9b6ccd5fa27267'
+RENEWAL_OUTPUT = HERE/'renewal_sources.json'
+RENEWAL_NEW = frozenset(('renewal_history.py','test_renewal_history.py'))
+HANDOFF_DOCS = frozenset(('APP013_3A_PAYMENT_SECTION_CARD_20261020.md',
+                          'APP013_REMAINING_EXECUTION_CONTRACT.md','TICKETS/APP-013.md',
+                          'GLOBAL_EXECUTION_POINTER.md','EXECUTION_BOARD.md','SESSION_HANDOFF.md'))
 POLICY_DIR = 'APP013_P08_SA1_POLICY_REVIEW_20261229'
 LOCAL = frozenset(prefix+name+'.py' for name in ('connected_operator','connected_decision',
                   'reviewed_sources') for prefix in ('','test_'))
@@ -32,6 +39,8 @@ IMPORTED = frozenset(('policy_source.py','test_policy_source.py','policy_explana
                       'policy_qualification.py','policy_review.py','policy_compatibility.py',
                       'test_policy_review.py'))
 POLICY_FILES = LOCAL | {POLICY_DIR+'/'+name for name in IMPORTED}
+RENEWAL_FILES = LOCAL | RENEWAL_NEW | {'operational_access.py','operational_renewal.py',
+                                      'activation_package.py','local_operator.py'}
 # The existing qualification regression no longer expects a manual prompt.
 # This test is never imported by the operator. Allow only this exact correction.
 QUALIFICATION_TEST = 'test_policy_qualification.py'
@@ -82,13 +91,18 @@ def _policy_pins():
     return _manifest(_file(POLICY_OUTPUT),POLICY_BASE,POLICY_FILES,POLICY_FILES)
 
 
-def compare(name):
-    """Check current replacement bytes, including before the activation commit."""
-    need(name in NEW|REPLACED|DELTA,'ACTIVATION_NAME')
+def _renewal_pins():
+    return _manifest(_file(RENEWAL_OUTPUT),RENEWAL_BASE,RENEWAL_FILES,RENEWAL_FILES)
+
+
+def _compare(name,renewal):
+    need(name in NEW|REPLACED|DELTA|RENEWAL_FILES,'ACTIVATION_NAME')
     raw = _file(HERE/name)
     previous,delta = _pins(HERE,BASE)
     pins = previous | delta
-    if name in LOCAL:
+    if renewal and name in RENEWAL_FILES:
+        pins = _renewal_pins()
+    elif name in LOCAL:
         pins = _policy_pins()
     if name in pins:
         need(digest(raw)==pins[name],'ACTIVATION_HASH')
@@ -97,11 +111,20 @@ def compare(name):
     return raw
 
 
-def historical(name):
-    """Rebuild only an old comparison. Current activation bytes remain checked."""
-    need(name in REPLACED or name=='supervised_native.py','HISTORICAL_NAME')
-    compare(name)
+def compare(name):
+    """Check current replacement bytes, including before the renewal commit."""
+    return _compare(name,True)
+
+
+def _historical(name,renewal):
+    need(name in REPLACED or name in ('supervised_native.py','operational_renewal.py'),'HISTORICAL_NAME')
+    _compare(name,renewal)
     return _git(HERE.parent,'show',ORIGINAL+':'+HERE.name+'/'+name)
+
+
+def historical(name):
+    """Rebuild only an old comparison. Current replacement bytes remain checked."""
+    return _historical(name,True)
 
 
 def _tree(here,revision):
@@ -174,14 +197,31 @@ def _handoff():
     return prior,previous|delta,sid
 
 
-def _policy_candidate(review=None):
+def _frozen_policy(prior,pins):
+    """Recheck all six policy operator changes, including superseded versions."""
+    need(_git(HERE.parent,'rev-list','--parents','-1',RENEWAL_BASE).decode().split()==
+         [RENEWAL_BASE,POLICY_BASE],'REVIEW_PARENT')
+    need(digest(_file(POLICY_OUTPUT))==POLICY_SHA,'POLICY_PIN')
+    frozen = _tree(HERE,RENEWAL_BASE)
+    need(frozen.keys()==prior.keys()|{POLICY_OUTPUT.name} and
+         not (RENEWAL_NEW|{RENEWAL_OUTPUT.name}).intersection(frozen),'RENEWAL_SET')
+    _blobs(HERE,prior,frozen,{name:pins[name] for name in LOCAL}|{POLICY_OUTPUT.name:POLICY_SHA})
+    return frozen
+
+
+def _policy_candidate(review=None,*,renewal=False):
     prior,legacy,sid = _handoff()
     pins = _policy_pins()
     policy = HERE.parent/POLICY_DIR
     external = _tree(policy,POLICY_BASE)
     new = {'policy_source.py','test_policy_source.py'}
     need(not new.intersection(external) and POLICY_OUTPUT.name not in prior,'POLICY_SET')
-    for directory,baseline,added in ((HERE,prior,{POLICY_OUTPUT.name}),(policy,external,new)):
+    added_here,local_pins = {POLICY_OUTPUT.name},pins
+    if renewal:
+        prior = _frozen_policy(prior,pins)
+        local_pins = _renewal_pins()
+        added_here = RENEWAL_NEW|{RENEWAL_OUTPUT.name}
+    for directory,baseline,added in ((HERE,prior,added_here),(policy,external,new)):
         # Both import directories are flat. Reject undeclared packages and binary shadows.
         need(directory.resolve()==directory and not directory.is_symlink(),'POLICY_PATH')
         names = {p.name for p in directory.iterdir() if p.suffix!='.md' or not p.is_file()}
@@ -191,25 +231,29 @@ def _policy_candidate(review=None):
             raw = _file(directory/name)
             current[name] = hashlib.sha1(b'blob %d\0'%len(raw)+raw,usedforsecurity=False).hexdigest()
             key = name if directory==HERE else POLICY_DIR+'/'+name
-            if key in pins:
-                need(digest(raw)==pins[key],'POLICY_HASH')
+            checked = local_pins if directory==HERE else pins
+            if key in checked:
+                need(digest(raw)==checked[key],'POLICY_HASH')
         changed = {k for k in current if current[k]!=baseline.get(k)}
         if directory==HERE:
-            need(changed==LOCAL|added,'POLICY_DELTA')
+            need(changed==(RENEWAL_FILES if renewal else LOCAL)|added,'POLICY_DELTA')
         else:
             need(QUALIFICATION_TEST in baseline and digest(_file(directory/QUALIFICATION_TEST))==
                  QUALIFICATION_TEST_SHA,'QUALIFICATION_TEST')
             need(changed<=new|{'policy_review.py','test_policy_review.py',QUALIFICATION_TEST},'IMPORT_DRIFT')
+            if renewal:
+                need(current==_tree(policy,RENEWAL_BASE),'POLICY_DRIFT')
         if review is not None:
             need(current==_tree(directory,review),'REVIEW_BYTES')
-    need(not _git(HERE.parent,'log','-1','--format=%H',STOPPED+'..'+(review or POLICY_BASE),
+    base = RENEWAL_BASE if renewal else POLICY_BASE
+    need(not _git(HERE.parent,'log','-1','--format=%H',STOPPED+'..'+(review or base),
                   '--',a.filename(sid,'*','*')),'CLOSED_HISTORY')
-    return dict(base=POLICY_BASE,modules=legacy|pins)
+    return dict(base=base,modules=legacy|pins|local_pins)
 
 
 def candidate():
     """Working-copy check only. The committed entry requires verify()."""
-    return _policy_candidate()
+    return _policy_candidate(renewal=True)
 
 
 def _suffix(root,review,head):
@@ -270,14 +314,21 @@ def _verify(here,base,review,initial):
     return data
 
 
-def _policy_verify(review,initial):
+def _policy_verify(review,initial,*,renewal=False):
     root = HERE.parent
     head = _line(root,review,initial)
+    base = RENEWAL_BASE if renewal else POLICY_BASE
     need(_git(root,'rev-list','--parents','-1',review).decode().split()==
-         [review,POLICY_BASE],'REVIEW_PARENT')
+         [review,base],'REVIEW_PARENT')
+    if renewal:
+        # The review itself cannot introduce an approval, session or renewal receipt.
+        changed = _git(root,'diff-tree','--no-renames','--name-only','-r','-z',base,review)
+        paths = set(changed.decode().split('\0')[:-1])
+        required = {HERE.name+'/'+name for name in RENEWAL_FILES|{RENEWAL_OUTPUT.name}}
+        need(required<=paths<=required|HANDOFF_DOCS,'RENEWAL_SCOPE')
     if head!=review:
         _suffix(root,review,head)
-    data = _policy_candidate(review)
+    data = _policy_candidate(review,renewal=renewal)
     need(_head(root,review)==head,'REVIEW_MOVED')
     return data
 
@@ -286,4 +337,4 @@ def verify(review,*,initial=False):
     from focused_history import FOCUSED
     need(HERE.parent==FOCUSED==a.HERE.parent and HERE==a.HERE
          and _git(FOCUSED,'rev-parse','--show-toplevel').decode().strip()==str(FOCUSED),'FOCUSED')
-    return _policy_verify(review,initial)
+    return _policy_verify(review,initial,renewal=True)

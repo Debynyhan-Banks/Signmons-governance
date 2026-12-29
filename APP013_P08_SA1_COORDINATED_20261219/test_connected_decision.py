@@ -273,7 +273,7 @@ class Decisions(unittest.TestCase):
     def test_owner_can_read_limits_prior_operation_and_timing_without_private_data(self):
         plans = self.inputs[0]
         build = plans['BUILD']['forward']
-        old = plans['renewal']['forward']['expectedPredecessor']
+        old = d.predecessor(plans, O-120, ())
         required = [
             ['1 CLI call', '1 conditional cache read', '55 minutes', 'persistent cache', '3060s'],
             [old['condition']['title'], *old['members'], old['role'], 'iam.serviceAccounts.getAccessToken',
@@ -304,6 +304,53 @@ class Decisions(unittest.TestCase):
             for field in fields:
                 with self.subTest(stage=name, field=field):
                     self.assertIn(field, text)
+
+    def test_update_is_bound_to_the_new_review_and_exact_grant(self):
+        import renewal_history as history
+        original = self.inputs[0]['renewal']['forward']['expectedPredecessor']
+        prior = history.current(original)
+        self.assertEqual(prior['condition']['title'], 'IT1-R11-628b4118-303b-4622-adfb-30946e5bc4d5')
+        self.assertEqual(prior['condition']['expression'], "request.time < timestamp('2026-12-29T14:17:41Z')")
+        intent = self.intent(1)
+        shown = intent['preview']
+        text = d.describe(shown)
+        self.assertNotIn(original['condition']['title'], text)
+        for part in ('Template SHA-256', d.digest(prior), prior['condition']['title'],
+                     prior['condition']['expression'], 'IT1-R11-'+self.session['operations']['renewal']):
+            self.assertIn(part, text)
+        for old,new in ((d.digest(prior), d.digest(original)),
+                        (prior['condition']['title'], original['condition']['title']),
+                        (prior['condition']['expression'], original['condition']['expression']),
+                        ('IT1-R11-'+self.session['operations']['renewal'], prior['condition']['title'])):
+            changed = deepcopy(intent)
+            preview = changed['preview']
+            preview['terms'] = [line.replace(old,new) for line in preview['terms']]
+            changed['text'] = d.reply(preview)
+            with self.subTest(part=old), self.assertRaisesRegex(ValueError, 'PREVIEW'):
+                self.prepare(1, changed)
+        with patch.object(history,'current',side_effect=ValueError('UNVERIFIED_HISTORY')):
+            with self.assertRaisesRegex(ValueError, 'UNVERIFIED_HISTORY'):
+                self.prepare(1, intent)
+            with self.assertRaisesRegex(ValueError, 'UNVERIFIED_HISTORY'):
+                self.intent(0)
+
+    def test_prior_session_and_retired_operations_cannot_be_reused(self):
+        import renewal_history as history
+        def preview(t):
+            with patch.object(d, '_sample', return_value=(t*NS, 1000*NS)):
+                return d.preview(*self.args(0))
+        with self.assertRaisesRegex(ValueError, 'PRIOR_SESSION_OPEN'):
+            preview(history.closed_until()-1)
+        self.assertEqual(preview(history.closed_until())['stage'], 'credential')
+        for key in a.ORDER:
+            old = self.session['operations'][key]
+            self.session['operations'][key] = '628b4118-303b-4622-adfb-30946e5bc4d5'
+            with self.subTest(name=key), self.assertRaisesRegex(ValueError, 'RETIRED_OPERATION'):
+                self.intent(0)
+            self.session['operations'][key] = old
+        self.session['session'] = '694f3b39-1529-4bcd-a682-3648bedfe247'
+        with self.assertRaisesRegex(ValueError, 'RETIRED_OPERATION'):
+            self.intent(0)
 
     def test_policy_preview_binds_automatic_observation_without_changing_the_decision_scope(self):
         intent = self.intent(3)

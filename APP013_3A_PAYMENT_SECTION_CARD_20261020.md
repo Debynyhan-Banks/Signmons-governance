@@ -1,5 +1,43 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 29, 2026 · P08 / SA1 renewal from the last verified grant
+
+Debynyhan Banks accepted `00130a5` for operator-led readiness assessment with “Great I approve proceed”. The local assessment reproduced `R11_POLICY_TARGET` before the write. The pinned December 21 template looks for R10. The [December 29 receipt](APP013_P08_SA1_694F3B3915294BCDA6823648BEDFE247_RENEWAL_RESULT.json) records that the earlier session replaced it with R11 and verified the result. The R11 condition expired at 9:17:41 a.m. Eastern. Expiry cannot prove today's policy contents. The automatic policy decision comes later.
+
+The owner replied “i approve” to the consolidated local renewal correction, integration, updated source verification, tests and focused publication. Start with governance `00130a59e3ee7ebdf99a49413b9b6ccd5fa27267` and backend `4591da4916265cc7854f237593aa9ec227f3ba12`. Preserve the historical template and all consumed records. Use the last verified grant for preview and the exact policy comparison. Refuse incomplete history, reused decisions, a stale grant, conflicting evidence or a mismatch. Preserve all five decisions, one-write limit, independent cleanup and no retry. No live action.
+
+The lead owns integration, decision and worker checks, regression tests, manifest assembly, documentation and publication. Parallel writers own the receipt resolver and source checks with tests. An independent tester checks the combined path. Verify the refusal before and success after correction on synthetic data, a second successor, the five-stage disposable path and the committed read-only source check. Keep the operator on hold. If rollback is needed, revert this scoped pair before attendance and retain the closed session.
+
+### Local result and review
+
+**What changed** The [resolver](APP013_P08_SA1_COORDINATED_20261219/renewal_history.py) replays the credential and renewal decisions, two results and purge evidence in order from the reviewed Git history. It checks the worker version, account, permissions, response hashes, exact limits, acknowledgement and readback. It derives the title, expiry, closed reservation time and retired identifiers from the records. If a later decision is incomplete or uncertain, the operator stops. The supported history ends at the reviewed parent. A future closed session must be included in reviewed history before another launch. It cannot supply authority for a future operation.
+
+The [decision](APP013_P08_SA1_COORDINATED_20261219/connected_decision.py) separates the frozen request template from the exact verified binding and the proposed unique title. The [worker](APP013_P08_SA1_COORDINATED_20261219/operational_renewal.py) checks the original request and substitutes only the predecessor in memory. It verifies the same expiry and retains the two matching policy reads, at most one write, zero role writes, 420-second wait, readback and cleanup. The operator still requires the owner's separate decisions. No manual policy interpretation is required.
+
+| Evidence | Result |
+| --- | --- |
+| Before and after | On the synthetic policy matching the confirmed December 29 change, the old comparison refused the operation. The corrected comparison replaced exactly one row in memory, preserved the other row and policy version, and refused a missing, duplicated, stale or altered grant. Preview and worker resolved the same verified row in 383 ms on one local run. |
+| Receipt and source verification | [History tests](APP013_P08_SA1_COORDINATED_20261219/test_renewal_history.py) exercised two verified replacements, an uncertain successor, missing cleanup and altered evidence. All six prior session and operation IDs were refused. Rechecked eight commits and 20 records in the stopped session without changes. The three earlier worker, activation and supervisor manifests reproduced exactly. |
+| Integration | 253 coordinated tests across 16 groups passed, including 6 renewal history, 22 source and 32 connected operator and decision tests. The disposable five-stage run verified 27 records in 12 revisions in 11.655 seconds with simulated clocks. Delayed policy through Git readback took 33.986 seconds including a deliberate 29-second wait. Separate policy suite passed 55 tests. These times do not measure live duration. |
+| Independent repeat | The tester reran the 60 renewal, source and connected cases, verified the real candidate and historical manifests, and checked the isolated child import and stale inputs. An initial new boundary test used an invalid synthetic monotonic clock. The corrected fixture now verifies refusal one second before closure and acceptance at closure. |
+| Other gates | All 12 source files passed syntax, indentation and whitespace checks. Passed frozen baseline, paired documentation, 32 governance tests, backend baseline and architecture. A disposable archive of backend `4591da4` passed build, lint and 2,746 Jest tests with three opt-in skips. All 21 backend diagnostic tests passed. No UI, database or application change. Browser and database QA do not apply. |
+
+**Source review** The [manifest](APP013_P08_SA1_COORDINATED_20261219/renewal_sources.json) SHA-256 is `886448bc7ce01b6169ba0c1cbeae95d610929e8f7a9dffdcee704637e025eadf`. The [verifier](APP013_P08_SA1_COORDINATED_20261219/reviewed_sources.py) limits this transition to one direct child of `00130a5`. The 12 listed files cover receipt resolution, source verification, preview, operator, worker, historical comparisons and their tests. The governance commit also includes this card, the global pointer, board, handoff, ticket and remaining contract. Backend changes only its board and handoff. Both commits are on `codex/app013-stripe-recovery-20261225`. Review the immediate children of the two starting revisions with `git log -1 --format='%H %P %s'` in each focused root.
+
+Run these offline commands from the published, clean governance review head. Expect verification of the last renewal and policy reader with HOLD, then six history tests and 32 connected tests. No terminal approvals, Google account access or live worker invocation are needed.
+
+```sh
+cd "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery/APP013_P08_SA1_COORDINATED_20261219"
+python_review="/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14"
+"$python_review" -IB connected_operator.py --check
+"$python_review" -IB -m unittest discover -s . -p 'test_renewal_history.py'
+"$python_review" -IB -m unittest discover -s . -p 'test_connected*.py'
+```
+
+**Remaining decision and limits** The earlier compatibility observation at `e0e47c0` and plan check at `6dd6eb5` preceded the automatic reader at `00130a5`. This owner-approved correction resolves the new refusal found during assessment. No new connected evidence, SDK inspection, sign-in, access, IAM change, Build, spending, payment or release. Stop for Debynyhan Banks to review this revision. No extra standalone check or engineering cycle. A new session still needs fresh attendance without overlap, adequate coverage and separate live decisions. The historical response challenge was ephemeral. Its recorded answer and hash can be checked, never reused.
+
+Current IAM contents remain unknown. A future renewal must find exactly the expected expired grant or stop before writing. The eight-second policy limit includes local checks, sign-in and HTTPS. The previous 818 ms measured only the request. A separate Build preflight also checks the numeric project. The 90-second handoff, independent cleanup and final readback fit the plan on paper. Verify feasibility through cleanup before any request for attendance. The remaining connected evidence includes a fresh policy result, separately authorized diagnostic Build with matching digest and verified cleanup, authenticated staging GET and signed Sandbox payment for the same admitted job. AUTH_OUTCOME_UNKNOWN. Walkthrough 4/8 accepted. 3A open. Release disabled. No scope deviation.
+
 ## December 29, 2026 · P08 / SA1 connect the automatic policy reader
 
 Debynyhan Banks replied “great lets proceed” to connecting the verified reader to the operator. Start from governance `6dd6eb57427cf1be82dbf60fc90906fdf0fdd920` and backend `43122e1e40b7449aecfd705fe682d15df41e2156`. The compatibility observation at `e0e47c0` proved the response format. The old operator still asked the owner to decode and type five technical findings after making the policy decision.

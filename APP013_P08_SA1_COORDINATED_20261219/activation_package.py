@@ -110,7 +110,7 @@ def manifest():
     records = a.Records(BASE)
     read = _reader(HERE.parent,BASE)
     def source(name):
-        if name==access.FILES[0]:
+        if name in (access.FILES[0],'operational_renewal.py'):
             return sources.historical(name)
         return read(HERE.name+'/'+name)
     prior = source(access.OUTPUT.name)

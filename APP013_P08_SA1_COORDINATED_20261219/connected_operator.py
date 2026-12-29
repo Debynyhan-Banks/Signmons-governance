@@ -63,7 +63,7 @@ def check_sources(review):
     prior = s._reader(FOCUSED,BASE)
     for name in (*s.FILES,*s.access.FILES,*s.FIXTURES,s.OUTPUT.name,'operator_history.py'):
         path = HERE.name+'/'+name
-        if name in ('supervised_entry.py','supervised_native.py','operational_access.py'):
+        if name in ('supervised_entry.py','supervised_native.py','operational_access.py','operational_renewal.py'):
             need(read(path)==sources.compare(name),'SUPERVISOR_SOURCE')
         else:
             need(read(path)==prior(path),'SUPERVISOR_SOURCE')
@@ -72,7 +72,10 @@ def check_sources(review):
     need(digest(s.OUTPUT.read_bytes())==SUPERVISED and
          s.OUTPUT.read_bytes()==a.prior.op.planner.encode(s.manifest()),'SUPERVISOR')
     _policy_reader()
-    return a.load_inputs()
+    inputs = a.load_inputs()
+    # Confirm the receipt and expired predecessor before offering attendance.
+    decision.predecessor(inputs[0],time.time_ns()//NS,())
+    return inputs
 
 
 def terminal(message,limit):
@@ -366,7 +369,7 @@ def attended(review):
         expected = 'ATTEND '+review+' '+os.urandom(8).hex()
         start = time.monotonic()
         message = ('The operator must independently verify '+a.OWNER+' is present as decision maker and '
-                   'has accepted this exact source revision for the automatic policy check, '
+                   'has accepted this exact revision for the receipt-based renewal and automatic policy check, '
                    'can stay 122 minutes from credential approval without overlap, '
                    'and accepts single-process key custody. No retry or automatic recovery. '
                    'Confirm only those facts with '+expected)
@@ -397,7 +400,7 @@ def main(args):
         check_sources(review)
         # A fixed sentinel for the read-only unused-path check. Never create a session.
         History(FOCUSED,review,'00000000-0000-4000-8000-000000000000').verify()
-        print('Focused sources, automatic policy reader and history verified. No session or live authority. HOLD.')
+        print('Focused sources, last verified renewal, automatic policy reader and history verified. No session or live authority. HOLD.')
         return
     if len(args)==2 and args[0]=='--attend':
         return attended(args[1])

@@ -30,7 +30,8 @@ class Sources(unittest.TestCase):
         self.git('init','--template=','-b',r.a.BRANCH)
         self.tracking = 'refs/remotes/origin/'+r.a.BRANCH
         self.changed = 'supervised_entry.py'
-        original = (r.DELTA-r.NEW-r.ADDED) | {'operational_access.py','untouched.py','prior.json'}
+        original = (r.DELTA-r.NEW-r.ADDED) | {
+            'operational_access.py','operational_renewal.py','activation_package.py','untouched.py','prior.json'}
         for name in original:
             (self.here/name).write_bytes(b'{}')
         self.original = self.commit()
@@ -92,12 +93,12 @@ class Sources(unittest.TestCase):
         fixture = self.reader
         self.assertEqual(self.legacy_candidate(),self.expected())
         for name in ('supervised_entry.py','supervised_native.py','operational_access.py'):
-            self.assertEqual(fixture.historical(name),b'{}')
-            self.assertEqual(fixture.compare(name),(self.here/name).read_bytes())
+            self.assertEqual(fixture._historical(name,False),b'{}')
+            self.assertEqual(fixture._compare(name,False),(self.here/name).read_bytes())
             raw = (self.here/name).read_bytes()
             (self.here/name).write_bytes(b'{}')
             with self.assertRaisesRegex(ValueError,'ACTIVATION_HASH'):
-                fixture.historical(name)
+                fixture._historical(name,False)
             (self.here/name).write_bytes(raw)
         with self.assertRaises(ValueError):
             fixture.historical('prior.json')
@@ -250,11 +251,11 @@ class Sources(unittest.TestCase):
         expected = dict(base=self.reader.POLICY_BASE,
                         modules=self.expected()['modules']|self.policy_data['modules'])
         self.assertEqual(len(self.policy_data['modules']),13)
-        self.assertEqual(self.reader.candidate(),expected)
+        self.assertEqual(self.reader._policy_candidate(),expected)
         self.assertEqual(self.reader._policy_verify(self.successor,True),expected)
         for name in r.LOCAL:
-            self.assertEqual(r.digest(self.reader.compare(name)),expected['modules'][name])
-        self.assertEqual(self.reader.historical('connected_operator.py'),b'{}')
+            self.assertEqual(r.digest(self.reader._compare(name,False)),expected['modules'][name])
+        self.assertEqual(self.reader._historical('connected_operator.py',False),b'{}')
         self.add(0,str(uuid4()))
         self.assertEqual(self.reader._policy_verify(self.successor,False),expected)
         with self.assertRaisesRegex(ValueError,'REVIEW_PARENT'):
@@ -280,22 +281,22 @@ class Sources(unittest.TestCase):
             path = external/name
             path.mkdir() if not path.suffix else path.touch()
             with self.subTest(name=name),self.assertRaisesRegex(ValueError,'POLICY_SET'):
-                self.reader.candidate()
+                self.reader._policy_candidate()
             path.rmdir() if path.is_dir() else path.unlink()
         for path in (self.path,self.activation,external/'policy_source.py',external/'evidence.json'):
             raw = path.read_bytes()
             path.write_bytes(raw+b'\n')
             with self.subTest(path=path.name),self.assertRaises(ValueError):
-                self.reader.candidate()
+                self.reader._policy_candidate()
             path.write_bytes(raw)
         with self.assertRaisesRegex(ValueError,'QUALIFICATION_TEST'):
             (external/r.QUALIFICATION_TEST).write_bytes(b'# unrelated test change')
-            self.reader.candidate()
+            self.reader._policy_candidate()
         pins = self.policy_data['modules'].copy()
         pins.pop(r.POLICY_DIR+'/policy_source.py')
         self.reader.POLICY_OUTPUT.write_bytes(encode(dict(self.policy_data,modules=pins)))
         with self.assertRaisesRegex(ValueError,'ACTIVATION_MANIFEST'):
-            self.reader.candidate()
+            self.reader._policy_candidate()
 
     def test_policy_rehashed_import_does_not_replace_review(self):
         external = self.policy()
@@ -310,8 +311,96 @@ class Sources(unittest.TestCase):
                 if name=='policy_source.py':
                     self.reader._policy_candidate(self.successor)
                 else:
-                    self.reader.candidate()
+                    self.reader._policy_candidate()
             path.write_bytes(raw)
+
+    def renewal(self):
+        external = self.policy()
+        reader = self.reader
+        reader.RENEWAL_BASE = self.successor
+        reader.POLICY_SHA = r.digest(reader.POLICY_OUTPUT.read_bytes())
+        reader.RENEWAL_OUTPUT = self.here/r.RENEWAL_OUTPUT.name
+        self.renewal_data = self.manifest(reader.RENEWAL_OUTPUT,self.successor,r.RENEWAL_FILES)
+        self.latest = self.commit()
+        self.git('update-ref',self.tracking,self.latest)
+        return external
+
+    def test_renewal_sources_and_first_new_session(self):
+        self.renewal()
+        reader = self.reader
+        pins = self.expected()['modules']|self.policy_data['modules']|self.renewal_data['modules']
+        expected = dict(base=self.successor,modules=pins)
+        self.assertEqual(len(r.RENEWAL_FILES),12)
+        self.assertEqual(reader.candidate(),expected)
+        self.assertEqual(reader._policy_verify(self.latest,True,renewal=True),expected)
+        for name in r.RENEWAL_FILES:
+            self.assertEqual(r.digest(reader.compare(name)),pins[name])
+        for name in ('operational_renewal.py','operational_access.py','activation_package.py',
+                     'local_operator.py','supervised_native.py','connected_decision.py'):
+            self.assertEqual(reader.historical(name),b'{}')
+        self.add(0,str(uuid4()))
+        self.assertEqual(reader._policy_verify(self.latest,False,renewal=True),expected)
+        with self.assertRaisesRegex(ValueError,'REVIEW_PARENT'):
+            reader._policy_verify(self.latest,True,renewal=True)
+
+    def test_renewal_strict_ancestry_and_no_embedded_records(self):
+        self.renewal()
+        for parents in (('-p',self.reader.POLICY_BASE),('-p',self.successor,'-p',self.review),('-p',self.latest)):
+            other = self.git('commit-tree',self.latest+'^{tree}',*parents,'-m','Incorrect parents')
+            self.git('update-ref','HEAD',other)
+            self.git('update-ref',self.tracking,other)
+            with self.subTest(parents=parents),self.assertRaisesRegex(ValueError,'REVIEW_PARENT'):
+                self.reader._policy_verify(other,True,renewal=True)
+        for path in (r.a.filename(self.sid,'RENEWAL','RESULT'),r.a.filename(str(uuid4()),'SESSION','REVIEW')):
+            self.git('read-tree',self.latest)
+            (self.root/path).write_bytes(b'{}')
+            self.git('add',path)
+            other = self.git('commit-tree',self.git('write-tree'),'-p',self.successor,'-m','Injected evidence')
+            self.git('update-ref','HEAD',other)
+            self.git('update-ref',self.tracking,other)
+            with self.subTest(path=path),self.assertRaisesRegex(ValueError,'RENEWAL_SCOPE'):
+                self.reader._policy_verify(other,True,renewal=True)
+            self.git('restore','--source='+self.latest,'--staged','--worktree',path)
+
+    def test_renewal_preserves_frozen_policy_and_sibling(self):
+        external = self.renewal()
+        reader = self.reader
+        for path in (reader.POLICY_OUTPUT,external/r.QUALIFICATION_TEST,external/'policy_source.py',
+                     external/'evidence.json',self.here/'operational_renewal.py',self.here/'supervised_entry.py'):
+            before = path.read_bytes()
+            path.write_bytes(before+b'\n')
+            with self.subTest(path=path.name),self.assertRaises(ValueError):
+                reader.candidate()
+            if path.name=='operational_renewal.py':
+                with self.assertRaisesRegex(ValueError,'ACTIVATION_HASH'):
+                    reader.historical(path.name)
+            path.write_bytes(before)
+        (external/'shadow.py').touch()
+        with self.assertRaisesRegex(ValueError,'POLICY_SET'):
+            reader.candidate()
+
+    def test_renewal_missing_pin_or_substituted_bytes(self):
+        self.renewal()
+        reader = self.reader
+        data = self.renewal_data
+        pins = data['modules'].copy()
+        name = 'operational_renewal.py'
+        del pins[name]
+        reader.RENEWAL_OUTPUT.write_bytes(encode(dict(data,modules=pins)))
+        with self.assertRaisesRegex(ValueError,'ACTIVATION_MANIFEST'):
+            reader.candidate()
+        raw = b'# substituted'
+        (self.here/name).write_bytes(raw)
+        pins[name] = r.digest(raw)
+        reader.RENEWAL_OUTPUT.write_bytes(encode(dict(data,modules=pins)))
+        with self.assertRaisesRegex(ValueError,'REVIEW_BYTES'):
+            reader._policy_candidate(self.latest,renewal=True)
+
+    def test_real_frozen_policy_commit(self):
+        prior,_,_ = r._handoff()
+        frozen = r._frozen_policy(prior,r._policy_pins())
+        self.assertIn('operational_renewal.py',frozen)
+        self.assertEqual(frozen['operational_renewal.py'],r._tree(r.HERE,r.ORIGINAL)['operational_renewal.py'])
 
 
 if __name__=='__main__':
