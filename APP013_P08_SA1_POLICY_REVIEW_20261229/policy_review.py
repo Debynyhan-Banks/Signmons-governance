@@ -1,6 +1,6 @@
 """Local policy review. No provider client, credentials, live dispatch or publication.
 
-The CLI distinguishes a stopped session from a later compatibility read.
+The CLI distinguishes a stopped session from two later compatibility reads.
 The automatic operator runs only in disposable tests. Neither grants authority.
 """
 from dataclasses import dataclass
@@ -14,6 +14,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent/'APP013_P08_SA1_COORDINATED_20261219'
 import connected_operator as op
 import integrated_records
 import policy_explanation as explanation
+import policy_compatibility as compatibility
 import policy_qualification as qualification
 from connected_operator import NS, a, decision, digest, h, need
 
@@ -24,6 +25,8 @@ SESSION = '694f3b39-1529-4bcd-a682-3648bedfe247'
 COMPATIBILITY = '1483e36ab4003a8eede4a07d6812aec391d321d4'
 ENDPOINT = 'https://policytroubleshooter.googleapis.com/v3beta/iam:troubleshoot'
 TIMEOUT = 8
+OBSERVATION = 'e0e47c0ce0af55e74aed712370033d400c04d21c'
+EVIDENCE = HERE/'compatibility_20261229T143032Z.json'
 
 
 def historical():
@@ -37,15 +40,38 @@ def historical():
     packet = integrated_records.packet(records, session, 'policy')
     need(packet['session'] == SESSION and packet['stages'][-1]['decision']['commit'] == STOPPED,
          'HISTORICAL_SESSION')
-    proof = qualification._verified(records, packet, a.load_inputs())
+    inputs = a.load_inputs()
+    proof = qualification._verified(records, packet, inputs)
+
+    # The new standalone observation is on the focused line, after the closed
+    # attempt. Never use it as a session result or join it to that qualification.
+    path = EVIDENCE.relative_to(HERE.parent).as_posix()
+    ref = dict(commit=OBSERVATION, path=path, sha256=compatibility.EVIDENCE_SHA256)
+    raw = records.read(ref, path, compatibility.GOVERNANCE)
+    need(a.git('rev-parse', OBSERVATION+'^').decode().strip() == compatibility.GOVERNANCE,
+         'COMPATIBILITY_PARENT')
+    backend_line = op.sources._git(a.prior.native.BACKEND, 'rev-list', '--first-parent', 'HEAD')
+    need(compatibility.BACKEND.encode() in backend_line.splitlines(), 'COMPATIBILITY_BACKEND')
+    latest = compatibility.verify(raw, inputs)
+    need(latest['endpoint'] == ENDPOINT and latest['elapsedMs'] < TIMEOUT*1000, 'COMPATIBILITY_REQUEST')
     need(a.git('rev-parse', 'HEAD').decode().strip() == records.head, 'HEAD_DRIFT')
-    return proof
+    return proof, latest
 
 
-def report(proof):
+def report(proof, latest):
     counts = proof['counts']
     return (
         'Signmons CallDesk | December 29, 2026 | Historical evidence only\n\n'
+        'Latest compatibility check at 9:30:32 a.m. Eastern\n'
+        f"Google returned HTTP {latest['httpStatus']} in {latest['elapsedMs']} ms. "
+        f"The reader accepted the {latest['denyResources']} deny list.\n"
+        f"Google reported no allow grant for {latest['permission']} on the Build account.\n"
+        'No deny policy or principal access boundary blocked the permission.\n\n'
+        'What this means for the Build\n'
+        'The finding matches the prerequisite for the planned temporary SignmonsBuildQuotaUse binding.\n'
+        'No access changed. Do not recreate the role or grant permanent access.\n'
+        'The live operator still needs a fresh in-session policy and cleanup check, then a separate Build decision.\n'
+        'Do not repeat this standalone check. Current access is unknown.\n\n'
         'Stopped session\n'
         f"Owner cleanup access passed at {proof['completedAt']} ({proof['total']} permissions).\n"
         f"Project {counts['project']}   Storage {counts['bucket']}   "
@@ -55,8 +81,8 @@ def report(proof):
         'Separate compatibility check at 9:02:43 a.m. Eastern (1483e36)\n'
         'Google reported no allow grant for the Build account to use Signmons project quota.\n'
         'Google reported no denial and no enforced access boundary. The checker rejected the deny details.\n'
-        'The exact list format was not saved. Current access is unknown.\n'
-        'No input needed. Neither historical check can authorize a Build.'
+        'The earlier list format was not saved.\n'
+        'No input needed. None of these records can authorize a Build.'
     )
 
 
@@ -220,7 +246,7 @@ def main(args):
         print('Only --status is available. No session can start.')
         return 2
     try:
-        print(report(historical()))
+        print(report(*historical()))
     except (ValueError, KeyError, OSError, TypeError, IndexError, subprocess.SubprocessError):
         print('Stopped. The saved evidence could not be verified. No session started.')
         return 1

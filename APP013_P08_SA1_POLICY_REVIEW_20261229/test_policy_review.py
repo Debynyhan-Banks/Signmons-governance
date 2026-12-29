@@ -1,6 +1,8 @@
 """Automatic policy assessment in a disposable five-stage operator. No live entry."""
 from contextlib import redirect_stdout
+from copy import deepcopy
 from io import StringIO
+import json
 from pathlib import Path
 import sys
 import time
@@ -30,17 +32,38 @@ class Status(unittest.TestCase):
     def test_records_are_historical_and_sanitized(self):
         out = StringIO()
         with redirect_stdout(out), patch('builtins.input', side_effect=AssertionError), \
+             patch.object(decision, '_prompt', side_effect=AssertionError), \
+             patch.object(op, '_confirm', side_effect=AssertionError), \
+             patch.object(review.DisposableOperator, 'policy_source', side_effect=AssertionError), \
              patch.object(op.History, 'publish', side_effect=AssertionError), \
              patch.object(op, 'attended', side_effect=AssertionError):
             self.assertEqual(review.main(['--status']), 0)
         text = out.getvalue()
+        latest = 'Latest compatibility check at 9:30:32 a.m. Eastern'
+        current = text.partition('Stopped session')[0]
+        for fragment in (latest, 'HTTP 200', '818 ms', 'omitted', 'no allow grant', 'serviceusage.services.use',
+                         'SignmonsBuildQuotaUse', 'separate Build decision', 'Do not repeat this standalone check',
+                         'Current access is unknown'):
+            self.assertIn(fragment, current)
         for fragment in ('Historical evidence only', 'Stopped session', '21 permissions', 'cannot be resumed',
                          'No Build decision', 'Separate compatibility check at 9:02:43 a.m. Eastern',
-                         'no allow grant', 'deny details', 'Current access is unknown', 'No input needed'):
+                         'deny details', 'No input needed'):
             self.assertIn(fragment, text)
+        self.assertLess(text.index(latest), text.index('Stopped session'))
+        self.assertLess(text.index(latest), text.index('Separate compatibility check'))
         for fragment in ('APPROVE', 'POLICY_VERIFIED', 'BUILD_AUTHORIZED', 'AUTHENTICATED',
                          'Bearer ', 'access_token', 'refresh_token', review.SESSION, '@', 'https://'):
             self.assertNotIn(fragment, text)
+
+    def test_unverified_compatibility_suppresses_the_report(self):
+        out = StringIO()
+        with redirect_stdout(out), patch.object(review.compatibility, 'verify',
+                side_effect=ValueError('untrusted detail')) as verify, \
+             patch.object(review, 'report', side_effect=AssertionError):
+            self.assertEqual(review.main(['--status']), 1)
+        verify.assert_called_once()
+        for fragment in ('untrusted detail', 'no allow grant', 'SignmonsBuildQuotaUse', 'omitted'):
+            self.assertNotIn(fragment, out.getvalue())
 
     def test_no_external_input_or_session_mode(self):
         out = StringIO()
@@ -59,6 +82,61 @@ class Status(unittest.TestCase):
         with patch.object(op.History, 'publish', side_effect=AssertionError), \
              self.assertRaisesRegex(ValueError, 'DISPOSABLE_ONLY'):
             Automatic(Mock(root=op.FOCUSED), None, None, op.TMP)
+
+
+class Compatibility(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.inputs = a.load_inputs()
+        cls.raw = review.EVIDENCE.read_bytes()
+
+    def test_one_historical_read_records_a_missing_grant_without_authority(self):
+        record = review.compatibility.verify(self.raw, self.inputs)
+        self.assertEqual(record, json.loads(self.raw))
+        self.assertEqual((record['kind'], record['requests'], record['httpStatus']),
+                         ('COMPATIBILITY_ONLY', 1, 200))
+        self.assertEqual((record['startedAt'], record['closedAt'], record['elapsedMs']),
+                         ('2026-12-29T14:30:32Z', '2026-12-29T14:30:33Z', 818))
+        self.assertEqual((record['allow'], record['deny'], record['boundary'], record['denyResources']),
+                         ('MISSING', 'PERMITS', 'PERMITS', 'omitted'))
+        self.assertEqual(record['visibility'], 'COMPLETE_ALLOW_DENY_NO_CONFLICT')
+        self.assertIs(record['externalActionAuthorized'], False)
+
+    def test_corrupted_or_repurposed_record_is_rejected(self):
+        for raw in (self.raw[:-1], self.raw+b' ', b'{'):
+            with self.assertRaises(ValueError):
+                review.compatibility.verify(raw, self.inputs)
+        for field, value in (('externalActionAuthorized', True), ('allow', 'GRANTED'),
+                             ('denyResources', 'empty'), ('requests', 2),
+                             ('readerSha256', '0'*64), ('permission', 'other.permission'),
+                             ('principal', 'other@example.invalid'), ('approvedSpendUsd', 1)):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                modified = dict(json.loads(self.raw), **{field:value})
+                raw = (json.dumps(modified, sort_keys=True, indent=2)+'\n').encode()
+                review.compatibility.verify(raw, self.inputs)
+
+    def test_reader_projection_and_target_must_match(self):
+        reader = review.compatibility.reader
+        with patch.object(reader, 'FIELDS', reader.FIELDS+',extra'), self.assertRaises(ValueError):
+            review.compatibility.verify(self.raw, self.inputs)
+        with patch.dict(reader.TARGET, permission='other.permission'), self.assertRaises(ValueError):
+            review.compatibility.verify(self.raw, self.inputs)
+
+    def test_changed_target_cleanup_permissions_or_authority_stop_review(self):
+        for field in ('principal', 'conditionalProject', 'ownerPermissions', 'externalActionAuthorized'):
+            with self.subTest(field=field):
+                plans = deepcopy(self.inputs[0])
+                forward = plans['BUILD']['forward']
+                if field == 'principal':
+                    forward[field] = 'serviceAccount:other@example.invalid'
+                elif field == 'conditionalProject':
+                    forward['roles'][field] = 'projects/signmons/roles/Other'
+                elif field == 'ownerPermissions':
+                    forward[field]['project'][0] = 'other.permission'
+                else:
+                    forward[field] = True
+                with self.assertRaises(ValueError):
+                    review.compatibility.verify(self.raw, (plans, *self.inputs[1:]))
 
 
 class IntegratedPolicy(unittest.TestCase):
