@@ -1,5 +1,33 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 29, 2026 · P08 / SA1 read-only compatibility result
+
+**Connected evidence** The existing Signmons reviewer reached Google Policy Troubleshooter and received an explanation. The parser rejected the format of the deny details. Keep this check separate from the stopped session, Build authority and payment acceptance.
+
+Debynyhan Banks replied “i agree proceed” to the proposed single read-only check. When asked about using and refreshing the existing Google Cloud sign-in for this check, the owner replied “I thought we fixed the Agents.md I want you guys to handle it.” The lead treated this direction in context as delegating that technical step for this read only. It carries no standing credential authority. The earlier credential coverage and decision at `87036ba` were not used as approvals.
+
+| Check | Observed result |
+| --- | --- |
+| Source | Governance `58c1e5e6c42764b6fb2a86f44b3c8bb25d551cf2` and backend `c5d0fc81a87d635ff6abfe95394e5758e11085f0`. Clean, synchronized focused branches. All 1,330 reviewed SDK file hashes matched. |
+| Access | Existing user `debynyhan@signmons.com` through the Google Cloud SDK. One normal sign-in refresh. No new grant, impersonation, user interaction, alternate identity or retry. |
+| Question | Does `signmons-build@signmons.iam.gserviceaccount.com` have `serviceusage.services.use` on `//cloudresourcemanager.googleapis.com/projects/signmons`? |
+| Request | One [v3beta policy explanation](https://docs.cloud.google.com/policy-intelligence/docs/reference/policytroubleshooter/rest/v3beta/iam/troubleshoot) using the [limited fields and existing parser](APP013_P08_SA1_POLICY_REVIEW_20261229/policy_explanation.py). No redirects. HTTP 200. Local start 14:02:43 UTC (9:02:43 a.m. Eastern), closed at 14:02:44 UTC. Read took 0.828 seconds excluding sign-in. |
+| Identity and response | Exact query, permission name and supplied time echoed. The time is caller context. Google reported `CANNOT_ACCESS`, `ALLOW_ACCESS_STATE_NOT_GRANTED`, `DENY_ACCESS_STATE_NOT_DENIED` and `PAB_ACCESS_STATE_NOT_ENFORCED`. |
+| Compatibility | Allow and boundary checks passed. The permission supports deny policies. The deny check failed because the resource details did not match the required one-element list. Full visibility is unconfirmed. No verified policy receipt. |
+
+The lead reviewed the access method and fixed target with separate agents and tested request scoping, redaction and refusal of a second request on synthetic data. Delegation ended before the external check. The lead made one observation and closed the clients. No credential, raw policy, member list or error text was copied into project evidence. Normal SDK cache maintenance was permitted for this sign-in. No change to IAM, enabled services, release, billing or customer data. No upload, Build, payment, spending allowance or retry. The earlier attempt stays closed.
+
+**Review without another call** Inspect `_project`, `_deny` and `parse` in the linked file. The diagnostic preserved only whether the deny resources formed a single row. It did not distinguish omitted, empty, malformed or multiple rows. After the live work, an independent offline test reproduced rejection of missing, empty and two-row resources and acceptance of the complete singleton. The seven focused parser tests passed. Run from the focused governance root with the following commands.
+
+```sh
+cd APP013_P08_SA1_POLICY_REVIEW_20261229 || exit 1
+/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -IB -m unittest discover -s . -p 'test_policy_explanation.py'
+```
+
+**Next** Engineering should assess which deny explanations can establish complete visibility under the documented API, using synthetic examples and preserving rejection of incomplete or inconsistent evidence. Treat a missing allow grant and a parser mismatch as separate findings. Do not grant permissions based on this check. Do not repeat the compatibility request, resume a session, change launch trust or treat a compatibility result as an attended decision. A verified in-session observation, separately authorized diagnostic Build with digest and cleanup proof, protected staging request and signed same-job Sandbox event remain outstanding.
+
+This check provided new connected evidence after `726e072` and `58c1e5e`. The paired handoffs record the result. Frozen baseline, paired consistency, 31 governance tests, backend architecture and whitespace checks passed. Only evidence and handoffs changed. No application, browser or database changes. APP-013 / 3A open, AUTH_OUTCOME_UNKNOWN, 4/8 walkthrough milestones accepted. No scope deviation.
+
 ## December 29, 2026 · P08 / SA1 automatic policy interpretation offline
 
 Debynyhan Banks replied “I agree lets proceed” to addressing the manual policy transcription step while preserving safe authorization. Work on one local improvement starting at governance `726e07218b7bd520a0fa3338884f29967b4b87cf` and backend `d0fffb667db2272ec841a66b1e9ee860635765f9`. The earlier policy decision at `87036ba` is closed without a verified result. A timed technical answer obstructed the operator. The exact stop cause is unknown. The next observable result is a fresh, verified observation of the Build identity’s quota permission paired with same-session owner cleanup evidence. The last two engineering changes (`7a11294` and `726e072`) bracket the December 29 connected receipt chain. No Build or payment evidence.
