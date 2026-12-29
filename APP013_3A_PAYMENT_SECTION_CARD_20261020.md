@@ -1,5 +1,41 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 29, 2026 · P08 / SA1 agent workflow and interrupted policy check
+
+Debynyhan Banks requested a revision of AGENTS.md to deliver product work with multiple agents and minimal owner involvement. This authorizes one local change to the paired instructions and their verification. The current operator still requires attendance and fresh, separate decisions. No change to executable controls, product behavior, personal approval, provider access, release, costs, milestones or scope. Preserve the stopped session and all issued records. No retry.
+
+Start from governance `87036bade58ef615908f09b3207d6f91576ca93e` after eight evidence commits on `7a11294` and backend `b7f062a68e135ac88129ab152d3adf6a9e38a44e`. The preceding engineering checkpoints `45c9eff` and `7a11294` added no connected evidence themselves. The December 29 session did. The owner had to interpret a timed technical prompt after approving a read. The first missing result is a fresh verified policy observation, followed by a separately authorized Build with digest and cleanup evidence. A workflow change closes neither gap.
+
+- Lead reconciles the public receipt chain, owns the shared decision rules, reviews integration and updates the existing card and active handoffs. One writer owns the two AGENTS files, a second owns both AI workflow files and the universal starter. An independent tester checks the combined five guides against the existing agreement tests, a blocked live dependency, an ambiguous response and an approved local product change. Verify baseline, consistency, architecture and whitespace. No application or browser change.
+- Finish when agents can deliver an approved local outcome without routine prompts, identify a real decision for the owner and stop safely on incomplete evidence. Withdraw by reverting only the paired workflow changes and rechecking the guides. Preserve the evidence commits and prior reviews.
+
+### December 29 evidence and review
+
+Before editing, the lead checked the eight original commits and the source pins. The lead also verified all 20 committed records in order against the reviewed sources. Credentials and policy details outside the committed evidence were not accessed. The following times are Eastern.
+
+| Stage | Decision | Verified result |
+| --- | --- | --- |
+| Setup | `c282fb2` | Binds the session to `7a11294`. No live authority from setup. |
+| Credential | `f131728` | `9c134f2` confirmed the required coverage and local cleanup. |
+| IAM renewal | `cdb60cb` | `2e56090` recorded an acknowledged, verified conditional policy change. No role write. Local cleanup passed. Recorded condition expiry is 9:17:41 a.m. The row may persist. |
+| Build qualification | `5876996` | `75e8ac7` verified all six checks including effective owner access. Local cleanup passed. This did not prove Build identity access. |
+| Read-only policy | `87036ba` | Decision recorded at 7:41:57 a.m. The prompt displayed 42 seconds left for a separate observation. The terminal stopped, with no intervening answer visible. No policy result was committed by the 7:42:57 a.m. deadline. Exact stop cause and current policy are unknown. |
+
+No Build decision, submission or spending allowance. Session eligibility cannot be recovered from a prior success. The recorded reservation ends at 9:21:41 a.m. Keep the attempt closed and preserve all records. A documentation commit is outside the allowed session sequence. Do not use it as a launch revision or relax ancestry checks.
+
+**Product outcome** Section 3A still needs a verified payment for the same admitted job without a duplicate request. The next useful engineering change would remove the timed transcription task. Use the current qualification to present verified cleanup permissions and make the source of a fresh policy observation clear. If a reliable observation is unavailable, stop before requesting another session. Changing the operator, gathering new external evidence and authorizing live actions remain outside this instruction change.
+
+**Verification** Both AGENTS files match and all five guides share one delegation agreement. Two implementers worked concurrently with separate files. The independent tester checked a local product change, a live blocker with independent work, a timed observation, ambiguous consent and frozen acceptance. The lead clarified that fictional examples illustrate format only and that only changed work needs a new handoff. No fallback.
+
+From the focused governance root, export `SIGNMONS_GOVERNANCE_REPO="$PWD"` and `SIGNMONS_BACKEND_REPO="$(cd ../signmons-backend-r08-recovery && pwd -P)"`. Run the checks in AGENTS.md from the indicated roots. The new checks in [execution-placement.test.mjs](scripts/execution-placement.test.mjs) verify agreement and the owner participation rules. Review the live evidence with `git log --reverse --oneline 7a11294..87036ba` and `git diff --stat 7a11294 87036ba`. For the six offline proposal tests run the following.
+
+```sh
+cd APP013_P08_SA1_COORDINATED_20261219 || exit 1
+/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -IB -m unittest discover -s . -p 'test_operational_proposal.py'
+```
+
+All 31 governance and six proposal tests passed, along with paired documentation, frozen baseline, backend wrapper, architecture, syntax and whitespace checks. No application, database or UI change. No deployment, cloud action or new session during this revision. Accepted walkthrough milestones remain 1A, 1B, 2A and 2B (4/8). Overall MVP completion and ETA remain unknown. No scope deviation.
+
 ## December 28, 2026 · P08 / SA1 policy response and Build handoff
 
 Debynyhan Banks reviewed the activation results and accepted implementation 45c9eff for an operator-led readiness assessment. The assessment found an 81-character exact answer inside a shared 45-second window and zero guaranteed handoff time from primary Build exit to independent cleanup. The reviewed source portion of one child alone took 7.030 seconds on this Mac. Debynyhan answered “i approve proceed” to fixing those two issues together offline. This resolves escalation for that scope only. Parents are governance 45c9eff2675ef93f8dc694a90a0f2d675dc3cfe4 and backend adf8502b0f5ccdd78c7c198731acd7f45065a574. Neither 8a12c72 nor 45c9eff added a connected result.

@@ -25,3 +25,35 @@ test("missing or nonsequential next actions fail", () => {
   assert.ok(step);
   for (const replacement of ["", step.replace(/^2\./, "9.")]) assert.equal(executionPlacementErrors(pointer, handoff.replace(step, replacement)).length, 1);
 });
+
+const readGuide = path => readFileSync(path, "utf8").replaceAll("\r\n", "\n");
+const agents = readGuide("AGENTS.md");
+const backend = process.env.SIGNMONS_BACKEND_REPO;
+
+test("the starter and workflow guides share the same delivery and delegation rules", () => {
+  const guides = ["AI_WORKFLOW_RULES.md", "UNIVERSAL_AGENT_EXECUTION_GUIDE.md"];
+  if (backend) {
+    assert.equal(readGuide(backend + "/AGENTS.md"), agents, "paired AGENTS.md drift");
+    guides.push(backend + "/AI_WORKFLOW_RULES.md");
+  }
+  const rules = (text, path) => {
+    const blocks = text.split(/\n\s*\n/).filter(block => block.startsWith("- One lead resolves"));
+    assert.equal(blocks.length, 1, path);
+    return blocks[0];
+  };
+  const expected = rules(agents, "AGENTS.md");
+  for (const path of guides) assert.equal(rules(readGuide(path), path), expected, path);
+});
+
+test("local implementation proceeds independently while owner decisions stay personal", () => {
+  // Guard the instructions themselves. Human or provider outcomes require separate evidence.
+  for (const instruction of [
+    "two parallel implementers and one independent tester",
+    "fix failures and retest without owner attendance",
+    "finish independent approved work on the same card",
+    "Never infer consent, enter an owner response or turn a local approval into live access",
+    "Keep every required live decision separate",
+    "Before starting a timed step, explain every prompt",
+    "stop before starting the clock",
+  ]) assert.ok(agents.includes(instruction), `Missing agent rule: ${instruction}`);
+});

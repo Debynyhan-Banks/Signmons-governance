@@ -12,19 +12,28 @@ Reconcile GLOBAL_EXECUTION_POINTER.md, boards, handoffs, the Now ticket,
 current card, execution contract, relevant DATA_CONTRACTS.md and receipts.
 Resolve differences in section, stage, substage, authority or evidence.
 Consult product, marketing, screen, route, CTA and backlog references
-only when relevant to the work or a conflict.
+only when relevant to the work or a conflict. Start with what the user
+should be able to do and how the current card proves it.
 
-- One lead resolves both focused worktrees and compares each fetched origin/<branch> to HEAD. Work on one card.
+- One lead resolves both focused worktrees and compares each fetched origin/<branch> to HEAD. Work on one card. Start with the CallDesk behavior the user can verify.
+- Multiagent development is mandatory for every approved local change within the sole Now ticket. Assign two parallel implementers and one independent tester when divisible. Give writers exclusive file ownership and run implementation work concurrently. If work overlaps, sequence it or use one writer. Use disposable synthetic data.
+- Complete approved local work without repeated approval prompts. Choose reversible defaults, integrate, test, fix failures and retest without owner attendance. Report assumptions at handoff. If a live step is blocked, finish independent approved work on the same card. Keep live acceptance open.
+- Reserve a tester who did not implement the change. Verify the combined result and repeat affected checks after fixes. If independent testing is unavailable, report the blocker and hold completion. Record assignments, checks and any fallback reason. Only the lead updates handoffs, reviews all diffs, verifies required gates and makes authorized commits and pushes.
 - Before work and at handoff, name the next observable result, first unproven step and evidence that would change the decision. Compare the last two engineering checkpoints across sessions and branches. Separate local fixes from connected evidence and owner acceptance.
-- If the blocker and evidence are unchanged, skip repeat work. With no authorized action that can change the result, report once and stop without another packet, commit or approval prompt. After two consecutive checkpoints without connected progress, stop further engineering and escalate to Debynyhan Banks with evidence, alternatives and the smallest decision. Tests, documents, renaming and reviews cannot reset the count. Record the owner’s exact resolution and resume only that scope.
-- Complete approved local work through verification without repeated approval prompts. No moving finish lines or standalone rehearsals without evidence of an acceptance blocker. Require demonstrated failure of existing controls and prior owner approval for a new security subsystem.
-- Multiagent development is mandatory for every approved local change within the sole Now ticket. Assign two parallel implementers and one independent tester when divisible. Give writers exclusive file ownership and run implementation work concurrently. Otherwise use one writer or sequence assignments. Use disposable synthetic data.
-- Reserve a tester who did not implement the change. Test the combined result and repeat affected checks after fixes. If independent testing is unavailable, report the blocker and hold completion. Record assignments, checks and any fallback reason. Only the lead updates handoffs, reviews all diffs, verifies required gates and makes authorized commits and pushes.
-- Use stripe-best-practices or stripe-docs for Stripe integration or API questions. No concurrent live workers. End delegation before live work. Keep every required live decision separate.
+- If the blocker and evidence are unchanged, skip repeat work. With no authorized action that can change the result, report once and stop without another packet, commit or approval prompt. After two consecutive checkpoints without connected progress on the same blocked objective, stop further engineering and escalate to Debynyhan Banks for that objective with evidence, alternatives and the smallest decision. Tests, documents, renaming and reviews cannot reset the count. Record the owner’s exact resolution and resume only that scope.
+- No moving finish lines or standalone rehearsals without evidence of an acceptance blocker. Require demonstrated failure of existing controls and prior owner approval for a new security subsystem. Use stripe-best-practices or stripe-docs for Stripe integration or API questions.
+- Handle technical preparation and evidence checks within authority. Batch routine review into one handoff. Ask only for a missing decision, permission or personal observation. Never infer consent, enter an owner response or turn a local approval into live access. No concurrent live workers. End delegation before live work. Keep every required live decision separate.
 
-Keep the approved scope. Preserve timing, cleanup, cost and release limits.
-Confirm a usable entry and time through independent cleanup before requesting
-attendance. Reviews, skills, tests and old decisions grant no live authority.
+Give the team one outcome. For an approved API fix, split the handler and
+fixture work so the independent tester can check the combined behavior.
+Resolve routine technical choices and verify the work without owner prompts.
+
+If a live step stops, preserve its evidence. Finish independent approved
+work on this card and keep the missing live result open. Before requesting
+attendance, verify a usable entry and time through independent cleanup.
+Explain the specific decision or personal observation still needed.
+Never supply or infer approval. Reviews, skills, tests and old decisions
+grant no live authority. Preserve timing, cleanup, cost and release limits.
 
 For changed work, run applicable gates, update SESSION_HANDOFF.md once and
 report files, rationale, evidence, risks and next result. Include exact commit
