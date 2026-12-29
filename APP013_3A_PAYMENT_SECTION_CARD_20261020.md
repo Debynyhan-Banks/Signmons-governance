@@ -1,5 +1,23 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 29, 2026 · P08 / SA1 corrected reader confirmed with Google
+
+**Read-only result** At 9:30:32 a.m. Eastern, Google reported that the Build account lacked an allow grant for `serviceusage.services.use`. No deny policy or principal access boundary blocked that use. Google omitted the list of deny resources and returned a conclusive aggregate. The corrected reader accepted the response. This resolves the format question for this new observation only.
+
+Debynyhan Banks reviewed the previous section and said “i approve that single read-only check now.” That approval is consumed. The requested early local run follows the check today only. Keep the weekday schedule at 5 a.m. Eastern. No additional technical input or repeated compatibility request.
+
+| Evidence | Verified |
+| --- | --- |
+| Starting revisions | Governance `e016cc3ad5ba5087533eee30492b75ce3e5ad6c9` and backend `b7de13f471cc29345c73099e04a5090222bcdbfe`, clean and synchronized with the focused branch |
+| Subject | `signmons-build@signmons.iam.gserviceaccount.com` on `//cloudresourcemanager.googleapis.com/projects/signmons` |
+| Scope | Existing Signmons reviewer via the Google Cloud SDK. One normal sign-in lookup with refresh permitted. No impersonation or alternate account. All 1,330 reviewed SDK file hashes matched. |
+| Request | One v3beta Policy Troubleshooter explanation using the [reviewed field list and parser](APP013_P08_SA1_POLICY_REVIEW_20261229/policy_explanation.py). No policy retry or redirect. HTTP 200. Local 14:30:32 to 14:30:33 UTC, 818 ms excluding sign-in. |
+| Stored finding | [Reduced compatibility observation](APP013_P08_SA1_POLICY_REVIEW_20261229/compatibility_20261229T143032Z.json). No raw policy, credential, member list or diagnostic body retained. |
+
+The lead verified the approved target, checked the SDK hashes, ran 11 parser cases and tested successful interpretation, failed requests, malformed input and one-call limits on synthetic data before making the read alone. The request closed before local teamwork resumed. This was a new compatibility observation outside the stopped session. It cannot supply a session result or a fresh cleanup check. No grant, permission change, Build, spend, payment, deployment or additional external permission.
+
+**Local objective** The status command still ends at the earlier inconclusive check. Verify the new record against the exact reader and the prepared conditional Build plan. Explain the remaining action without asking the owner to transcribe results or suggesting permanent access. Stop if evidence or plan details differ. The lead owns the immutable record, history checks, presentation and handoff. Separate writers own the comparison and tests. An independent tester checks the result. Preserve the trusted launcher and earlier evidence. Roll back the status change independently of the new observation.
+
 ## December 29, 2026 · P08 / SA1 automatic operator integration
 
 Debynyhan Banks delegated completion of an approved section to the team for review afterward. This resolves the pending local integration decision at governance `72d8cda` and backend `db77b1d`. Standing instructions apply to one bounded section of the approved Now objective. The team handles local prerequisites, implementation, integration, checks, fixes, evidence and a verified feature push. Completion does not imply owner acceptance.

@@ -1,0 +1,22 @@
+{
+  "allow": "MISSING",
+  "backendCommit": "b7de13f471cc29345c73099e04a5090222bcdbfe",
+  "boundary": "PERMITS",
+  "closedAt": "2026-12-29T14:30:33Z",
+  "deny": "PERMITS",
+  "denyResources": "omitted",
+  "elapsedMs": 818,
+  "endpoint": "https://policytroubleshooter.googleapis.com/v3beta/iam:troubleshoot",
+  "externalActionAuthorized": false,
+  "fieldsSha256": "bb4429e4c4ca37a73bd59fe09e4e6fc60b222f9c107506bdb41643c49610ec0a",
+  "governanceCommit": "e016cc3ad5ba5087533eee30492b75ce3e5ad6c9",
+  "httpStatus": 200,
+  "kind": "COMPATIBILITY_ONLY",
+  "permission": "serviceusage.services.use",
+  "principal": "signmons-build@signmons.iam.gserviceaccount.com",
+  "readerSha256": "151b73b95d4f25ff14f29ea2936400677e52edf38547e0b502e9b7cb77e03c4b",
+  "requests": 1,
+  "resource": "//cloudresourcemanager.googleapis.com/projects/signmons",
+  "startedAt": "2026-12-29T14:30:32Z",
+  "visibility": "COMPLETE_ALLOW_DENY_NO_CONFLICT"
+}
