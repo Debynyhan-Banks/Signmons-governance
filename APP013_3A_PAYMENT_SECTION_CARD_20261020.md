@@ -1,5 +1,45 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 29, 2026 · P08 / SA1 automatic policy interpretation offline
+
+Debynyhan Banks replied “I agree lets proceed” to addressing the manual policy transcription step while preserving safe authorization. Work on one local improvement starting at governance `726e07218b7bd520a0fa3338884f29967b4b87cf` and backend `d0fffb667db2272ec841a66b1e9ee860635765f9`. The earlier policy decision at `87036ba` is closed without a verified result. A timed technical answer obstructed the operator. The exact stop cause is unknown. The next observable result is a fresh, verified observation of the Build identity’s quota permission paired with same-session owner cleanup evidence. The last two engineering changes (`7a11294` and `726e072`) bracket the December 29 connected receipt chain. No Build or payment evidence.
+
+Replace the technical response locally with machine interpretation of a fresh, narrowly scoped Policy Troubleshooter explanation and automatic cleanup checks. One writer owns the explanation parser and tests, one owns qualification and purge verification and tests. The lead owns integration, clock and claim checks, plain-language output, review and handoff. An independent tester checks the combined result, missing evidence, limits and lack of live authority. Finish when the synthetic operator can check all five findings without typing an answer, stop safely on incomplete evidence and preserve separate owner decisions. Do not open another session to find out whether a source is available.
+
+No new dependencies, authorized provider transport, credential access, changes to trusted launch sources, personal response, release or spend. Keep raw observations in memory only. Preserve the unchanged attendance requirements and all issued receipts. Withdraw by reverting only this local section and its paired documentation. The approved outcome remains a signed Sandbox payment for the same admitted job without duplication.
+
+### Offline result and review
+
+**What changed for the operator** The [status command](APP013_P08_SA1_POLICY_REVIEW_20261229/policy_review.py) checks the December 29 history without asking for any input. It verified owner cleanup access at 12:40:50 UTC and qualification cleanup at 12:41:29 UTC. No result followed the policy decision before 12:42:57 UTC. The missing evidence concerns the Build account. Nothing establishes a Stripe or application authentication failure.
+
+| Component | Verified locally | Limit |
+| --- | --- | --- |
+| [Qualification](APP013_P08_SA1_POLICY_REVIEW_20261229/policy_qualification.py) | Replays the linked decision, receipt, result and purge. Compares exact permission groups with the reviewed plans. Project 7, storage 5, repository 6 and identity 3. | Historical permission evidence cannot establish current access or be carried to another attempt. |
+| [Explanation](APP013_P08_SA1_POLICY_REVIEW_20261229/policy_explanation.py) | Checks the exact project, Build identity, quota permission, observation context, allow, deny, boundary and visibility. Returns fixed labels only. | Supports a narrow single-project response. Unknowns, conflicts, additional policy detail, conditional explanations and malformed input stop the check. |
+| [Integration](APP013_P08_SA1_POLICY_REVIEW_20261229/policy_review.py) | In a disposable session, verifies the separate owner decision, consumes the existing one-use claim, simulates one read and rechecks both clocks, the claim and the receipt. Reserves 15 seconds of the original 60 seconds for publication. | Eight seconds is the simulated read budget. No live client or credential resolver. A response time supplied by the caller cannot prove provider freshness. Only the test fixture produces a simulated result for the existing verifier. |
+
+The lead chose the [v3beta explanation](https://docs.cloud.google.com/policy-intelligence/docs/reference/policytroubleshooter/rest/v3beta/iam/troubleshoot) because it includes the principal access boundary. The earlier [v3 proposal](APP013_P08_SA1_POLICY_EXPLANATION_20261219/README.md) could not check that boundary. The proposed [partial response](https://docs.cloud.google.com/apis/docs/system-parameters) excludes member lists and policy bodies. The [permission reference](https://docs.cloud.google.com/iam/docs/deny-permissions-support) and [example explanations](https://docs.cloud.google.com/policy-intelligence/docs/troubleshoot-access) informed the synthetic checks. The project hash matches the existing qualification plan. Availability of that response shape, caller visibility, real request duration and authoritative freshness remain unknown.
+
+**Validation** Two implementers worked in parallel on qualification and explanation. The lead integrated them and found that the reviewed IAM member requires the exact service account prefix while the Google query uses the bare email. The independent tester reproduced a one-second clock discrepancy between the verified claim and the read. Both fixes passed retesting. The time discrepancy now stops with zero reads. The tests cover a refused policy decision, lack of a later Build decision, no typed observation, no retry, stale or incomplete responses, tampering and timing limits. No fallback.
+
+- All 29 new tests passed twice. The lead measured 2.853 seconds and the independent tester 2.903 seconds from simulated policy entry through disposable Git readback, excluding provider latency. The tester also exercised 432 response combinations, seven clock boundaries and four additional integration cases.
+- All 233 related operator tests, 31 governance tests and 21 backend diagnostic tests passed. Backend build and lint passed in a disposable offline copy. Jest passed 2,746 tests with three opt-in tests skipped. Frozen baseline, paired documentation, architecture, Python syntax, indentation and whitespace passed. The eight issued commits, 20 records and original source snapshots remain unchanged. No browser or database surface changed. No live QA, SQL, deployment, IAM, credentials, Build, payments, customer data or spending.
+- Changes are limited to the six Python files linked here or exercised below, this section card, the governance pointer, board, handoff, APP-013 ticket and execution contract, plus the backend board and handoff. Identify the two focused commits with `git log -1 --oneline -- SESSION_HANDOFF.md` in each root at this checkpoint.
+
+**Reproduce** From the focused governance root, run the following read-only status and disposable tests. No owner response, SDK or cloud access is required. The first command must show 21 historical permissions and unknown Build access. The second must pass without a terminal policy answer.
+
+```sh
+cd APP013_P08_SA1_POLICY_REVIEW_20261229 || exit 1
+/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -IB policy_review.py --status
+/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -IB -m unittest discover -s . -p 'test_policy*.py'
+```
+
+**Decision for Debynyhan Banks** The December 29 receipt chain advanced through qualification. The following workflow change at `726e072` and this implementation added no connected result. Stop engineering on this blocker. The current Terminal path still uses the old questionnaire. The new code cannot launch a session, publish live evidence or extend trust beyond the existing reviewed lineage.
+
+Recommend one separately scoped read-only compatibility check of the existing Google policy source before scheduling another attended session. Its purpose would be to determine whether the current reviewer can obtain the required fields for the exact account, project and permission without changing access. It would need a separately reviewed access method and explicit authorization. If unsupported, keep the hold and use an already authorized reviewer or leave the check paused. Do not enable a service, request broader roles, rerun the timed questionnaire or use the compatibility result as a future policy receipt. A live integration would still require its own source review, post-claim observation and separate decisions.
+
+APP-013 remains the sole Now ticket. Walkthrough 4/8 accepted, 3A open. No new acceptance. Release disabled, AUTH_OUTCOME_UNKNOWN. No scope deviation.
+
 ## December 29, 2026 · P08 / SA1 agent workflow and interrupted policy check
 
 Debynyhan Banks requested a revision of AGENTS.md to deliver product work with multiple agents and minimal owner involvement. This authorizes one local change to the paired instructions and their verification. The current operator still requires attendance and fresh, separate decisions. No change to executable controls, product behavior, personal approval, provider access, release, costs, milestones or scope. Preserve the stopped session and all issued records. No retry.
