@@ -1,4 +1,4 @@
-"""The only bridge to the attended result format is this disposable test fixture."""
+"""Automatic policy assessment in a disposable five-stage operator. No live entry."""
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
@@ -18,16 +18,12 @@ def simulated(query):
     return 200, wire(good(query.when))
 
 
-def fixture_result(task, findings, when):
-    """Use the same synthetic result format that the existing connection tests use."""
-    b = task['binding']
-    result = {k:b[k] for k in ('operationId','decisionCommit','decisionSha256','scopeSha256')}
-    target = review.explanation.TARGET
-    result.update(execution='EXTERNAL', status='POLICY_VERIFIED', completedAt=when,
-                  principal='serviceAccount:'+target['principal'], resource=target['fullResourceName'],
-                  permission=target['permission'], qualificationSha256=task['packet']['stages'][2]['receipt']['sha256'],
-                  **findings)
-    return {a.filename(b['session'],'policy','RESULT'):op.encode(result)}
+class Automatic(review.DisposableOperator, fixture.Synthetic):
+    """Keep the other four stages synthetic and observe the real policy task."""
+    def _worker(self, task):
+        if task['binding']['name'] == 'policy':
+            self.policy_task = task
+        return super()._worker(task)
 
 
 class Status(unittest.TestCase):
@@ -60,6 +56,9 @@ class Status(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'DISPOSABLE_ONLY'):
             review.assess(Mock(history=Mock(root=op.FOCUSED), base=op.TMP), None, simulate)
         simulate.assert_not_called()
+        with patch.object(op.History, 'publish', side_effect=AssertionError), \
+             self.assertRaisesRegex(ValueError, 'DISPOSABLE_ONLY'):
+            Automatic(Mock(root=op.FOCUSED), None, None, op.TMP)
 
 
 class IntegratedPolicy(unittest.TestCase):
@@ -70,27 +69,16 @@ class IntegratedPolicy(unittest.TestCase):
     def setUp(self):
         case = fixture.Connection()
         case.inputs = self.inputs
+        case.findings = Mock(side_effect=AssertionError)
         case.setUp()
         self.addCleanup(case.doCleanups)
-        self.runner, self.clock = case.make(), case.clock
+        self.prompt = decision._prompt
+        with patch.object(fixture, 'Synthetic', Automatic):
+            self.runner, self.clock = case.make(), case.clock
+        self.runner.policy_source = self.source = Mock(side_effect=simulated)
         case.exercise(self.runner, 3)
         self.clock.offset = fixture.TIMES[3][1]
-        self.source = Mock(side_effect=simulated)
-        self.prompt = self.enterContext(patch.object(decision, '_prompt', side_effect=AssertionError))
-        self.enterContext(patch.object(decision, 'observer', side_effect=AssertionError))
-        self.enterContext(patch.object(self.runner, '_policy', side_effect=self.check))
         self.start = self.runner.history.head
-
-    def check(self, task):
-        self.task = task
-        self.diagnostics = {}
-        findings, when = review.assess(self.runner, task, self.source, diagnostics=self.diagnostics)
-        self.findings = findings
-        self.assertEqual(set(findings), {'allow','deny','boundary','visibility','cleanupAuthorityReviewed'})
-        bundle = fixture_result(task, findings, when)
-        folder = self.runner.folder/task['binding']['operationId']
-        op.s.records._inspect(folder, task, self.runner.key, h._object(next(iter(bundle.values()))))
-        return bundle
 
     def stopped(self, expected):
         with self.assertRaisesRegex(ValueError, expected):
@@ -99,14 +87,44 @@ class IntegratedPolicy(unittest.TestCase):
         self.assertTrue(self.runner.stopped)
         self.assertEqual(len(self.runner.completed), 3)
         self.assertNotEqual(self.start, self.runner.history.head)
-        self.assertEqual(self.runner.history.head, self.task['binding']['decisionCommit'])
+        self.assertEqual(self.runner.history.head, self.runner.policy_task['binding']['decisionCommit'])
         with self.assertRaisesRegex(ValueError, 'STOPPED'):
             self.runner.step('BUILD')
+
+    def test_automatic_policy_through_separate_synthetic_build_and_readback(self):
+        runner = self.runner
+        runner.step('policy')
+        self.assertEqual([call.args[0]['stage'] for call in op._confirm.call_args_list], list(a.ORDER[:4]))
+        self.assertEqual(len(runner.history._refs), 21)
+        self.assertFalse(runner.verified)
+        self.clock.offset = fixture.TIMES[4][1]
+        runner.step('BUILD')
+        self.assertEqual([call.args[0]['stage'] for call in op._confirm.call_args_list], list(a.ORDER))
+        self.assertEqual(len({refs['decision']['commit'] for _,refs,_ in runner.completed}), 5)
+        self.assertEqual(runner.completed[4][0]['window']['prior'], fixture.O+fixture.TIMES[3][1])
+        self.assertEqual(runner.finish(), runner.history.head)
+        self.assertEqual(len(runner.history._refs), 27)
+        self.assertEqual(len(runner.history.line), 12)
+        self.assertTrue(runner.verified)
+        with self.assertRaisesRegex(ValueError, 'STOPPED'):
+            runner.step('policy')
+        self.source.assert_called_once()
+        self.prompt.assert_not_called()
+
+    def test_disabled_default_source_spends_claim_without_fallback(self):
+        del self.runner.policy_source
+        self.stopped('^OBSERVATION_UNAVAILABLE$')
+        self.assertEqual(self.runner.diagnostics, {})
+        self.runner.policy_source = self.source
+        with self.assertRaises(FileExistsError):
+            self.runner._policy(self.runner.policy_task)
+        self.source.assert_not_called()
+        self.prompt.assert_not_called()
 
     def test_automatic_observation_uses_claim_and_preserves_separate_build_decision(self):
         runner = self.runner
         def read(query):
-            b = self.task['binding']
+            b = self.runner.policy_task['binding']
             self.assertEqual(query.binding, digest(b))
             self.assertEqual(query.qualification, runner.completed[2][1]['receipt']['sha256'])
             self.assertEqual(query.body(), dict(accessTuple=dict(review.explanation.TARGET,
@@ -115,20 +133,20 @@ class IntegratedPolicy(unittest.TestCase):
             self.assertIn('pabPolicyExplanation', query.fields)
             self.assertNotIn('memberships', query.fields)
             self.assertEqual(op.supervisor._sealed(runner.folder/b['operationId'], b, runner.key,
-                                                   self.task['window']), {'FORWARD':None})
+                                                   self.runner.policy_task['window']), {'FORWARD':None})
             self.clock.offset += 2
             return simulated(query)
         self.source.side_effect = read
         runner.step('policy')
         self.source.assert_called_once()
         self.prompt.assert_not_called()
-        self.assertEqual(self.diagnostics, {'denyResources':'single'})
+        self.assertEqual(self.runner.diagnostics, {'denyResources':'single'})
         self.assertEqual(len(runner.completed), 4)
         self.assertFalse(runner.verified)
         self.assertEqual(len(runner.history._refs), 21)
         self.assertNotIn(b'allowPolicyExplanation', b''.join(runner.history._data.values()))
         with self.assertRaises(ValueError):
-            review.assess(runner, self.task, self.source)
+            runner._policy(runner.policy_task)
         with patch.object(op, '_confirm', return_value='') as confirm:
             self.clock.offset = fixture.TIMES[4][1]
             with self.assertRaisesRegex(ValueError, 'DECLINED'):
@@ -151,9 +169,15 @@ class IntegratedPolicy(unittest.TestCase):
         self.runner.step('policy')
         self.source.assert_called_once()
         self.prompt.assert_not_called()
-        self.assertEqual(self.diagnostics, {'denyResources':shape})
-        self.assertEqual(self.findings, dict(allow='MISSING', deny='PERMITS', boundary='PERMITS',
-                         visibility='COMPLETE_ALLOW_DENY_NO_CONFLICT', cleanupAuthorityReviewed=True))
+        self.assertEqual(self.runner.diagnostics, {'denyResources':shape})
+        refs = self.runner.completed[3][1]
+        path = a.filename(self.runner.history.sid, 'policy', 'RESULT')
+        saved = h._object(self.runner.history.read(refs['result'], path, refs['decision']['commit']))
+        self.assertEqual(saved['status'], 'POLICY_VERIFIED')
+        self.assertEqual(saved['qualificationSha256'], self.runner.completed[2][1]['receipt']['sha256'])
+        self.assertEqual((saved['allow'], saved['deny'], saved['boundary'], saved['visibility']),
+                         ('MISSING', 'PERMITS', 'PERMITS', 'COMPLETE_ALLOW_DENY_NO_CONFLICT'))
+        self.assertIs(saved['cleanupAuthorityReviewed'], True)
         self.assertEqual(len(self.runner.completed), 4)
         self.assertFalse(self.runner.verified)
         self.assertEqual(len(self.runner.history._refs), 21)
@@ -175,7 +199,7 @@ class IntegratedPolicy(unittest.TestCase):
         self.source.side_effect = read
         self.stopped('^POLICY_EXPLANATION_UNCONFIRMED$')
         self.source.assert_called_once()
-        self.assertEqual(self.diagnostics, {'denyResources':'multiple'})
+        self.assertEqual(self.runner.diagnostics, {'denyResources':'multiple'})
 
     def test_malformed_deny_rows_stop_without_retaining_details(self):
         def read(query):
@@ -185,7 +209,7 @@ class IntegratedPolicy(unittest.TestCase):
         self.source.side_effect = read
         self.stopped('^POLICY_EXPLANATION_UNCONFIRMED$')
         self.source.assert_called_once()
-        self.assertEqual(self.diagnostics, {'denyResources':'malformed'})
+        self.assertEqual(self.runner.diagnostics, {'denyResources':'malformed'})
         self.assertNotIn(b'private-sentinel', b''.join(self.runner.history._data.values()))
 
     def test_unknown_visibility_still_stops_with_omitted_deny_rows(self):
@@ -198,7 +222,7 @@ class IntegratedPolicy(unittest.TestCase):
         self.source.side_effect = read
         self.stopped('^POLICY_EXPLANATION_UNCONFIRMED$')
         self.source.assert_called_once()
-        self.assertEqual(self.diagnostics, {})
+        self.assertEqual(self.runner.diagnostics, {})
 
     def test_incomplete_boundary_burns_claim_without_fallback(self):
         def partial(query):
@@ -208,7 +232,7 @@ class IntegratedPolicy(unittest.TestCase):
         self.source.side_effect = partial
         self.stopped('UNCONFIRMED')
         with self.assertRaises(FileExistsError):
-            review.assess(self.runner, self.task, self.source)
+            self.runner._policy(self.runner.policy_task)
         self.source.assert_called_once()
 
     def test_read_cannot_precede_authenticated_claim(self):
@@ -247,14 +271,15 @@ class IntegratedPolicy(unittest.TestCase):
 
     def test_changed_task_after_read(self):
         def drift(query):
-            self.task['binding']['decisionSha256'] = '0'*64
+            self.runner.policy_task['binding']['decisionSha256'] = '0'*64
             return simulated(query)
         self.source.side_effect = drift
         self.stopped('TASK_DRIFT')
 
     def test_clock_bounds_before_read_and_publication(self):
-        runner = self.runner
-        def limits(task):
+        evidence = review._evidence
+        def limits(operator, task):
+            proof = evidence(operator, task)
             start = (task['window']['recorded']*NS, task['recordedNs'])
             for delta,reason in ((-1,'CLOCK'), (45,'PUBLICATION_RESERVE'), (60,'WINDOW')):
                 now = tuple(value + delta*NS for value in start)
@@ -264,8 +289,8 @@ class IntegratedPolicy(unittest.TestCase):
                  self.assertRaisesRegex(ValueError,'CLOCK'):
                 review._sample(task,start)
             self.clock.offset += 37
-            return self.check(task)
-        with patch.object(runner, '_policy', side_effect=limits):
+            return proof
+        with patch.object(review, '_evidence', side_effect=limits):
             self.stopped('READ_BUDGET')
         self.source.assert_not_called()
 

@@ -1,7 +1,7 @@
 """Local policy review. No provider client, credentials, live dispatch or publication.
 
 The CLI distinguishes a stopped session from a later compatibility read.
-The candidate reader runs only in disposable tests. Neither grants authority.
+The automatic operator runs only in disposable tests. Neither grants authority.
 """
 from dataclasses import dataclass
 from pathlib import Path
@@ -111,6 +111,13 @@ def _claim(folder, task, key):
     return digest(raw), (wall, mono)
 
 
+def _disposable(history, base):
+    need(type(history) is op.History and history.root.parent == op.TMP
+         and history.root.name.startswith('signmons-connected-') and history.root.resolve() == history.root
+         and base.parent == op.TMP and base.name.startswith('signmons-connection-test-')
+         and base.resolve() == base, 'DISPOSABLE_ONLY')
+
+
 def assess(operator, task, simulate, *, diagnostics=None):
     """Exercise the replacement for the timed questionnaire on disposable Git only.
 
@@ -121,10 +128,7 @@ def assess(operator, task, simulate, *, diagnostics=None):
     """
     need(diagnostics is None or (type(diagnostics) is dict and not diagnostics), 'DIAGNOSTICS')
     history, base = operator.history, operator.base
-    need(type(history) is op.History and history.root.parent == op.TMP
-         and history.root.name.startswith('signmons-connected-') and history.root.resolve() == history.root
-         and base.parent == op.TMP and base.name.startswith('signmons-connection-test-')
-         and base.resolve() == base, 'DISPOSABLE_ONLY')
+    _disposable(history, base)
     b, w = task['binding'], task['window']
     need(b['name'] == 'policy' and operator.folder == base/('signmons-attended-'+history.sid),
          'POLICY_ONLY')
@@ -173,6 +177,42 @@ def assess(operator, task, simulate, *, diagnostics=None):
     if diagnostics is not None:
         diagnostics['denyResources'] = shape
     return dict(findings, cleanupAuthorityReviewed=True), a.stamp(finished[0]//NS)
+
+
+class DisposableOperator(op.Operator):
+    """Run the policy stage automatically in a disposable operator fixture.
+
+    Only the synthetic worker supplies observations. This class inherits the
+    disabled dispatch gate and has no provider, prompt or fallback reader.
+    """
+    def __init__(self, history, session, inputs, base):
+        # The parent publishes a session record during initialization.
+        _disposable(history, base)
+        super().__init__(history, session, inputs, base)
+
+    def policy_source(self, query):
+        raise ValueError('OBSERVATION_UNAVAILABLE')
+
+    def _policy(self, task):
+        self.diagnostics = {}
+        findings, when = assess(self, task, self.policy_source, diagnostics=self.diagnostics)
+        b, w = task['binding'], task['window']
+        route = op.s.records.access.route(b, w, task['plan'], 'forward', None, packet=task['packet'])
+        request = route.args[0]['request']
+        # Preserve the existing wire format only inside the disposable history.
+        result = {k: b[k] for k in ('operationId', 'decisionCommit', 'decisionSha256', 'scopeSha256')}
+        result.update({k: request[k] for k in ('principal', 'resource', 'permission', 'qualificationSha256')})
+        result.update(execution='EXTERNAL', status='POLICY_VERIFIED', completedAt=when, **findings)
+
+        checked = op.s.records._inspect(self.folder/b['operationId'], task, self.key, result)
+        need(checked['finished'] <= a.clock.check('policy', w, w['recorded'], task['recordedNs'], 'forward'),
+             'FUTURE_OBSERVATION')
+        self._source()
+        fresh = a.load_inputs()
+        need(digest(fresh[:3]) == digest(self.inputs[:3]), 'REVIEW_DRIFT')
+        a.exact(op.s._task(self.history, self.history.packet('policy'), fresh), task, 'REPLAY')
+        op._validate(task, dict(RESULT=result), self.history, fresh)
+        return {a.filename(b['session'], 'policy', 'RESULT'): op.encode(result)}
 
 
 def main(args):

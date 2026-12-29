@@ -45,6 +45,20 @@ test("the starter and workflow guides share the same delivery and delegation rul
   for (const path of guides) assert.equal(rules(readGuide(path), path), expected, path);
 });
 
+test("the team delivers one approved local section before owner review", () => {
+  const delivery = agents.slice(agents.indexOf("## Coordinate the team"), agents.indexOf("## Keep technical work"));
+  for (const instruction of [
+    "Standing owner delegation covers one bounded section of the approved Now objective",
+    "No intermediate owner approval is needed for these steps",
+    "After required checks pass, the lead commits only scoped changes",
+    "pushes only to the authorized focused branch and verifies the remote revision",
+    "owner review afterward",
+    "Stop at one outcome",
+    "resume the same unfinished section from verified evidence",
+    "After two consecutive checkpoints without connected progress on the same blocked objective",
+  ]) assert.ok(delivery.includes(instruction), `Missing delivery rule: ${instruction}`);
+});
+
 test("local implementation proceeds independently while owner decisions stay personal", () => {
   // Guard the instructions themselves. Human or provider outcomes require separate evidence.
   for (const instruction of [

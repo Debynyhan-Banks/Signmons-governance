@@ -1,5 +1,42 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 29, 2026 · P08 / SA1 automatic operator integration
+
+Debynyhan Banks delegated completion of an approved section to the team for review afterward. This resolves the pending local integration decision at governance `72d8cda` and backend `db77b1d`. Standing instructions apply to one bounded section of the approved Now objective. The team handles local prerequisites, implementation, integration, checks, fixes, evidence and a verified feature push. Completion does not imply owner acceptance.
+
+**Finish test** Feed a synthetic policy response into the corrected reader through the disposable operator without a human questionnaire or a test-supplied result. Verify the claim, session, evidence, time and decision before publishing to temporary history. Demonstrate a separate synthetic Build decision and final readback, refusal on incomplete input, and protection of operational paths. Keep the trusted live launcher unchanged.
+
+The guide writer owns the five shared guides. The test writer owns the policy integration cases. The lead owns the local adapter, workflow regression, paired handoffs and publication. An independent tester checks the integrated result. Use only existing public receipts and disposable fixtures. No live session, credentials, IAM, spending, provider calls, customer changes or release. To withdraw, revert this pair of scoped changes while preserving earlier records.
+
+### Review the completed section
+
+1. Check [team instructions](AGENTS.md#coordinate-the-team). The lead and agents finish the section and verify the pushed commits before owner review. The [workflow test](scripts/execution-placement.test.mjs) checks that all five guides agree and retain the live limits.
+2. Check the [operator](APP013_P08_SA1_POLICY_REVIEW_20261229/policy_review.py) and [integration tests](APP013_P08_SA1_POLICY_REVIEW_20261229/test_policy_review.py). The old test built the policy result itself. The operator now derives it from one synthetic response and checks the claim, clock, target, qualification and decision against the session before returning the record. Operational directories are refused before setup. The source defaults to unavailable.
+3. Compare the results below. No terminal entry is needed. Real approvals remain personal. This fixes local integration only. The live launcher still uses the manual path and must stay on hold.
+
+| Disposable case | Verified behavior |
+| --- | --- |
+| Conclusive response | One read, zero questionnaire prompts. Four simulated decisions through policy, 21 records, no Build authorization. |
+| Separate synthetic Build accepted | Five distinct decisions, 27 records across 12 temporary revisions. Final readback passed. |
+| Build declined | Stayed at 21 records. No second policy read. |
+| Missing source, stale reply, changed task, uncertain visibility or late observation | Stopped before a policy result. No fallback question or automatic retry. |
+
+**Verification** Lead and independent tester each passed 40 policy tests including 21 integration and status tests. Elapsed synthetic policy checks through local readback took 4.421 and 4.402 seconds. These times exclude provider access. Four additional independent probes covered omitted details and altered history, fabricated findings, key changes and root or source refusal. All 233 related operator tests, 21 backend diagnostics and 32 governance tests passed. Backend build, lint and 2,746 Jest tests passed in a disposable copy, with three opt-in tests skipped. Python compilation and indentation, paired consistency, frozen baseline, architecture and whitespace passed. No UI, route or schema changed. Browser and database QA do not apply.
+
+**Reproduce locally if needed** From the focused governance root, the following uses only temporary fixtures and saved records.
+
+```sh
+cd APP013_P08_SA1_POLICY_REVIEW_20261229 || exit 1
+/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -IB policy_review.py --status
+/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -IB -m unittest discover -s . -p 'test_policy*.py'
+```
+
+**Stop on this obstacle** The eight earlier session commits and 20 public records remain unchanged. The last connected check at `1483e36` found no allow grant for `serviceusage.services.use`. The precise deny list format was not retained. Neither the parser correction at `72d8cda` nor this integration adds connected evidence. No further local cycle on this blocker. Do not repeat the old request, create another role, ask for attendance or start a session.
+
+**Decision for Debynyhan Banks after review** Keep the live path paused unless a new read-only check with the corrected reader is separately authorized. That single check would distinguish a supported response from another format mismatch without changing access. It could require a sign-in refresh. It cannot grant permission, authorize a Build or replace fresh in-session evidence. The team would handle interpretation. Authentication and the signed Sandbox event for the same admitted job remain unverified.
+
+The focused change includes both agent and workflow files, boards and handoffs, the governance starter, workflow test, two linked Python files, this card, pointer, APP-013 ticket and remaining execution contract. The scheduler and existing launch sources are unchanged. Walkthrough 4/8 accepted, 3A open, AUTH_OUTCOME_UNKNOWN. No scope deviation.
+
 ## December 29, 2026 · P08 / SA1 deny explanation handling
 
 Debynyhan Banks replied “proceed” to correcting the policy checker locally using the observed findings while preserving its safeguards. Start at governance `1483e36ab4003a8eede4a07d6812aec391d321d4` and backend `8ef30d011682e59d2b40cc90490728ba0efbe674`. The local reader at `58c1e5e` required exactly one deny resource. The connected check at `1483e36` established that the actual response did not meet that requirement. It reported a missing allow grant. Its reduced evidence cannot identify the exact deny resource format. Preserve both facts.
