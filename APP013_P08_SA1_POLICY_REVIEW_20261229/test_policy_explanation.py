@@ -71,6 +71,79 @@ class Explanation(unittest.TestCase):
         pab['explainedBindingsAndPolicies'] = [dict(bindingAndPolicyAccessState='PAB_ACCESS_STATE_NOT_ENFORCED')]
         self.reject(value)
 
+    def test_omitted_empty_and_single_preserve_exact_findings(self):
+        value = good()
+        expected = p.parse(wire(value), when=WHEN)
+        for shape in ('single', 'empty', 'omitted'):
+            deny = value['denyPolicyExplanation']
+            if shape == 'empty':
+                deny['explainedResources'] = []
+            elif shape == 'omitted':
+                del deny['explainedResources']
+            raw = wire(value)
+            self.assertEqual(p.parse_with_detail(raw, when=WHEN), (expected, shape))
+            self.assertEqual(p.parse(raw, when=WHEN), expected)
+
+    def test_aggregate_required_for_every_resource_shape(self):
+        for rows in (None, [], {}, [None], [None,None], 'absent'):
+            for field, alternatives in (
+                ('denyAccessState', ('DENY_ACCESS_STATE_DENIED', 'DENY_ACCESS_STATE_UNKNOWN_INFO',
+                                     'DENY_ACCESS_STATE_UNKNOWN_CONDITIONAL', None)),
+                ('permissionDeniable', (False, 1, None))):
+                for bad in alternatives:
+                    value = good()
+                    deny = value['denyPolicyExplanation']
+                    if rows == 'absent':
+                        del deny['explainedResources']
+                    else:
+                        deny['explainedResources'] = rows
+                    if bad is None:
+                        del deny[field]
+                    else:
+                        deny[field] = bad
+                    with self.subTest(rows=rows,field=field,bad=bad),self.assertRaises(ValueError) as ctx:
+                        p.parse_with_detail(wire(value), when=WHEN)
+                    self.assertIs(type(ctx.exception), ValueError)
+                    self.assertEqual(ctx.exception.args, (p.ERROR,))
+                    self.assertIsNone(ctx.exception.__context__)
+
+    def test_resource_failures_only_disclose_fixed_shape(self):
+        secret = 'synthetic withheld'
+        value = good()
+        deny = value['denyPolicyExplanation']
+        row = deny['explainedResources'][0]
+        for rows, shape in ((None,'malformed'), ({},'malformed'), (secret,'malformed'),
+                            (False,'malformed'), (0,'malformed'), ([None],'single'),
+                            ([row,row],'multiple'), ([secret,secret],'multiple'),
+                            ([dict(row,relevance=secret)],'single'),
+                            ([dict(row,conditionExplanation={})],'single'),
+                            ([dict(row,explainedPolicies=[secret])],'single'),
+                            ([dict(row,denyAccessState='DENY_ACCESS_STATE_UNKNOWN_INFO')],'single')):
+            deny['explainedResources'] = rows
+            with self.subTest(shape=shape),self.assertRaises(p.DenyDetailsError) as ctx:
+                p.parse_with_detail(wire(value), when=WHEN)
+            error = ctx.exception
+            self.assertEqual(error.shape, shape)
+            self.assertEqual(error.args, (p.ERROR,))
+            self.assertEqual(str(error), p.ERROR)
+            self.assertFalse(vars(error))
+            self.assertIsNone(error.__context__)
+            self.assertIsNone(error.__cause__)
+            self.reject(value)
+        with self.assertRaisesRegex(ValueError, '^'+p.ERROR+'$'):
+            p.DenyDetailsError(secret)
+
+    def test_other_invalid_fields_suppress_deny_shape(self):
+        for section in ('accessTuple','allowPolicyExplanation','pabPolicyExplanation','overallAccessState'):
+            value = good()
+            value[section] = {}
+            value['denyPolicyExplanation']['explainedResources'] = [None,None]
+            with self.subTest(section=section),self.assertRaises(ValueError) as ctx:
+                p.parse_with_detail(wire(value), when=WHEN)
+            self.assertIs(type(ctx.exception), ValueError)
+            self.assertEqual(ctx.exception.args, (p.ERROR,))
+            self.assertIsNone(ctx.exception.__context__)
+
     def test_all_required_fields_and_no_extras(self):
         value = good()
         def walk(node):
@@ -79,7 +152,7 @@ class Explanation(unittest.TestCase):
                     walk(item)
             elif type(node) is dict:
                 for key, child in list(node.items()):
-                    if child != []:
+                    if child != [] and key != 'explainedResources':
                         del node[key]
                         self.reject(value)
                         node[key] = child
@@ -123,7 +196,10 @@ class Explanation(unittest.TestCase):
                                    ('denyPolicyExplanation','explainedResources','denyAccessState')]:
             value = good()
             row = value[parent][key][0]
-            for rows in ([], [row, row], [dict(row, fullResourceName=PROJECT+'0')],
+            if parent == 'allowPolicyExplanation':
+                value[parent][key] = []
+                self.reject(value)
+            for rows in ([row, row], [dict(row, fullResourceName=PROJECT+'0')],
                          [dict(row, relevance='HEURISTIC_RELEVANCE_UNSPECIFIED')],
                          [dict(row, **{state:'UNKNOWN_INFO'})]):
                 value[parent][key] = rows

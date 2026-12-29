@@ -1,7 +1,7 @@
 """Local policy review. No provider client, credentials, live dispatch or publication.
 
-The CLI replays only the fixed, stopped session. The candidate reader runs only
-under disposable operator tests. Neither output is an attended result.
+The CLI distinguishes a stopped session from a later compatibility read.
+The candidate reader runs only in disposable tests. Neither grants authority.
 """
 from dataclasses import dataclass
 from pathlib import Path
@@ -20,6 +20,8 @@ from connected_operator import NS, a, decision, digest, h, need
 REVIEW = '7a1129481a1dc6f5e64a5e97401395fb52bce408'
 STOPPED = '87036bade58ef615908f09b3207d6f91576ca93e'
 SESSION = '694f3b39-1529-4bcd-a682-3648bedfe247'
+# The public section card at this revision records a separate, one-use read.
+COMPATIBILITY = '1483e36ab4003a8eede4a07d6812aec391d321d4'
 ENDPOINT = 'https://policytroubleshooter.googleapis.com/v3beta/iam:troubleshoot'
 TIMEOUT = 8
 
@@ -27,6 +29,8 @@ TIMEOUT = 8
 def historical():
     """Check the fixed, uncompleted decision against the immutable qualification."""
     records = a.Records(REVIEW)
+    need(COMPATIBILITY in records.line and STOPPED in records.line
+         and records.line.index(COMPATIBILITY) < records.line.index(STOPPED), 'MISSING_COMPATIBILITY_HISTORY')
     op.sources._suffix(a.HERE.parent, REVIEW, STOPPED)
     path = a.filename(SESSION, 'SESSION', 'REVIEW')
     session = h._object(a.git('show', STOPPED+':'+path))
@@ -41,14 +45,18 @@ def historical():
 def report(proof):
     counts = proof['counts']
     return (
-        'Signmons CallDesk | December 29 stopped session | Historical evidence only\n'
+        'Signmons CallDesk | December 29, 2026 | Historical evidence only\n\n'
+        'Stopped session\n'
         f"Owner cleanup access passed at {proof['completedAt']} ({proof['total']} permissions).\n"
         f"Project {counts['project']}   Storage {counts['bucket']}   "
         f"Repository {counts['repository']}   Identity {counts['identity']}\n"
         f"Qualification files were removed at {proof['cleanupAt']}.\n"
-        'Build account access is unknown. The policy check has no recorded result.\n'
-        'No Build decision. This session cannot be resumed.\n'
-        'No input needed. A fresh Google Cloud policy check still needs a reviewed connection.'
+        'The session ended without a policy result. No Build decision. This session cannot be resumed.\n\n'
+        'Separate compatibility check at 9:02:43 a.m. Eastern (1483e36)\n'
+        'Google reported no allow grant for the Build account to use Signmons project quota.\n'
+        'Google reported no denial and no enforced access boundary. The checker rejected the deny details.\n'
+        'The exact list format was not saved. Current access is unknown.\n'
+        'No input needed. Neither historical check can authorize a Build.'
     )
 
 
@@ -103,13 +111,15 @@ def _claim(folder, task, key):
     return digest(raw), (wall, mono)
 
 
-def assess(operator, task, simulate):
+def assess(operator, task, simulate, *, diagnostics=None):
     """Exercise the replacement for the timed questionnaire on disposable Git only.
 
     The test operator has already recorded a distinct policy decision. Consume
     the same one-use claim as the old prompt, then consult one synthetic source.
     Return only the five findings and checked time, never a decision or receipt.
+    An optional empty dict receives only the deny resource list format.
     """
+    need(diagnostics is None or (type(diagnostics) is dict and not diagnostics), 'DIAGNOSTICS')
     history, base = operator.history, operator.base
     need(type(history) is op.History and history.root.parent == op.TMP
          and history.root.name.startswith('signmons-connected-') and history.root.resolve() == history.root
@@ -147,12 +157,21 @@ def assess(operator, task, simulate):
     finished, _ = _sample(task, started)
     need(max(now-then for now, then in zip(finished, started)) < TIMEOUT*NS, 'READ_TIMEOUT')
     need(type(status) is int and status == 200, 'READ_FAILED')
-    findings = explanation.parse(raw, when=query.when)
-    del raw
+    need(digest(task) == original, 'TASK_DRIFT')
+    try:
+        findings, shape = explanation.parse_with_detail(raw, when=query.when)
+    except explanation.DenyDetailsError as error:
+        if diagnostics is not None:
+            diagnostics['denyResources'] = error.shape
+        raise
+    finally:
+        del raw
     need(digest(task) == original, 'TASK_DRIFT')
     need(_claim(folder, task, operator.key) == (sealed, claimed), 'CLAIM_DRIFT')
     a.exact(_evidence(operator, task), proof, 'EVIDENCE_DRIFT')
     _sample(task, finished)
+    if diagnostics is not None:
+        diagnostics['denyResources'] = shape
     return dict(findings, cleanupAuthorityReviewed=True), a.stamp(finished[0]//NS)
 
 

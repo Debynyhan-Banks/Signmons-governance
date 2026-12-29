@@ -38,10 +38,12 @@ class Status(unittest.TestCase):
              patch.object(op, 'attended', side_effect=AssertionError):
             self.assertEqual(review.main(['--status']), 0)
         text = out.getvalue()
-        for fragment in ('Historical evidence only', '21 permissions', 'unknown', 'cannot be resumed',
-                         'No Build decision', 'No input needed'):
+        for fragment in ('Historical evidence only', 'Stopped session', '21 permissions', 'cannot be resumed',
+                         'No Build decision', 'Separate compatibility check at 9:02:43 a.m. Eastern',
+                         'no allow grant', 'deny details', 'Current access is unknown', 'No input needed'):
             self.assertIn(fragment, text)
-        for fragment in ('APPROVE', 'POLICY_VERIFIED', review.SESSION, '@', 'https://'):
+        for fragment in ('APPROVE', 'POLICY_VERIFIED', 'BUILD_AUTHORIZED', 'AUTHENTICATED',
+                         'Bearer ', 'access_token', 'refresh_token', review.SESSION, '@', 'https://'):
             self.assertNotIn(fragment, text)
 
     def test_no_external_input_or_session_mode(self):
@@ -81,7 +83,9 @@ class IntegratedPolicy(unittest.TestCase):
 
     def check(self, task):
         self.task = task
-        findings, when = review.assess(self.runner, task, self.source)
+        self.diagnostics = {}
+        findings, when = review.assess(self.runner, task, self.source, diagnostics=self.diagnostics)
+        self.findings = findings
         self.assertEqual(set(findings), {'allow','deny','boundary','visibility','cleanupAuthorityReviewed'})
         bundle = fixture_result(task, findings, when)
         folder = self.runner.folder/task['binding']['operationId']
@@ -118,6 +122,7 @@ class IntegratedPolicy(unittest.TestCase):
         runner.step('policy')
         self.source.assert_called_once()
         self.prompt.assert_not_called()
+        self.assertEqual(self.diagnostics, {'denyResources':'single'})
         self.assertEqual(len(runner.completed), 4)
         self.assertFalse(runner.verified)
         self.assertEqual(len(runner.history._refs), 21)
@@ -131,6 +136,69 @@ class IntegratedPolicy(unittest.TestCase):
         confirm.assert_called_once()
         self.assertEqual(len(runner.history._refs), 21)
         self.source.assert_called_once()
+
+    def absent_deny_rows(self, shape):
+        def read(query):
+            response = good(query.when)
+            response['denyPolicyExplanation'] = dict(
+                denyAccessState='DENY_ACCESS_STATE_NOT_DENIED', permissionDeniable=True)
+            if shape == 'empty':
+                response['denyPolicyExplanation']['explainedResources'] = []
+            response['pabPolicyExplanation'] = dict(
+                principalAccessBoundaryAccessState='PAB_ACCESS_STATE_NOT_ENFORCED')
+            return 200, wire(response)
+        self.source.side_effect = read
+        self.runner.step('policy')
+        self.source.assert_called_once()
+        self.prompt.assert_not_called()
+        self.assertEqual(self.diagnostics, {'denyResources':shape})
+        self.assertEqual(self.findings, dict(allow='MISSING', deny='PERMITS', boundary='PERMITS',
+                         visibility='COMPLETE_ALLOW_DENY_NO_CONFLICT', cleanupAuthorityReviewed=True))
+        self.assertEqual(len(self.runner.completed), 4)
+        self.assertFalse(self.runner.verified)
+        self.assertEqual(len(self.runner.history._refs), 21)
+        saved = b''.join(self.runner.history._data.values())
+        for field in (b'denyResources', b'denyPolicyExplanation', b'permissionDeniable'):
+            self.assertNotIn(field, saved)
+
+    def test_omitted_deny_rows_complete_only_policy(self):
+        self.absent_deny_rows('omitted')
+
+    def test_empty_deny_rows_complete_only_policy(self):
+        self.absent_deny_rows('empty')
+
+    def test_duplicate_deny_rows_stop_without_fallback(self):
+        def read(query):
+            response = good(query.when)
+            response['denyPolicyExplanation']['explainedResources'] *= 2
+            return 200, wire(response)
+        self.source.side_effect = read
+        self.stopped('^POLICY_EXPLANATION_UNCONFIRMED$')
+        self.source.assert_called_once()
+        self.assertEqual(self.diagnostics, {'denyResources':'multiple'})
+
+    def test_malformed_deny_rows_stop_without_retaining_details(self):
+        def read(query):
+            response = good(query.when)
+            response['denyPolicyExplanation']['explainedResources'] = {'detail':'private-sentinel'}
+            return 200, wire(response)
+        self.source.side_effect = read
+        self.stopped('^POLICY_EXPLANATION_UNCONFIRMED$')
+        self.source.assert_called_once()
+        self.assertEqual(self.diagnostics, {'denyResources':'malformed'})
+        self.assertNotIn(b'private-sentinel', b''.join(self.runner.history._data.values()))
+
+    def test_unknown_visibility_still_stops_with_omitted_deny_rows(self):
+        def read(query):
+            response = good(query.when)
+            del response['denyPolicyExplanation']['explainedResources']
+            response['pabPolicyExplanation'] = dict(
+                principalAccessBoundaryAccessState='PAB_ACCESS_STATE_UNKNOWN_INFO')
+            return 200, wire(response)
+        self.source.side_effect = read
+        self.stopped('^POLICY_EXPLANATION_UNCONFIRMED$')
+        self.source.assert_called_once()
+        self.assertEqual(self.diagnostics, {})
 
     def test_incomplete_boundary_burns_claim_without_fallback(self):
         def partial(query):

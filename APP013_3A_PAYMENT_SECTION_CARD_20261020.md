@@ -1,5 +1,43 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 29, 2026 · P08 / SA1 deny explanation handling
+
+Debynyhan Banks replied “proceed” to correcting the policy checker locally using the observed findings while preserving its safeguards. Start at governance `1483e36ab4003a8eede4a07d6812aec391d321d4` and backend `8ef30d011682e59d2b40cc90490728ba0efbe674`. The local reader at `58c1e5e` required exactly one deny resource. The connected check at `1483e36` established that the actual response did not meet that requirement. It reported a missing allow grant. Its reduced evidence cannot identify the exact deny resource format. Preserve both facts.
+
+**Finish test** Interpret a conclusive Google deny result when the resource list is empty or omitted, keep rejecting unknown visibility, conflicts and unsupported detail, and identify the list format without retaining the response. Preserve the same-session qualification, owner decision, time, claim and cleanup checks. Show the separate historical findings in the offline report. A future independently authorized observation would have to pass all checks before any Build decision. This correction cannot verify current access or repair a missing grant.
+
+One writer owns the parser and unit tests. The second owns operator integration tests. The lead owns the operator report, diagnostic output, combined review and paired handoffs. An independent tester checks the combined change and negative cases. Use synthetic data and existing immutable evidence only. No policy recheck, credential, SDK, IAM, live operator, Build, charge, payment or customer action. No changes to trusted launch sources, release, queue or acceptance. Withdraw by reverting this local change and its handoff while retaining earlier evidence.
+
+### Local result and limits
+
+[Google’s v3beta response contract](https://docs.cloud.google.com/policy-intelligence/docs/reference/policytroubleshooter/rest/v3beta/iam/troubleshoot) distinguishes the aggregate deny decision from the resources with evaluated deny policies. Missing visibility produces an [unknown result](https://docs.cloud.google.com/policy-intelligence/docs/troubleshoot-access). [ProtoJSON](https://protobuf.dev/programming-guides/json/#presence) permits an empty repeated field to be omitted. An absent resource list alone says nothing about access.
+
+The [parser](APP013_P08_SA1_POLICY_REVIEW_20261229/policy_explanation.py) still requires the exact request and time, an overall access failure, conclusive missing allow, `DENY_ACCESS_STATE_NOT_DENIED`, literal `permissionDeniable: true` and a matching principal boundary explanation. The mask, tuple, permission and project pin are unchanged. The result describes only this permission for this principal and resource.
+
+| Deny resource list | Result with all other checks satisfied |
+| --- | --- |
+| Omitted or empty | Accept the explicit aggregate. A missing allow still means the Build account lacks access. |
+| One entry | Require a visible matching project, the same no-denial result and no conflicting details. |
+| Multiple entries, malformed value or null | Stop. Never discard an additional or hidden entry. |
+
+The [offline operator](APP013_P08_SA1_POLICY_REVIEW_20261229/policy_review.py) can distinguish these formats with a single fixed label, separate from published findings. The [unit tests](APP013_P08_SA1_POLICY_REVIEW_20261229/test_policy_explanation.py) verify that other invalid fields suppress that diagnostic. The [integration tests](APP013_P08_SA1_POLICY_REVIEW_20261229/test_policy_review.py) exercise the full disposable decision and cleanup chain through policy readback. Neither a diagnostic nor a successful interpretation starts a Build. The report identifies the two historical events and their limits.
+
+**Evidence** A before-and-after comparison with the original checker at `1483e36` covered 10,560 synthetic combinations. Exactly four outcomes changed, covering omitted and empty details paired with each supported boundary outcome. All four had explicit no denial and otherwise conclusive evidence. The independent tester checked 758 more cases, six supported combinations and 752 refusals. No fallback. The original observation retained only whether it had one deny resource. We cannot replay it or establish that the corrected reader would have accepted it.
+
+The 38 policy tests passed, including 19 integration and status tests, plus all 233 related operator tests, 21 backend diagnostics and 31 governance tests. Backend lint and build passed in a clean disposable copy, with 2,746 Jest tests passed and three opt-in tests skipped. Python compilation, indentation, paired documentation, frozen baseline, architecture and whitespace passed. The eight earlier session commits and 20 public records verified unchanged. No browser or schema change. No new provider call, IAM change, spending, deployment or payment.
+
+**Review** From the focused governance root, run these offline commands. Expect the two historical checks, current access unknown, then passing synthetic tests. No operator input is needed.
+
+```sh
+cd APP013_P08_SA1_POLICY_REVIEW_20261229 || exit 1
+/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -IB policy_review.py --status
+/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -IB -m unittest discover -s . -p 'test_policy*.py'
+```
+
+**Next** The live operator still requires a human observation. Engineering should integrate the corrected reader locally before requesting attendance. A separate approved, fresh in-session observation must still satisfy timing, visibility and cleanup checks. The [December 19 role record](APP013_P08_SA1_QUOTA_REMEDY_20261219/ROLE_CREATED.md) documents creation of a single-permission role. It does not prove a current assignment. Do not create another role, change permission bindings or repeat the consumed check. The missing allow, authenticated staging request and signed payment for the same admitted job remain unresolved.
+
+The governance change covers the four linked implementation and test files, this card, the pointer, board, handoff, APP-013 ticket and remaining execution contract. The backend changes only its board and handoff. The latest connected result remains `1483e36`. This is one local correction since that result. Walkthrough 4/8 accepted, 3A open, AUTH_OUTCOME_UNKNOWN. No scope deviation.
+
 ## December 29, 2026 · P08 / SA1 read-only compatibility result
 
 **Connected evidence** The existing Signmons reviewer reached Google Policy Troubleshooter and received an explanation. The parser rejected the format of the deny details. Keep this check separate from the stopped session, Build authority and payment acceptance.

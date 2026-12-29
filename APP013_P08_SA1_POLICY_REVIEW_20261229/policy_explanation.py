@@ -90,12 +90,37 @@ def _allow(value):
               and not (role == 'ROLE_PERMISSION_INCLUDED' and member == 'MEMBERSHIP_MATCHED'))
 
 
-def _deny(value):
-    _fields(value, 'denyAccessState permissionDeniable explainedResources')
+class DenyDetailsError(ValueError):
+    """Only the resource container shape may leave the decoder."""
+    __slots__ = ('shape',)
+
+    def __init__(self, shape):
+        _need(type(shape) is str and shape in ('omitted', 'empty', 'single', 'multiple', 'malformed'))
+        super().__init__(ERROR)
+        self.shape = shape
+
+
+def _deny_shape(value):
+    # v3beta lists resources with evaluated deny policies. ProtoJSON may
+    # omit an empty repeated field. Neither case supplies the aggregate.
+    _fields(value, 'denyAccessState permissionDeniable', ('explainedResources',))
+    _need(value['permissionDeniable'] is True and value['denyAccessState'] == DENY)
+    if 'explainedResources' not in value:
+        return 'omitted'
+    rows = value['explainedResources']
+    if type(rows) is not list:
+        return 'malformed'
+    if not rows:
+        return 'empty'
+    return 'single' if len(rows) == 1 else 'multiple'
+
+
+def _deny_resources(value, shape):
+    if shape in ('omitted', 'empty'):
+        return
     row = _project(value['explainedResources'])
     _fields(row, 'fullResourceName relevance denyAccessState', ('explainedPolicies',))
-    _need(value['permissionDeniable'] is True and value['denyAccessState'] == row['denyAccessState'] == DENY
-          and row.get('explainedPolicies', []) == [])
+    _need(row['denyAccessState'] == DENY and row.get('explainedPolicies', []) == [])
 
 
 def _boundary(value):
@@ -108,8 +133,9 @@ def _boundary(value):
               'PAB_ACCESS_STATE_ALLOWED', 'PAB_ACCESS_STATE_NOT_ENFORCED'))
 
 
-def parse(raw: bytes, *, when: str):
-    """Accept only the reviewed profile. Never echo input or decoder details."""
+def parse_with_detail(raw: bytes, *, when: str):
+    """Report resource shape only after every other check has passed."""
+    shape = data = None
     try:
         _need(type(raw) is bytes and 0 < len(raw) <= 131072)
         _need(type(when) is str and re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z', when))
@@ -120,11 +146,23 @@ def parse(raw: bytes, *, when: str):
         _need(data['accessTuple'] == dict(_target(), permissionFqdn='serviceusage.googleapis.com/services.use',
              conditionContext=dict(request=dict(receiveTime=when))))
         _allow(data['allowPolicyExplanation'])
-        _deny(data['denyPolicyExplanation'])
         _boundary(data['pabPolicyExplanation'])
+        shape = _deny_shape(data['denyPolicyExplanation'])
+        _deny_resources(data['denyPolicyExplanation'], shape)
     except (KeyError, TypeError, ValueError, RecursionError, OverflowError):
         pass
     else:
         return dict(allow='MISSING', deny='PERMITS', boundary='PERMITS',
-                    visibility='COMPLETE_ALLOW_DENY_NO_CONFLICT')
+                    visibility='COMPLETE_ALLOW_DENY_NO_CONFLICT'), shape
+    del raw, data, when
+    if shape is not None:
+        raise DenyDetailsError(shape)
     raise ValueError(ERROR)
+
+
+def parse(raw: bytes, *, when: str):
+    """Preserve the existing findings-only interface."""
+    try:
+        return parse_with_detail(raw, when=when)[0]
+    finally:
+        del raw, when
