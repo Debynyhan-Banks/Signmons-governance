@@ -15,6 +15,8 @@ from uuid import uuid4
 HERE = Path(__file__).resolve().parent
 if __name__=='__main__':
     sys.path.insert(0,str(HERE))
+    # The reader and the CLI must use the same guarded Operator class.
+    sys.modules['connected_operator'] = sys.modules[__name__]
 
 import build_reserve
 import attended_activation as gate
@@ -30,6 +32,24 @@ TMP = Path('/private/tmp')
 NS = a.clock.NS
 FILES = ('connected_operator.py','connected_decision.py','focused_history.py','operator_history.py')
 SUPERVISED = 'a85095860fe1b78f60252c8fbc8193c021878af764c7f09a74799776bc863019'
+
+
+def _policy_reader():
+    """Load the exact sibling modules only after the focused source check."""
+    folder = HERE.parent/sources.POLICY_DIR
+    previous = sys.path[:]
+    try:
+        sys.path.insert(0,str(folder))
+        import policy_review as reader
+        import policy_source as source
+    finally:
+        sys.path[:] = previous
+    for module in (reader,reader.explanation,reader.qualification,reader.compatibility,source):
+        need(Path(module.__file__).resolve()==folder/(module.__name__+'.py'),'POLICY_SOURCE')
+    need(reader.op is sys.modules[__name__],'OPERATOR_SOURCE')
+    need(source is reader.policy_source and source.URL==reader.ENDPOINT
+         and source.MASK==digest(reader.explanation.FIELDS.encode()),'POLICY_READER')
+    return reader
 
 
 def check_sources(review):
@@ -51,6 +71,7 @@ def check_sources(review):
         read(HERE.name+'/'+name)
     need(digest(s.OUTPUT.read_bytes())==SUPERVISED and
          s.OUTPUT.read_bytes()==a.prior.op.planner.encode(s.manifest()),'SUPERVISOR')
+    _policy_reader()
     return a.load_inputs()
 
 
@@ -130,7 +151,7 @@ ACTIONS = {
     'credential':'Refresh owner credentials once with reviewed SDK retry, cache check and local cleanup.',
     'renewal':'Replace the expired conditional IAM grant once, verify it and clean up. No role change.',
     'BUILD_QUALIFY':'Read the reviewed Build prerequisites once and verify local cleanup. No Build.',
-    'policy':'Read the reviewed allow, deny, boundary and cleanup access once after the claim.',
+    'policy':'Check the policy and same-session cleanup evidence automatically after the claim.',
     'BUILD':'Authorize the reviewed temporary grants, refresh, upload, one Build, independent verification '
             'and cleanup. USD 1 allowance. Uncertain writes and retained resource costs remain possible.'
 }
@@ -241,20 +262,20 @@ class Operator:
         return previous,prior,qualification,link
 
     def _policy(self,task):
-        """One verified decision for this human step. Recheck it at publication."""
+        """Interpret one fresh reply after the owner's decision. No questionnaire."""
         if self.base==TMP:
             s.require_dispatch()
+            gate.match(self.session,task,self.key)
         b,w = task['binding'],task['window']
         need(b['name']=='policy' and b['session']==self.history.sid,'POLICY_ONLY')
+        a.clock.check('policy',w,w['recorded'],task['recordedNs'],'forward')
+        findings,when = _policy_reader().observe(self,task)
         folder = self.folder/b['operationId']
-        h.identity(folder.parent)
-        folder.mkdir(mode=0o700)
         request = s.records.access.route(b,w,task['plan'],'forward',None,
                                          packet=task['packet']).args[0]['request']
-        a.clock.check('policy',w,w['recorded'],task['recordedNs'],'forward')
-        claim = h.reserve(folder,b,self.key)
-        need(claim['bindingSha256']==digest(b),'CLAIM_DRIFT')
-        result = decision.observer(task,request)
+        result = {k:b[k] for k in ('operationId','decisionCommit','decisionSha256','scopeSha256')}
+        result.update({k:request[k] for k in ('principal','resource','permission','qualificationSha256')})
+        result.update(execution='EXTERNAL',status='POLICY_VERIFIED',completedAt=when,**findings)
         checked = s.records._inspect(folder,task,self.key,result)
         need(checked['finished']<=a.clock.check('policy',w,w['recorded'],task['recordedNs'],'forward'),
              'FUTURE_OBSERVATION')
@@ -345,7 +366,8 @@ def attended(review):
         expected = 'ATTEND '+review+' '+os.urandom(8).hex()
         start = time.monotonic()
         message = ('The operator must independently verify '+a.OWNER+' is present as decision maker and '
-                   'policy reviewer, accepts this exact review, can stay 122 minutes from credential approval without overlap, '
+                   'has accepted this exact source revision for the automatic policy check, '
+                   'can stay 122 minutes from credential approval without overlap, '
                    'and accepts single-process key custody. No retry or automatic recovery. '
                    'Confirm only those facts with '+expected)
         need(terminal(message,lambda:600-(time.monotonic()-start))==expected,'ATTENDANCE')
@@ -375,7 +397,7 @@ def main(args):
         check_sources(review)
         # A fixed sentinel for the read-only unused-path check. Never create a session.
         History(FOCUSED,review,'00000000-0000-4000-8000-000000000000').verify()
-        print('Focused activation sources and history verified. No session or live authority. HOLD.')
+        print('Focused sources, automatic policy reader and history verified. No session or live authority. HOLD.')
         return
     if len(args)==2 and args[0]=='--attend':
         return attended(args[1])

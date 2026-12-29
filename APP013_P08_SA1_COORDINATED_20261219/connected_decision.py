@@ -116,9 +116,13 @@ def _terms(name, plans, origin):
     if name == 'policy':
         return lines + [
             'Check serviceusage.services.use on //cloudresourcemanager.googleapis.com/projects/signmons.',
-            f"One fresh read after claim. Confirm complete visibility and {checks} owner cleanup permissions.",
-            'Stop for unknowns, conflicting policy or missing evidence. No IAM edit or Build.',
-            f"Reply before recording + {60-RESERVE}s. Reserve {RESERVE}s for verified publication."]
+            'After your separate policy approval and the one-use claim, the operator interprets the result automatically.',
+            'No manual policy answer. The Build requires a separate decision.',
+            '1 owner CLI sign-in lookup and 1 masked v3beta HTTPS request share an 8s limit.',
+            'The SDK may refresh sign-in, retry internally and update its cache. No impersonation or policy retry.',
+            f"Verify all {checks} owner cleanup permissions and the purge recorded by qualification in this same session.",
+            'Require complete visibility. Stop for unknowns, conflicting policy or missing evidence. No IAM edit or Build.',
+            f"Finish observation before recording + {60-RESERVE}s. Reserve {RESERVE}s for verified publication."]
     limits, offsets = f['limits'], f['offsets']
     lines += [
         f"Up to {limits['cli']} CLI, {limits['https']} direct HTTPS, {limits['cache']} cache "

@@ -1,8 +1,8 @@
-"""Local policy review. No provider client, credentials, live dispatch or publication.
+"""Interpret policy evidence after the attended operator's one-use decision.
 
-The CLI distinguishes a stopped session from two later compatibility reads.
-The automatic operator runs only in disposable tests. Neither grants authority.
+The only CLI mode is historical status. It cannot start or authorize a read.
 """
+
 from dataclasses import dataclass
 from pathlib import Path
 import subprocess
@@ -16,6 +16,7 @@ import integrated_records
 import policy_explanation as explanation
 import policy_compatibility as compatibility
 import policy_qualification as qualification
+import policy_source
 from connected_operator import NS, a, decision, digest, h, need
 
 REVIEW = '7a1129481a1dc6f5e64a5e97401395fb52bce408'
@@ -88,7 +89,7 @@ def report(proof, latest):
 
 @dataclass(frozen=True)
 class Query:
-    """One simulated read. Only the access tuple belongs in the request body."""
+    """One bounded read. Only the access tuple belongs in the request body."""
     when: str
     binding: str
     qualification: str
@@ -145,16 +146,31 @@ def _disposable(history, base):
 
 
 def assess(operator, task, simulate, *, diagnostics=None):
-    """Exercise the replacement for the timed questionnaire on disposable Git only.
+    """A test may supply a response only for a fresh disposable session."""
+    _disposable(operator.history, operator.base)
+    need(callable(simulate), 'OBSERVATION_UNAVAILABLE')
+    return _observe(operator, task, simulate, diagnostics)
 
-    The test operator has already recorded a distinct policy decision. Consume
-    the same one-use claim as the old prompt, then consult one synthetic source.
-    Return only the five findings and checked time, never a decision or receipt.
-    An optional empty dict receives only the deny resource list format.
-    """
+
+def observe(operator, task):
+    """No source selection, saved verdict or questionnaire on the attended path."""
+    if operator.base != op.TMP:
+        _disposable(operator.history, operator.base)
+        operator.diagnostics = {}
+        return assess(operator, task, operator.policy_source, diagnostics=operator.diagnostics)
+    return _observe(operator, task, None, None)
+
+
+def _observe(operator, task, simulate, diagnostics):
     need(diagnostics is None or (type(diagnostics) is dict and not diagnostics), 'DIAGNOSTICS')
     history, base = operator.history, operator.base
-    _disposable(history, base)
+    if simulate is None:
+        need(type(operator) is op.Operator and type(history) is op.History
+             and history.root == op.FOCUSED and base == op.TMP, 'OPERATIONAL_ROOT')
+        op.gate.match(operator.session, task, operator.key)
+        need(op.gate.allowed(op.Operator._policy.__code__), 'DISPATCH_DISABLED')
+    else:
+        _disposable(history, base)
     b, w = task['binding'], task['window']
     need(b['name'] == 'policy' and operator.folder == base/('signmons-attended-'+history.sid),
          'POLICY_ONLY')
@@ -181,14 +197,17 @@ def assess(operator, task, simulate, *, diagnostics=None):
     query = Query(a.stamp(started[0]//NS), digest(b), proof['qualificationSha256'])
     original = digest(task)
     try:
-        status, raw = simulate(query)
+        if simulate is None:
+            status, raw = policy_source.read(operator, task, query)
+        else:
+            status, raw = simulate(query)
     except Exception:
         raise ValueError('OBSERVATION_UNAVAILABLE') from None
-    finished, _ = _sample(task, started)
-    need(max(now-then for now, then in zip(finished, started)) < TIMEOUT*NS, 'READ_TIMEOUT')
-    need(type(status) is int and status == 200, 'READ_FAILED')
-    need(digest(task) == original, 'TASK_DRIFT')
     try:
+        finished, _ = _sample(task, started)
+        need(max(now-then for now, then in zip(finished, started)) < TIMEOUT*NS, 'READ_TIMEOUT')
+        need(type(status) is int and status == 200, 'READ_FAILED')
+        need(digest(task) == original, 'TASK_DRIFT')
         findings, shape = explanation.parse_with_detail(raw, when=query.when)
     except explanation.DenyDetailsError as error:
         if diagnostics is not None:
@@ -218,27 +237,6 @@ class DisposableOperator(op.Operator):
 
     def policy_source(self, query):
         raise ValueError('OBSERVATION_UNAVAILABLE')
-
-    def _policy(self, task):
-        self.diagnostics = {}
-        findings, when = assess(self, task, self.policy_source, diagnostics=self.diagnostics)
-        b, w = task['binding'], task['window']
-        route = op.s.records.access.route(b, w, task['plan'], 'forward', None, packet=task['packet'])
-        request = route.args[0]['request']
-        # Preserve the existing wire format only inside the disposable history.
-        result = {k: b[k] for k in ('operationId', 'decisionCommit', 'decisionSha256', 'scopeSha256')}
-        result.update({k: request[k] for k in ('principal', 'resource', 'permission', 'qualificationSha256')})
-        result.update(execution='EXTERNAL', status='POLICY_VERIFIED', completedAt=when, **findings)
-
-        checked = op.s.records._inspect(self.folder/b['operationId'], task, self.key, result)
-        need(checked['finished'] <= a.clock.check('policy', w, w['recorded'], task['recordedNs'], 'forward'),
-             'FUTURE_OBSERVATION')
-        self._source()
-        fresh = a.load_inputs()
-        need(digest(fresh[:3]) == digest(self.inputs[:3]), 'REVIEW_DRIFT')
-        a.exact(op.s._task(self.history, self.history.packet('policy'), fresh), task, 'REPLAY')
-        op._validate(task, dict(RESULT=result), self.history, fresh)
-        return {a.filename(b['session'], 'policy', 'RESULT'): op.encode(result)}
 
 
 def main(args):

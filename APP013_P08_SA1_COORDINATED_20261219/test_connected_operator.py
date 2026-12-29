@@ -1,14 +1,12 @@
 """Contract integration. No guard changes, private user state or provider actions."""
 from copy import deepcopy
 import os
-import io
-import re
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import time
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 import unittest
 from uuid import uuid4
 
@@ -18,8 +16,14 @@ from connected_operator import a, h, encode, digest, decision, NS
 from test_attended_operator import Fixture, TIMES, O
 
 
-# Keep the real question rendering, line framing and observer in the elapsed test.
-REAL_PROMPT = decision._prompt
+sys.path.insert(0,str(op.HERE.parent/op.sources.POLICY_DIR))
+from test_policy_explanation import good, wire
+
+
+def simulated(query):
+    reply = good(query.when)
+    del reply['denyPolicyExplanation']['explainedResources']
+    return 200,wire(reply)
 
 
 class Clock:
@@ -144,12 +148,8 @@ class Connection(unittest.TestCase):
         self.enterContext(patch.object(decision,'time',self.clock))
         self.enterContext(patch.object(op,'time',self.clock))
         self.enterContext(patch.object(op,'_confirm',side_effect=decision.reply))
-        self.enterContext(patch.object(decision,'_prompt',side_effect=self.findings))
-
-    def findings(self,request,challenge,remaining):
-        self.clock.offset += 29
-        self.assertGreater(remaining(),0)
-        return (challenge+' 21111\n').encode()
+        self.prompt = self.enterContext(patch.object(decision,'_prompt',side_effect=AssertionError))
+        self.enterContext(patch.object(decision,'observer',side_effect=AssertionError))
 
     def make(self):
         def tmp(prefix):
@@ -167,6 +167,7 @@ class Connection(unittest.TestCase):
         history = op.History(root,review,source.session)
         runner = Synthetic(history,session,self.inputs,base)
         runner.source,runner.link,runner.clock = source,None,self.clock
+        runner.policy_source = Mock(side_effect=simulated)
         return runner
 
     def test_guard_precedes_all_effects(self):
@@ -193,7 +194,10 @@ class Connection(unittest.TestCase):
         self.assertEqual(len(runner.history._refs),27)
         self.assertEqual(len(runner.completed),5)
         self.assertEqual(runner.completed[3][0]['window']['start'],O+2900)
-        self.assertEqual(runner.completed[4][0]['window']['prior'],O+2929)
+        self.assertEqual(runner.completed[4][0]['window']['prior'],O+2900)
+        self.assertIs(type(runner)._policy,op.Operator._policy)
+        runner.policy_source.assert_called_once()
+        self.prompt.assert_not_called()
         print('Fixture connection through final readback, ms',round((time.monotonic()-start)*1000),
               'Git calls',runner.history.git_calls,flush=True)
         with self.assertRaisesRegex(ValueError,'STOPPED'):
@@ -225,32 +229,22 @@ class Connection(unittest.TestCase):
         clock = Elapsed()
         for module in (a.clock,h,decision,op):
             self.enterContext(patch.object(module,'time',clock))
-        def delayed(request,challenge,remaining):
-            # No real TTY. The fake reader sees only the displayed challenge,
-            # and cannot reply until the operator has shown all five questions.
-            class Output(io.StringIO):
-                def fileno(self):
-                    return 8
-            output = Output()
-            def read(fd,size):
-                self.assertEqual((fd,size),(7,257))
-                message = output.getvalue()
-                self.assertIn('All 21 owner permissions',message)
-                code = re.search(r'^Challenge  ([a-f0-9]{16})$',message,re.MULTILINE)
-                self.assertIsNotNone(code)
-                self.assertGreater(remaining(),29)
+        # Exercise a slow local decision publication and the observed response shape.
+        publish = runner.history.publish
+        def delayed(name,bundle):
+            refs = publish(name,bundle)
+            if a.filename(runner.history.sid,'policy','APPROVAL') in bundle:
                 time.sleep(29)
-                return (code.group(1)+' 21111\n').encode()
-            with patch.object(decision.sys,'stdin') as stdin, patch.object(decision.sys,'stdout',output), \
-                 patch.object(decision.os,'isatty',return_value=True), patch.object(decision.os,'get_blocking',return_value=True), \
-                 patch.object(decision.os,'set_blocking'), patch.object(decision.os,'read',side_effect=read) as read_once, \
-                 patch.object(decision.select,'select',side_effect=[([],[],[]),([7],[],[]),([],[],[])]):
-                stdin.fileno.return_value = 7
-                raw = REAL_PROMPT(request,challenge,remaining)
-                read_once.assert_called_once()
-                return raw
-        with patch.object(decision,'_prompt',side_effect=delayed):
+            return refs
+        def read(query):
+            time.sleep(0.818)
+            return simulated(query)
+        runner.policy_source.side_effect = read
+        with patch.object(runner.history,'publish',side_effect=delayed):
             runner.step('policy')
+        runner.policy_source.assert_called_once()
+        self.prompt.assert_not_called()
+        self.assertEqual(len(runner.history._refs),21)
         elapsed = (time.monotonic_ns()-start)/NS
         self.assertGreaterEqual(elapsed,29)
         self.assertLess(elapsed,60)

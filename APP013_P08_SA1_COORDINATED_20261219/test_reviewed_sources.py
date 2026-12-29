@@ -63,6 +63,9 @@ class Sources(unittest.TestCase):
     def expected(self):
         return dict(base=self.base,modules=self.old['modules']|self.data['modules'])
 
+    def legacy_candidate(self):
+        return self.reader._candidate(self.here,self.base)
+
     def verify(self,initial=False):
         return self.reader._verify(self.here,self.base,self.review,initial)
 
@@ -87,7 +90,7 @@ class Sources(unittest.TestCase):
 
     def test_historical_and_candidate_must_both_match(self):
         fixture = self.reader
-        self.assertEqual(fixture.candidate(),self.expected())
+        self.assertEqual(self.legacy_candidate(),self.expected())
         for name in ('supervised_entry.py','supervised_native.py','operational_access.py'):
             self.assertEqual(fixture.historical(name),b'{}')
             self.assertEqual(fixture.compare(name),(self.here/name).read_bytes())
@@ -101,7 +104,7 @@ class Sources(unittest.TestCase):
 
     def test_original_manifest_is_byte_pinned(self):
         self.activation.write_bytes(encode(self.old)+b'\n')
-        for check in (self.reader.candidate,lambda:self.reader.historical(self.changed)):
+        for check in (self.legacy_candidate,lambda:self.reader.historical(self.changed)):
             with self.assertRaisesRegex(ValueError,'ACTIVATION_PIN'):
                 check()
 
@@ -182,37 +185,133 @@ class Sources(unittest.TestCase):
             old = path.read_bytes() if path.exists() else None
             path.write_bytes(b'{"altered":true}')
             with self.subTest(name=name),self.assertRaises(ValueError):
-                self.reader.candidate()
+                self.legacy_candidate()
             if old is None:
                 path.unlink()
             else:
                 path.write_bytes(old)
         (self.here/'prior.json').unlink()
         with self.assertRaises(ValueError):
-            self.reader.candidate()
+            self.legacy_candidate()
 
     def test_incomplete_extra_duplicate_and_wrong_digest(self):
         pins = self.data['modules']
         for key in pins:
             self.path.write_bytes(encode(dict(self.data,modules={k:v for k,v in pins.items() if k!=key})))
             with self.subTest(key=key),self.assertRaises(ValueError):
-                self.reader.candidate()
+                self.legacy_candidate()
         for raw in (encode(dict(self.data,modules=pins|{'untouched.py':r.digest(b'{}')})),
                     encode(dict(self.data,modules=pins|{self.changed:'0'*64})),
                     encode(dict(self.data,base=self.review)),
                     b'{"modules":{},'+encode(self.data)[1:]):
             self.path.write_bytes(raw)
             with self.assertRaises(ValueError):
-                self.reader.candidate()
+                self.legacy_candidate()
 
     def test_local_candidate_cannot_substitute_for_review(self):
         path = self.here/self.changed
         path.write_bytes(b'# changed again')
         self.data['modules'][self.changed] = r.digest(path.read_bytes())
         self.path.write_bytes(encode(self.data))
-        self.assertEqual(self.reader.candidate(),self.expected())
+        self.assertEqual(self.legacy_candidate(),self.expected())
         with self.assertRaisesRegex(ValueError,'REVIEW_BYTES'):
             self.reader._candidate(self.here,self.base,self.review)
+
+    def policy(self):
+        reader = self.reader
+        reader.HANDOFF = self.review
+        reader.HANDOFF_SHA = r.digest(self.path.read_bytes())
+        for i in range(8):
+            self.add(i)
+        reader.STOPPED = self.git('rev-parse','HEAD')
+        external = self.root/r.POLICY_DIR
+        external.mkdir()
+        for name in (r.IMPORTED-{'policy_source.py','test_policy_source.py'})|{'evidence.json',r.QUALIFICATION_TEST}:
+            (external/name).write_bytes(b'{}')
+        reader.POLICY_BASE = self.commit()
+        updated = b'# qualified without a prompt'
+        (external/r.QUALIFICATION_TEST).write_bytes(updated)
+        reader.QUALIFICATION_TEST_SHA = r.digest(updated)
+        reader.POLICY_OUTPUT = self.here/r.POLICY_OUTPUT.name
+        pins = {}
+        for name in r.POLICY_FILES:
+            path = (self.root if '/' in name else self.here)/name
+            if not path.exists() or name in r.LOCAL:
+                path.write_bytes(('# synthetic '+name).encode())
+            pins[name] = r.digest(path.read_bytes())
+        self.policy_data = dict(base=reader.POLICY_BASE,modules=pins)
+        reader.POLICY_OUTPUT.write_bytes(encode(self.policy_data))
+        self.successor = self.commit()
+        self.git('update-ref',self.tracking,self.successor)
+        return external
+
+    def test_policy_review_and_new_session_are_distinct(self):
+        self.policy()
+        expected = dict(base=self.reader.POLICY_BASE,
+                        modules=self.expected()['modules']|self.policy_data['modules'])
+        self.assertEqual(len(self.policy_data['modules']),13)
+        self.assertEqual(self.reader.candidate(),expected)
+        self.assertEqual(self.reader._policy_verify(self.successor,True),expected)
+        for name in r.LOCAL:
+            self.assertEqual(r.digest(self.reader.compare(name)),expected['modules'][name])
+        self.assertEqual(self.reader.historical('connected_operator.py'),b'{}')
+        self.add(0,str(uuid4()))
+        self.assertEqual(self.reader._policy_verify(self.successor,False),expected)
+        with self.assertRaisesRegex(ValueError,'REVIEW_PARENT'):
+            self.reader._policy_verify(self.successor,True)
+
+    def test_policy_rejects_extra_parent_and_changed_closed_receipts(self):
+        self.policy()
+        path = self.root/r.a.filename(self.sid,'BUILD_QUALIFY','RECEIPT')
+        path.write_bytes(b'{}')
+        extra = self.commit()
+        self.git('update-ref',self.tracking,extra)
+        with self.assertRaisesRegex(ValueError,'REVIEW_PARENT'):
+            self.reader._policy_verify(extra,True)
+        revised = self.git('commit-tree','HEAD^{tree}','-p',self.reader.POLICY_BASE,'-m','Altered history')
+        self.git('update-ref','HEAD',revised)
+        self.git('update-ref',self.tracking,revised)
+        with self.assertRaisesRegex(ValueError,'CLOSED_HISTORY'):
+            self.reader._policy_verify(revised,True)
+
+    def test_policy_rejects_shadow_imports_and_manifest_drift(self):
+        external = self.policy()
+        for name in ('json.py','policy_source.so','policy_review'):
+            path = external/name
+            path.mkdir() if not path.suffix else path.touch()
+            with self.subTest(name=name),self.assertRaisesRegex(ValueError,'POLICY_SET'):
+                self.reader.candidate()
+            path.rmdir() if path.is_dir() else path.unlink()
+        for path in (self.path,self.activation,external/'policy_source.py',external/'evidence.json'):
+            raw = path.read_bytes()
+            path.write_bytes(raw+b'\n')
+            with self.subTest(path=path.name),self.assertRaises(ValueError):
+                self.reader.candidate()
+            path.write_bytes(raw)
+        with self.assertRaisesRegex(ValueError,'QUALIFICATION_TEST'):
+            (external/r.QUALIFICATION_TEST).write_bytes(b'# unrelated test change')
+            self.reader.candidate()
+        pins = self.policy_data['modules'].copy()
+        pins.pop(r.POLICY_DIR+'/policy_source.py')
+        self.reader.POLICY_OUTPUT.write_bytes(encode(dict(self.policy_data,modules=pins)))
+        with self.assertRaisesRegex(ValueError,'ACTIVATION_MANIFEST'):
+            self.reader.candidate()
+
+    def test_policy_rehashed_import_does_not_replace_review(self):
+        external = self.policy()
+        for name,reason in (('policy_source.py','REVIEW_BYTES'),('policy_explanation.py','IMPORT_DRIFT')):
+            path = external/name
+            raw = path.read_bytes()
+            path.write_bytes(b'# changed')
+            key = r.POLICY_DIR+'/'+name
+            pins = self.policy_data['modules']|{key:r.digest(path.read_bytes())}
+            self.reader.POLICY_OUTPUT.write_bytes(encode(dict(self.policy_data,modules=pins)))
+            with self.subTest(name=name),self.assertRaisesRegex(ValueError,reason):
+                if name=='policy_source.py':
+                    self.reader._policy_candidate(self.successor)
+                else:
+                    self.reader.candidate()
+            path.write_bytes(raw)
 
 
 if __name__=='__main__':

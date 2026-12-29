@@ -20,6 +20,22 @@ ADDED = frozenset(('build_reserve.py','test_build_reserve.py'))
 DELTA = ADDED | {'connected_decision.py','test_connected_decision.py','connected_operator.py',
                  'test_connected_operator.py','supervised_entry.py','supervised_native.py',
                  'local_operator.py','reviewed_sources.py','test_reviewed_sources.py'}
+HANDOFF = '7a1129481a1dc6f5e64a5e97401395fb52bce408'
+HANDOFF_SHA = '1c639e05f3afd77a4f2043f2a753dc3e5d3746f52affaf05ba36892911070fc1'
+STOPPED = '87036bade58ef615908f09b3207d6f91576ca93e'
+POLICY_BASE = '6dd6eb57427cf1be82dbf60fc90906fdf0fdd920'
+POLICY_OUTPUT = HERE/'policy_sources.json'
+POLICY_DIR = 'APP013_P08_SA1_POLICY_REVIEW_20261229'
+LOCAL = frozenset(prefix+name+'.py' for name in ('connected_operator','connected_decision',
+                  'reviewed_sources') for prefix in ('','test_'))
+IMPORTED = frozenset(('policy_source.py','test_policy_source.py','policy_explanation.py',
+                      'policy_qualification.py','policy_review.py','policy_compatibility.py',
+                      'test_policy_review.py'))
+POLICY_FILES = LOCAL | {POLICY_DIR+'/'+name for name in IMPORTED}
+# The existing qualification regression no longer expects a manual prompt.
+# This test is never imported by the operator. Allow only this exact correction.
+QUALIFICATION_TEST = 'test_policy_qualification.py'
+QUALIFICATION_TEST_SHA = 'c7928d556421810cd2d4468d872eb71e42abf199cefec228dfc5e3d00eaba0a9'
 CHANGES = ('operational_access','supervised_entry','activation_package','connected_operator',
            'connected_decision','local_operator')
 NEW = frozenset(prefix+n+'.py' for n in ('reviewed_sources','attended_activation')
@@ -62,12 +78,18 @@ def _pins(here,base):
             _manifest(_file(here/OUTPUT.name),base,DELTA,DELTA))
 
 
+def _policy_pins():
+    return _manifest(_file(POLICY_OUTPUT),POLICY_BASE,POLICY_FILES,POLICY_FILES)
+
+
 def compare(name):
     """Check current replacement bytes, including before the activation commit."""
     need(name in NEW|REPLACED|DELTA,'ACTIVATION_NAME')
     raw = _file(HERE/name)
     previous,delta = _pins(HERE,BASE)
     pins = previous | delta
+    if name in LOCAL:
+        pins = _policy_pins()
     if name in pins:
         need(digest(raw)==pins[name],'ACTIVATION_HASH')
     else:
@@ -99,7 +121,11 @@ def _prior(here,base,pins):
     original,prior = _tree(here,ORIGINAL),_tree(here,base)
     added = NEW|{ACTIVATION}
     need(not added.intersection(original) and prior.keys()==original.keys()|added,'PRIOR_SET')
-    hashes = pins | {ACTIVATION:ACTIVATION_SHA}
+    _blobs(here,original,prior,pins | {ACTIVATION:ACTIVATION_SHA})
+    return prior
+
+
+def _blobs(here,original,prior,hashes):
     need({k for k in prior if prior[k]!=original.get(k)}==hashes.keys(),'PRIOR_DELTA')
     query = ''.join(prior[k]+'\n' for k in hashes).encode()
     blobs = _git(here.parent,'cat-file','--batch',raw=query)
@@ -111,7 +137,6 @@ def _prior(here,base,pins):
         need(0<=size<=1048576 and blobs[size:size+1]==b'\n' and digest(blobs[:size])==pin,'PRIOR_HASH')
         blobs = blobs[size+1:]
     need(not blobs,'PRIOR_BLOB')
-    return prior
 
 
 def _candidate(here,base,review=None):
@@ -132,9 +157,59 @@ def _candidate(here,base,review=None):
     return dict(base=base,modules=previous|delta)
 
 
+def _handoff():
+    """Verify both frozen transitions and the closed policy history."""
+    root = HERE.parent
+    need(_git(root,'rev-list','--parents','--first-parent','-2',HANDOFF).decode().split()==
+         [HANDOFF,BASE,BASE,ORIGINAL] and STOPPED in _git(root,'rev-list','--first-parent',
+         POLICY_BASE,'^'+HANDOFF).decode().splitlines(),'REVIEW_PARENT')
+    sid = _suffix(root,HANDOFF,STOPPED)
+    previous,delta = _pins(HERE,BASE)
+    need(digest(_file(HERE/OUTPUT.name))==HANDOFF_SHA,'HANDOFF_PIN')
+    start,prior = _prior(HERE,BASE,previous),_tree(HERE,HANDOFF)
+    added = ADDED|{OUTPUT.name}
+    need(not added.intersection(start) and prior.keys()==start.keys()|added,'HANDOFF_SET')
+    _blobs(HERE,start,prior,delta | {OUTPUT.name:HANDOFF_SHA})
+    need(prior==_tree(HERE,POLICY_BASE),'HANDOFF_DRIFT')
+    return prior,previous|delta,sid
+
+
+def _policy_candidate(review=None):
+    prior,legacy,sid = _handoff()
+    pins = _policy_pins()
+    policy = HERE.parent/POLICY_DIR
+    external = _tree(policy,POLICY_BASE)
+    new = {'policy_source.py','test_policy_source.py'}
+    need(not new.intersection(external) and POLICY_OUTPUT.name not in prior,'POLICY_SET')
+    for directory,baseline,added in ((HERE,prior,{POLICY_OUTPUT.name}),(policy,external,new)):
+        # Both import directories are flat. Reject undeclared packages and binary shadows.
+        need(directory.resolve()==directory and not directory.is_symlink(),'POLICY_PATH')
+        names = {p.name for p in directory.iterdir() if p.suffix!='.md' or not p.is_file()}
+        need(names==baseline.keys()|added,'POLICY_SET')
+        current = {}
+        for name in names:
+            raw = _file(directory/name)
+            current[name] = hashlib.sha1(b'blob %d\0'%len(raw)+raw,usedforsecurity=False).hexdigest()
+            key = name if directory==HERE else POLICY_DIR+'/'+name
+            if key in pins:
+                need(digest(raw)==pins[key],'POLICY_HASH')
+        changed = {k for k in current if current[k]!=baseline.get(k)}
+        if directory==HERE:
+            need(changed==LOCAL|added,'POLICY_DELTA')
+        else:
+            need(QUALIFICATION_TEST in baseline and digest(_file(directory/QUALIFICATION_TEST))==
+                 QUALIFICATION_TEST_SHA,'QUALIFICATION_TEST')
+            need(changed<=new|{'policy_review.py','test_policy_review.py',QUALIFICATION_TEST},'IMPORT_DRIFT')
+        if review is not None:
+            need(current==_tree(directory,review),'REVIEW_BYTES')
+    need(not _git(HERE.parent,'log','-1','--format=%H',STOPPED+'..'+(review or POLICY_BASE),
+                  '--',a.filename(sid,'*','*')),'CLOSED_HISTORY')
+    return dict(base=POLICY_BASE,modules=legacy|pins)
+
+
 def candidate():
     """Working-copy check only. The committed entry requires verify()."""
-    return _candidate(HERE,BASE)
+    return _policy_candidate()
 
 
 def _suffix(root,review,head):
@@ -166,6 +241,7 @@ def _suffix(root,review,head):
         need(paths=={a.filename(match[1],stage,k) for k in kinds},'RECORD_GROUP')
     need(not _git(root,'log','-1','--full-history','--format=%H',review,'--',
                   a.filename(match[1],'*','*')),'REUSED_SESSION')
+    return match[1]
 
 
 def _head(root,review):
@@ -175,17 +251,33 @@ def _head(root,review):
     return a.revision(_git(root,'rev-parse','HEAD').decode().strip())
 
 
-def _verify(here,base,review,initial):
-    root = here.parent
+def _line(root,review,initial):
     head = _head(root,a.revision(review))
     need(not _git(root,'for-each-ref','--count=1','refs/replace/') and
          _git(root,'rev-parse','--is-shallow-repository').strip()==b'false','REPOSITORY')
-    need(type(initial) is bool and (not initial or head==review) and
-         _git(root,'rev-list','--parents','--first-parent','-2',review).decode().split()==
+    need(type(initial) is bool and (not initial or head==review),'REVIEW_PARENT')
+    return head
+
+
+def _verify(here,base,review,initial):
+    head = _line(here.parent,review,initial)
+    need(_git(here.parent,'rev-list','--parents','--first-parent','-2',review).decode().split()==
          [review,base,base,ORIGINAL],'REVIEW_PARENT')
     if head!=review:
-        _suffix(root,review,head)
+        _suffix(here.parent,review,head)
     data = _candidate(here,base,review)
+    need(_head(here.parent,review)==head,'REVIEW_MOVED')
+    return data
+
+
+def _policy_verify(review,initial):
+    root = HERE.parent
+    head = _line(root,review,initial)
+    need(_git(root,'rev-list','--parents','-1',review).decode().split()==
+         [review,POLICY_BASE],'REVIEW_PARENT')
+    if head!=review:
+        _suffix(root,review,head)
+    data = _policy_candidate(review)
     need(_head(root,review)==head,'REVIEW_MOVED')
     return data
 
@@ -194,4 +286,4 @@ def verify(review,*,initial=False):
     from focused_history import FOCUSED
     need(HERE.parent==FOCUSED==a.HERE.parent and HERE==a.HERE
          and _git(FOCUSED,'rev-parse','--show-toplevel').decode().strip()==str(FOCUSED),'FOCUSED')
-    return _verify(HERE,BASE,review,initial)
+    return _policy_verify(review,initial)

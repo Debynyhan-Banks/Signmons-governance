@@ -1,5 +1,53 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 29, 2026 · P08 / SA1 connect the automatic policy reader
+
+Debynyhan Banks replied “great lets proceed” to connecting the verified reader to the operator. Start from governance `6dd6eb57427cf1be82dbf60fc90906fdf0fdd920` and backend `43122e1e40b7449aecfd705fe682d15df41e2156`. The compatibility observation at `e0e47c0` proved the response format. The old operator still asked the owner to decode and type five technical findings after making the policy decision.
+
+**Finish test** Use the operator's existing policy step and the corrected reader to interpret a simulated masked response after a distinct decision and authenticated claim. Match the current qualification, all 21 cleanup permissions and purge. Reject altered or incomplete data, expiry and repeated use. Keep the Build decision separate. A read-only source check must leave live authority on hold. No provider activity, sign-in, cache or credential access, grant, Build, spend or launch during development.
+
+The lead integrated the operator, assembled the manifest, checked the results and prepared the handoff. Parallel writers covered source verification, decision terms and isolated policy transport with tests. An independent tester reviewed the combined change. Preserve the closed session and compatibility records. If rollback is needed before any live work, revert the scoped pair and keep the launcher on hold. Preserve all claims and subsequent evidence if any exist.
+
+### Local integration complete · owner review pending · live work on hold
+
+Debynyhan Banks said “I approve the local source-verification extension and integration” after automatic approval review had stopped the proposed extension. This resolves the source decision for this section only. The [source verifier](APP013_P08_SA1_COORDINATED_20261219/reviewed_sources.py) checks a single direct successor of `6dd6eb5`, both earlier manifests, the closed session and the exact tree for the new revision. The [13-file manifest](APP013_P08_SA1_COORDINATED_20261219/policy_sources.json) has SHA-256 `628f232c289c0f24ceb4c0c287aec9c1319919ec02e080c411b7ede830356c9e`.
+
+| Directory | Source coverage |
+| --- | --- |
+| `APP013_P08_SA1_COORDINATED_20261219` | `connected_operator.py`, `connected_decision.py`, `reviewed_sources.py` and their three test files |
+| `APP013_P08_SA1_POLICY_REVIEW_20261229` | `policy_review.py`, `policy_source.py`, `policy_explanation.py`, `policy_qualification.py`, `policy_compatibility.py`, `test_policy_review.py`, `test_policy_source.py` |
+
+One existing regression in [test_policy_qualification.py](APP013_P08_SA1_POLICY_REVIEW_20261229/test_policy_qualification.py) failed because it still required a manual prompt. The fix verifies the receipt, operation and 21 permissions inside the simulated read and requires zero prompts. The verifier pins this test-only correction separately by exact digest. The test is never imported by the operator. The two earlier manifests, parser, qualification rules, compatibility record and all earlier session files are unchanged.
+
+**What the operator does** The [policy decision](APP013_P08_SA1_COORDINATED_20261219/connected_decision.py) explains the single owner CLI lookup, possible SDK refresh, internal retries and cache updates, one masked v3beta HTTPS request and the shared eight-second limit. The [operator](APP013_P08_SA1_COORDINATED_20261219/connected_operator.py) verifies the same session's qualification, all 21 owner permissions and purge, then records a one-use claim before the [reader](APP013_P08_SA1_POLICY_REVIEW_20261229/policy_source.py) may obtain a fresh reply. Unknown, late, conflicting or reused evidence stops the operation. There is no questionnaire fallback or policy retry. Keep 15 seconds for publication. Attendance, each action and Build remain distinct decisions. A successful policy result grants no Build authority.
+
+**Objective evidence from local tests**
+
+| Check | Outcome |
+| --- | --- |
+| Automatic policy review | 55 passed on the final run, including malformed responses, late and refused reads, wrong target, claim, missing cleanup evidence and no fallback. Simulated policy through Git readback took 4.297 seconds. |
+| Coordinated operator | 239 passed across 15 groups including 29 connection and 17 source checks. The disposable five-stage path verified 27 records in 12 revisions, with a separate simulated Build decision. A delayed policy step completed in 34.255 seconds including 29 seconds of deliberate delay and an 818 ms simulated response. |
+| Independent tester | Rechecked all 55 policy, 29 connection and 17 source cases across runs. Repeated the corrected qualification and source suites. Verified the actual candidate and shared operator class. |
+| Provenance and privacy | Python compilation, indentation and whitespace passed on all 13 files and the separate test. Replayed the stopped history against eight commits and 20 public records. Three results with purge records, four decisions, no policy result, no Build and zero allowance. Historical status verified. No new owner, credential, SDK, provider or payment activity. |
+| Application | Disposable archived backend at `43122e1` passed build and lint. Jest passed 2,746 with three opt-in skips. All 21 backend diagnostic tests passed. No UI or database change, so no browser or database checks apply. |
+| Governance | Frozen baseline, paired consistency, 32 governance tests, backend baseline, architecture and whitespace passed. |
+
+**Review offline** Use the focused governance checkout on `codex/app013-stripe-recovery-20261225`. The two feature commits are the immediate children of the starting revisions listed above. Use `git log -1 --format='%H %P %s'` in each repository to identify the pair. The governance commit includes this card, global pointer, board, handoff, APP-013 ticket, remaining execution contract, operator and policy changes. The backend commit changes only the board and handoff.
+
+```sh
+cd "/Users/debynyhanbanks/Web Projects/signmons-governance-r08-recovery"
+python_review="/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14"
+(cd APP013_P08_SA1_COORDINATED_20261219 && "$python_review" -IB connected_operator.py --check)
+(cd APP013_P08_SA1_POLICY_REVIEW_20261229 && "$python_review" -IB policy_review.py --status)
+(cd APP013_P08_SA1_POLICY_REVIEW_20261229 && "$python_review" -IB -m unittest discover -s . -p 'test_policy*.py')
+```
+
+Expect focused source and history verification with HOLD, a historical report and 55 local tests. The first command requires the clean, published review head. A later revision or an unclean worktree must stop it. No attendance or technical answers needed for these checks.
+
+**Stop for Debynyhan Banks** The connected result at `e0e47c0` validated the response format only. The plan check at `6dd6eb5` and this integration are the two local deliveries since then. Decide whether to accept the exact revision for an operator-led readiness assessment or leave it paused. Recommend assessment before any attendance request. No new standalone check, further engineering on this blocker or session under this approval. The combined sign-in and request time is unproven live. Check timing through independent cleanup and final readback before considering fresh attendance and separate live approvals. No authority carries forward from the closed session.
+
+The next connected result would be a verified policy observation in its own qualified session. A separately approved diagnostic Build would still need a matching source and registry digest, verified removal of temporary grants and local cleanup. Section 3A still requires the authenticated staging GET and signed Stripe Sandbox event for the same admitted job. AUTH_OUTCOME_UNKNOWN. Walkthrough 4/8 accepted. No scope deviation. Release remains disabled.
+
 ## December 29, 2026 · P08 / SA1 corrected reader confirmed with Google
 
 **Read-only result** At 9:30:32 a.m. Eastern, Google reported that the Build account lacked an allow grant for `serviceusage.services.use`. No deny policy or principal access boundary blocked that use. Google omitted the list of deny resources and returned a conclusive aggregate. The corrected reader accepted the response. This resolves the format question for this new observation only.

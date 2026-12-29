@@ -305,6 +305,41 @@ class Decisions(unittest.TestCase):
                 with self.subTest(stage=name, field=field):
                     self.assertIn(field, text)
 
+    def test_policy_preview_binds_automatic_observation_without_changing_the_decision_scope(self):
+        intent = self.intent(3)
+        shown = intent['preview']
+        text = d.describe(shown)
+        for detail in ('separate policy approval', 'one-use claim', 'interprets the result automatically',
+                       'No manual policy answer', 'Build requires a separate decision',
+                       '1 owner CLI sign-in lookup and 1 masked v3beta HTTPS request share an 8s limit',
+                       'refresh sign-in, retry internally and update its cache', 'No impersonation or policy retry',
+                       '21 owner cleanup permissions', 'purge recorded by qualification in this same session',
+                       'Finish observation before recording + 45s', 'Reserve 15s for verified publication',
+                       'No IAM edit or Build'):
+            self.assertIn(detail, text)
+        self.assertNotIn('Reply before recording', text)
+        self.assertEqual(shown['approvedAllowanceUsd'], 0)
+        self.assertEqual(shown['requestSha256'], d.digest(self.inputs[0]['BUILD']['forward']['policy']))
+        rows = self.prepare(3, intent)
+        body = json.loads(rows[a.filename(self.reader.session, 'policy', 'DECISION')])
+        self.assertEqual(set(body), {'owner', 'operationId', 'decision', 'externalActionAuthorized', 'scopeSha256'})
+        self.assertEqual(body['decision'], a.ACTIONS['policy'])
+        self.assertNotIn('coordinatedReview', shown)
+
+    def test_policy_read_limits_cannot_be_removed_or_substituted_even_with_recomputed_reply(self):
+        intent = self.intent(3)
+        for original, replacement in (('1 owner CLI', '2 owner CLI'), ('8s limit', '80s limit'),
+                                      ('No manual policy answer', 'Enter the five findings'),
+                                      ('separate decision', 'shared decision'),
+                                      ('No impersonation or policy retry', '')):
+            changed = deepcopy(intent)
+            preview = changed['preview']
+            preview['terms'] = [line.replace(original, replacement) for line in preview['terms']]
+            changed['text'] = d.reply(preview)
+            self.assertNotEqual(changed['text'], intent['text'])
+            with self.subTest(original=original), self.assertRaisesRegex(ValueError, 'PREVIEW'):
+                self.prepare(3, changed)
+
     def test_owner_terms_bound_even_if_rehashed_or_taken_from_another_stage(self):
         for i in range(5):
             intent = self.intent(i)

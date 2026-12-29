@@ -3,7 +3,6 @@ from copy import deepcopy
 from pathlib import Path
 import sys
 import unittest
-from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent/'APP013_P08_SA1_COORDINATED_20261219')]
@@ -121,16 +120,17 @@ class Qualification(unittest.TestCase):
         fixture.exercise(runner,3)
         with self.assertRaises(ValueError):
             q.summary(runner.history,self.inputs)
-        def observe(request,challenge,remaining):
+        def observe(query):
             verified = q.summary(runner.history,self.inputs)
             self.assertEqual(verified['operationId'],runner.session['operations']['BUILD_QUALIFY'])
-            self.assertEqual(verified['qualificationSha256'],request['qualificationSha256'])
+            self.assertEqual(verified['qualificationSha256'],query.qualification)
             self.assertEqual(verified['total'],21)
-            return fixture.findings(request,challenge,remaining)
+            return connected.simulated(query)
         fixture.clock.offset = TIMES[3][1]
-        with patch.object(connected.decision,'_prompt',side_effect=observe) as prompt:
-            runner.step('policy')
-        prompt.assert_called_once()
+        runner.policy_source.side_effect = observe
+        runner.step('policy')
+        runner.policy_source.assert_called_once()
+        fixture.prompt.assert_not_called()
         with self.assertRaisesRegex(ValueError,'SUPERSEDED'):
             q.summary(runner.history,self.inputs)
 

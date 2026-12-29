@@ -29,6 +29,20 @@ class Automatic(review.DisposableOperator, fixture.Synthetic):
 
 
 class Status(unittest.TestCase):
+    def test_focused_path_never_accepts_a_disposable_observation(self):
+        self.assertIs(review.DisposableOperator._policy, op.Operator._policy)
+        fake = Mock(base=op.TMP)
+        fake.history.root = op.FOCUSED
+        with patch.object(review.policy_source, 'read', side_effect=AssertionError) as live:
+            with self.assertRaisesRegex(ValueError, 'OPERATIONAL_ROOT'):
+                review.observe(fake, None)
+            with self.assertRaisesRegex(ValueError, 'DISPOSABLE_ONLY'):
+                review.assess(fake, None, fake.policy_source)
+            with self.assertRaisesRegex(ValueError, 'DISPATCH_DISABLED'):
+                op.Operator._policy(fake, None)
+            live.assert_not_called()
+        fake.policy_source.assert_not_called()
+
     def test_records_are_historical_and_sanitized(self):
         out = StringIO()
         with redirect_stdout(out), patch('builtins.input', side_effect=AssertionError), \
@@ -147,7 +161,6 @@ class IntegratedPolicy(unittest.TestCase):
     def setUp(self):
         case = fixture.Connection()
         case.inputs = self.inputs
-        case.findings = Mock(side_effect=AssertionError)
         case.setUp()
         self.addCleanup(case.doCleanups)
         self.prompt = decision._prompt
