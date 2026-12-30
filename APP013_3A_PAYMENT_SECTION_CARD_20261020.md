@@ -1,5 +1,45 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 29, 2026 · P08 / SA1 Cloud Build and registry inspection
+
+**Outcome** Google ran [Build `30fc0173-0f5e-470f-8133-0e446044b521`](https://console.cloud.google.com/cloud-build/builds/30fc0173-0f5e-470f-8133-0e446044b521?project=signmons). Docker built the image, then the push to Artifact Registry exited 1. The matching registry tag was absent. Keep 3A open and release disabled. No usable image digest or signed completion group.
+
+**Authority** Debynyhan Banks accepted setup on governance `7146366` paired with backend `90bc158`. The five in-person decisions belong to that session only. After Terminal stopped, the owner replied “i agree proceed” to one read-only inspection of the Build history, resulting image and remaining permissions. The lead completed that inspection at 9:15:51–9:15:54 p.m. Eastern on December 29 (02:15:51–02:15:54 UTC on December 30). All times below are Eastern on December 29. This approval is consumed. The inspection used one normal lookup of the existing Signmons SDK sign-in, with internal refresh and cache maintenance possible. All 1,330 reviewed SDK file hashes matched and the selected configuration was unchanged. Six direct reads, no retries or redirects. This inspection made no new Build request, IAM write, cancellation, deployment, billing query, log read or Stripe action. Actual charges and retained object costs are unknown.
+
+### Session evidence and timing
+
+Preserve all ten original commits and 24 public records in `7146366..8d3c8d6`. The branch is `codex/app013-stripe-recovery-20261225`. The lead verified the exact group order, prior results and Build decision against the original sources. The session is stopped. This observation is separate from the session and cannot complete it. The source verifier still requires the original review and exact group history. This documentation revision cannot start another session.
+
+| Stage | Observation |
+| --- | --- |
+| `fd6163f`, `0391fc3`, `c681585` | Setup and owner credential coverage verified, then local cleanup. |
+| `99233f1`, `2faff01` | One conditional access replacement verified, with local cleanup. |
+| `416e34e`, `b3dbaa4` | Qualification, 21 owner permissions and cleanup verified. |
+| `944d9e4`, `d8e5f3c` | Automatic policy check passed at 8:05:31 p.m. |
+| [Decision `8d3c8d6`](APP013_P08_SA1_5E6CE842DD154E54B89D0D06F014F36D_BUILD_APPROVAL.json) | Approved at 8:29:06 p.m. One attempt with a $1 allowance. No retry. No final Build group in Git or the local evidence folder. |
+| Local checks | Forward work claimed at 8:34:46 p.m. The worker passed the second policy check where the previous session stopped and then verified all 21 owner permissions. The retained inventories match the approved plan. There are 57 initial and 9 independent call reservations, including two searches for the Build and no status poll. |
+| Cleanup timing | The 8:42:22 p.m. handoff inventory already contained all three grant removal and absence markers. Independent work began at 8:42:35. Local purge was claimed at 8:54:32 and the work directory is absent. The original session key is gone. These inventories support the timeline but cannot replace authenticated completion. Preserve the reservation through 9:37:18 p.m. |
+
+### Separate Google observations
+
+| Target | Result |
+| --- | --- |
+| Global Cloud Build history, exact tag `sa1-87778e9afc964c98b08edc8c23fdd423` | HTTP 200. Exactly one match without pagination. Created at 8:42:14 p.m., started 8:42:15, finished 8:46:25. Status `FAILURE`, category `USER_BUILD_STEP`. First step `SUCCESS`. Second step `FAILURE`, exit 1. |
+| Source and steps | The object, generation and resolved source matched. The generation also matched all three local reservations for source, principal source and submission (41–43). The approved application source was `572bb3bc1f813c4428f68cda0534e260ca8eb3ef`. The two commands, builder image digests, target image, tag, account, timeout and queue lifetime matched. |
+| Artifact Registry, us-east5 Signmons repository | No result images. The exact tag lookup for `signmons-calldesk-backend` returned HTTP 404 `NOT_FOUND`. No digest to adopt. The missing tag does not establish that all storage was cleared. |
+| Project, source bucket and repository policies | Three HTTP 200 responses. No direct binding for the Build account on any of these scopes. This includes the log writer, temporary quota role, bucket viewer and repository writer. Inherited access was outside this check. |
+| Build service account policy | HTTP 200. Exactly one matching owner token-access binding, with the reviewed condition ending at 9:33:18 p.m. The condition was still in its time window when read. Expiry does not remove the row. |
+
+### Diagnosis and review
+
+The policy correction in `7146366` moved the session beyond the earlier stop at call 17. The new failure is in image publication. The worker recorded removal of repository write access approximately four minutes before the remote failure. That timing makes an authorization failure plausible. Exit 1 alone does not identify the error. The [Google Build result](https://docs.cloud.google.com/build/docs/view-build-results) and the local session have different completion requirements.
+
+The pinned worker at `0a1e626` checks exact options in `build.py` lines 392–400 and rejects nonempty artifacts. The later history contained an additional `options.pool` key and nonempty `artifacts`. The lead ran four isolated synthetic comparisons using the existing validator. The unchanged fixture passed. A synthetic pool key, alone or together with artifacts, produced `BUILD_OPTIONS`. Synthetic artifacts alone produced `BUILD_UNREQUESTED_CONFIGURATION`. Their actual nested values and the original submission response were not retained. The later record would fail validation. The exact original stop reason remains unknown. Both submission and the subsequent lookup validate before saving an ID. The cleanup path proceeds if status is unknown. Do not relax the comparison or extend grants based on this observation.
+
+**Review offline** Inspect `git log --reverse --oneline 7146366..8d3c8d6` and `git diff --stat 8d3c8d6 HEAD` on the documentation revision. Expect ten original session commits followed by six governance documentation changes. Only the paired board and handoff changed in the backend. Two reviewers checked the worker and history rules, and an independent reviewer checked the conclusions. Frozen baseline, paired consistency, 32 governance tests, backend baseline, architecture and whitespace checks passed. Documentation only. No runtime, UI or database changes.
+
+**Next evidence** The smallest distinguishing check is a separately authorized read of the timestamp and error category from the failed Docker push step for this Build. Verify whether the registry denied the write before deciding the repair. Keep existing decisions, allowances and claims consumed. No retry. Staging, correlated authenticated GET and signed Sandbox payment on the admitted job remain open. AUTH_OUTCOME_UNKNOWN. Walkthrough 4/8 accepted. Overall MVP percentage and ETA unknown. No scope deviation.
+
 ## December 29, 2026 · P08 / SA1 Build permission check
 
 **Status** Local correction and source verification ready for owner review. External actions on hold. Release disabled. Section 3A needs a signed Sandbox payment on the same admitted job and remains open.
