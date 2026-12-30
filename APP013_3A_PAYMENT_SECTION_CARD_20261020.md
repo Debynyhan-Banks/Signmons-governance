@@ -1,5 +1,53 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 30, 2026 · P08 / SA1 one conditional session
+
+**Local implementation and verification ready for review.** Debynyhan Banks replied “proceed” to the proposed consolidation of one bounded session with automatic checks, cleanup and reporting. The simulation validates the evidence needed to enter each stage. The live entry still needs the owner present for 122 minutes and five separate decisions. No live response, approval, session, grant, Build or spending was created.
+
+### What the team changed
+
+The live operator requires an approval timestamp after each prerequisite and within the freshness window. Using the first response again fails those checks for all four later stages. A documentation edit cannot change that behavior. Both agent files already delegate routine local implementation and testing.
+
+- The contract writer added [session_contract.py](APP013_P08_SA1_COORDINATED_20261219/session_contract.py) and [tests](APP013_P08_SA1_COORDINATED_20261219/test_session_contract.py). The proposal binds one session, five distinct operations, the previous verified renewal, reviewed plans, resources, call limits, timing and the proposed USD 1 Build allowance. That allowance cannot cap an invoice. The approved spend in the simulation is zero.
+- The lead added [session_runner.py](APP013_P08_SA1_COORDINATED_20261219/session_runner.py) and [tests and demo](APP013_P08_SA1_COORDINATED_20261219/test_session_runner.py). One challenge binds the simulated choice. The time of that choice stays fixed. Each stage gets its own eligibility check on both clocks after verified evidence. The runner uses the existing completion readers on synthetic data and checks exclusive availability, the qualification reference, policy result, both cleanup budgets, independent Build readback and purge. It can validate supplied evidence only. It cannot run an external worker, issue approvals, publish receipts or resume an interrupted run.
+- The independent tester found that earlier evidence could change during a later observation and be detected too late. The runner now rechecks the entire sequence before advancing and before reporting, including after a stop. A second test separates allowed clock skew from a late qualification readback. Reports show UTC time while both bounds still control admission. The tester confirmed the correction and independently checked 35 negative scenarios, six unsupported commands and eight history and timing cases.
+- The verifier writer extended [reviewed_sources.py](APP013_P08_SA1_COORDINATED_20261219/reviewed_sources.py) and [its tests](APP013_P08_SA1_COORDINATED_20261219/test_reviewed_sources.py). The lead bound these two files and the four session files in [session_sources.json](APP013_P08_SA1_COORDINATED_20261219/session_sources.json), SHA-256 `b2f92858d879a0cca30dfd2fea1458089418a10ca1f11291e4b77a8395b9c6bf`. The source check requires a direct successor to `ac4fb61`. It verifies the previous 30 entries before applying four additions and two replacements. The six earlier manifests, ten groups ending at `8d3c8d6` and both inspection revisions remain intact.
+- The independent tester reconciled all 34 active modules, four historical source comparisons and nine unchanged operational paths. All 15 additional cases stopped as intended, including changes to each file, missing or extra entries and unexpected files.
+
+**Scope decision** The first draft failed the inventory check with `POLICY_SET` for the four new files. Automatic approval review initially declined the verifier change. Debynyhan Banks replied “proceed” to the specific six-file extension and focused-branch publication. The team applied that scope only. Neither agent file nor the live operator changed.
+
+### Review with simulated data
+
+From the focused governance root, run these local checks. No sign-in, operator setup or terminal response is needed.
+
+```sh
+cd APP013_P08_SA1_COORDINATED_20261219
+python_review="/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14"
+"$python_review" -IB test_session_runner.py --demo
+"$python_review" -IB -c 'import sys,unittest; sys.path.insert(0,"."); unittest.main(module=None)' test_session_contract test_session_runner test_reviewed_sources
+"$python_review" -IB connected_operator.py --check
+"$python_review" -IB session_runner.py --review
+```
+
+The last two commands verify the clean published revision against the focused remote-tracking branch. Both must end on HOLD. The preview creates no reservation. Review the exact changes with `git diff --stat ac4fb61 HEAD` in governance and `git diff --stat 4eca4ec HEAD` in the backend at this checkpoint.
+
+| Fixture | Observed result |
+| --- | --- |
+| All required evidence present | One simulated choice, credential check at +270 s through readback, renewal +1,538 s, qualification +2,977 s, policy +2,984 s, final Build readback +6,485 s. |
+| Policy visibility unknown | Three verified stages. Stops at policy. No Build entry. |
+| Changed history or interrupted evidence | Cannot continue, reuse the choice or report a changed sequence as verified. |
+| Two seconds of skew at a qualification readback one second before expiry | Stops on the stricter clock. No extra time. |
+
+These are simulated offsets from the choice. They provide no live timing or cloud result. The synthetic demo has no durable cross-process lock or authenticated live handoff. The existing supervisor retains those duties and the existing attendance checks. The in-memory fixtures use the supervisor’s record format with zero commit identifiers. The runner never publishes them.
+
+**Validation** All 162 session and integration tests passed, including 26 session tests. All 117 supporting tests passed, including 38 verifier tests and the previously blocked inventory check. The combined rerun of those 64 session and verifier tests passed. The separate policy suite passed 55 tests. An isolated copy of backend `4eca4ec` passed build, lint, Prisma schema validation and 2,746 Jest tests with three opt-in skips. All 16 diagnostic Python and 15 Node deadline tests passed. Both baselines, paired consistency, 32 governance tests, architecture checks, Python compilation and whitespace checks passed. This change affects a local command only. Browser and database exercises do not apply.
+
+**Scope and recovery** Review the single successor to `ac4fb61` on `codex/app013-stripe-recovery-20261225` and the matching backend handoff after `4eca4ec`. Governance contains six Python files, one manifest, this card, the global pointer, the board, the handoff, the execution contract and the ticket. Backend changes cover only the board and handoff. To withdraw the proposal, leave execution disabled, preserve all prior claims and revert the paired changes through review. A revert would require a fresh source review before any future entry.
+
+**Decision for Debynyhan Banks** The registry push failed and the log inspection was inconclusive (`86bd69a` and `56d2fbb`). The exact cause remains unknown. The observation repair at `ac4fb61` and this second local change provide no further connected evidence. Stop here for review. The shortest route to evidence uses the existing attended operator, subject to a fresh readiness check and separate live approvals. Keeping the hold avoids all provider actions. The one-choice simulation cannot replace those decisions. A live version would need separate review of authenticated consent, durable recording and recovery after interruption. Do not start a new preparation cycle or reuse a prior decision.
+
+**Next evidence** A diagnostic Build must produce a verified registry digest matching the reviewed source, with independent cleanup and purge. Staging, a correlated authenticated read and the owner’s signed Sandbox payment proof on the same admitted job remain open. AUTH_OUTCOME_UNKNOWN. Walkthrough 4/8 accepted. Overall MVP percentage and ETA unknown. No scope deviation.
+
 ## December 29, 2026 · P08 / SA1 observing the owned Build before cleanup
 
 **Local repair ready for review.** The original worker removed registry write access at simulated time zero on the two extra response fields tested below. The changed worker kept access through the first verified terminal observation at 254.086 seconds. This is the first local repair for the failure recorded at `86bd69a` and reproduced at `56d2fbb` (backend `a3837f9` and `0fbe291`). Both connected reads are consumed. The original submission response, nested values in the Google history and exact Docker push error remain unknown.

@@ -38,6 +38,11 @@ BUILD_STOPPED = '8d3c8d67d32cc44ebf37c0c0b99c59845eedd0ed'
 BUILD_INSPECTION = '86bd69a23d6237109501af4bd6c802ef1337fe72'
 OBSERVATION_BASE = '56d2fbb93cae70df83ba3f6bd309efb9b6d6c15d'
 OBSERVATION_OUTPUT = HERE/'observation_sources.json'
+OBSERVATION_SHA = '567d20b2b0ee9fd9ca8be759021dbd0a597fa1969f54c9a2cce79ae3e7a25d05'
+SESSION_BASE = 'ac4fb611136602127b30c744239ce3ff4b918b07'
+SESSION_OUTPUT = HERE/'session_sources.json'
+SESSION_NEW = frozenset(('session_contract.py','test_session_contract.py','session_runner.py','test_session_runner.py'))
+SESSION_FILES = SESSION_NEW | {'reviewed_sources.py','test_reviewed_sources.py'}
 OBSERVATION_NEW = frozenset(('build_observation.py','test_build_observation.py'))
 OBSERVATION_FILES = OBSERVATION_NEW | {'supervised_native.py','reviewed_sources.py',
     'test_reviewed_sources.py','test_connected_decision.py','renewal_history.py','test_renewal_history.py'}
@@ -119,12 +124,18 @@ def _observation_pins():
     return _manifest(_file(OBSERVATION_OUTPUT),OBSERVATION_BASE,OBSERVATION_FILES,OBSERVATION_FILES)
 
 
-def _compare(name,renewal,*,build=False,observation=False):
-    need(name in NEW|REPLACED|DELTA|RENEWAL_FILES|BUILD_FILES|OBSERVATION_FILES,'ACTIVATION_NAME')
+def _session_pins():
+    return _manifest(_file(SESSION_OUTPUT),SESSION_BASE,SESSION_FILES,SESSION_FILES)
+
+
+def _compare(name,renewal,*,build=False,observation=False,session=False):
+    need(name in NEW|REPLACED|DELTA|RENEWAL_FILES|BUILD_FILES|OBSERVATION_FILES|SESSION_FILES,'ACTIVATION_NAME')
     raw = _file(HERE/name)
     previous,delta = _pins(HERE,BASE)
     pins = previous | delta
-    if observation and name in OBSERVATION_FILES:
+    if session and name in SESSION_FILES:
+        pins = _session_pins()
+    elif observation and name in OBSERVATION_FILES:
         pins = _observation_pins()
     elif build and name in BUILD_FILES:
         pins = _build_pins()
@@ -140,19 +151,19 @@ def _compare(name,renewal,*,build=False,observation=False):
 
 
 def compare(name):
-    """Check current replacement bytes, including before the Build review commit."""
-    return _compare(name,True,build=True,observation=True)
+    """Check current replacement bytes, including before the session review commit."""
+    return _compare(name,True,build=True,observation=True,session=True)
 
 
-def _historical(name,renewal,*,build=False,observation=False):
+def _historical(name,renewal,*,build=False,observation=False,session=False):
     need(name in REPLACED or name in ('supervised_native.py','operational_renewal.py'),'HISTORICAL_NAME')
-    _compare(name,renewal,build=build,observation=observation)
+    _compare(name,renewal,build=build,observation=observation,session=session)
     return _git(HERE.parent,'show',ORIGINAL+':'+HERE.name+'/'+name)
 
 
 def historical(name):
     """Rebuild only an old comparison. Current replacement bytes remain checked."""
-    return _historical(name,True,build=True,observation=True)
+    return _historical(name,True,build=True,observation=True,session=True)
 
 
 def _tree(here,revision):
@@ -277,7 +288,18 @@ def _frozen_build(prior,pins):
     return frozen
 
 
-def _policy_candidate(review=None,*,renewal=False,build=False,observation=False):
+def _frozen_observation(prior,pins):
+    # The observation repair directly followed the two documented diagnostics.
+    _scope(OBSERVATION_BASE,SESSION_BASE,OBSERVATION_FILES,OBSERVATION_OUTPUT,'OBSERVATION_SCOPE')
+    need(digest(_file(OBSERVATION_OUTPUT))==OBSERVATION_SHA,'OBSERVATION_PIN')
+    frozen = _tree(HERE,SESSION_BASE)
+    need(frozen.keys()==prior.keys()|OBSERVATION_NEW|{OBSERVATION_OUTPUT.name} and
+         not (SESSION_NEW|{SESSION_OUTPUT.name}).intersection(frozen),'SESSION_SET')
+    _blobs(HERE,prior,frozen,pins|{OBSERVATION_OUTPUT.name:OBSERVATION_SHA})
+    return frozen
+
+
+def _policy_candidate(review=None,*,renewal=False,build=False,observation=False,session=False):
     prior,legacy,sid = _handoff()
     pins = _policy_pins()
     policy = HERE.parent/POLICY_DIR
@@ -302,8 +324,15 @@ def _policy_candidate(review=None,*,renewal=False,build=False,observation=False)
         need(build,'OBSERVATION_CHAIN')
         prior = _frozen_build(prior,build_pins)
         base,allowed = OBSERVATION_BASE,OBSERVATION_FILES
-        local_pins = local_pins | _observation_pins()
+        observation_pins = _observation_pins()
+        local_pins = local_pins | observation_pins
         added_here = OBSERVATION_NEW|{OBSERVATION_OUTPUT.name}
+    if session:
+        need(observation,'SESSION_CHAIN')
+        prior = _frozen_observation(prior,observation_pins)
+        base,allowed = SESSION_BASE,SESSION_FILES
+        local_pins = local_pins | _session_pins()
+        added_here = SESSION_NEW|{SESSION_OUTPUT.name}
     for directory,baseline,added in ((HERE,prior,added_here),(policy,external,new)):
         # Both import directories are flat. Reject undeclared packages and binary shadows.
         need(directory.resolve()==directory and not directory.is_symlink(),'POLICY_PATH')
@@ -335,7 +364,7 @@ def _policy_candidate(review=None,*,renewal=False,build=False,observation=False)
 
 def candidate():
     """Working-copy check only. The committed entry requires verify()."""
-    return _policy_candidate(renewal=True,build=True,observation=True)
+    return _policy_candidate(renewal=True,build=True,observation=True,session=True)
 
 
 def _suffix(root,review,head,*,count=None):
@@ -398,10 +427,12 @@ def _verify(here,base,review,initial):
     return data
 
 
-def _policy_verify(review,initial,*,renewal=False,build=False,observation=False):
+def _policy_verify(review,initial,*,renewal=False,build=False,observation=False,session=False):
     root = HERE.parent
     head = _line(root,review,initial)
-    if observation:
+    if session:
+        _scope(SESSION_BASE,review,SESSION_FILES,SESSION_OUTPUT,'SESSION_SCOPE')
+    elif observation:
         _scope(OBSERVATION_BASE,review,OBSERVATION_FILES,OBSERVATION_OUTPUT,'OBSERVATION_SCOPE')
     elif build:
         _scope(BUILD_BASE,review,BUILD_FILES,BUILD_OUTPUT,'BUILD_SCOPE')
@@ -412,7 +443,7 @@ def _policy_verify(review,initial,*,renewal=False,build=False,observation=False)
              [review,POLICY_BASE],'REVIEW_PARENT')
     if head!=review:
         _suffix(root,review,head)
-    data = _policy_candidate(review,renewal=renewal,build=build,observation=observation)
+    data = _policy_candidate(review,renewal=renewal,build=build,observation=observation,session=session)
     need(_head(root,review)==head,'REVIEW_MOVED')
     return data
 
@@ -421,4 +452,4 @@ def verify(review,*,initial=False):
     from focused_history import FOCUSED
     need(HERE.parent==FOCUSED==a.HERE.parent and HERE==a.HERE
          and _git(FOCUSED,'rev-parse','--show-toplevel').decode().strip()==str(FOCUSED),'FOCUSED')
-    return _policy_verify(review,initial,renewal=True,build=True,observation=True)
+    return _policy_verify(review,initial,renewal=True,build=True,observation=True,session=True)
