@@ -16,17 +16,22 @@ from review_controls import HERE, R11, digest, need
 import reviewed_sources as sources
 
 # The terminal Build decision records no Build outcome or authority to resume.
-BASE = '1ce02a23b6e24f2730c566b5066ff86d45e8c1a1'
+BASE = '8d3c8d67d32cc44ebf37c0c0b99c59845eedd0ed'
 SEED = '3a11c0b1836a5b39125045562d4b553a13c6efc3e90b3644c08b48ae3cff9488'
 # Review, last session commit, renewal completion, reviewed worker, expected input.
 _ANCHORS = (('7a1129481a1dc6f5e64a5e97401395fb52bce408',
              '87036bade58ef615908f09b3207d6f91576ca93e',
              '2e56090ce8ec86da155f81d3c2301a5a55a3bd82',
              '46538ab8ccf0880de6aa1d7c4dce0d43943f746810ca80ee7736e141df179a06', SEED),
-            ('917a6a084690c08b97a375704b73eec93d6b0e6a', BASE,
+            ('917a6a084690c08b97a375704b73eec93d6b0e6a',
+             '1ce02a23b6e24f2730c566b5066ff86d45e8c1a1',
              '0531f2a1f2eefb2d1aeed4b1cadb6201984465ab',
              '9029492eecb6aa4662a789a69d63794a1718f28e9c9eb63ca7ba9f1f853b1880',
-             '1868d86f06364381dd5f337c15b3a4b2e9b72bc1018519ecff1ef76b6dda9793'))
+             '1868d86f06364381dd5f337c15b3a4b2e9b72bc1018519ecff1ef76b6dda9793'),
+            ('7146366ddf5e516f096894b4700dbda5d0e282ca', BASE,
+             '2faff01993b55b1f16daee4736489efd423801eb',
+             '9029492eecb6aa4662a789a69d63794a1718f28e9c9eb63ca7ba9f1f853b1880',
+             '94ed2eec15007c72df3255bf18f98d7f6067134269a4e46ef6eae69241520c05'))
 _STAGES = ('credential', 'renewal')
 _KINDS = ('decision', 'approval', 'response', 'result', 'purge')
 

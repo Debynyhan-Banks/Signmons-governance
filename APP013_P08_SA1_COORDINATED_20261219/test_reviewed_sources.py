@@ -426,12 +426,12 @@ class Sources(unittest.TestCase):
                 self.renewal_data['modules']|self.build_data['modules'])
         expected = dict(base=self.reader.BUILD_BASE,modules=pins)
         self.assertEqual(len(r.BUILD_FILES),11)
-        self.assertEqual(self.reader.candidate(),expected)
+        self.assertEqual(self.reader._policy_candidate(renewal=True,build=True),expected)
         self.assertEqual(self.verify_build(),expected)
         for name in r.BUILD_FILES:
-            self.assertEqual(r.digest(self.reader.compare(name)),pins[name])
+            self.assertEqual(r.digest(self.reader._compare(name,True,build=True)),pins[name])
         for name in ('operational_renewal.py','connected_operator.py','supervised_native.py'):
-            self.assertEqual(self.reader.historical(name),b'{}')
+            self.assertEqual(self.reader._historical(name,True,build=True),b'{}')
         sid = str(uuid4())
         self.add(0,sid)
         self.add(1,sid)
@@ -455,7 +455,7 @@ class Sources(unittest.TestCase):
         reader.BUILD_BASE = self.git('rev-parse',base+'^')
         reader.BUILD_OUTPUT.write_bytes(encode(dict(self.build_data,base=reader.BUILD_BASE)))
         with self.assertRaisesRegex(ValueError,'RECORD_COUNT'):
-            reader.candidate()
+            reader._policy_candidate(renewal=True,build=True)
 
     def test_build_scope_excludes_closed_receipts_and_other_files(self):
         self.build_review()
@@ -480,11 +480,11 @@ class Sources(unittest.TestCase):
             original = path.read_bytes()
             path.write_bytes(original+b'\n')
             with self.subTest(path=path.name),self.assertRaises(ValueError):
-                reader.candidate()
+                reader._policy_candidate(renewal=True,build=True)
             path.write_bytes(original)
         (self.here/'build_policy.so').touch()
         with self.assertRaisesRegex(ValueError,'POLICY_SET'):
-            reader.candidate()
+            reader._policy_candidate(renewal=True,build=True)
 
     def test_build_rejects_incomplete_or_rehashed_replacements(self):
         self.build_review()
@@ -496,7 +496,7 @@ class Sources(unittest.TestCase):
         for changed in (pins,data['modules']|{'untouched.py':r.digest(b'{}')}):
             reader.BUILD_OUTPUT.write_bytes(encode(dict(data,modules=changed)))
             with self.assertRaisesRegex(ValueError,'ACTIVATION_MANIFEST'):
-                reader.candidate()
+                reader._policy_candidate(renewal=True,build=True)
         raw = b'# substituted'
         (self.here/name).write_bytes(raw)
         pins[name] = r.digest(raw)
@@ -510,6 +510,123 @@ class Sources(unittest.TestCase):
         self.assertEqual(sum(len(kinds) for _,kinds in GROUPS[:10]),24)
         self.assertEqual(GROUPS[9][0],'BUILD')
         self.assertNotIn('RESULT',GROUPS[9][1])
+
+    def observation_review(self):
+        external = self.build_review()
+        reader = self.reader
+        reader.BUILD_REVIEW = self.build
+        reader.BUILD_SHA = r.digest(reader.BUILD_OUTPUT.read_bytes())
+        self.incident = str(uuid4())
+        for i in range(10):
+            self.add(i,self.incident)
+        reader.BUILD_STOPPED = self.git('rev-parse','HEAD')
+        for key in ('BUILD_INSPECTION','OBSERVATION_BASE'):
+            for name in r.HANDOFF_DOCS:
+                doc = self.root/name
+                doc.parent.mkdir(exist_ok=True)
+                doc.write_text(key)
+            setattr(reader,key,self.commit())
+        reader.OBSERVATION_OUTPUT = self.here/r.OBSERVATION_OUTPUT.name
+        self.observation_data = self.manifest(reader.OBSERVATION_OUTPUT,
+                                              reader.OBSERVATION_BASE,r.OBSERVATION_FILES)
+        (self.root/'SESSION_HANDOFF.md').write_text('Review')
+        self.observation = self.commit()
+        self.git('update-ref',self.tracking,self.observation)
+        return external
+
+    def verify_observation(self,initial=True):
+        return self.reader._policy_verify(self.observation,initial,renewal=True,build=True,observation=True)
+
+    def test_observation_direct_review_and_new_history(self):
+        self.observation_review()
+        reader = self.reader
+        pins = (self.expected()['modules']|self.policy_data['modules']|self.renewal_data['modules']|
+                self.build_data['modules']|self.observation_data['modules'])
+        expected = dict(base=reader.OBSERVATION_BASE,modules=pins)
+        self.assertEqual(len(r.OBSERVATION_FILES),8)
+        self.assertEqual(reader.candidate(),expected)
+        self.assertEqual(self.verify_observation(),expected)
+        for name in r.OBSERVATION_FILES|r.BUILD_FILES:
+            self.assertEqual(r.digest(reader.compare(name)),pins[name])
+        self.assertEqual(reader.historical('supervised_native.py'),b'{}')
+        self.add(0,str(uuid4()))
+        self.assertEqual(self.verify_observation(False),expected)
+        with self.assertRaisesRegex(ValueError,'REVIEW_PARENT'):
+            self.verify_observation()
+
+    def test_observation_parent_and_scope(self):
+        self.observation_review()
+        reader = self.reader
+        base = reader.OBSERVATION_BASE
+        tree = self.observation+'^{tree}'
+        for args in (('-p',reader.BUILD_STOPPED),('-p',base,'-p',reader.BUILD_INSPECTION),
+                     ('-p',self.observation)):
+            other = self.git('commit-tree',tree,*args,'-m','Incorrect parents')
+            with self.subTest(args=args),self.assertRaisesRegex(ValueError,'REVIEW_PARENT'):
+                reader._scope(base,other,r.OBSERVATION_FILES,reader.OBSERVATION_OUTPUT,'OBSERVATION_SCOPE')
+        for name in (r.a.filename(self.incident,'BUILD','RESULT'),'other.md'):
+            (self.root/name).write_text('extra')
+            self.git('add',name)
+            self.observation = self.git('commit-tree',self.git('write-tree'),'-p',base,'-m','Extra')
+            self.git('update-ref','HEAD',self.observation)
+            self.git('update-ref',self.tracking,self.observation)
+            with self.subTest(name=name),self.assertRaisesRegex(ValueError,'OBSERVATION_SCOPE'):
+                self.verify_observation()
+            self.git('restore','--source='+base,'--staged','--worktree',name)
+
+    def test_observation_docs_are_exact_and_receipts_complete(self):
+        self.observation_review()
+        reader = self.reader
+        original = reader.BUILD_STOPPED
+        reader.BUILD_STOPPED = self.git('rev-parse',original+'^')
+        with self.assertRaisesRegex(ValueError,'RECORD_COUNT'):
+            reader.candidate()
+        reader.BUILD_STOPPED = original
+        inspection = reader.BUILD_INSPECTION
+        reader.BUILD_INSPECTION = reader.OBSERVATION_BASE
+        with self.assertRaisesRegex(ValueError,'REVIEW_PARENT'):
+            reader.candidate()
+        reader.BUILD_INSPECTION = inspection
+        self.git('read-tree',reader.OBSERVATION_BASE)
+        (self.root/'extra.md').touch()
+        self.git('add','extra.md')
+        reader.OBSERVATION_BASE = self.git('commit-tree',self.git('write-tree'),'-p',inspection,
+                                           '-m','Unreviewed file in documentation')
+        with self.assertRaisesRegex(ValueError,'INSPECTION_SCOPE'):
+            reader.candidate()
+
+    def test_observation_drift_and_rehashed_candidate(self):
+        external = self.observation_review()
+        reader = self.reader
+        for path in (reader.BUILD_OUTPUT,self.here/'build_policy.py',external/'policy_source.py',
+                     self.here/'supervised_native.py',self.here/'build_observation.py'):
+            original = path.read_bytes()
+            path.write_bytes(original+b'\n')
+            with self.subTest(path=path.name),self.assertRaises(ValueError):
+                reader.candidate()
+            path.write_bytes(original)
+        data = self.observation_data
+        pins = data['modules'].copy()
+        name = 'build_observation.py'
+        del pins[name]
+        for bad in (pins,data['modules']|{'untouched.py':r.digest(b'{}')}):
+            reader.OBSERVATION_OUTPUT.write_bytes(encode(dict(data,modules=bad)))
+            with self.assertRaisesRegex(ValueError,'ACTIVATION_MANIFEST'):
+                reader.candidate()
+        raw = b'# different import'
+        (self.here/name).write_bytes(raw)
+        pins[name] = r.digest(raw)
+        reader.OBSERVATION_OUTPUT.write_bytes(encode(dict(data,modules=pins)))
+        with self.assertRaisesRegex(ValueError,'REVIEW_BYTES'):
+            reader._policy_candidate(self.observation,renewal=True,build=True,observation=True)
+
+    def test_real_build_history_and_documentation_only(self):
+        prior,_,_ = r._handoff()
+        prior = r._frozen_policy(prior,r._policy_pins())
+        prior = r._frozen_renewal(prior,r._renewal_pins())
+        self.assertEqual(r._frozen_build(prior,r._build_pins()),r._tree(r.HERE,r.OBSERVATION_BASE))
+        self.assertEqual(r._suffix(r.HERE.parent,r.BUILD_REVIEW,r.BUILD_STOPPED,count=10),
+                         '5E6CE842DD154E54B89D0D06F014F36D')
 
 
 if __name__=='__main__':

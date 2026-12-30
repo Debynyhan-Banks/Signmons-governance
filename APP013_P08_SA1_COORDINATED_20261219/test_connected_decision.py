@@ -310,8 +310,8 @@ class Decisions(unittest.TestCase):
         import renewal_history as history
         original = self.inputs[0]['renewal']['forward']['expectedPredecessor']
         prior = history.current(original)
-        self.assertEqual(prior['condition']['title'], 'IT1-R11-f12b1729-e83f-40c9-89b8-d5f49a831561')
-        self.assertEqual(prior['condition']['expression'], "request.time < timestamp('2026-12-29T18:20:23Z')")
+        self.assertEqual(prior['condition']['title'], 'IT1-R11-56da78b7-f9db-494e-a612-61c8db84efa3')
+        self.assertEqual(prior['condition']['expression'], "request.time < timestamp('2026-12-30T02:33:18Z')")
         intent = self.intent(1)
         shown = intent['preview']
         text = d.describe(shown)

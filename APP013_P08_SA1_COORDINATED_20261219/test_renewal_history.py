@@ -52,29 +52,36 @@ def synthetic(template, predecessor, delta=86400, reuse=False):
 class History(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.first, cls.group = cls.groups = h._history()
+        cls.first, cls.second, cls.group = cls.groups = h._history()
         cls.seed = cls.group['plans']['renewal']['forward']['expectedPredecessor']
         cls.row = h.current(cls.seed)
 
-    def test_both_confirmed_renewals_are_linked(self):
+    def test_three_confirmed_renewals_are_linked(self):
         before = h._fold(self.seed,[self.first],1798554101)
         self.assertEqual(before, dict(role='projects/signmons/roles/SignmonsBuildAccessToken',
             members=['user:debynyhan@signmons.com'], condition=dict(
                 title='IT1-R11-628b4118-303b-4622-adfb-30946e5bc4d5',
                 expression="request.time < timestamp('2026-12-29T14:17:41Z')")))
-        self.assertEqual(digest(before),self.group['predecessor'])
-        self.assertEqual(self.group['commits'][-1],'0531f2a1f2eefb2d1aeed4b1cadb6201984465ab')
-        self.assertEqual(self.row,dict(before,condition=dict(
+        self.assertEqual(digest(before),self.second['predecessor'])
+        self.assertEqual(self.second['commits'][-1],'0531f2a1f2eefb2d1aeed4b1cadb6201984465ab')
+        previous = h._fold(self.seed,self.groups[:2],1798568663)
+        self.assertEqual(previous,dict(before,condition=dict(
             title='IT1-R11-f12b1729-e83f-40c9-89b8-d5f49a831561',
             expression="request.time < timestamp('2026-12-29T18:20:23Z')")))
-        for groups in ([self.group],list(reversed(self.groups)),[self.first,dict(self.group,predecessor=h.SEED)]):
+        self.assertEqual(digest(previous),self.group['predecessor'])
+        self.assertEqual(self.group['commits'][-1],'2faff01993b55b1f16daee4736489efd423801eb')
+        self.assertEqual(self.row,dict(previous,condition=dict(
+            title='IT1-R11-56da78b7-f9db-494e-a612-61c8db84efa3',
+            expression="request.time < timestamp('2026-12-30T02:33:18Z')")))
+        for groups in ([self.group],list(reversed(self.groups)),[self.first,self.group],
+                       [self.first,self.second,dict(self.group,predecessor=h.SEED)]):
             with self.assertRaisesRegex(ValueError,'RENEWAL_PREDECESSOR'):
                 h._fold(self.seed,groups,h.closed_until())
 
     def test_exact_committed_successor_and_fresh_return(self):
         self.assertEqual(h.retired_ids(), frozenset(value for g in self.groups for value in
                          (g['session']['session'], *g['session']['operations'].values())))
-        self.assertEqual(len(h.retired_ids()),12)
+        self.assertEqual(len(h.retired_ids()),18)
         h.current(self.seed)['members'].clear()
         self.assertEqual(self.row,h.current(self.seed))
         for stale in (self.row, dict(self.seed, role='other'), None):
@@ -84,7 +91,9 @@ class History(unittest.TestCase):
     def test_stopped_build_ids_and_expired_reservation_cannot_be_reused(self):
         from operational_renewal import _predecessor
         close = h.closed_until()
-        self.assertEqual(a.stamp(close),'2026-12-29T18:24:23Z')
+        self.assertEqual(a.stamp(close),'2026-12-30T02:37:18Z')
+        self.assertEqual(h.BASE,'8d3c8d67d32cc44ebf37c0c0b99c59845eedd0ed')
+        self.assertIn('87778e9a-fc96-4c98-b08e-dc8c23fdd423',h.retired_ids())
         self.assertIn('4fe18341-d95f-4e99-9335-01a9224bfc89',h.retired_ids())
         with self.assertRaisesRegex(ValueError,'RENEWAL_SEQUENCE'):
             h._fold(self.seed,self.groups,close-1)
@@ -95,24 +104,24 @@ class History(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'RETIRED_OPERATION'):
                 _predecessor(self.seed,close,(retired,))
 
-    def test_two_successive_verified_replacements(self):
+    def test_successive_verified_replacements(self):
         second = synthetic(self.group,self.row)
         later = h._fold(self.seed,[*self.groups,second],h.closed_until()+86400)
         self.assertEqual(later,dict(self.row,condition=dict(
             title='IT1-R11-'+second['session']['operations']['renewal'],
-            expression="request.time < timestamp('2026-12-30T18:20:23Z')")))
+            expression="request.time < timestamp('2026-12-31T02:33:18Z')")))
 
     def test_resolver_follows_latest_verified_group_without_a_grant_id_setting(self):
         second = synthetic(self.group,self.row)
         until = second['renewal']['approval']['window']['attendedUntil']
-        self.assertEqual(h.closed_until(),1798568663)
+        self.assertEqual(h.closed_until(),1798598238)
         h._verified.cache_clear()
         self.addCleanup(h._verified.cache_clear)
         with patch.object(h,'_history',return_value=(*self.groups,second)):
             current = h.current(self.seed)
             self.assertEqual(current['condition']['title'], 'IT1-R11-'+second['session']['operations']['renewal'])
             self.assertEqual(h.closed_until(),until)
-            self.assertEqual(len(h.retired_ids()),18)
+            self.assertEqual(len(h.retired_ids()),24)
             self.assertIn(second['session']['operations']['renewal'],h.retired_ids())
             self.assertIn(self.group['session']['operations']['renewal'],h.retired_ids())
             h._verified.cache_clear()
@@ -141,8 +150,8 @@ class History(unittest.TestCase):
                 ('renewal.response.text','yes'),('renewal.approval.priorEvidenceSha256','a'*64),
                 ('renewal.approval.noOverlapConfirmed',False),('renewal.approval.recordedMonotonicNs',1),
                 ('renewal.approval.approvedAllowanceUsd',1),('renewal.result.writes',True),
-                ('renewal.approval.reachableThrough','2026-12-29T18:24:22Z'),
-                ('renewal.result.expiry','2026-12-29T18:20:24Z'),('renewal.result.observation.roleWrite','ACKNOWLEDGED'),
+                ('renewal.approval.reachableThrough','2026-12-30T02:37:17Z'),
+                ('renewal.result.expiry','2026-12-30T02:33:19Z'),('renewal.result.observation.roleWrite','ACKNOWLEDGED'),
                 ('renewal.result.observation.policyDeltaVerified',False),('renewal.result.observation.ledger',[]),
                 ('renewal.result.observation.finalPermissions',{}),('renewal.purge.workerExitConfirmed',False),
                 ('renewal.purge.retry',True),('renewal.purge.beforePurgeEnd',False),
@@ -156,13 +165,14 @@ class History(unittest.TestCase):
             if path.startswith('renewal.result.'):
                 g['renewal']['purge']['resultSha256'] = digest(g['renewal']['result'])
             with self.subTest(path=path),self.assertRaises(ValueError):
-                h._fold(self.seed,[self.first,g],h.closed_until())
+                h._fold(self.seed,[self.first,self.second,g],h.closed_until())
 
     def test_unreviewed_or_divergent_history(self):
         for groups in ([],[*self.groups,self.group]):
             with self.assertRaises(ValueError):
                 h._fold(self.seed,groups,h.closed_until())
-        for anchor,until in zip(h._ANCHORS,(h._ANCHORS[1][0],h.BASE),strict=True):
+        ends = [entry[0] for entry in h._ANCHORS[1:]]+[h.BASE]
+        for anchor,until in zip(h._ANCHORS,ends,strict=True):
             for i in (2,3):
                 with self.subTest(index=i), self.assertRaises(ValueError):
                     h._group((*anchor[:i],'a'*len(anchor[i]),*anchor[i+1:]),until)

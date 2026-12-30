@@ -1,5 +1,47 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 29, 2026 · P08 / SA1 observing the owned Build before cleanup
+
+**Local repair ready for review.** The original worker removed registry write access at simulated time zero on the two extra response fields tested below. The changed worker kept access through the first verified terminal observation at 254.086 seconds. This is the first local repair for the failure recorded at `86bd69a` and reproduced at `56d2fbb` (backend `a3837f9` and `0fbe291`). Both connected reads are consumed. The original submission response, nested values in the Google history and exact Docker push error remain unknown.
+
+### What changed in the focused worktrees
+
+- The lead added [build_observation.py](APP013_P08_SA1_COORDINATED_20261219/build_observation.py) and [its regression tests](APP013_P08_SA1_COORDINATED_20261219/test_build_observation.py), and bound the reader to each supervised Build instance in [supervised_native.py](APP013_P08_SA1_COORDINATED_20261219/supervised_native.py). The two allowed additions are an empty object for `options.pool` and an `artifacts` object containing only the exact requested image list. The original worker still verifies the project, ID, source generation, steps, account, tags, times, options, provenance and registry digest. It receives an unchanged original response for the success checks.
+- After a lost submission reply or observation failure, require one unique owned match if the ID is missing. Wait only on verified active status. The primary has at most one lookup and six cleanup polls. Both workers share a single cancellation and the existing total limits. Reserve the sixth poll for readback. Spread observations over the unused part of the 1,336 seconds from submit return or loss. Stop waiting before the existing work deadline on either clock. Keep both 360-second cleanup windows, 90-second handoff, independent verification, purge and original request limits. No submission retry. A later success cannot promote an uncertain submission.
+- The renewal implementer extended [renewal_history.py](APP013_P08_SA1_COORDINATED_20261219/renewal_history.py) and its tests through the third verified renewal at `2faff01`. The lead updated the preview expectation in `test_connected_decision.py`. All 18 identifiers remain retired. The prior condition expired at 9:33:18 p.m. Eastern. The reservation ended at 9:37:18. All ten session commits and 24 files through the decision at `8d3c8d6` remain intact. No completion record was inferred.
+- Automatic approval review initially rejected the change to the 11-file source check. In direct response to the proposed eight-file extension and focused publication, Debynyhan Banks delegated completion to the team for later review. The verifier implementer updated [reviewed_sources.py](APP013_P08_SA1_COORDINATED_20261219/reviewed_sources.py) and its tests. The lead checked [observation_sources.json](APP013_P08_SA1_COORDINATED_20261219/observation_sources.json), SHA-256 `567d20b2b0ee9fd9ca8be759021dbd0a597fa1969f54c9a2cce79ae3e7a25d05`. It binds those two files plus the six above to a single successor of `56d2fbb`. The reader verifies the previous 11-file manifest, all ten record groups and the two documentation-only revisions. No change to either agent file, the immutable receipts, staged tool `0a1e626`, application source or release settings.
+
+### Evidence from synthetic ports and simulated clocks
+
+| Input | Observation and cleanup | Verdict |
+| --- | --- | --- |
+| Original response, empty pool, mirrored images or both. Active for 251 seconds. | Registry removal after the first terminal read at +254.086 s. One submission. No cancellation. | Success required source and registry digest proof and independent readback. A terminal failure stayed unconfirmed. |
+| Lost submission reply with a unique owned match | Polls at +0 and +334 s. Registry removal at +334 s. | Unconfirmed even after a later success. |
+| Submission lost after 30 s and Build still active | Six reads. One cancellation at +1,366 s. Primary readback at +1,368 s. | Unknown after both cleanup passes. |
+| Two lost status reads at nine seconds each | Cleanup at +18 s. No cancel or new lookup. | Unknown. The remote Build could still be running. |
+| Foreign status, multiple matches or a partial page | No speculative wait or cancellation. Remove only verified grants. | Unknown. Preserve evidence for reconciliation. |
+
+**Independent review** The tester ran 58 synthetic cases including 29 rejected input changes, eight control and response combinations and 12 timing cases. The combined review covered 109 tests and eight changed-file refusals. The final 18 observation tests passed independently. The tester matched all eight current hashes, 30 cumulative entries and four historical sources. All timing results use disposable fixtures. They give no live timing guarantee.
+
+**Cleanup limit** Four tests carry the real handoff checks through independent readback on disposable proof files. A normal success, a reported failed push and a lost submission with uniquely matched completion all allowed local purge with intact result hashes. Only the first could produce `BUILT`. When both primary status reads fail and a terminal state first appears during independent closeout, the journal changes. The supervisor detects `PREFIX_DRIFT`, retains the local files and withholds purge and completion evidence. Stop for reconciliation in this case. Never delete the retained journal or resubmit to resolve uncertainty.
+
+**Validation** The initial `POLICY_SET` and `ACTIVATION_HASH` refusals cleared after source verification. The decision, renewal, Build and integration suites passed 136 tests. Supporting suites passed 112 tests including 33 source tests. The separate policy suite passed 55. The isolated backend build, lint and Prisma validation passed with 2,746 Jest passes and three opt-in skips. All 16 diagnostic Python and 15 Node deadline tests passed. Both baselines, paired documentation, all 32 governance tests, architecture, Python compilation and whitespace checks passed. No UI, payment logic or persistence change. Browser and database QA do not apply to the worker repair.
+
+### Review this delivery offline
+
+From the focused governance root, inspect `git log --reverse --oneline 7146366..8d3c8d6` for the ten original commits. At the published review revision, `git diff --stat 56d2fbb HEAD` should show eight Python files, one manifest and six governance documents. In the paired backend, `git diff --stat 0fbe291 HEAD` should show only the board and handoff. Both use `codex/app013-stripe-recovery-20261225`. To withdraw before any new session, revert the paired review commits together and retain the original attempt records and hold.
+
+```sh
+cd APP013_P08_SA1_COORDINATED_20261219
+python_review="/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14"
+"$python_review" -IB -c 'import sys,unittest; sys.path.insert(0,"."); unittest.main(module=None)' test_build_observation test_build_policy test_build_preflight test_connected_decision test_renewal_history test_reviewed_sources
+"$python_review" -IB connected_operator.py --check
+```
+
+Expect 90 passing tests. The check requires a clean published review and should end in HOLD without opening a session. The earlier source rejections and the current local results grant no live access. The prior live push error is still unknown.
+
+**Remaining evidence** Both agent files already delegate implementation and testing. The foreground operator still requires 122 minutes of exclusive attendance and five fresh decisions. The first unproven outcome is a verified Build with matching uploaded source, registry digest, independent cleanup and local purge. Staging and a correlated authenticated read need separate authorization. Section 3A requires owner Sandbox checkout on the admitted job, a matching signed event that clears its gate once, and replay and failure checks. No provider action, retry, spending, release or owner acceptance in this repair. AUTH_OUTCOME_UNKNOWN. Walkthrough 4/8 accepted. Section 3A open. Overall MVP percentage and ETA unknown. No scope deviation.
+
 ## December 29, 2026 · P08 / SA1 failed push log and cleanup timing
 
 **Result** Local tests reproduced removal of registry write access during an active Build. The actual Docker push error remains unknown. The [failed Build](https://console.cloud.google.com/cloud-build/builds/30fc0173-0f5e-470f-8133-0e446044b521?project=signmons) has no image ready for adoption. The earlier inspection at `86bd69a` and `a3837f9` remains the source for the cloud history, missing tag and policy observations.

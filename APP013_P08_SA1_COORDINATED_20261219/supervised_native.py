@@ -69,6 +69,8 @@ def run_external(task,mode,key):
                 root.mkdir(mode=0o700)
             operation = build.Build(p,ports,root,mode=route)
             build_reserve.after_setup(operation,task,mode)
+            import build_observation
+            build_observation.bind(operation)
             result = operation.run() if mode=='forward' else operation.closeout()
         finally:
             if operation is None:
