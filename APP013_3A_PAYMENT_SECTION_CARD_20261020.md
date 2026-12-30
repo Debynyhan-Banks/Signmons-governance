@@ -1,5 +1,64 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 29, 2026 · P08 / SA1 Build permission check
+
+**Status** Local correction and source verification ready for owner review. External actions on hold. Release disabled. Section 3A needs a signed Sandbox payment on the same admitted job and remains open.
+
+**Owner direction** Debynyhan Banks said “proceed” to diagnosing and correcting the second permission check before another session. The owner then approved the exact 11-file source-verification extension, integration, testing and publication on the focused branch. This resolved the earlier automatic approval rejection for the verifier. The local correction starts from the stopped attempt ending at governance `1ce02a23b6e24f2730c566b5066ff86d45e8c1a1` and backend `d12c862a201ded37ee528214b1ad887bc633c5b0` on `codex/app013-stripe-recovery-20261225`. The preceding local changes `00130a5` and `917a6a0` connected automatic policy reading and renewal history. This session then produced new connected evidence for both. The next observable result is a fresh Build policy confirmation followed by verification of all 21 owner permissions before any grants. Keep the one-use limits, independent cleanup and five separate decisions.
+
+### Stopped session
+
+The lead checked all ten commits and 24 newly added public records in order against the reviewed Git history. These times are Eastern on December 29. Earlier decisions, responses, coverage and spending allowances cannot be reused.
+
+| Stage | Evidence |
+| --- | --- |
+| Setup and credential | `af4a85e`, `7fdb6c6` and `e90b2e9` record attendance, a one-use decision, coverage and removal of local work files. |
+| Renewal | `ca00938` and [result at 0531f2a](APP013_P08_SA1_A0E3F8686C12447A82EF05D249466C79_RENEWAL_RESULT.json) record one verified replacement with expiry at 1:20:23 p.m. The condition expired. The row may remain. |
+| Qualification | `7a96335` and `0f700ea` record the decision, successful prerequisites, receipt and local cleanup. |
+| Policy | `9ef5e07` and [result at cd9a7a6](APP013_P08_SA1_A0E3F8686C12447A82EF05D249466C79_POLICY_RESULT.json) confirm the automatic observation at 11:44:42 a.m. The Build account lacked an allow grant for `serviceusage.services.use`. No denial or access boundary blocked it. |
+| Build | [Decision at 1ce02a2](APP013_P08_SA1_A0E3F8686C12447A82EF05D249466C79_BUILD_APPROVAL.json) at 12:15:41 p.m. No Build completion group was published. Attendance ended at 1:24:23 p.m. |
+
+The earlier local reconciliation compared file digests in the retained attempt inventories to the exact call reservations and expected result shapes. The forward worker claimed the action at 12:21:49 p.m. and handed off at 12:22:23. All 17 reservations matched through `quota_explanation`. The only three additional reservations were independent owner, sign-in and cache checks. Both result digests matched `BUILD_UNCONFIRMED` with no Build ID, submission digest, image, owned grants or reported residuals. The purge claim at 12:41:36 and absent work directory support local cleanup. The session key was gone. This is local diagnostic evidence only. No signed success group, independent provider readback, billing check or exact error response exists in this evidence. No additional IAM grant, upload or submission appears on this path. Preserve the claims. Never reconstruct missing receipts or retry.
+
+### Correcting the second read
+
+The [v3 response](https://docs.cloud.google.com/policy-intelligence/docs/reference/policytroubleshooter/rest/v3/iam/troubleshoot) used by the staged worker reports allow and deny results. The [v3beta response](https://docs.cloud.google.com/policy-intelligence/docs/reference/policytroubleshooter/rest/v3beta/iam/troubleshoot) used successfully in the separate policy step includes principal access boundaries. The two calls used different resource spelling, [response masks](https://docs.cloud.google.com/apis/docs/system-parameters) and comparisons. The staged comparison rejects a synthetic richer response at call 17. That isolates a contract difference. It cannot distinguish a server refusal, timeout, different policy result or decoder mismatch in the original attempt.
+
+- The lead connected [build_policy.py](APP013_P08_SA1_COORDINATED_20261219/build_policy.py) to the supervised forward Build instance only. After the same verified numeric project and service read, issue a fresh masked request for the pinned Signmons project, principal, permission and time. Use the same reviewed parser and field list as the successful observation. Keep the existing single reservation, 10-second limit, no fallback and no new sign-in. Require HTTP 200, at most 128 KiB, complete visibility, missing allow and no conflicting denial or boundary. Stop on unknowns. Keep qualification, grants, cleanup and staged sources unchanged. The preview discloses the fresh request.
+- The renewal writer extended [renewal_history.py](APP013_P08_SA1_COORDINATED_20261219/renewal_history.py) through both verified replacements. Check the exact latest binding again before replacement and retire all 12 prior identifiers. The original clock, owner decision and coverage checks still apply.
+- The source writer extended [reviewed_sources.py](APP013_P08_SA1_COORDINATED_20261219/reviewed_sources.py) to check the frozen renewal revision, the ten record groups through the Build decision and one direct successor. A separate tester checked changed records, extra files, incorrect ancestry and incomplete later records. The independent tester exercised the actual staged project admission and transport with only synthetic HTTP and no network, SDK or provider. No worker was started against Google.
+
+### Verification and handoff
+
+[Preflight tests](APP013_P08_SA1_COORDINATED_20261219/test_build_preflight.py) exercise the richer response, a denial and a positive synthetic Build through independent cleanup. The positive case reaches the four owner permission groups, then the bucket read, before the first simulated edit. The denial case stops after 17 calls with no intent, upload or submission. The isolated worker imports the same parser without inheriting the parent process.
+
+| Check | Local result |
+| --- | --- |
+| Decision, renewal, Build reader and preflight | 39 passed. |
+| Connected operator, reserve, supervised workers and records, clock, focused history, integrated records and dispatch, operational renewal | 79 passed. A disposable five-stage run reached final readback in 10.915 seconds with simulated clocks. A delayed policy exercise took 34.318 seconds including 29 seconds of waiting. These runs give no live timing guarantee. |
+| Source verification and supporting operator suites | 107 passed including 28 source checks. |
+| Existing policy suite | 55 passed. Synthetic observation through Git readback took 4.46 seconds. |
+| Independent review | 19 synthetic cases passed, including wrong project, incomplete policy, timeouts, replay rejection and the unchanged service check. Repeat of 46 tests passed. The reviewer matched all 11 file digests, 28 cumulative module entries and the supervisor manifest. |
+| Backend | Isolated build and lint passed. A calendar HTTP assertion initially returned 401 instead of 400. All 45 calendar cases passed on rerun. Two subsequent full runs each passed 2,746 tests with three opt-in skips. All 16 diagnostic Python and 21 Node cases passed. No application, UI or database change. Browser and database QA do not apply. |
+| Governance | 32 tests, frozen baseline, paired documentation, backend baseline, architecture, whitespace, syntax and indentation passed. All 24 added session records matched the stopped history. |
+
+**Review offline** From the focused governance root, inspect `git log --reverse --oneline 917a6a0..1ce02a2` and `git diff --stat 1ce02a2 HEAD` on the published review revision. Expect the ten record groups followed by one 18-file change. The paired backend revision changes only `EXECUTION_BOARD.md` and `SESSION_HANDOFF.md`. For the focused checks use the reviewed Python 3.14.2 on the designated Mac.
+
+```sh
+cd APP013_P08_SA1_COORDINATED_20261219
+python_review="/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/bin/python3.14"
+"$python_review" -IB -c 'import sys,unittest; sys.path.insert(0,"."); unittest.main(module=None)' test_build_policy test_build_preflight test_connected_decision test_renewal_history test_reviewed_sources
+"$python_review" -IB connected_operator.py --check
+```
+
+Expect 67 focused tests and verification of the sources, renewal, both policy readers and history. The check requires the clean published revision and must end in HOLD without starting a session.
+
+**Reviewed change** [build_policy_sources.json](APP013_P08_SA1_COORDINATED_20261219/build_policy_sources.json) has SHA-256 `7d3d9ec86e7ded5a1ef27e606ffbf6fdce3afa39cb38a64097a5ffb2609be02e`. It binds `build_policy.py`, `test_build_policy.py`, `test_build_preflight.py`, `supervised_native.py`, `connected_operator.py`, `connected_decision.py`, `test_connected_decision.py`, `renewal_history.py`, `test_renewal_history.py`, `reviewed_sources.py` and `test_reviewed_sources.py`. The verifier requires the manifest and all 11 changed files on a single child of `1ce02a2`. The only additional paths it permits are this card, the pointer, board, handoff, ticket and remaining execution contract. All earlier manifests and receipt restrictions remain in place.
+
+**Stop for owner review** Debynyhan Banks can assess this revision for a future operator-led readiness check. No live authority, reuse or retry. If withdrawing the change, revert the paired engineering and handoff revisions together before any new session. Keep all ten record commits intact and the operator stopped.
+
+**Remaining product evidence** Fresh Build preflight, a matching source and registry digest with verified cleanup, and separately authorized staging, correlated authenticated GET and signed Sandbox event on the same job. AUTH_OUTCOME_UNKNOWN. No Stripe failure established. Walkthrough 4/8 accepted. Overall MVP percentage and ETA unknown. No scope deviation.
+
 ## December 29, 2026 · P08 / SA1 renewal from the last verified grant
 
 Debynyhan Banks accepted `00130a5` for operator-led readiness assessment with “Great I approve proceed”. The local assessment reproduced `R11_POLICY_TARGET` before the write. The pinned December 21 template looks for R10. The [December 29 receipt](APP013_P08_SA1_694F3B3915294BCDA6823648BEDFE247_RENEWAL_RESULT.json) records that the earlier session replaced it with R11 and verified the result. The R11 condition expired at 9:17:41 a.m. Eastern. Expiry cannot prove today's policy contents. The automatic policy decision comes later.

@@ -145,12 +145,12 @@ def _terms(name, plans, origin, prior_row, operation):
     roles = f['roles']
     start = origin + plans['BUILD_QUALIFY']['forward']['timing']['buildAnchor']
     return lines + [
-        'Check complete policy visibility and cleanup authority. Stop unless both are verified.',
+        'Verify allow, deny and access boundary with one fresh masked v3beta request (10s). No policy retry.',
         f"Refresh owner once and verify {checks} permissions before edits. Allow {f['settleSeconds']}s to settle.",
         f"Grant {roles['bucket']} across the bucket, {roles['repository']} on the repository",
         f"and {roles['project']} on the project. These grants do not expire automatically.",
         f"Grant {roles['conditionalProject']} from {a.stamp(start)} until {a.stamp(start+offsets['purgeEnd'])}.",
-        'Quota access can enable other activity. Expiry leaves the policy row.',
+        'Check cleanup access before grants. Quota access can enable other activity. Expiry leaves the policy row.',
         'Source commit  '+f['sourceCommit'],
         f"One 600s Build identity token. Upload once, create only. Submit {cfg['submissions']} Build "
         f"({cfg['options']['machineType']}, queue {cfg['queueTtl']}, timeout {cfg['timeout']}).",

@@ -331,13 +331,13 @@ class Sources(unittest.TestCase):
         pins = self.expected()['modules']|self.policy_data['modules']|self.renewal_data['modules']
         expected = dict(base=self.successor,modules=pins)
         self.assertEqual(len(r.RENEWAL_FILES),12)
-        self.assertEqual(reader.candidate(),expected)
+        self.assertEqual(reader._policy_candidate(renewal=True),expected)
         self.assertEqual(reader._policy_verify(self.latest,True,renewal=True),expected)
         for name in r.RENEWAL_FILES:
-            self.assertEqual(r.digest(reader.compare(name)),pins[name])
+            self.assertEqual(r.digest(reader._compare(name,True)),pins[name])
         for name in ('operational_renewal.py','operational_access.py','activation_package.py',
                      'local_operator.py','supervised_native.py','connected_decision.py'):
-            self.assertEqual(reader.historical(name),b'{}')
+            self.assertEqual(reader._historical(name,True),b'{}')
         self.add(0,str(uuid4()))
         self.assertEqual(reader._policy_verify(self.latest,False,renewal=True),expected)
         with self.assertRaisesRegex(ValueError,'REVIEW_PARENT'):
@@ -370,14 +370,14 @@ class Sources(unittest.TestCase):
             before = path.read_bytes()
             path.write_bytes(before+b'\n')
             with self.subTest(path=path.name),self.assertRaises(ValueError):
-                reader.candidate()
+                reader._policy_candidate(renewal=True)
             if path.name=='operational_renewal.py':
                 with self.assertRaisesRegex(ValueError,'ACTIVATION_HASH'):
-                    reader.historical(path.name)
+                    reader._historical(path.name,True)
             path.write_bytes(before)
         (external/'shadow.py').touch()
         with self.assertRaisesRegex(ValueError,'POLICY_SET'):
-            reader.candidate()
+            reader._policy_candidate(renewal=True)
 
     def test_renewal_missing_pin_or_substituted_bytes(self):
         self.renewal()
@@ -388,7 +388,7 @@ class Sources(unittest.TestCase):
         del pins[name]
         reader.RENEWAL_OUTPUT.write_bytes(encode(dict(data,modules=pins)))
         with self.assertRaisesRegex(ValueError,'ACTIVATION_MANIFEST'):
-            reader.candidate()
+            reader._policy_candidate(renewal=True)
         raw = b'# substituted'
         (self.here/name).write_bytes(raw)
         pins[name] = r.digest(raw)
@@ -401,6 +401,115 @@ class Sources(unittest.TestCase):
         frozen = r._frozen_policy(prior,r._policy_pins())
         self.assertIn('operational_renewal.py',frozen)
         self.assertEqual(frozen['operational_renewal.py'],r._tree(r.HERE,r.ORIGINAL)['operational_renewal.py'])
+
+    def build_review(self):
+        external = self.renewal()
+        reader = self.reader
+        reader.RENEWAL_REVIEW = self.latest
+        reader.RENEWAL_SHA = r.digest(reader.RENEWAL_OUTPUT.read_bytes())
+        self.closed = str(uuid4())
+        for i in range(10):
+            self.add(i,self.closed)
+        reader.BUILD_BASE = self.git('rev-parse','HEAD')
+        reader.BUILD_OUTPUT = self.here/r.BUILD_OUTPUT.name
+        self.build_data = self.manifest(reader.BUILD_OUTPUT,reader.BUILD_BASE,r.BUILD_FILES)
+        self.build = self.commit()
+        self.git('update-ref',self.tracking,self.build)
+        return external
+
+    def verify_build(self,initial=True):
+        return self.reader._policy_verify(self.build,initial,renewal=True,build=True)
+
+    def test_build_direct_review_and_only_new_session_suffix(self):
+        self.build_review()
+        pins = (self.expected()['modules']|self.policy_data['modules']|
+                self.renewal_data['modules']|self.build_data['modules'])
+        expected = dict(base=self.reader.BUILD_BASE,modules=pins)
+        self.assertEqual(len(r.BUILD_FILES),11)
+        self.assertEqual(self.reader.candidate(),expected)
+        self.assertEqual(self.verify_build(),expected)
+        for name in r.BUILD_FILES:
+            self.assertEqual(r.digest(self.reader.compare(name)),pins[name])
+        for name in ('operational_renewal.py','connected_operator.py','supervised_native.py'):
+            self.assertEqual(self.reader.historical(name),b'{}')
+        sid = str(uuid4())
+        self.add(0,sid)
+        self.add(1,sid)
+        self.assertEqual(self.verify_build(False),expected)
+        with self.assertRaisesRegex(ValueError,'REVIEW_PARENT'):
+            self.verify_build()
+        self.add(2,sid,subset=1)
+        with self.assertRaisesRegex(ValueError,'RECORD_GROUP'):
+            self.verify_build(False)
+
+    def test_build_frozen_history_count_and_parent(self):
+        self.build_review()
+        reader = self.reader
+        base = reader.BUILD_BASE
+        for parents in (('-p',self.latest),('-p',base,'-p',self.latest),('-p',self.build)):
+            other = self.git('commit-tree',self.build+'^{tree}',*parents,'-m','Incorrect parents')
+            self.git('update-ref','HEAD',other)
+            self.git('update-ref',self.tracking,other)
+            with self.subTest(parents=parents),self.assertRaisesRegex(ValueError,'REVIEW_PARENT'):
+                reader._policy_verify(other,True,renewal=True,build=True)
+        reader.BUILD_BASE = self.git('rev-parse',base+'^')
+        reader.BUILD_OUTPUT.write_bytes(encode(dict(self.build_data,base=reader.BUILD_BASE)))
+        with self.assertRaisesRegex(ValueError,'RECORD_COUNT'):
+            reader.candidate()
+
+    def test_build_scope_excludes_closed_receipts_and_other_files(self):
+        self.build_review()
+        for path in (r.a.filename(self.closed,'RENEWAL','RESULT'),
+                     r.a.filename(self.closed,'BUILD','RESULT'),
+                     r.a.filename(str(uuid4()),'SESSION','REVIEW'),'unreviewed.py'):
+            (self.root/path).write_bytes(b'{}')
+            self.git('add',path)
+            other = self.git('commit-tree',self.git('write-tree'),'-p',self.reader.BUILD_BASE,
+                             '-m','Unexpected review content')
+            self.git('update-ref','HEAD',other)
+            self.git('update-ref',self.tracking,other)
+            with self.subTest(path=path),self.assertRaisesRegex(ValueError,'BUILD_SCOPE'):
+                self.reader._policy_verify(other,True,renewal=True,build=True)
+            self.git('restore','--source='+self.build,'--staged','--worktree',path)
+
+    def test_build_preserves_renewal_bytes_and_policy_sibling(self):
+        external = self.build_review()
+        reader = self.reader
+        for path in (reader.RENEWAL_OUTPUT,self.here/'operational_renewal.py',external/'policy_source.py',
+                     external/r.QUALIFICATION_TEST,self.here/'supervised_native.py',self.here/'build_policy.py'):
+            original = path.read_bytes()
+            path.write_bytes(original+b'\n')
+            with self.subTest(path=path.name),self.assertRaises(ValueError):
+                reader.candidate()
+            path.write_bytes(original)
+        (self.here/'build_policy.so').touch()
+        with self.assertRaisesRegex(ValueError,'POLICY_SET'):
+            reader.candidate()
+
+    def test_build_rejects_incomplete_or_rehashed_replacements(self):
+        self.build_review()
+        reader = self.reader
+        data = self.build_data
+        pins = data['modules'].copy()
+        name = 'build_policy.py'
+        del pins[name]
+        for changed in (pins,data['modules']|{'untouched.py':r.digest(b'{}')}):
+            reader.BUILD_OUTPUT.write_bytes(encode(dict(data,modules=changed)))
+            with self.assertRaisesRegex(ValueError,'ACTIVATION_MANIFEST'):
+                reader.candidate()
+        raw = b'# substituted'
+        (self.here/name).write_bytes(raw)
+        pins[name] = r.digest(raw)
+        reader.BUILD_OUTPUT.write_bytes(encode(dict(data,modules=pins)))
+        with self.assertRaisesRegex(ValueError,'REVIEW_BYTES'):
+            reader._policy_candidate(self.build,renewal=True,build=True)
+
+    def test_real_build_decision_ends_frozen_suffix(self):
+        self.assertEqual(r._suffix(r.HERE.parent,r.RENEWAL_REVIEW,r.BUILD_BASE,count=10),
+                         'A0E3F8686C12447A82EF05D249466C79')
+        self.assertEqual(sum(len(kinds) for _,kinds in GROUPS[:10]),24)
+        self.assertEqual(GROUPS[9][0],'BUILD')
+        self.assertNotIn('RESULT',GROUPS[9][1])
 
 
 if __name__=='__main__':

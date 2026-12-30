@@ -71,7 +71,9 @@ def check_sources(review):
         read(HERE.name+'/'+name)
     need(digest(s.OUTPUT.read_bytes())==SUPERVISED and
          s.OUTPUT.read_bytes()==a.prior.op.planner.encode(s.manifest()),'SUPERVISOR')
-    _policy_reader()
+    import build_policy
+    reader = _policy_reader()
+    need(build_policy.contract() == (reader.explanation, reader.policy_source), 'BUILD_POLICY_READER')
     inputs = a.load_inputs()
     # Confirm the receipt and expired predecessor before offering attendance.
     decision.predecessor(inputs[0],time.time_ns()//NS,())
@@ -400,7 +402,7 @@ def main(args):
         check_sources(review)
         # A fixed sentinel for the read-only unused-path check. Never create a session.
         History(FOCUSED,review,'00000000-0000-4000-8000-000000000000').verify()
-        print('Focused sources, last verified renewal, automatic policy reader and history verified. No session or live authority. HOLD.')
+        print('Focused sources, last verified renewal, automatic policy reader, Build policy reader and history verified. No session or live authority. HOLD.')
         return
     if len(args)==2 and args[0]=='--attend':
         return attended(args[1])

@@ -15,13 +15,18 @@ from operation_state import encode
 from review_controls import HERE, R11, digest, need
 import reviewed_sources as sources
 
-BASE = sources.RENEWAL_BASE
+# The terminal Build decision records no Build outcome or authority to resume.
+BASE = '1ce02a23b6e24f2730c566b5066ff86d45e8c1a1'
 SEED = '3a11c0b1836a5b39125045562d4b553a13c6efc3e90b3644c08b48ae3cff9488'
 # Review, last session commit, renewal completion, reviewed worker, expected input.
 _ANCHORS = (('7a1129481a1dc6f5e64a5e97401395fb52bce408',
              '87036bade58ef615908f09b3207d6f91576ca93e',
              '2e56090ce8ec86da155f81d3c2301a5a55a3bd82',
-             '46538ab8ccf0880de6aa1d7c4dce0d43943f746810ca80ee7736e141df179a06', SEED),)
+             '46538ab8ccf0880de6aa1d7c4dce0d43943f746810ca80ee7736e141df179a06', SEED),
+            ('917a6a084690c08b97a375704b73eec93d6b0e6a', BASE,
+             '0531f2a1f2eefb2d1aeed4b1cadb6201984465ab',
+             '9029492eecb6aa4662a789a69d63794a1718f28e9c9eb63ca7ba9f1f853b1880',
+             '1868d86f06364381dd5f337c15b3a4b2e9b72bc1018519ecff1ef76b6dda9793'))
 _STAGES = ('credential', 'renewal')
 _KINDS = ('decision', 'approval', 'response', 'result', 'purge')
 
@@ -154,11 +159,15 @@ def _verified():
     groups = _history()
     need(groups, 'RENEWAL_ANCHOR')
     seed = groups[0]['plans']['renewal']['forward']['expectedPredecessor']
-    row = _fold(seed, groups, int(sources._git(HERE.parent,'show','-s','--format=%ct',BASE)))
+    # The last commit precedes the end of the reservation. Replay to its
+    # published boundary only. The caller must still prove actual availability.
+    close = _seconds(groups[-1]['renewal']['approval']['reachableThrough'])
+    row = _fold(seed, groups, close)
     retired = frozenset(value for g in groups for value in (
         g['session']['session'], *g['session']['operations'].values()))
-    # Read the close time only after replay has verified the entire window.
-    return encode(row), retired, groups[-1]['renewal']['approval']['window']['attendedUntil']
+    need(close == groups[-1]['renewal']['approval']['window']['attendedUntil']
+         and len(retired) == 6*len(groups), 'RENEWAL_BOUNDARY')
+    return encode(row), retired, close
 
 
 def current(expected_predecessor):

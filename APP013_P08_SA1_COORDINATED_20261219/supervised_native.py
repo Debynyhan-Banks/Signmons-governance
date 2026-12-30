@@ -62,6 +62,9 @@ def run_external(task,mode,key):
         operation = None
         try:
             if mode=='forward':
+                # Bind only this forward instance, before creating any work files.
+                import build_policy
+                build_policy.bind(ports,transport)
                 check()
                 root.mkdir(mode=0o700)
             operation = build.Build(p,ports,root,mode=route)

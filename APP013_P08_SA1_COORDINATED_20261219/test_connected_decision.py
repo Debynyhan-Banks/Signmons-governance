@@ -283,6 +283,7 @@ class Decisions(unittest.TestCase):
              'complete visibility', 'unknowns', '45s', '15s'],
             ['40 CLI', '220 direct HTTPS', '2 cache reads', '0 SQL', *build['roles'].values(),
              'do not expire automatically', 'cannot cap the invoice', 'continuing costs', build['sourceCommit'],
+             'one fresh masked v3beta request (10s)', 'No policy retry', 'allow, deny and access boundary',
              'Reserve 90s', 'Both cleanup windows retain 360s', 'outcome unknown',
              *[a.stamp(O+n) for n in (3420,4530,6030,6390,6480,6840,6900)], 'sole attendance'],
         ]
@@ -309,8 +310,8 @@ class Decisions(unittest.TestCase):
         import renewal_history as history
         original = self.inputs[0]['renewal']['forward']['expectedPredecessor']
         prior = history.current(original)
-        self.assertEqual(prior['condition']['title'], 'IT1-R11-628b4118-303b-4622-adfb-30946e5bc4d5')
-        self.assertEqual(prior['condition']['expression'], "request.time < timestamp('2026-12-29T14:17:41Z')")
+        self.assertEqual(prior['condition']['title'], 'IT1-R11-f12b1729-e83f-40c9-89b8-d5f49a831561')
+        self.assertEqual(prior['condition']['expression'], "request.time < timestamp('2026-12-29T18:20:23Z')")
         intent = self.intent(1)
         shown = intent['preview']
         text = d.describe(shown)
