@@ -1,5 +1,37 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 29, 2026 · P08 / SA1 failed push log and cleanup timing
+
+**Result** Local tests reproduced removal of registry write access during an active Build. The actual Docker push error remains unknown. The [failed Build](https://console.cloud.google.com/cloud-build/builds/30fc0173-0f5e-470f-8133-0e446044b521?project=signmons) has no image ready for adoption. The earlier inspection at `86bd69a` and `a3837f9` remains the source for the cloud history, missing tag and policy observations.
+
+### One authorized log read
+
+Debynyhan Banks answered “yes proceed” to one read-only inspection of the failed push log. That decision is consumed. The lead checked both focused revisions, the original ten session commits, the operator sources, the 1,330 SDK file hashes, the project and the existing Signmons sign-in. One normal SDK sign-in lookup allowed internal refresh and cache maintenance. The selected configuration was unchanged.
+
+- On December 29 at 9:27:40–9:27:41 p.m. Eastern (December 30, 02:27:40–02:27:41 UTC), one [Cloud Logging query](https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/entries/list) covered only the Signmons Cloud Build log for `30fc0173-0f5e-470f-8133-0e446044b521`, from 8:42:14 p.m. through just before 8:46:28 p.m. Eastern. It filtered for the second step, push and related error terms.
+- HTTP 200. One matching entry and no next-page token. The in-memory filter retained no event with an attributable error category or timestamp. It discarded the raw entry. This leaves the original message and push time unknown. A denial, a different error or a missed match cannot be distinguished. No second query, broader log access, policy recheck, new Build, spending reset or cloud change.
+- The retained handoff already contained repository removal and absence markers at 8:42:22 p.m. Eastern. Google reported Build completion at 8:46:25 p.m. The 243-second gap compares the handoff and Build finish times. Neither gives the exact time the registry enforced a change or refused the push.
+
+### Reproduction with synthetic data
+
+The lead used the pinned `0a1e626` backend source, `test_release.BuildTests`, disposable proof ports and simulated time. The test held the remote status at `WORKING` for 251 simulated seconds, then returned success or failure. It exercised the real `Build.run()` and independent `closeout()` logic with fake submission, status and lookup responses. No live callbacks. No SDK or provider access during the reproduction.
+
+| Simulated response | Registry write access removed | Calls before and through independent cleanup | Result |
+| --- | --- | --- | --- |
+| Recognized, then success | After success at +254.086 s | 91 / 100 | `BUILT` |
+| Recognized, then failure | After failure at +254.086 s | 89 / 98 | `BUILD_UNCONFIRMED` |
+| Extra empty `options.pool` | Still working at +0 s | 57 / 66 | `BUILD_UNCONFIRMED` |
+| Extra `artifacts.images` matching the expected image | Still working at +0 s | 57 / 66 | `BUILD_UNCONFIRMED` |
+| Both additional fields | Still working at +0 s | 57 / 66 | `BUILD_UNCONFIRMED` |
+
+The simulated clock charged no time for fake network calls. Each case submitted once, issued no cancellation and removed the three simulated grants. Both controls polled 34 times. Each unrecognized case had no retained Build ID, two lookups and zero polls, matching the observed reservation counts. The independent tester repeated four cases and confirmed that each unrecognized response led to repository removal at call 49 without observing a terminal state. Two other reviewers checked the evidence limits and repair scope.
+
+The worker in `build.py` checks response identity before saving a Build ID during submission and reconciliation. If neither check succeeds, the worker reports the provider outcome as unknown and moves to cleanup. The later history did contain the extra pool key and nonempty artifacts, but their nested values and the original submission response were not retained. The tests establish a possible failure path. They do not establish which response the worker received or why the live push exited 1.
+
+**Next engineering decision** Address response recognition and cleanup together within the existing ownership checks and deadlines. Test a known running Build through a terminal observation and keep a bounded cleanup path for unknown outcomes. Preserve rejection of foreign work, the two cleanup budgets, handoff reserve, independent readback and purge. Do not accept arbitrary metadata, extend grants or repeat the Build on the strength of this diagnosis. No new session or further read is authorized.
+
+**Review offline** Compare `git diff 86bd69a HEAD -- APP013_3A_PAYMENT_SECTION_CARD_20261020.md` at the published handoff and `git diff --stat a3837f9 HEAD` on the paired backend branch. The six governance documents and two backend handoffs record this finding only. All 24 original session records remain unchanged. Frozen baseline, paired consistency, 32 governance tests, backend baseline, architecture and whitespace checks passed. No product code, UI or schema changed. Browser and database QA do not apply. The passed controls and reproductions grant no release or payment acceptance. Section 3A open, AUTH_OUTCOME_UNKNOWN, 4/8 walkthrough milestones accepted. Overall MVP percentage and ETA unknown. No scope deviation.
+
 ## December 29, 2026 · P08 / SA1 Cloud Build and registry inspection
 
 **Outcome** Google ran [Build `30fc0173-0f5e-470f-8133-0e446044b521`](https://console.cloud.google.com/cloud-build/builds/30fc0173-0f5e-470f-8133-0e446044b521?project=signmons). Docker built the image, then the push to Artifact Registry exited 1. The matching registry tag was absent. Keep 3A open and release disabled. No usable image digest or signed completion group.
