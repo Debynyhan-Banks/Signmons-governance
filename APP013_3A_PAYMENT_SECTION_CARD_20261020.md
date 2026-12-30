@@ -1,5 +1,44 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## December 30, 2026 · P08 / SA1 attended Build stopped without a completion group
+
+**Outcome** The owner completed the Terminal prompts. The operator stopped after the Build decision. The credential check, conditional renewal, qualification and automatic policy check have verified completion records. The Build has no authenticated completion, independent result or purge record in Git. There is no Build completion in the local evidence outbox. No image can be adopted from this session.
+
+**Authority** Debynyhan Banks requested “Start setup.” The program recorded the session and five one-use decisions against governance `d1a0351` paired with backend `b025e0a`. The single-choice preview remained offline. The [Build approval](APP013_P08_SA1_8041DEE200A84424A92D77A59E0F5805_BUILD_APPROVAL.json) covered one attempt with a USD 1 allowance. The allowance cannot cap actual charges. The conditional renewal reached its recorded expiry at 9:17:58 a.m. and attendance ended at 9:21:58 a.m. Eastern. Expiry alone cannot establish that policy entries were removed. All decisions are consumed.
+
+### What the records establish
+
+Times below are Eastern on December 30, 2026. The lead and an independent reviewer checked the ten original commits, their order and 24 public records. The lead verified the 34 source bindings, matched the local inventories and checked the receipts against the reviewed plan. Separate reviewers checked the cleanup path and publication procedure. The key belonged to the operator process and did not survive its exit.
+
+| Evidence | Finding |
+| --- | --- |
+| `147edb3`, `24ed3af`, `20cdcc4` | Credential coverage verified at 7:22:24 a.m. after setup. Local purge recorded at 7:23:06. |
+| `6146ac3`, `8f2523f` | One conditional binding replacement verified at 7:34:31. No role write. Local purge recorded at 7:34:40. |
+| `ee65903`, `e3a1fc8` | Prerequisites qualified at 7:41:20. Local purge recorded at 7:41:53. |
+| `7559bfc`, `1f3a197` | Automatic policy result verified at 7:42:30. |
+| `b17d73e` | Build decision received at 8:12:31. Entry allowed from 8:18:58 until just before 8:19:58. Local forward claim at 8:19:27. |
+| Private handoff metadata | Initial inventory at 8:27:03. Independent claim at 8:27:17, about 14.5 seconds later. Purge inventory at 8:38:59 and purge claim at 8:39:12. The work directory was absent on inspection. The retained local markers remain in place. |
+
+### What failed to verify
+
+The first inventory contains 57 call reservations. The second preserved the first and added nine. The recorded hashes matched the operation, reviewed plan and expected inputs for reservations 1–40 and 44–66. Slots 41–43 require the actual object generation to verify the two source checks and submission. The operation reserved searches at 44 and 61. The remaining cleanup slots match policy reads, removal attempts, quota checks and the independent owner checks. There is no status poll or registry digest lookup in that sequence. Reservations precede dispatch. They cannot establish a returned response.
+
+The initial inventory includes cleanup checks, removal attempts and absence markers for the project, bucket and repository. The handoff did not exhaust the 90-second reserve. All five supervision markers are present. The process key and original result bodies are unavailable, so these checks cannot authenticate cleanup or a Build outcome. Preserve the markers. Never reconstruct a final group, reset the allowance or retry this session.
+
+The prior attempt at `8d3c8d6` had the same lookup pattern. Google confirmed that earlier push failed, and its exact error remained unknown. The repair at `ac4fb61` and the offline preview at `d1a0351` did not produce live evidence. This attended run now shows that the same local stop can still occur. An unrecognized response, an unavailable lookup and a failed provider operation remain distinguishable only with additional evidence. Do not assume this Build failed for the same reason.
+
+### Next decision and review
+
+The lead requested one separate read-only inspection of this attempt for Debynyhan Banks’s decision. Match the exact tag `sa1-5b6445ab4fa14d859a3d03923a0ae503`, source generation, Build fields and step outcomes, registry image, direct access bindings and, only for a failed push, the error category and time. No provider request during this local review. No retry or new spending authority. A later observation is separate from the stopped session.
+
+1. Run `git log --reverse --oneline d1a0351..b17d73e` in the focused governance checkout. Expect ten commits ending with the Build decision.
+2. Run `git diff --name-status d1a0351 b17d73e`. Expect exactly 24 additions for session `8041dee2-00a8-4424-a92d-77a59e0f5805`. Compare the [qualification receipt](APP013_P08_SA1_8041DEE200A84424A92D77A59E0F5805_BUILD_QUALIFY_RECEIPT.json) and [policy result](APP013_P08_SA1_8041DEE200A84424A92D77A59E0F5805_POLICY_RESULT.json) to the linked approval.
+3. The following governance commit updates this card, pointer, board, handoff, ticket and execution contract. The backend changes only its board and handoff. Preserve every original receipt. Correction of this report requires a separate documentation change.
+
+**Validation** Read-only replay of the committed decisions and prior completions passed. Frozen baselines, paired documentation, all 32 governance tests, architecture and whitespace checks passed. Evidence and documents only. No runtime, UI or schema changes warrant a new application build, lint, database or browser exercise.
+
+**Acceptance** The first missing evidence remains a diagnostic Build with matching source, registry digest and verified cleanup. Staging, a correlated authenticated read and signed Sandbox payment on the same admitted job remain open. AUTH_OUTCOME_UNKNOWN. Release disabled. Walkthrough 4/8 accepted. Overall MVP percentage and ETA unknown. No scope deviation.
+
 ## December 30, 2026 · P08 / SA1 one conditional session
 
 **Local implementation and verification ready for review.** Debynyhan Banks replied “proceed” to the proposed consolidation of one bounded session with automatic checks, cleanup and reporting. The simulation validates the evidence needed to enter each stage. The live entry still needs the owner present for 122 minutes and five separate decisions. No live response, approval, session, grant, Build or spending was created.
