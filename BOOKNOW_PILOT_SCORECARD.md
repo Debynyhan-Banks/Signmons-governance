@@ -4,6 +4,8 @@
 
 The approved design requires [phone verification for each service rule](TICKETS/APP-035.md#per-service-booking-rules). [BookNow will store bookings](TICKETS/APP-035.md#calendar-decision-and-implementation-estimate) and use Google Calendar for instant scheduling. On January 1, 2027, the owner accepted the [local preview](GLOBAL_EXECUTION_POINTER.md#global-execution-pointer) and [Sprint 1](TICKETS/APP-035.md#sprint-1-review). All three Sprint 1 tasks were verified locally, bringing the total to 3 of 30 planned checks. The sample request reserved no time. Sprint 2 and external work remain on hold. Release is disabled. No live pilot or study results are recorded.
 
+**January 1, 2027 · Pricing decision.** The owner approved the [BookNow subscription terms](PRICING_AND_FEES_POLICY.md#booknow-subscription-terms) for post-pilot planning. Monthly, six-month and annual options have separate prices. The [decision](TICKETS/APP-035.md#booknow-subscription-terms) keeps the pilot free. Booking and messaging limits await evidence. No paid offer is active.
+
 ## Acquisition strategy to test
 
 Start with a small HVAC office that wants to capture one type of after-hours visit without replacing dispatch. Test whether a clearly priced, branded service earns a kept visit while protecting crew time. Keep a phone option visible. A link source identifies where a visitor arrived. It cannot show that the visit would otherwise have been lost.
@@ -61,7 +63,15 @@ Stop either study on duplicates, false confirmations, wrong amounts, lost capaci
 
 Simulate the [messaging limits](BOOKNOW_MESSAGING_LIMITS.md) with fictional companies. Check that only the affected office sees alerts at 75% and 90% of its outgoing SMS segment allowance. At 100%, pause optional texts and test permitted email or office follow-up. Preserve bookings and required phone verification.
 
-The owner set a **60% minimum gross margin** for BookNow. Test each proposed paid plan at full allowance. Direct costs must stay within 40% of subscription revenue after discounts, credits and refunds. As a conservative check, compare each upgrade’s added direct costs with 40% of its added revenue. If costs are unknown or revenue is zero or negative, mark the result inconclusive.
+The owner set a **60% minimum gross margin** for BookNow. Test each plan at full proposed usage for each term. Direct costs must stay within 40% of subscription revenue after discounts, credits and refunds for the entire term. Compare each same-term upgrade’s added direct costs with 40% of its added revenue. If costs are unknown or revenue is zero or negative, mark the result inconclusive.
+
+| What to measure for each company and month | How to evaluate a future offer |
+| --- | --- |
+| Bookings, attempts, successful phone checks, emails, outgoing and incoming segments | Compare observed demand and peak months with the [50 and 100 booking examples](BOOKNOW_MESSAGING_LIMITS.md#prepaid-terms-and-upgrades). Check costs even for attempts that never become bookings. |
+| Support minutes, hosting, monthly number and campaign fees, registration and other direct costs | Model one payment for the whole term and all months of service. Count each expense once. Retest a higher campaign fee and extra support separately. |
+| Cost and usage before and after a proposed upgrade | Check all nine plan prices and six adjacent upgrades on the Terms sheet of the [cost model](outputs/01a15885-a473-75f0-8d48-1f5b6bd94994/BookNow-Messaging-Margins.xlsx). A plan can meet 60% while its upgrade falls short. |
+
+**Example to investigate.** At 100 bookings per month, annual Basic projects 54.6% gross margin. Annual Plus projects 60.7%, but the step from annual Basic at 50 bookings to annual Plus at 100 projects 57.7%. Keep limits open until measured use supports both checks. A shortfall requires review before sale and never triggers an automatic upgrade or overage charge.
 
 If separately authorized, compare each company’s estimated spend with provider invoices for verification attempts, SMS in both directions, email and fixed fees. A free pilot can establish usage and cost only. Report paid margins as estimates. These checks change no pilot criteria and authorize no pricing, sends or charges.
 

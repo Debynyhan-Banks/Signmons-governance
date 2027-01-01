@@ -16,6 +16,12 @@ A generated intent is stable per browser tab until a new booking. One immutable 
 
 The [post-pilot professional setup decision](PRICING_AND_FEES_POLICY.md#booknow-professional-setup) is inactive. It creates no plan, entitlement, setup charge or invoice field. A setup checklist or test booking never proves agreement to purchase a service. The [commercial verification rules](#commercial-verification-rules) remain in force.
 
+## BookNow subscription terms
+
+**BookNow v1 · January 1, 2027 · Inactive.** The [approved price table](PRICING_AND_FEES_POLICY.md#booknow-subscription-terms) governs planning for [APP-035](TICKETS/APP-035.md#booknow-subscription-terms). For each plan the six-month and annual totals represent one upfront payment for the full term. Monthly equivalents are for display. A default annual view cannot establish consent to subscribe.
+
+The free pilot creates no subscription, price ID, usage entitlement, payment or renewal. Booking and messaging limits remain unapproved. Existing billing contracts and verification rules stay unchanged. Revisit implementation only after the [authorized live pilot launch](TICKETS/APP-035.md#stripe-after-pilot-launch) and separate approval.
+
 ## Current: R07 owner-approved — R08 private setup next
 
 Owner said "i reviewed and approved proceed" after reviewing the linked consolidated packet and role addendum. R07 adoption in APP013_P06_R06_REVIEW_PACKET.md binds backend3ee0d07/governancef80db1b, exact role SQL, five purpose resources, additive permissions, restricted USD99 profile/policy, fixed child/category/address-account and disabled-release targets. Approved operating envelope USD2.70 plus up to USD0.30/month retained-secret exposure; prior holds remain. This is actual owner approval, not self-approval or a changed requirement.

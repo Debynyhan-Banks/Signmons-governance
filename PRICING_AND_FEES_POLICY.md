@@ -28,7 +28,7 @@ Rules:
 
 ## Annual Pricing Policy
 
-- Annual plans target `15%-20%` effective discount vs monthly.
+- Annual plans target `15%-20%` effective discount vs monthly. The [BookNow v1 terms](#booknow-subscription-terms) have a separate approved schedule.
 - Annual policy values must be versioned in governed pricing contracts.
 
 ## Subscription-Only Policy
@@ -40,6 +40,22 @@ Rules:
 - Spam, silent calls, blocked traffic, duplicates, and approved tests are excluded from operational usage measurements.
 - Before general availability, telephony, transcription, model, messaging, and support costs must be measured by plan so subscription margins remain viable.
 - Feature differences belong in the governed tier package. The MVP does not use separately priced add-ons to recreate a complex fee model.
+
+## BookNow subscription terms
+
+**BookNow v1 · January 1, 2027 · Approved for planning only.** [APP-035](TICKETS/APP-035.md#booknow-subscription-terms) records the owner's decision for standalone BookNow. Prices are in USD per business. The pilot is free. These terms are inactive and leave CallDesk prices unchanged.
+
+| Plan | Month to month | Six months prepaid | Annual prepaid |
+| --- | ---: | ---: | ---: |
+| Basic | $50 | $240 ($40/month) | $420 ($35/month) |
+| Plus | $109 | $594 ($99/month) | $1,068 ($89/month) |
+| Higher volume | $169 | $894 ($149/month) | $1,668 ($139/month) |
+
+Show annual pricing by default alongside both alternatives. Display the full amount due upfront and the term with each monthly equivalent. For example, the $35 Basic rate requires a $420 annual payment. Month-to-month service allows cancellation at any time. Self-service setup stays free. The [optional $149 professional setup](#booknow-professional-setup) is separate and never preselected.
+
+The annual savings against twelve monthly payments are 30% for Basic, 18.3% for Plus and 17.8% for Higher volume. Basic is the approved exception to the usual annual discount target. Use the table totals without an additional discount.
+
+Before offering paid subscriptions, measure pilot costs and approve usage limits. Verify at least 60% gross margin for every plan and term and check each upgrade's incremental margin against the same floor. Keep [billing inactive](DATA_CONTRACTS.md#booknow-subscription-terms) pending separate post-pilot approval.
 
 ## BookNow professional setup
 
