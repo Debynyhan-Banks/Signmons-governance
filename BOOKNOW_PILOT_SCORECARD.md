@@ -50,4 +50,6 @@ Stop either study on duplicates, false confirmations, wrong amounts, lost capaci
 
 Simulate the [messaging limits](BOOKNOW_MESSAGING_LIMITS.md) with fictional companies. Check that only the affected office sees alerts at 75% and 90% of its outgoing SMS segment allowance. At 100%, pause optional texts and test permitted email or office follow-up. Preserve bookings and required phone verification.
 
-If separately authorized, compare each company’s estimated spend with provider invoices for verification attempts, SMS in both directions, email and fixed fees. Keep unresolved costs visible. This proposal changes no pilot criteria and authorizes no sends or customer charges.
+The owner set a **60% minimum gross margin** for BookNow. Test each proposed paid plan at full allowance. Direct costs must stay within 40% of subscription revenue after discounts, credits and refunds. As a conservative check, compare each upgrade’s added direct costs with 40% of its added revenue. If costs are unknown or revenue is zero or negative, mark the result inconclusive.
+
+If separately authorized, compare each company’s estimated spend with provider invoices for verification attempts, SMS in both directions, email and fixed fees. A free pilot can establish usage and cost only. Report paid margins as estimates. These checks change no pilot criteria and authorize no pricing, sends or charges.
