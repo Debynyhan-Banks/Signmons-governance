@@ -1,5 +1,16 @@
 # Data Contracts
 
+## BookNow shared capacity
+
+[T09](TICKETS/APP-035.md#sprint-3--shared-capacity) adds a single fictional Cedar & Air crew on SCR-BN-006. The office demonstration owns two independent days. Its Tuesday state also feeds the [homeowner demo's read-only check](#booknow-sample-openings). Private service approvals, other companies, the earlier standalone request and booking previews and external calendars are independent.
+
+- The setup server supplies Cedar's active sample owner or admin context on page and API calls. Only `/capacity-demo/cedar-air` and `/api/capacity-demo/cedar-air/{scenario}` participate. Scenario is `overlap` or `limit`. Use loopback, no-store and the setup server's origin and JSON checks. All times, durations, limits, crew assignment and sources come from the server.
+- GET returns `scenario`, `epoch` (identifier for this sample day since reset), `revision`, booleans `paused` and `blocked`, `winner` (null, first or second) and two `choices`. Each choice has `id`, `source`, UTC ISO `start` and on-site `end`, and a reason for unavailability or null. The winner uses its own time. Show its status separately from why the other choice is unavailable.
+- POST a claim with exactly `action` set to `claim`, `choice` set to `first` or `second`, and `epoch`. Under a SQLite write transaction, load the latest day, recheck every candidate against the scheduling rules and save the winning capacity once. A claim cannot rely on a previous read. A phone visit respects occupied and protected time, but the online pause and cap apply only to online work. Include travel when checking overlap. Pending requests do not hold time.
+- POST an office change with exactly `action` (`pause`, `resume`, `block`, `unblock` or `reset`), `epoch` and the last observed nonnegative integer `revision`. An effective change advances the revision. Reset restores the chosen fictional day, rotates its epoch and restarts the revision at zero. Never remove the original visit. Reject a new block overlapping existing work or travel. Pausing preserves earlier claims.
+- GET returns the snapshot directly. A valid POST returns `code` and the current `state`. Success is 200 `CLAIMED` or `UPDATED`. Conflict is 409 `OCCUPIED`, `LIMIT`, `PAUSED`, `BLOCKED`, `CONFLICT` or `STALE`. Unknown writes require a fresh read before another action. Never silently retry. Malformed actions return 400, unauthorized or unknown scope 403 or 404, wrong methods 405 and storage failures 503. Responses contain no customer details or calendar identifiers.
+- The running preview keeps the two days in an isolated in-memory database until the server stops. Concurrency tests use disposable local files for independent connections. There is no public claim endpoint, production storage, appointment, customer submission, verification step, event or payment.
+
 ## BookNow sample openings
 
 [T08](TICKETS/APP-035.md#sprint-3--calculate-openings) extends SCR-BN-005 on the same private loopback server. It never calls a calendar or creates a reservation. The data represents one synthetic service day.

@@ -86,9 +86,18 @@ The [T08 preview](DATA_CONTRACTS.md#booknow-sample-openings) uses Cedar & Air’
 | 9:30–11 a.m. | Diagnostic on site through 10:30. Travel and wrap-up through 11. | One sample start at 9:30 a.m. |
 | 11 a.m.–noon | Protected for dispatch | Unavailable online |
 
-**One opening remains.** The online limit is a ceiling. A replacement request leaves the opening available. The remaining scenarios are future booking checks. A confirmed diagnostic at 9:30 should close it for both online and office bookings. If dispatch books it first, offer the customer a new time without losing their details. If a cancellation is verified, recalculate against all remaining limits before reopening. A reminder that goes unanswered can flag a visit for follow-up. It cannot cancel the visit.
+**One opening remains on a fresh sample day.** The online limit is a ceiling. A pending estimate request consumes no time or online allowance. The demo below tests shared time. The following checks still need a confirmed booking. A confirmed diagnostic at 9:30 should close it for both online and office bookings. If dispatch books it first, offer the customer a new time without losing their details. If a cancellation is verified, recalculate against all remaining limits before reopening. A reminder that goes unanswered can flag a visit for follow-up. It cannot cancel the visit.
 
-Test the daily limit separately on a day with two free windows. With a limit of one, the first online booking must close online availability for that day. Never count a pending estimate against the limit.
+## Check shared capacity
+
+Open the [office demo](http://127.0.0.1:4189/capacity-demo/cedar-air). These fictional days use the Eastern time zone. Try **Run both** on each day. A new check of the homeowner demo reads Tuesday's latest state. The saved private office remains independent.
+
+| Day | Two proposed visits | What the office should see |
+| --- | --- | --- |
+| Overlapping visits · Tuesday, January 5 | Online diagnostic 9:30–10:30 a.m. and phone visit 10–10:30 a.m. Each needs 30 minutes for travel. | A single visit takes the time. The other no longer fits. A conflicting block leaves the winner in place. |
+| Daily limit · Wednesday, January 6 | Online diagnostics at 9:30 a.m. and noon. Both fit around the protected hour, with travel. | One takes the day's online allowance. The other stays unavailable even though its time is still unassigned. |
+
+Try **Pause online** before either visit. A phone visit can still use free time. Pausing after a visit preserves it. On a fresh day **Block time** protects 10–10:30 a.m. and **Unblock time** releases that block. **Reset sample** clears only changes to that demo day. No actual appointment is created.
 
 ## Returning to the dashboard
 

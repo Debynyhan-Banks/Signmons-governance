@@ -6,6 +6,14 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Explaining office capacity
+
+January 1, 2027 · [T09](TICKETS/APP-035.md#sprint-3--shared-capacity) · Office design and test criteria
+
+[W3C button guidance](https://www.w3.org/WAI/ARIA/apg/patterns/button/) informs the two fixed day selectors, which expose their pressed state. Pause and resume describe the next action. Following the [status feedback guidance](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html), the office sees a result in text alongside the crew schedule. Distinguish a time conflict from an exhausted daily allowance, an office block and an uncertain response. A missing reply calls for a fresh read. No automatic retry.
+
+**Promise to test.** Let dispatch see why a second visit cannot fit while keeping the original work visible. In a future usability session, ask a dispatcher to explain why Wednesday's empty time cannot be sold online, pause online activity without removing a phone visit and recover from a missing reply. Revise the labels if the participant confuses a limit with occupied time or believes a pause cancels work. This is a proposed test. No user study or live capacity guarantee.
+
 ## Showing a sample opening
 
 January 1, 2027 · [T08](TICKETS/APP-035.md#sprint-3--calculate-openings) · Local design and test criteria
