@@ -4,6 +4,25 @@
 
 The owner approved the [three subscription terms](PRICING_AND_FEES_POLICY.md#booknow-subscription-terms) for post-pilot planning on January 1. The [decision](TICKETS/APP-035.md#booknow-subscription-terms) leaves booking limits, text allowances and controls open for pilot validation. The [pilot](TICKETS/APP-035.md#stripe-after-pilot-launch) is free. No live sends, payments or new release requirements follow from this decision.
 
+## Basic first and managed messaging
+
+January 1, 2027 · [Owner decision](TICKETS/APP-035.md#sprint-5--test-reminder-changes) · Product direction only
+
+Debynyhan Banks approved launching Basic first and preparing Plus in parallel. The assisted pilot remains free. The approved subscription terms remain unchanged. Retest allowances, verification costs, registration costs and the 60% gross margin floor before selling. No provider was configured and no message was sent.
+
+| Area | Basic | Plus |
+| --- | --- | --- |
+| Phone verification | Signmons plans to use Twilio Verify solely for verification codes | Same, separate from optional text reminders |
+| Service updates | Email confirmations, reminders and changes with appropriate permission | Email plus optional appointment texts once approved for the business |
+| US local-number texting | No appointment texts and no business campaign prerequisite for verification-only use of Verify | Signmons manages the business registration, sending number and approved appointment messaging use case before enabling texts |
+| Scheduling | Business authorizes its Google Calendar for instant booking. Request-only services may operate without it. | Same |
+
+**Onboarding design.** Signmons manages the provider accounts. A contractor supplies accurate business details and any required attestations. Plan a Twilio subaccount per texting business with its own business profile, registered brand, appointment campaign and sender. Keep the business’s settings, consent, usage and costs isolated. No individual Twilio or email provider login should be needed for the office or homeowner. Approval for one business cannot enable another business. Follow [Twilio’s software vendor onboarding guide](https://www.twilio.com/docs/messaging/compliance/a2p-10dlc/onboarding-isv) and [verification guidance](https://www.twilio.com/docs/messaging/compliance/a2p-10dlc). Recheck eligibility and provider terms before implementation. A code must never carry an appointment update.
+
+**Pilot decision.** Before real Basic use, verify the approved phone check, email delivery, permissions, opt-out behavior, failures and actual costs separately. Test the calendar connection for instant services. Keep Plus texts disabled until the relevant registration, customer consent, delivery and spending checks pass. Test both paths locally while approvals are outstanding. A Google Calendar connection is independent of the Google partnership process. [Calendar permission guidance](https://developers.google.com/workspace/calendar/api/auth) · [Google qualification](BOOKNOW_GOOGLE_QUALIFICATION.md).
+
+**Local example.** [T15](DATA_CONTRACTS.md#booknow-visit-reminders) compares scheduled reminders with fictional prior email permission. Texts start off. The 24-hour interval is a test choice. The [T13 phone example](DATA_CONTRACTS.md#booknow-contact-check) illustrates a Plus-style choice. Neither demonstration authorizes or implements live delivery, an actual provider account, subscription checks or a usage allowance.
+
 ## Proposed monthly limits per company
 
 Offer a fixed subscription with a visible allowance. For sustained excess usage, show the total price and effective date of a higher plan and obtain agreement before a change. Declining keeps the current plan. No automatic tier switch, extra text charge or negative balance. A per-segment bill or separate paid pack would require changing the [subscription policy](PRICING_AND_FEES_POLICY.md#subscription-only-policy), pricing contracts and checks first.

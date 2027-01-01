@@ -1,8 +1,14 @@
 # Global Execution Pointer
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S05-T14` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S05-T15` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
+
+**January 1, 2027 · T15 ready for review.** Debynyhan Banks said “I reviewed and approve list the remaining section that are left” after T14, then “i agree and approve” after the Basic-first recommendation. T14 accepted. Basic leads with email updates and separate phone verification. Prepare optional Plus texting in parallel. T15 verified reminder changes with fictional visits. Sprint 5 is 3/3 locally verified, awaiting owner review. The original BookNow plan has evidence for 15/30 tasks. The separate multi-trade extension is 3/3. APP-035 remains the sole Now ticket. CallDesk stays parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN. No scope deviation.
+
+[Backend `9ae8538`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/9ae85383baa290db8787cc616a22816dd94bcf53/evidence/APP-035/t15.md) · [APP-035](TICKETS/APP-035.md#sprint-5--test-reminder-changes) · [Planner](outputs/01a15885-a473-75f0-8d48-1f5b6bd94994/BookNow-Sprint-Planner.xlsx) · [Contract](DATA_CONTRACTS.md#booknow-visit-reminders) · [Basic and Plus](BOOKNOW_MESSAGING_LIMITS.md#basic-first-and-managed-messaging). Stop for Sprint 5 owner review before T16.
+
+**Earlier T14 checkpoint**
 
 **January 1, 2027 · T14 ready for review.** Debynyhan Banks said “i reviewed and approve proceed” after T13. T13 accepted. T14 verified a local office inbox. Two assigned requests and both approvals held zero slots. Only the customer who agreed while the crew was still free received a booking. Sprint 5 is 2/3 locally verified. The original BookNow plan is at 14/30 and the separate multi-trade extension is 3/3. APP-035 remains the sole Now ticket. CallDesk stays parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN. No scope deviation.
 

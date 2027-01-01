@@ -99,6 +99,14 @@ Open the [office demo](http://127.0.0.1:4189/capacity-demo/cedar-air). These fic
 
 Try **Pause online** before either visit. A phone visit can still use free time. Pausing after a visit preserves it. On a fresh day **Block time** protects 10–10:30 a.m. and **Unblock time** releases that block. **Reset sample** clears only changes to that demo day. No actual appointment is created.
 
+## Try visit reminders
+
+[Basic comes first](BOOKNOW_MESSAGING_LIMITS.md#basic-first-and-managed-messaging). Signmons plans to manage verification and email. Each contractor connects a Google Calendar for instant bookings. A business can select request-only service without one. For Plus, gather the business registration information and confirm provider approval before enabling optional US appointment texts. No contractor Twilio account is required by this design.
+
+**Review.** Open [Cedar & Air visit reminders](http://127.0.0.1:4189/reminder-demo/cedar-air). On **Basic**, select **Delivery failed** for email. Check that the office sees a follow-up and the visit stays booked. Switch to **Plus**. Check **Text me a reminder**, then **Save preferences** and **Simulate reschedule**. The old reminders should stop. Uncheck texts, save and choose **No reply** on the new email. Select **Refresh**. Expect the same booking reference, a follow-up and no active reminders. **New example** resets only the selected sample.
+
+The two fictional examples have separate booking references. Both use prior email permission and a sample 24-hour interval. The office controls simulate outcomes without delivery. A sample move changes only the reminder example. No one is contacted.
+
 ## Try the request inbox
 
 **Review.** Open the [Cedar & Air request inbox](http://127.0.0.1:4189/inbox-demo/cedar-air). Check Maya Chen’s January 20 reply deadline on both requests. Select **Approve request** for Alex and Sam. Neither has a reservation. On Alex’s card select **Review offer**. Check the January 21 visit from 9:30 to 10:45 a.m. Eastern and the $129 fee. As the sample customer, check the agreement and select **Confirm test visit**. Return to the inbox and reload. Expect one saved booking reference for Alex. Sam remains approved and needs another time.

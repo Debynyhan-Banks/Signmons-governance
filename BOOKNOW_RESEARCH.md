@@ -6,6 +6,14 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Visit reminder choices
+
+January 1, 2027 · [T15](TICKETS/APP-035.md#sprint-5--test-reminder-changes) · Customer and office experience
+
+**Promise to test.** “Choose how we remind you. Your visit stays booked if you don’t reply.” A verified phone number alone gives no reminder permission. Following [GOV.UK checkbox guidance](https://design-system.service.gov.uk/components/checkboxes/), show optional text reminders unchecked. Show a checked email box only as a previously saved sample choice. Basic has no text reminder option. A failed or unanswered reminder should make the office’s next action clear. Use explicit wording for both saved and uncertain changes following [W3C form feedback guidance](https://www.w3.org/WAI/tutorials/forms/notifications/).
+
+**Proposed test.** Ask a homeowner to stop reminder texts and keep email after a visit moves. Ask which reminders remain and whether their visit is secure. Ask a dispatcher to find the new time and explain the effect of a missed reply or failure. If anyone expects a text after verification alone, mistakes a stopped reminder for a canceled booking or expects the old time to be used, revise the labels and repeat. One reminder per allowed channel 24 hours before the visit is a reversible simulation choice. No data yet supports a specific cadence or reduced no-shows.
+
 ## Office approval and customer agreement
 
 January 1, 2027 · [T14](TICKETS/APP-035.md#sprint-5--route-office-requests) · Office and homeowner experience

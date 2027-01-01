@@ -1,5 +1,24 @@
 # Data Contracts
 
+## BookNow visit reminders
+
+[T15](TICKETS/APP-035.md#sprint-5--test-reminder-changes) uses SCR-BN-012 on loopback. Recheck the local Cedar owner or admin on each page and API call. This single reviewer can try both plans. These are isolated test examples, with no production subscription or role checks implied. Each has one fictional, already verified and booked 9:30–10:30 a.m. Eastern diagnostic. The customer has already allowed email. Phone verification never enables reminder texts.
+
+GET `/api/reminder-demo/cedar-air/{basic|plus}` returns `plan`, `reference`, `version`, `status` (BOOKED), UTC `start` and `end` with milliseconds, booleans `moved`, `email` and `text`, `reminders` and `followUp`. Each reminder has `channel`, `due` (24 hours before the visit) and `state` (SCHEDULED, STOPPED, FAILED or NO_REPLY). Each plan, channel and due time has at most one row. Basic has email only. Plus can opt in to texts. Both start with one email reminder and texts off.
+
+POST to the same path with exactly `action`, the current UUIDv4 `version` and the additional fields below. The server checks the version inside the write transaction, verifies the saved snapshot against the reminder rows and changes the version for each mutation. Return the complete updated example.
+
+| Action | Additional fields | Effect |
+| --- | --- | --- |
+| save | `email` and `text` booleans | Stop pending reminders for disabled channels. Basic rejects text opt-in. An explicit renewed choice can restore a stopped reminder for this time. Completed outcomes never requeue at that time. |
+| move | None | Simulate an already completed one-week move. Basic shifts January 12 to 19 and Plus January 26 to February 2, 2027. Retire pending reminders for the old time and schedule each permitted channel once. |
+| fail or noReply | `channel` (email or text) and exact UTC `due` | Record the outcome only on a current permitted scheduled reminder. Set office follow-up for this visit time. Neither outcome cancels a visit or schedules a retry. |
+| reset | None | Replace only the selected example, its history, reference and version. Stale tabs cannot edit its replacement. |
+
+Follow-up is FAILED if a current reminder failed, otherwise NO_REPLY for an unanswered one, otherwise NONE. Earlier outcomes stay in history after a move. A preference change cannot erase an outcome. The ignored `tmp/booknow-s05/reminder.sqlite` retains both examples across restarts. The reminder store cannot edit the booking ledger, the T13 preference or the T14 inbox. No destinations, timer, dispatch, charges, calendar edits or external clients. The sample change does not implement T22 rescheduling.
+
+Return 400 INVALID_REMINDER for bad inputs, 409 STALE for a mismatched version or inapplicable action and a generic 503 for inconsistent records. Use GET to reconcile an uncertain result. Never replay a write automatically.
+
 ## BookNow request inbox
 
 [T14](TICKETS/APP-035.md#sprint-5--route-office-requests) uses SCR-BN-011 on loopback. The local Cedar owner or admin context controls both views. It is rechecked on the page and each API request. The two synthetic requests assume a completed phone check and use the approved Cedar seasonal tune-up, revision 2, office review only. The server assigns Maya Chen and a January 20, 2027, 5 p.m. Eastern reply deadline for both Tuesday requests. This is a fixed next-business-day example with no general holiday rules. No caller-selected customer, contact, deadline, company or notification preferences.
