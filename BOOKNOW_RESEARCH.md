@@ -6,6 +6,22 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Intake and estimate requests
+
+January 1, 2027 · [T06.3](TICKETS/APP-035.md#sprint-21-trade-templates) · Desk research and a proposed test
+
+**Homeowner decision.** Before asking for details, explain what the visit costs, what is included and who will confirm the time. On an estimate the homeowner requests a visit, then decides separately whether to authorize the work. The private preview cannot take a request. The marketing hypothesis is that clear scope and a visible fee will help a homeowner decide whether to proceed and give the office better information for the first call. No conversion, lead quality or no-show improvement has been measured.
+
+| Evidence | Design choice | What would change it |
+| --- | --- | --- |
+| [Jobber’s online booking documentation](https://help.getjobber.com/en/articles/online-booking/) distinguishes assessments from job appointments. This shows a category convention. | Give the business a visit type per service. Use “Request an estimate visit” and explain the separate work quote. Require office review in this local version. | If a homeowner thinks a time or the job is confirmed, revise the promise and retest before enabling the action. |
+| [GOV.UK guidance on structuring forms](https://www.gov.uk/service-manual/design/form-structure) recommends identifying a use for each answer and asking only relevant questions. [Baymard’s checkout research](https://baymard.com/research-articles/checkout-flow-average-form-fields) links effort to field count in ecommerce. That is indirect evidence for home services. | Start with no questions. Offer two per template, including “Not sure” among the answers. Two is a design choice for testing. Avoid open text, uploads or personal information. | If an answer would never change preparation, remove the question. If dispatchers need a follow-up despite the choices, test revised options before adding another field. |
+| [W3C guidance on grouping controls](https://www.w3.org/WAI/tutorials/forms/grouping/) recommends naming related sets of form controls and exposing their relationships programmatically. | Group the visit choices, office questions and optional homeowner answers separately. Use visible labels. Show the office a sample summary. | A missing accessible name, ambiguous keyboard interaction or hidden answer after editing calls for a UI fix. Browser checks alone cannot establish usability. |
+
+**Two examples.** For a tree assessment, quantity helps estimate the scope of a walkthrough and location helps prepare a route around the property. For a pest inspection, the pest type and affected area guide the first inspection conversation. Either can be unknown. These are suggested prompts for review by contractors. They do not determine price, eligibility or duration.
+
+**How to evaluate.** In the [proposed field test](#proposed-field-test), show a paid tree estimate and a pay-at-visit pest inspection in alternating order. Before explaining the page, ask what the displayed fee covers, what is scheduled now and who takes the next step. Record each response separately. Ask the dispatcher what each selected answer would change. Compare accuracy, blank and uncertain responses, requests for help and abandonment for zero versus two questions. Treat a mistaken belief that work was booked as a reason to revise the copy. Recruit only with separate approval. No interview, analytics installation or outreach occurred here.
+
 ## What would make a contractor switch?
 
 [Jobber](https://help.getjobber.com/en/articles/online-booking/) supports both assessments and jobs through booking forms. [Housecall Pro](https://www.housecallpro.com/industries/hvac-software/online-booking/) promotes HVAC booking from available times across channels. These vendor descriptions establish feature overlap. Test whether a small office wants a standalone page for one service before asking it to change dispatch software. Ask which existing steps the page would remove and which it would duplicate.

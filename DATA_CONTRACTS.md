@@ -1,5 +1,14 @@
 # Data Contracts
 
+## BookNow intake and estimate visits
+
+[T06.3](TICKETS/APP-035.md#sprint-21-trade-templates) extends [the multiple service contract](#booknow-multiple-services) for private setup only. The server supplies the same sample office on the loopback route. Approval versions the settings. It never creates an appointment.
+
+- GET `/api/setup/{company}/catalog` returns `trades` and `questions`. Each template ID maps to two prompts with a versioned `id`, `label` and finite `options` including “Not sure”. Preserve approved wording and options under their existing IDs. A new version requires keeping the old definitions readable.
+- Each PUT draft must include `visitType` (`service` or `estimate`) and `questionIds`, zero to two distinct IDs from the selected template in catalog order. The server rejects missing, repeated, out-of-order and unrelated IDs. Service visits keep their existing rule choices. An estimate always uses office review (`C`) with no calendar owner. Drafts may lack a request contact. Approval requires `office`. The fee applies only to the estimate visit and can be zero. Work needs a separate quote.
+- Both fields follow the existing service revision and acknowledgement checks. Exact earlier saved shapes read as service visits with no questions, with no rewrite. Additional services retain the same isolation as the original. A malformed partial record is unavailable.
+- Only configuration belongs in the saved revision. The preview uses optional synthetic answers in page memory. Changing selection, changing a question or reloading clears them. There is no answer endpoint. Reject answer payloads. The sample summary does not transmit information to an office. Phone verification, live intake, requests, payment and scheduling are outside this check.
+
 ## BookNow multiple services
 
 [T06.2](TICKETS/APP-035.md#sprint-21-trade-templates) extends the same private, loopback-only SCR-BN-004. The earlier one-offer contract describes T06.1. Its company access, template requirements and approval rules continue to apply per service. No external data or account.
