@@ -1,6 +1,12 @@
 # Global Execution Pointer
 
-**Active checkpoint** `APP-013 / 3A / P08 / SA1` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+
+**January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
+
+**1A · Ready for owner review.** A local homeowner can choose an offer and arrival time, verify the fee and confirm one demo visit. The office can match the reference and simulated referral. Cancellation releases the slot. No real appointment, Google application, customer research session or release. Keep APP-035 Now. No scope deviation.
+
+**Previous CallDesk checkpoint, paused**
 
 **January 1, 2027 · Build history search corrected offline. External actions on hold.** See [section card and evidence](APP013_3A_PAYMENT_SECTION_CARD_20261020.md). The December 30 inspection is consumed. History returned HTTP 400 and the exact image tag returned 404. The temporary direct Build grants checked were absent. The expired owner condition remains on the service account. No provider acceptance of the corrected filter yet. Debynyhan Banks has the separate decision for one corrected search and a log read only on a confirmed push failure. No setup, Build, allowance or release authorized. AUTH_OUTCOME_UNKNOWN. Walkthrough 4/8 accepted, 3A open. No scope deviation.
 
@@ -7340,10 +7346,10 @@ Purpose: single cross-repo index of active work while keeping per-repo boards.
 
 ## Program queue
 
-- Program `Now`: `APP-013` (Twilio-backed notification center and transactional customer messaging)
-- Program phase: owner-approved CallDesk-first product execution; `FE-014` is paused, not cancelled
+- Program `Now`: `APP-035` (Signmons BookNow standalone booking)
+- BookNow first. APP-013 stays open and paused. FE-014 stays paused.
 - Sequencing: strict (`Now` -> `Done` before starting `Next`)
-- Approved Next: `APP-017` → `APP-018` → `APP-019` → `APP-015` → `APP-016` → `APP-033`. BE-001 residual proof is an APP-013 acceptance gate.
+- Approved Next: `APP-013` → `APP-017` → `APP-018` → `APP-019` → `APP-015` → `APP-016` → `APP-033`. BE-001 residual proof is an APP-013 acceptance gate.
 
 - Integrated pilot: SIGNMONS_INTELLIGENCE_SPEC.md and MVP_ACCEPTANCE_MATRIX.md; CALLDESK_MVP_PLAN.md retains component evidence and the fixed walkthrough. One approved business, English, online and supervised; commercial availability remains separate. Advance within approved Next only after full Now acceptance and synchronized board/pointer updates, retaining external-action gates.
 
@@ -7351,9 +7357,9 @@ Purpose: single cross-repo index of active work while keeping per-repo boards.
 
 | Repo | Active ticket | State |
 | --- | --- | --- |
-| Governance | APP-013 | See the active checkpoint above |
+| Governance | APP-035 | See the active checkpoint above |
 | Frontend marketing | FE-014 | Paused |
-| Backend | APP-013 | Follows the same checkpoint and hold |
+| Backend | APP-035 | Follows the same checkpoint and hold |
 
 ## Historical repo status from September 12, 2026
 

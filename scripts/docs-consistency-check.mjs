@@ -63,6 +63,9 @@ if (screenIds.size === 0) {
 
 const nowSection = board.match(/## Now([\s\S]*?)(?:\n## |$)/);
 const records = { 'governance handoff': handoff };
+if (/^- \[ \] APP-035\b/m.test(nowSection?.[1] ?? '')) {
+  records['BookNow ticket'] = mustRead('TICKETS/APP-035.md');
+}
 if (/^- \[ \] APP-013\b/m.test(nowSection?.[1] ?? '')) {
   records['APP-013 ticket'] = mustRead('TICKETS/APP-013.md');
   records['APP-013 contract'] = mustRead('APP013_REMAINING_EXECUTION_CONTRACT.md');

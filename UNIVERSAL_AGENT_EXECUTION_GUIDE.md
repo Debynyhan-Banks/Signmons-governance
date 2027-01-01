@@ -1,5 +1,7 @@
 # Universal Agent Execution Guide
 
+Use the product in the current global pointer. For BookNow, follow the standalone ticket and its research. Do not resume a paused CallDesk checkpoint from an older handoff.
+
 ## Starter prompt
 
 ```txt

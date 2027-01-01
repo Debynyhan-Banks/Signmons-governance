@@ -43,10 +43,19 @@ test('missing, duplicated, malformed or buried checkpoints cannot pass as histor
   }
 });
 test('all copies can agree with one another and still identify the wrong Now ticket', () => {
-  const stale = current.replace('APP-013', 'APP-017');
-  assert.match(alignmentErrors(stale, active.replace('APP-013', 'APP-017'), stale).join(), /ticket differs from Now/);
+  const stale = current.replace(sequence[0], 'APP-017');
+  assert.match(alignmentErrors(stale, active.replace(sequence[0], 'APP-017'), stale).join(), /ticket differs from Now/);
 });
 test('earlier dated evidence can remain below the current header', () => {
   const history = '\n\n## October 20\n\nAPP-013 / 3A / P07 was pending.';
   assert.deepEqual(alignmentErrors(current, active, current + history, { ticket: checkpoint() + history }), []);
+});
+
+test('BookNow precedes the full paused CallDesk sequence without closing any ticket', () => {
+  assert.deepEqual(sequence, ['APP-035', 'APP-013', 'APP-017', 'APP-018', 'APP-019', 'APP-015', 'APP-016', 'APP-033']);
+  const skipped = sequence.slice(2);
+  assert.match(alignmentErrors(board('APP-035', skipped), pointer(skipped, 'APP-035')).join(), /remaining dependency order/);
+  const bn = t => t.replace('3A / P08 / SA1', '1A / P01 / BOOKNOW');
+  assert.deepEqual(alignmentErrors(bn(current), bn(active), bn(current), {ticket: bn(checkpoint())}), []);
+  assert.match(alignmentErrors(bn(current), bn(active), bn(current), {ticket: checkpoint('APP-013')}).join(), /ticket differs/);
 });

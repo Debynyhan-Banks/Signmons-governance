@@ -1,5 +1,11 @@
 # System Of Record
 
+## January 1, 2027 · Standalone BookNow first
+
+**January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical.
+
+[APP-035](TICKETS/APP-035.md) is the sole Now ticket. Its 1A card and [data contract](DATA_CONTRACTS.md) govern the local customer journey. The approval changes product order only. It supersedes prior CallDesk-first and marketing-first sequencing. The frozen walkthrough and all previously approved CallDesk ticket dependencies stay intact. No simultaneous release work.
+
 ## Core commercial release amendment — October 20, 2026
 
 The owner-approved R1 boundary is the core commercial Revenue Integrity Dispatch journey defined in MVP_CORE_RELEASE_SCOPE_CHANGE_20261020.md. It supersedes earlier intelligence-pilot breadth as an R1 launch prerequisite only; safety, pricing and external-action boundaries remain unchanged. APP-013/3A remains Now and the Next order remains APP-017 -> APP-018 -> APP-019 -> APP-015 -> APP-016 -> APP-033. Each ticket requires full acceptance of its explicitly amended R1 criteria before promotion; no partial completion is implied. Deferred original requirements remain later-release work, not delivered capability. The historical 60-package and 13-row ledgers retain their evidence and counts; neither is silently relabeled a commercial R1 denominator. The original frozen anchor remains pinned with only the exact separately reviewed amendment applied. All older full-intelligence launch-prerequisite statements are superseded for R1 only by this recorded adoption.

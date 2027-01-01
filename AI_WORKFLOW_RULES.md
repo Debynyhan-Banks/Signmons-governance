@@ -1,5 +1,7 @@
 # AI Workflow Rules
 
+The current pointer and sole Now ticket determine the product. For BookNow, verify the research, booking terms, customer flow and office evidence. Keep provider review and commercial launch separate.
+
 ## Start with the approved product outcome
 
 Follow both `AGENTS.md` files and the precedence in `SYSTEM_OF_RECORD.md`. Compare the [pointer](GLOBAL_EXECUTION_POINTER.md), both `EXECUTION_BOARD.md` and `SESSION_HANDOFF.md` files, the Now ticket, current card, execution contract, relevant `DATA_CONTRACTS.md` and latest receipts. Resolve drift in the section, stage, substage, authority or evidence before assigning work. Preserve user changes and operational pins.

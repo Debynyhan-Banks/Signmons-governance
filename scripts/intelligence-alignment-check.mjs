@@ -1,4 +1,5 @@
-export const sequence = ['APP-013', 'APP-017', 'APP-018', 'APP-019', 'APP-015', 'APP-016', 'APP-033'];
+// APP-035 is the owner-approved BookNow insertion. Preserve the entire CallDesk suffix.
+export const sequence = ['APP-035', 'APP-013', 'APP-017', 'APP-018', 'APP-019', 'APP-015', 'APP-016', 'APP-033'];
 
 function tickets(board, section) {
   const body = board.match(new RegExp('## ' + section + '\\r?\\n([\\s\\S]*?)(?=\\n## |$)'))?.[1] ?? '';

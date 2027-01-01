@@ -1,5 +1,11 @@
 # Data Contracts
 
+## BookNow pilot · APP-035 1A
+
+Isolated loopback only. The route determines the merchant (`cedar-air`), and the demo uses a fictional household. Never accept a name, street, phone, raw referral token or payment information at the booking endpoint. Check only the synthetic five-digit service ZIP. Supported source labels are `website`, `google` and `direct` for simulated attribution only. Client-supplied source has no authority. Redact query data from logs. No tracker, messaging, provider, charge, production write or real appointment.
+
+A generated intent is stable per browser tab until a new booking. One immutable combination of service, ZIP and slot can create at most one synthetic booking per intent. A competing intent cannot reserve an occupied slot. Repeat submissions return the existing record. No confirmation on unknown outcome. Receipt reload and explicit status checks use a read-only lookup of the tab’s original intent. Never repeat the mutation on a status check, enumerate the office list from the customer view or substitute another receipt after restart. A missing record directs the reviewer to check the demo office view. Cancellation frees the slot without reactivating that intent. Server state lasts for the preview process. Session storage may hold only the synthetic draft, reference and normalized source in that tab. No cross-device or authenticated recovery is implied. The office view shares the local simulation only.
+
 ## Current: R07 owner-approved — R08 private setup next
 
 Owner said "i reviewed and approved proceed" after reviewing the linked consolidated packet and role addendum. R07 adoption in APP013_P06_R06_REVIEW_PACKET.md binds backend3ee0d07/governancef80db1b, exact role SQL, five purpose resources, additive permissions, restricted USD99 profile/policy, fixed child/category/address-account and disabled-release targets. Approved operating envelope USD2.70 plus up to USD0.30/month retained-secret exposure; prior holds remain. This is actual owner approval, not self-approval or a changed requirement.

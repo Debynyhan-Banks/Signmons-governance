@@ -1,5 +1,10 @@
 # Screen Inventory
 
+## BookNow pilot · local only
+
+- `SCR-BN-001` Homeowner booking and confirmation
+- `SCR-BN-002` Office booking list and source
+
 ## Public / Marketing
 
 - `SCR-PUB-001` Home

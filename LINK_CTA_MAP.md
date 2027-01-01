@@ -1,5 +1,9 @@
 # Link and CTA Map
 
+## BookNow pilot · local only
+
+Choose service, ZIP and arrival time → review → confirm or change selection → cancel or start over at `/book/cedar-air`. Open the office view at `/office/cedar-air` to inspect the synthetic record and source. No externally published CTA.
+
 Purpose: remove dead links and ambiguous CTA behavior.
 
 ## Public CTA Contract
