@@ -45,3 +45,9 @@ Before enrollment, agree on observation and follow-up windows, minimum volume an
 **Primary measure** Count kept visits per 100 eligible starts. Also report how many starts reach a valid booking, how many never submit, and how often the crew arrives to an absent customer. Review low confirmations alongside unavailable times and failed verification. Investigate frequent no-shows before changing payment terms. A request counts toward the booking measure only after it becomes a verified appointment. For open requests, track whether the promised callback happened on time.
 
 Stop either study on duplicates, false confirmations, wrong amounts, lost capacity or cross-business exposure. Correct and retest. Advance only with zero critical failures. Recommend expansion beyond five only if all five meet agreed thresholds. Treat insufficient evidence as inconclusive. No sales lift inferred.
+
+### Proposed messaging cost checks
+
+Simulate the [messaging limits](BOOKNOW_MESSAGING_LIMITS.md) with fictional companies. Check that only the affected office sees alerts at 75% and 90% of its outgoing SMS segment allowance. At 100%, pause optional texts and test permitted email or office follow-up. Preserve bookings and required phone verification.
+
+If separately authorized, compare each company’s estimated spend with provider invoices for verification attempts, SMS in both directions, email and fixed fees. Keep unresolved costs visible. This proposal changes no pilot criteria and authorizes no sends or customer charges.
