@@ -1,13 +1,14 @@
-"""Independent wire examples. Never import a worker, request builder or credential source."""
+"""Independent wire examples. Never import a worker or credential source."""
 from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
 import sys
 import unittest
 from unittest.mock import patch
+from urllib.parse import parse_qsl, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cloud_build_observation import observe, select_build
+from cloud_build_observation import history_query, observe, select_build
 
 OP = '5b6445ab-4fa1-4d85-9a3d-03923a0ae503'
 BUILDER = 'gcr.io/cloud-builders/docker@sha256:0141d23845dcca94e67dad1edc3dab4feed7f880e55d10e5acf93545c5889fb0'
@@ -40,6 +41,32 @@ def operation(row):
 
 def report(payload):
     return observe(select_build(payload), OP, BUILDER, START, END)
+
+
+class HistoryQuery(unittest.TestCase):
+    def test_exact_history_query(self):
+        url = history_query(OP, START, 1798639438)
+        self.assertEqual(url, 'https://cloudbuild.googleapis.com/v1/projects/signmons/locations/global/builds'
+                         '?projectId=signmons&pageSize=2&filter=tags%3D%22sa1-5b6445ab4fa14d859a3d03923a0ae503%22'
+                         '+AND+create_time%3E%3D%222026-12-30T13%3A18%3A58Z%22'
+                         '+AND+create_time%3C%3D%222026-12-30T14%3A03%3A58Z%22')
+        self.assertEqual(parse_qsl(urlsplit(url).query, strict_parsing=True), [
+            ('projectId', 'signmons'), ('pageSize', '2'),
+            ('filter', f'tags="{TAG}" AND create_time>="2026-12-30T13:18:58Z"'
+                       ' AND create_time<="2026-12-30T14:03:58Z"')])
+
+    def test_scope_drift_including_primary_deadline(self):
+        for args in ((ID, START, 1798639438), (TAG, START, 1798639438), (OP, START, END),
+                     (OP, START-1, 1798639438), (OP, START, 1798639439), (OP, START, START),
+                     (OP, float(START), 1798639438), (OP, START, 1798639438.0), (OP, True, False)):
+            with self.subTest(args=args), self.assertRaisesRegex(ValueError, '^HISTORY_SCOPE$'):
+                history_query(*args)
+
+    def test_response_uses_separate_json_field(self):
+        row = build()
+        self.assertEqual(report(row)['identity'], 'MATCH')
+        row['create_time'] = row.pop('createTime')
+        self.assertEqual(report(row)['identity'], 'TIME_MISMATCH')
 
 
 class Observation(unittest.TestCase):

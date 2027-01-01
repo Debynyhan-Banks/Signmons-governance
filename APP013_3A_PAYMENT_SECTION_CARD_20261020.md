@@ -1,5 +1,32 @@
 # APP-013 / 3A / P07 section card — same-job Sandbox payment wiring
 
+## January 1, 2027 · P08 / SA1 read-only Build inspection and search correction
+
+**Decision and outcome** Debynyhan Banks replied “proceed” to the pending read-only inspection of the December 30 attempt at `b17d73e`. The first inspection is consumed. From 9:54:46 to 9:54:49 a.m. Eastern, the lead made one normal SDK sign-in lookup and six direct reads, without retries or redirects. SDK refresh, cache maintenance and internal authentication retries were possible. All 1,330 SDK file hashes matched. The selected configuration stayed unchanged. The team finished its local review before any connected work.
+
+| Observed target | Result |
+| --- | --- |
+| Global Build history, exact tag `sa1-5b6445ab4fa14d859a3d03923a0ae503` | HTTP 400. The lead used the staged worker’s query, including `createTime` in both filters. The inspection discarded the error body. No usable response, generation or status. No log request. |
+| Artifact Registry tag in the Signmons repository | HTTP 404. No digest confirmed. Neither response establishes whether the Build ran or its final status. |
+| Direct access in the project, source bucket and repository | Three HTTP 200 responses. No direct Build account log writer, temporary quota, bucket viewer or repository writer grant found at inspection time. |
+| Build service account policy | HTTP 200. The exact owner token-access condition remains present. Its time limit expired December 30 at 9:17:58 a.m. Eastern. No policy change. |
+
+**Bounded correction before coding** From governance `c4f838f` and backend `240be49`, fix the diagnostic query under the standing local delegation for the same APP-013 3A blocker. The two prior local checkpoints could not distinguish a failed lookup from an unrecognized response. Google’s [supported filter fields](https://docs.cloud.google.com/build/docs/view-build-results?hl=en) include `create_time`. The [Build response](https://docs.cloud.google.com/build/docs/api/reference/rest/v1/projects.builds) uses `createTime`. A bad filter is a candidate explanation for the 400. Keep the original workers and receipts intact. A new Build cannot answer this question.
+
+**Test and scope** Small offline change with no new dependency. The cloud specialist owns `scripts/cloud_build_observation.py` and its test. The lead owns `scripts/inspect_stopped_build.py`, its test and paired handoffs. Show a reproducible exact query and distinguish an error response from an empty list. Use only the verified session, full search interval and tag. Independent QA checks the request, drift refusal, safe output and absence of live actions. Run `python3 -IB -m unittest discover -s scripts -p 'test_*build*.py'`, paired AGENTS checks and offline inspection. No shared state, customer or browser change. Revert only this diagnostic change if required. No provider client, retry permission or change to payment acceptance. Release disabled.
+
+### Result and review
+
+The lead and cloud specialist changed the offline inspector and its tests. The preview changes only the two search field names in the encoded request. It rejects another operation, a widened window or the earlier primary deadline. It issues zero requests. The inspector separates `API_ERROR` from `NO_ROWS`. Neither returns a Build status. Only the fixture tests exercise this error classification. The HTTP 400 body was discarded before this change. No modification to the historical transport, local claims, receipts or application runtime.
+
+1. In the focused governance checkout run `python3 -IB scripts/inspect_stopped_build.py --preview-query` with the original staging tree and private inventories available. Expect `requestsSent` zero, retry disabled, and one global Signmons search for the exact tag, inclusive 13:18:58–14:03:58 UTC on December 30, with a two-row limit.
+2. Run `python3 -IB -m unittest discover -s scripts -p 'test_*build*.py'` and compare the two query fields to the signed worker at `transport.py` lines 522–524. The response reader still accepts `createTime`.
+3. Review the first table separately from the December 29 failed push. The observed access state says nothing about inherited access or when removals became effective. No independent Build result, purge proof, cost finding, deployment or payment acceptance.
+
+**Checks** Paired backend `f4b898a` updates only the board and handoff. All 28 diagnostic tests, 24 existing guide and observation tests, 32 governance tests, compilation of the four edited scripts, both baselines, paired consistency, architecture and whitespace checks passed. Independent QA also verified 16 negative inputs and three matching synthetic observations. The isolated backend build, lint and Prisma validation passed. Jest passed 2,746 tests in 134 suites. Three database-dependent tests skipped. No UI change requiring browser QA.
+
+**Next evidence** The lead requested one separate corrected history observation, with one existing SDK sign-in lookup that may refresh its cache and a single log read only if the exact Build shows a failed push. Debynyhan Banks owns that decision. No repeated policy or registry reads, retry, new session, IAM change, spending or release. Preserve a sanitized error category if the query fails. Compare a unique match to generation reservations 41–43 and both original readers before interpreting the result. Keep 3A open until the same admitted job clears its gate once on the matching signed Sandbox event. Walkthrough 4/8 accepted. Overall completion and ETA unknown. No scope deviation.
+
 ## January 1, 2027 · P08 / SA1 engineering reset and Build diagnosis
 
 **Decision** Debynyhan Banks said “I agree with everything and approve. Signmons BookNow is a great customer acquistion product. Let's proceed”. Apply the proposed recovery order, specialist delegation and architecture review now. Preserve the existing release criteria. BookNow is the approved acquisition direction after payment and calendar proof. No new ticket, fee, external access or launch.

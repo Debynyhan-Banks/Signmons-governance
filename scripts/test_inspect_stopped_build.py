@@ -40,6 +40,37 @@ class Inspection(unittest.TestCase):
     def test_without_response(self):
         self.assertEqual(self.run_cli(), (0, 'NOT_SUPPLIED'))
 
+    def test_preview_uses_the_recorded_window_without_io_or_worker(self):
+        out = StringIO()
+        with patch.object(inspector, 'local_case', return_value=self.case), \
+                patch.object(inspector, 'inventory', return_value=self.calls), \
+                patch.object(self.worker.Build, '__init__', side_effect=AssertionError), \
+                patch('socket.socket', side_effect=AssertionError), redirect_stdout(out):
+            self.assertEqual(inspector.main(['--preview-query'], None), 0)
+        result = json.loads(out.getvalue())
+        self.assertEqual(result['preview'], dict(method='GET', requestsSent=0,
+            url=inspector.cloud.history_query(self.case.plan['operationId'], 1798636738, 1798639438)))
+        self.assertEqual(result['cloudOutcome'], 'UNKNOWN')
+        self.assertFalse(result['retryAllowed'])
+        self.assertEqual(result['release'], 'DISABLED')
+
+    def test_error_is_neither_an_empty_page_nor_a_failed_build(self):
+        for status in (400, 403, 429, 500):
+            raw = json.dumps({'error': {'code': status, 'message': 'private'}}).encode()
+            self.assertEqual(self.run_cli(raw), (2, dict(identity='API_ERROR', httpStatus=status,
+                                                        status='UNKNOWN', failedStep='UNKNOWN')))
+        for value in ({}, {'builds': []}, {'builds': [], 'nextPageToken': ''}):
+            self.assertEqual(self.run_cli(json.dumps(value).encode()),
+                             (2, dict(identity='NO_ROWS', status='UNKNOWN', failedStep='UNKNOWN')))
+
+    def test_error_mixed_with_a_build_cannot_supply_status(self):
+        for value in (dict(build(), error={'code': 400}), dict(error={'code': 400}, builds=[build()]),
+                      dict(error={'code': 'private'}), dict(builds=[], nextPageToken='private')):
+            code, saved = self.run_cli(json.dumps(value).encode())
+            self.assertEqual(code, 2)
+            self.assertNotIn(saved['identity'], ('MATCH', 'API_ERROR', 'NO_ROWS'))
+            self.assertEqual(saved['status'], 'UNKNOWN')
+
     def test_fields_recognized_on_primary_and_recovery(self):
         row = build()
         row.update(artifacts={'images':row['images']}, statusDetail='private')
@@ -99,7 +130,7 @@ class Inspection(unittest.TestCase):
 
     def test_no_echo_or_ambiguous_selection(self):
         for raw, category in ((b'{"id":"private","id":"two"}', 'JSON_INVALID'),
-                              (b'{"builds":[]}', 'AMBIGUOUS_LIST'),
+                              (b'{"builds":[]}', 'NO_ROWS'),
                               (b'{"builds":[{"secret":"private"}],"nextPageToken":"private"}', 'AMBIGUOUS_LIST'),
                               (b'private'*20000, 'JSON_SIZE'),
                               (b'{"id":NaN}', 'JSON_INVALID')):

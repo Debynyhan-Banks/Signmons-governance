@@ -1,8 +1,9 @@
 """Compare saved Cloud Build JSON to one reviewed request. Never authorize or adopt it."""
-from datetime import datetime
+from datetime import datetime, timezone
 from hashlib import sha256
 import json
 import re
+from urllib.parse import urlencode
 
 # Public project-number pin from the reviewed qualification receipt.
 _PROJECT = '37d4aa0f46ca5b8f0b81b1148bda235a0f4a9a424b6b4638ec993d889563be54'
@@ -11,6 +12,21 @@ _API = 'type.googleapis.com/google.devtools.cloudbuild.v1.'
 _FAILURES = ('FAILURE', 'INTERNAL_ERROR', 'TIMEOUT', 'CANCELLED', 'EXPIRED')
 _ACTIVE = ('PENDING', 'QUEUED', 'WORKING')
 _STATES = _ACTIVE + ('SUCCESS',) + _FAILURES
+
+
+def history_query(operation_id, start, end):
+    """Render only the b17d73e history lookup. No client, credentials or dispatch."""
+    # The search uses the full recorded window, not the earlier primary worker cutoff.
+    if (type(operation_id) is not str or type(start) is not int or type(end) is not int
+            or (operation_id, start, end) != ('5b6445ab-4fa1-4d85-9a3d-03923a0ae503', 1798636738, 1798639438)):
+        raise ValueError('HISTORY_SCOPE')
+    tag = 'sa1-' + operation_id.replace('-', '')
+    first, last = (datetime.fromtimestamp(t, timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+                   for t in (start, end))
+    # Search fields use create_time. Returned Build objects still use createTime.
+    query = f'tags="{tag}" AND create_time>="{first}" AND create_time<="{last}"'
+    base = 'https://cloudbuild.googleapis.com/v1/projects/signmons/locations/global/builds'
+    return base + '?' + urlencode({'projectId': 'signmons', 'pageSize': 2, 'filter': query})
 
 
 def _matches(pattern, value):

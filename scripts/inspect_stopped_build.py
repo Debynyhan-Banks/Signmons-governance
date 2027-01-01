@@ -2,6 +2,7 @@
 
 Run with python3 -IB from the paired recovery checkouts. The default reads
 only local evidence. --stdin also compares one previously saved JSON response.
+--preview-query shows the corrected history search without sending a request.
 """
 import json
 from pathlib import Path
@@ -108,6 +109,16 @@ def historical_reader(case, row, generation, end):
 def compare(case, calls, raw):
     try:
         payload = case.worker.c.strict_json(raw, limit=LIMIT)
+        # Keep a rejected query distinct from a successful search with no rows.
+        # Neither is evidence of what happened to the submitted Build.
+        if type(payload) is dict and set(payload) == {'error'}:
+            error = payload['error']
+            code = error.get('code') if type(error) is dict else None
+            if type(code) is int and 400 <= code <= 599:
+                return dict(identity='API_ERROR', httpStatus=code, status='UNKNOWN', failedStep='UNKNOWN')
+        if type(payload) is dict and not set(payload) - {'builds', 'nextPageToken'}:
+            if payload.get('builds', []) == [] and payload.get('nextPageToken', '') == '':
+                return dict(identity='NO_ROWS', status='UNKNOWN', failedStep='UNKNOWN')
         row = cloud.select_build(payload)
     except ValueError as exc:
         # Keep known shape errors distinct without printing a provider error or field.
@@ -145,7 +156,7 @@ def main(args, stream):
                   registryDigest='UNVERIFIED', cleanup='UNVERIFIED', cost='UNKNOWN')
     code = 0
     try:
-        need(args in ([], ['--stdin']), 'USAGE')
+        need(args in ([], ['--stdin'], ['--preview-query']), 'USAGE')
         case = local_case()
         report['record'] = 'FOUR_STAGES_THEN_BUILD_DECISION'
         try:
@@ -156,13 +167,16 @@ def main(args, stream):
             calls = None
             report['reservations'] = 'UNVERIFIED'
             code = 2
-        if args:
+        if args == ['--stdin']:
             report['savedObservation'] = compare(case, calls, stream.read(LIMIT+1))
             observed = report['savedObservation']
             if observed.get('generationReservations') != 'MATCH' or observed['status'] == 'UNKNOWN':
                 code = 2
         else:
             report['savedObservation'] = 'NOT_SUPPLIED'
+            if args == ['--preview-query'] and calls is not None:
+                query = cloud.history_query(case.plan['operationId'], case.window['start'], case.window['workEnd'])
+                report['preview'] = dict(method='GET', url=query, requestsSent=0)
     except Exception:
         # A malformed observation or missing local prerequisite must never echo input.
         report['error'] = 'INVALID_OBSERVATION' if 'record' in report else 'CHECK_LOCAL_EVIDENCE_OR_USAGE'
