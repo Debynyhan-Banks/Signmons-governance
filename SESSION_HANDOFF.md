@@ -1,6 +1,16 @@
 # Session Handoff
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S01` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+
+**January 1, 2027 · Sprint 1 ready for owner review.** Debynyhan Banks accepted the 1A prototype at `70a2b98` and authorized Sprint 1 local development. All three sprint tasks have local evidence. One rule and request survive retry and restart, stay separate by company and reserve no time. Scheduling compatibility was assessed. The next proposed task is company-scoped office access, pending review. No Sprint 2 work, external access or release. Keep APP-035 Now and CallDesk parked at 4/8. No scope deviation.
+
+**Sprint 1 evidence.** The lead integrated the API, browser checks, contracts and [planner](outputs/01a15885-a473-75f0-8d48-1f5b6bd94994/BookNow-Sprint-Planner.xlsx). The storage and interface specialists built the local fixture and review page. Independent QA repeated the lost reply, restart and company checks and verified the [scheduler review](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/905ceb10bf1eefb286cbbb88a312080f79c7d165/evidence/APP-035/sprint-01.md). Backend [`905ceb1`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/905ceb10bf1eefb286cbbb88a312080f79c7d165/evidence/APP-035/sprint-01.md) supersedes `70a2b98` for this request proof. Governance starts from `648924c`. The preceding two pricing decisions supplied no runtime proof. CallDesk’s earlier blocked objective remains paused.
+
+**Review.** See [APP-035](TICKETS/APP-035.md#sprint-1-review) and [run instructions](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/905ceb10bf1eefb286cbbb88a312080f79c7d165/booknow/README.md). On the local requests page at 127.0.0.1:4188 save the rule if needed, send once and replay. The same reference remains in the inbox after restart. No time is reserved. The next proposed proof is authorized office access with role, company and stale-edit checks. No scheduler expansion or provider work. Debynyhan Banks reviews the local result.
+
+**Validation.** Twelve BookNow tests, both Chrome flows at 1440, 390 and 320 pixels, backend build, lint, formatting, Prisma validation, architecture and 2,746 Jest tests passed. Three opt-in database tests stayed skipped. The 33 governance tests, frozen baseline, paired checks and whitespace passed. The recalculated tracker shows 3/3 locally verified and 3/30 in the backlog. All formulas, validations and untouched inputs survived comparison. No native Excel check. Local SQLite is experimental in Node 24. No live outcomes or pilot credit.
+
+**Earlier January 1 checkpoint history**
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
 
@@ -7980,7 +7990,7 @@ Exact review commands and source/evidence: backend evidence/APP-013/readiness-re
 
 ## Next Actions (Strict Order)
 
-1. Check the paired feature branch, current APP-035 card and verified evidence. Review the local BookNow journey before any wider pilot work.
+1. Check the paired feature branch, APP-035 Sprint 1 evidence and owner review. Keep the next office access task pending until authorized.
 2. Keep all provider actions and the pending APP-013 inspection on hold. No production action, queue promotion or acceptance by inference.
 
 ## Paused CallDesk instructions

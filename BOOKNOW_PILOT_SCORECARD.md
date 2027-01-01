@@ -2,7 +2,7 @@
 
 ## Recorded decisions
 
-The approved design requires [phone verification for each service rule](TICKETS/APP-035.md#per-service-booking-rules). [BookNow will store bookings](TICKETS/APP-035.md#calendar-decision-and-implementation-estimate) and use Google Calendar for instant scheduling. The [local preview](GLOBAL_EXECUTION_POINTER.md#global-execution-pointer) awaits owner review. External work is on hold. Release is disabled. No live pilot or study results are recorded.
+The approved design requires [phone verification for each service rule](TICKETS/APP-035.md#per-service-booking-rules). [BookNow will store bookings](TICKETS/APP-035.md#calendar-decision-and-implementation-estimate) and use Google Calendar for instant scheduling. The [local preview](GLOBAL_EXECUTION_POINTER.md#global-execution-pointer) was accepted on January 1. [Sprint 1](TICKETS/APP-035.md#sprint-1-review) has three locally verified tasks and awaits owner review. External work is on hold. Release is disabled. No live pilot or study results are recorded.
 
 ## Acquisition strategy to test
 

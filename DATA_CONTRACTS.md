@@ -1,5 +1,13 @@
 # Data Contracts
 
+## BookNow Sprint 1
+
+The [S01 preview](TICKETS/APP-035.md#sprint-1-review) uses a separate loopback process and an ignored, local SQLite fixture. Each server binds its own fictional company. The interactive preview uses `cedar-air`. Tests also use `maple-air` against the same file. No body, path or query chooses a company. A local reviewer can operate both sides of the demo. This design provides no authenticated office access.
+
+- Save exactly one explicit `C` rule for `tuneup` per company before submission. Repeating the save preserves the rule. Other service and rule values are invalid.
+- Accept only a tab-scoped UUIDv4 intent, service, sample ZIP `44113` and simulated source (`direct`, `website` or `google`). The rule and request share a company and service. Insert once per company and intent. An identical replay returns the first receipt. Reject changed content. No personal details, appointment, slot, charge or outbound notification.
+- Status reads only the original intent under the bound company. The office receives references and synthetic details without intents. An unavailable or unverified receipt shows no success. Refresh and reload are read-only. The local file persists until removed, independently of the tab. Tests use disposable files. The accepted booking demo below remains process-local.
+
 ## BookNow pilot · APP-035 1A
 
 Isolated loopback only. The route determines the merchant (`cedar-air`), and the demo uses a fictional household. Never accept a name, street, phone, raw referral token or payment information at the booking endpoint. Check only the synthetic five-digit service ZIP. Supported source labels are `website`, `google` and `direct` for simulated attribution only. Client-supplied source has no authority. Redact query data from logs. No tracker, messaging, provider, charge, production write or real appointment.

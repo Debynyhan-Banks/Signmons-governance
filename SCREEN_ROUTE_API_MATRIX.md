@@ -4,6 +4,7 @@
 
 - `SCR-BN-001` at `/book/cedar-air` uses `GET /api/cedar-air/availability`, `POST /api/cedar-air/bookings`, read-only `POST /api/cedar-air/status` by intent and `POST /api/cedar-air/cancel`.
 - `SCR-BN-002` at `/office/cedar-air` uses `GET /api/cedar-air/office`. This is a synthetic demonstration with no authenticated office access. Never expose it to a public network.
+- `SCR-BN-003` at `/requests` on a separate loopback server uses `GET /api/requests`, `POST /api/requests/rule`, `POST /api/requests` and read-only `POST /api/requests/status`. Company selection is server-side. No scheduling route is exposed.
 
 Purpose: canonical alignment between screen IDs, frontend routes, and backend APIs.
 
