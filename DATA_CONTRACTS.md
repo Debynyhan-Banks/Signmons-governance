@@ -1,5 +1,15 @@
 # Data Contracts
 
+## BookNow test visit
+
+[T10](TICKETS/APP-035.md#sprint-4--confirm-a-test-visit) uses SCR-BN-007, an isolated Cedar & Air review and office view on the loopback setup server. The server supplies the sample office identity and verifies it on every page and API request. The office view is accessible to the local reviewer. No public office access model is implied. The demo has one test visit on January 12, 2027. It never consumes the [capacity demo](#booknow-shared-capacity) or changes saved offers.
+
+- GET `/api/visit-demo/cedar-air` returns `visit` and boolean `available` without reserving time. The visit includes company slug, business and service names, approved revision, fee in cents, UTC start and end with milliseconds and service time zone. The server fixes Cedar’s sample household, diagnostic, crew, approval and day. Only sample terms apply. The phone check is simulated.
+- POST `/confirm` under that route requires exactly `intent` (a lowercase UUIDv4), `revision` (positive integer) and `accepted: true`. Never take a client price, address, phone, time, crew, calendar or company. A new submission checks service eligibility and availability including travel in a SQLite write transaction. The booking, job and local calendar entry must all match before commit. Each stores its own company, service, crew, fee, revision, times, zone, job ID and shared reference. The booking and event also share the event ID. Only the booking stores the intent.
+- A verified success returns 200 with `receipt`, the visit plus a reference. The same intent and revision return the same receipt. A competing intent receives 409 `OCCUPIED`. A stale review receives 409 `REVIEW_CHANGED`. Input errors return 400, access or unknown route errors 403 or 404 and incorrect API methods 405.
+- POST `/status` takes just the original intent and returns its verified receipt or null. The tab retains only this test intent in session storage. Reload and **Check status** perform reads only. GET `/office` returns `records` with booking, job and event, or null before confirmation. The job and event include the job ID and the event includes the event ID. The intent is never in a reply or URL.
+- Read the three tables in one snapshot. Partial or mismatched data blocks the receipt, office match and reopening. Unexpected failures return 503 `SETUP_UNAVAILABLE`. The ignored `tmp/booknow-s04/test-visit.sqlite` persists across restarts. No reset, cancellation, outbound notice, payment, third-party calendar or real appointment. This substitute shares one transaction with the booking. Recovery across separate systems remains unproven.
+
 ## BookNow shared capacity
 
 [T09](TICKETS/APP-035.md#sprint-3--shared-capacity) adds a single fictional Cedar & Air crew on SCR-BN-006. The office demonstration owns two independent days. Its Tuesday state also feeds the [homeowner demo's read-only check](#booknow-sample-openings). Private service approvals, other companies, the earlier standalone request and booking previews and external calendars are independent.

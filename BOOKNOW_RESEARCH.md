@@ -6,6 +6,14 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Reviewing a test visit
+
+January 1, 2027 · [T10](TICKETS/APP-035.md#sprint-4--confirm-a-test-visit) · Homeowner receipt and office comparison
+
+The [GOV.UK review pattern](https://design-system.service.gov.uk/patterns/check-answers/) informs a final check of company, service, date, local time, sample location and fee before a deliberate confirmation. The [confirmation pattern](https://design-system.service.gov.uk/patterns/confirmation-pages/) informs the prominent reference and explanation of what follows. The example explicitly says no technician will be sent. A matching reference links the office’s job and calendar entry to the homeowner’s visit. Keep internal IDs in an expandable office detail. A second tab that missed the time must never display someone else’s receipt.
+
+**Promise to test.** Can a homeowner tell what the $99 includes and when it would be paid? Can a dispatcher locate the same reference and explain why there is only one visit? In a future observed session, ask both people to identify the visit independently after a reload. If either mistakes it for a real appointment or expects repair work to be included, revise the sample label and fee explanation. Browser tests check behavior only. No interview or conversion claim.
+
 ## Explaining office capacity
 
 January 1, 2027 · [T09](TICKETS/APP-035.md#sprint-3--shared-capacity) · Office design and test criteria
