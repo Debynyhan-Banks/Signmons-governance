@@ -1,5 +1,15 @@
 # Data Contracts
 
+## BookNow trade templates
+
+[APP-035 T06.1](TICKETS/APP-035.md#sprint-21-trade-templates) extends SCR-BN-004. The current resource remains one private draft per company. The earlier Sprint 2 contract below governs identity, revision checks, approval, storage and retention except for the following extensions.
+
+- GET `/api/setup/{company}/catalog` requires the same office context as the setup resource. The response is a list of trades and their example services. Trade fields are `id`, `label` and `templates`. Each template has a versioned `id`, `name`, `description`, suggested `durationMinutes` and `exclusions`. No company details, default prices, calendar connections or booking permissions in this catalog.
+- New drafts include `tradeId` and `templateId` alongside the original fields. Require an exact pair from the catalog. Never accept arbitrary service labels or infer a choice from a missing identifier. Only an existing stored record with the exact earlier shape maps on read to `hvac` and `diagnostic-v1`. Its original stored terms remain unchanged. Add new template versions when changing the customer-facing offer and retain prior versions for earlier references.
+- The editor requires an explicit service after a trade change. Changing service clears the fee, rule, assignment and acknowledgement. The draft keeps company details and uses the new suggested duration and exclusions until edited. No saved revision changes before submission. A blank fee and an explicit zero are distinct.
+- Approval requires `expectedRevision`, `acknowledged: true`, `tradeId` and `templateId`. Reject invalid input with 400. Reject a different valid pair or stale revision with 409. Retain the approved version during edits. If the saved service cannot be resolved, do not substitute another offer. Reload old tabs before editing.
+- The template is a description of one private visit. Neither a selected trade nor a private approval establishes service eligibility, calendar availability, provider access or Google qualification. Multiple services, custom questions and estimate appointments remain separate work.
+
 ## BookNow Sprint 2
 
 The [S02 setup](TICKETS/APP-035.md#sprint-2--business-setup) covers one private heating and cooling diagnostic per sample business. Use fictional data only. The local server supplies one trusted fixture context for its lifetime. A request may name a resource but cannot choose the caller, role or tenant. This models the existing organization profile checks. Real login, membership verification and production storage remain unproved.

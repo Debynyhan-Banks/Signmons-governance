@@ -1,6 +1,18 @@
 # Session Handoff
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S02` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S02-T06-1` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+
+**January 1, 2027 · Sprint 2.1 trade templates ready for review.** T06.1 adds 22 example services across 11 trades to one private offer. The owner authorized the extension after the Sprint 2 review handoff. Local evidence covers one of three extension checks, separate from the original 6/30. Multiple services and intake remain pending. Sprint 2 and T06.1 await owner acceptance. Keep APP-035 Now and CallDesk parked at 4/8. No new connected result. No scope deviation.
+
+**Review [T06.1](TICKETS/APP-035.md#sprint-21-trade-templates).** At [Business setup](http://127.0.0.1:4189/setup/cedar-air), reload the page, select Pest control and Pest inspection, enter $85, choose Pay at visit and Crew 1, save and approve. Switch to Tree service and Tree assessment. Expect the price and rule to clear. Save $65 and 75 minutes with Office review and Office team. On mobile, check Preview for the correct service and no reservation. Use fictional data only.
+
+**Evidence and files.** From backend `0f122a8` and governance `8e5a480`, [backend `4f36690`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/4f36690372bb3d569a6cc9b65e61f65ffac95679/evidence/APP-035/t06-1.md) includes the catalog, setup API, UI, SQLite history checks, regression tests, review images, README, board and handoff. The lead implemented the catalog and HTTP integration. Separate agents owned storage and UI. Independent QA covered all trade choices and all three widths. The paired governance commit updates the contract, maps, setup notes, scorecard, planner, ticket, board, pointer and handoff. In the [planner](outputs/01a15885-a473-75f0-8d48-1f5b6bd94994/BookNow-Sprint-Planner.xlsx), Overview rows 30–34 track the extension independently. Recalculation, export, visual review and saved results checked across 11 sheets.
+
+**Verification.** 28 BookNow tests and four Chromium suites passed. Two initial full backend runs had intermittent failures in the unchanged synthetic Calendar HTTP suite. Its 45 tests passed alone. Two fresh full runs passed 2,746 tests each, with three opt-in database tests skipped. Cause unknown. Lint, format, build, schema, architecture, baseline, paired consistency, 33 governance checks, links and whitespace passed. The previous setup process was restarted locally. The existing fixture was preserved. The demo supplies a sample identity. No external activity.
+
+**Next review.** Debynyhan Banks can review T06.1 and the earlier Sprint 2 result separately. The earlier setup could only show the HVAC diagnostic. Now one offer can switch trade. The first remaining gap is whether two named services can keep independent prices and rules through edits and restart. T06.2 remains pending. G12 stays at 0/5 and CallDesk is parked with no new connected proof. No deployment.
+
+**Earlier Sprint 2 checkpoint**
 
 **January 1, 2027 · Sprint 2 ready for owner review.** Debynyhan Banks opened business setup after accepting T01–T03 at `905ceb1`. T04–T06 now have local evidence for company access, a branded diagnostic preview and private version approval. Six of 30 planned tasks are verified locally. Only Sprint 1 has owner acceptance. No live sign-in, publication, billing or calendar connection. APP-035 stays Now. Sprint 3 has not started. CallDesk stays parked at 4/8. No scope deviation.
 
