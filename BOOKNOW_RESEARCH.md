@@ -55,4 +55,6 @@ After approval, give five contractors a blank demo with fictional data. Skip log
 
 Pass if at least four of five reach a matching office record within ten minutes of starting setup and preview the name, colors and terms before booking.
 
-Then test Option D in settings. Keep tune-ups unchanged. Require deposits for diagnostics and office approval for estimates. Use a fresh day with two free windows and a daily online limit of one. Submit an estimate request. Require one unscheduled entry in Requests. Both windows must remain available. Book one tune-up. The second window must close for online bookings. On another open day, ask what remains due on a $99 diagnostic after a $25 credit. Expect $74. Stop on any false confirmation, wrong amount or lost capacity from a request.
+For the first pilot, keep tune-ups payable at the visit and require office approval for estimates. Use a fresh day with two free windows and a daily online limit of one. Submit an estimate request. Require one unscheduled entry in Requests. Both windows must remain available. Book one tune-up. The second window must close for online bookings. A diagnostic requiring a deposit must stay unavailable. Stop on any false confirmation, wrong amount or lost capacity from a request.
+
+[After the pilot launches](TICKETS/APP-035.md#stripe-after-pilot-launch), revisit the deposit exercise separately. On another open day, ask what remains due on a $99 diagnostic after a $25 credit. Expect $74.

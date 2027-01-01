@@ -10,13 +10,15 @@ The owner chose [a separate booking rule per service](TICKETS/APP-035.md#per-ser
 
 ## First visit
 
+**First pilot.** Each contractor explicitly chooses pay at visit (A) or office approval (C) per service. [Stripe work follows the first live BookNow pilot launch](TICKETS/APP-035.md#stripe-after-pilot-launch). Keep services requiring a deposit (B) unavailable and preserve their rules.
+
 Start with **Set up one service**. Offer **Save and exit** and return to the first unfinished step. Use the same fields in Settings later. Show the homeowner preview alongside each choice on desktop and behind **Preview** on mobile. Preserve inputs on errors, name the field to fix and show progress in words. Never require a logo, personal contact details or a live connection to try a sample.
 
 | Step | Contractor action | What they see before continuing |
 | --- | --- | --- |
 | 1 · Business · 2 min | Confirm public business name, time zone, service ZIPs and an optional color. Use the name as a wordmark until a logo is ready. | A branded mobile page and a check of one inside and one outside ZIP. Keep private addresses off the page. |
-| 2 · Service · 3 min | Start from a template or a blank offer. Name the visit, describe what is included and excluded, set the fee and duration, choose A, B or C and review the terms. | A plain-language customer summary of what is due, when, and whether the customer can reserve a time. No rule is active until explicitly saved. |
-| 3 · Schedule or follow-up · 3 min | For A or B, choose one qualified crew, its hours and occupied times, travel allowance, minimum notice, protected time and daily online limit. For each C service, choose a follow-up owner and a realistic response window. | The next opening and why other times are unavailable, or a sample callback promise. A request-only business can skip calendar setup. |
+| 2 · Service · 3 min | Start from a template or a blank offer. Name the visit, describe what is included and excluded, set the fee and duration, choose A or C and review the terms. | A plain-language customer summary of what is due, when, and whether the customer can reserve a time. No rule is active until explicitly saved. |
+| 3 · Schedule or follow-up · 3 min | For A, choose one qualified crew, its hours and occupied times, travel allowance, minimum notice, protected time and daily online limit. For each C service, choose a follow-up owner and a realistic response window. | The next opening and why other times are unavailable, or a sample callback promise. A request-only business can skip calendar setup. |
 | 4 · Try it · 2 min | Review in a private draft. Use a sample household, simulated verification and synthetic results. Try a visit or send a request, then open the office view. | Match the reference, service, amount, source and result. For C, verify an unscheduled request and unchanged capacity. Save the draft or return to edit. |
 
 **Ready for review** means the test worked. Saving, testing or leaving setup never publishes a page. Separate demo records from real jobs and exclude them from reports. A failed test should open the relevant setting with the error in context.
@@ -28,7 +30,7 @@ Every path requires phone verification before submission. For the proposed test,
 | Example service | Customer promise | Office result |
 | --- | --- | --- |
 | A · Seasonal tune-up | “$129 at the visit. 60 minutes. Repairs quoted separately.” | After verification, terms and a successful availability recheck, one booking takes a slot. |
-| B · Diagnostic | “$99 visit. Pay $25 today and $74 at the visit.” Show cancellation and refund terms before commitment. | The deposit counts once. Confirm only when the payment and the booking both succeed. A mismatch goes to office review. Do not charge again on an uncertain result. |
+| B · Diagnostic (future only) | “$99 visit. Pay $25 today and $74 at the visit.” Show cancellation and refund terms before commitment. | The deposit counts once. Confirm only when the payment and the booking both succeed. A mismatch goes to office review. Do not charge again on an uncertain result. |
 | C · Replacement estimate | “Request an estimate. We’ll call by the next business day. No time is reserved.” | One request in the office inbox. Approval alone reserves nothing. Agree on a time and recheck availability before confirming. |
 
 Keep requests off instant booking links. A missing capability, unclear fee or invalid deposit must block that offer from going live. Never silently switch a service to an easier rule. Show a clear fix and keep unrelated, valid offers independent.
@@ -40,12 +42,12 @@ Cedar & Air has one qualified technician working 8 a.m. to noon Eastern. Each in
 | Local time | Status | Effect |
 | --- | --- | --- |
 | 8–9:30 a.m. | Existing phone booking including travel | Unavailable online |
-| 9:30–11 a.m. | Available for a tune-up **or** diagnostic | Only one customer can take this opening |
+| 9:30–11 a.m. | Available for a pay-at-visit tune-up | Only one customer can take this opening |
 | 11 a.m.–noon | Protected for dispatch | Unavailable online |
 
-**One opening remains.** The online limit is a ceiling. A replacement request leaves the opening available. A confirmed tune-up at 9:30 closes it for both instant services. If dispatch books it first, offer the customer a new time without losing their details. If a cancellation is verified, recalculate against all remaining limits before reopening. A reminder that goes unanswered can flag a visit for follow-up. It cannot cancel the visit.
+**One opening remains.** The online limit is a ceiling. A replacement request leaves the opening available. A confirmed tune-up at 9:30 closes it for both online and office bookings. If dispatch books it first, offer the customer a new time without losing their details. If a cancellation is verified, recalculate against all remaining limits before reopening. A reminder that goes unanswered can flag a visit for follow-up. It cannot cancel the visit.
 
-Test the daily limit separately on a day with two free windows. With a limit of one, the first online booking must close online availability for that day. Test B with an open window on a different day. Never count a pending estimate against the limit.
+Test the daily limit separately on a day with two free windows. With a limit of one, the first online booking must close online availability for that day. Never count a pending estimate against the limit.
 
 ## Returning to the dashboard
 
@@ -65,6 +67,6 @@ Open to **Today** once the first test is complete. The dispatcher needs to see w
 
 1. **Prove isolation and durability.** Reuse the [organization draft and approval pattern](ORGANIZATION_ONBOARDING_MVP.md) and existing scheduling and job services. Store one explicitly chosen service rule and one synthetic request without reserving a time. Retry and restart. Recover exactly one request for the correct company. A second company with the same service name must neither see nor change it. Preserve the existing demo as a reference. A profile description cannot override scheduling or payment policy.
 2. **Test one complete path.** Start with A for one crew and the private preview. Verify that a durable booking survives restart, remains private to its company and matches one job and one test calendar event. Test editing, saving, resuming, a collision with a phone booking, cancellation and the timed tune-up portion of the [contractor usability exercise](BOOKNOW_RESEARCH.md#proposed-moderated-test-of-contractor-setup-and-settings). Choose A for this test because it exercises calendar protection without depending on a payment connection. The contractor still has to select it.
-3. **Extend only after the first path works.** Add the C request inbox, then B with simulated credited deposits and recovery from uncertain outcomes. Run the settings portion of the study and exercise the same service under different rules at two companies. Defer advanced routing, multi-location controls, custom domains and campaign features. Live activation needs a separate decision.
+3. **Extend only after the first path works.** Add the C request inbox. Exercise A and C for the same service at two companies. Save the B settings exercise, simulated credited deposits and recovery from uncertain outcomes for after the first live pilot launch. Defer advanced routing, multi-location controls, custom domains and campaign features. Live activation needs a separate decision.
 
 **Review question** Could the office safely offer the last free opening without losing time to unapproved requests? If the office cannot reliably account for its existing bookings, keep instant booking unavailable and let the owner explicitly choose a request-only service. Measure completed visits and abandonment by service. Do not treat a high number of submitted forms as success.

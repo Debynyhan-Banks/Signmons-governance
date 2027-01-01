@@ -28,7 +28,7 @@ After recruitment approval and consent, test fictional scenarios with five recen
 | Retry confirmation, find the visit and cancel | 5/5 offices match one reference, status and source and verify restored capacity |
 | [Private setup](BOOKNOW_RESEARCH.md#proposed-moderated-test-of-contractor-setup-and-settings) once available | At least 4/5 contractors preview branding and terms, book and find the matching record unaided within ten minutes from blank setup |
 
-Test settings separately. One unscheduled request leaves both openings free. With a daily limit of one, booking either closes the other online. A simulated $25 credit against $99 leaves $74. Revise and retest missed tasks.
+Test settings separately. One unscheduled request leaves both openings free. With a daily limit of one, booking either closes the other online. Revise and retest missed tasks. [Stripe work follows the first live BookNow pilot launch](TICKETS/APP-035.md#stripe-after-pilot-launch). Defer the simulated deposit test to that phase and exclude it from pilot readiness.
 
 ## Proposed live pilot
 
