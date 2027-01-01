@@ -99,6 +99,12 @@ Open the [office demo](http://127.0.0.1:4189/capacity-demo/cedar-air). These fic
 
 Try **Pause online** before either visit. A phone visit can still use free time. Pausing after a visit preserves it. On a fresh day **Block time** protects 10–10:30 a.m. and **Unblock time** releases that block. **Reset sample** clears only changes to that demo day. No actual appointment is created.
 
+## Try the request inbox
+
+**Review.** Open the [Cedar & Air request inbox](http://127.0.0.1:4189/inbox-demo/cedar-air). Check Maya Chen’s January 20 reply deadline on both requests. Select **Approve request** for Alex and Sam. Neither has a reservation. On Alex’s card select **Review offer**. Check the January 21 visit from 9:30 to 10:45 a.m. Eastern and the $129 fee. As the sample customer, check the agreement and select **Confirm test visit**. Return to the inbox and reload. Expect one saved booking reference for Alex. Sam remains approved and needs another time.
+
+Both sample requests already passed a fictional phone check. The office may approve service without promising a time. Replacement parts and repairs cost extra. This exercise offers a single time. The office must follow up on an unscheduled request. Nobody is contacted. Earlier phone and setup examples stay independent.
+
 ## Try the phone check
 
 **Review.** Open the [Cedar & Air phone check](http://127.0.0.1:4189/contact-demo/cedar-air). Choose **Get sample code**. Try the fictional value `000000` three times, each time selecting **Verify code**. Reload, then choose **Get office help**. The office guide reserves no time and contacts nobody. Choose **Start over**, then **Get sample code**. Enter the displayed sample `246810` and select **Verify code**. Check that no visit is booked yet. Agree to the sample $99 fee, leave **Text me a reminder** unchecked and select **Confirm test visit**. Reload the same tab. Expect the same reference and reminders off.

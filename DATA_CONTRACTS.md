@@ -1,5 +1,15 @@
 # Data Contracts
 
+## BookNow request inbox
+
+[T14](TICKETS/APP-035.md#sprint-5--route-office-requests) uses SCR-BN-011 on loopback. The local Cedar owner or admin context controls both views. It is rechecked on the page and each API request. The two synthetic requests assume a completed phone check and use the approved Cedar seasonal tune-up, revision 2, office review only. The server assigns Maya Chen and a January 20, 2027, 5 p.m. Eastern reply deadline for both Tuesday requests. This is a fixed next-business-day example with no general holiday rules. No caller-selected customer, contact, deadline, company or notification preferences.
+
+- GET `/api/inbox-demo/cedar-air` returns `serviceName`, `available` and two `requests`. Each has `id`, `customer`, `contact`, `received`, `due`, `status`, `offer` and `reference`. All instants use UTC with milliseconds. The display uses Eastern time. The server supplies RQ-101 and RQ-102. REQUESTED has no offer or booking reference.
+- POST to the same path with exactly `action: "approve"` and `id`. APPROVED stores a unique offer per request. The offer includes a server-generated UUIDv4 intent and the [test visit fields](#booknow-test-visit) for this service, company, revision, price and time. Neither approval nor review holds a slot. The offer is only actionable while the opening remains available. Approval can still be recorded after the opening is taken.
+- POST with exactly `action: "confirm"`, `id`, the complete unchanged `offer` and `agreed: true`. Under one SQLite write lock, verify the saved request and offer, review rule C and recheck crew availability for 9:30–10:45 a.m. Eastern on Thursday, January 21 plus 30 minutes of travel. This one office assignment leaves the service off the instant calendar. Store agreement, the $129 pay-at-visit booking, job and local calendar event together. BOOKED has a matching reference. A repeat returns the current inbox without a second booking. No crew, job ID or event ID is returned.
+- Invalid input returns 400 INVALID_INBOX. Unapproved or mismatched terms return 409 REVIEW_CHANGED. An occupied opening returns 409 OCCUPIED without canceling the losing request. Unverifiable records return 503 SETUP_UNAVAILABLE. Read again after an uncertain reply before making a new decision.
+- The ignored `tmp/booknow-s05/inbox.sqlite` retains the sample approvals, agreement and visit records across restarts. Keep it separate from the phone check and all earlier previews. Both roles share the local tester’s context. No separate customer authentication, live verification, notifications, real data, calendar or payment.
+
 ## BookNow contact check
 
 [T13](TICKETS/APP-035.md#sprint-5--verify-contact-choice) uses SCR-BN-010 on loopback. The server checks the Cedar owner or admin context on the page and on each API call. One simulated household uses a sample phone ending in 0142. The [diagnostic terms](#booknow-test-visit) apply to March 9, 2027. This separate day and store never authorize an earlier demo, live messaging, a real appointment or an office request.

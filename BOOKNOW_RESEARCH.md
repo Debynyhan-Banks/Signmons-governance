@@ -6,6 +6,16 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Office approval and customer agreement
+
+January 1, 2027 · [T14](TICKETS/APP-035.md#sprint-5--route-office-requests) · Office and homeowner experience
+
+**Promise to test.** “Maya will reply by Wednesday at 5 p.m. Eastern. Your request hasn’t reserved a time.” The [office-review rule](TICKETS/APP-035.md#per-service-booking-rules) makes a request, office approval and a confirmed booking three separate outcomes. Display the assigned person and reply deadline on the office card. The date and contact are examples. A contractor must be able to keep a response promise before it appears to customers.
+
+The [GOV.UK check answers pattern](https://design-system.service.gov.uk/patterns/check-answers/) informed the separate customer review of the service, time, price and exclusions. Show the agreement unchecked. Following the [confirmation page pattern](https://design-system.service.gov.uk/patterns/confirmation-pages/), give the saved visit its own reference and a next step. Keep the other request available for follow-up when that time is taken. The reviewer plays both roles locally.
+
+**Proposed test.** Ask an office worker which request needs a reply, who owns it, when it is due and how many visits are booked after two approvals. Have a homeowner explain the fee and identify when the time becomes theirs. If either counts an approval as a visit, mistakes the deadline for an appointment or assumes the second request was canceled, revise the labels and repeat. No interviews, measured conversion gains, live response times or attendance outcomes are claimed.
+
 ## Phone check and reminder choice
 
 January 1, 2027 · [T13](TICKETS/APP-035.md#sprint-5--verify-contact-choice) · Homeowner experience
