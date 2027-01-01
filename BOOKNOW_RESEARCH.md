@@ -6,6 +6,14 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Phone check and reminder choice
+
+January 1, 2027 · [T13](TICKETS/APP-035.md#sprint-5--verify-contact-choice) · Homeowner experience
+
+Use one labeled field that accepts the whole sample code, including leading zeros. The [W3C guidance on accessible authentication](https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html#copy-and-paste) informed the paste option. Follow [W3C form feedback guidance](https://www.w3.org/WAI/tutorials/forms/notifications/) by explaining the error, remaining tries and help path. The [GOV.UK checkbox guidance](https://design-system.service.gov.uk/components/checkboxes/) informed the unchecked, separately labeled reminder option. The [approved booking rules](TICKETS/APP-035.md#per-service-booking-rules) require distinct decisions for verification, booking and reminders. Keep the agreed fee visible. Show the reminder choice on the receipt.
+
+**Proposed test.** Ask a homeowner to complete a booking without reminders. Ask what was saved immediately after verification and again after confirmation. Invite someone who cannot complete the code step to find help and describe whether the office has been notified. If anyone expects a reminder, assumes verification alone booked the visit or waits for a callback, revise the wording and repeat. The three-try limit is a demo choice. No interview, actual phone access, message delivery or reduction in missed visits has been established.
+
 ## Canceling a visit
 
 January 1, 2027 · [T12](TICKETS/APP-035.md#sprint-4--cancel-and-restore-time) · Homeowner decision and office availability

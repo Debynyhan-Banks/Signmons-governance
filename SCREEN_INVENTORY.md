@@ -11,6 +11,7 @@
 - `SCR-BN-007` Cedar & Air test visit review, receipt and matching office records
 - `SCR-BN-008` Cedar & Air pending visits, calendar checks and homeowner status preview
 - `SCR-BN-009` Cedar & Air test cancellation, office availability and a separate replacement booking
+- `SCR-BN-010` Cedar & Air sample phone verification, help, visit confirmation and separate reminder choice
 
 ## Public / Marketing
 

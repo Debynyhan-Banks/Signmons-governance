@@ -11,6 +11,7 @@
 - `SCR-BN-007` uses `/visit-demo/cedar-air` and its `/office` view on port 4189. GET `/api/visit-demo/cedar-air` and `/office` read the sample terms and verified records respectively. POST `/confirm` submits the agreed test visit. POST `/status` reads the original intent. See the [test visit contract](DATA_CONTRACTS.md#booknow-test-visit).
 - `SCR-BN-008` uses `/recovery-demo/cedar-air` on port 4189. GET `/api/recovery-demo/cedar-air/{scenario}` reads the current office state. POST on that route starts the selected sample or checks an existing reference. See the [calendar recovery contract](DATA_CONTRACTS.md#booknow-calendar-recovery).
 - `SCR-BN-009` uses `/cancel-demo/cedar-air` on port 4189. GET `/api/cancel-demo/cedar-air/{scenario}` reads status. POST cancels the original visit, verifies a pending result or requests a replacement under the [cancellation contract](DATA_CONTRACTS.md#booknow-cancellation).
+- `SCR-BN-010` uses `/contact-demo/cedar-air` on port 4189. POST `/api/contact-demo/cedar-air` checks status, starts the simulation, verifies the sample code, shows help or confirms a visit under the [contact contract](DATA_CONTRACTS.md#booknow-contact-check).
 
 Purpose: canonical alignment between screen IDs, frontend routes, and backend APIs.
 

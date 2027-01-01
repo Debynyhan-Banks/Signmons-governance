@@ -1,5 +1,23 @@
 # Data Contracts
 
+## BookNow contact check
+
+[T13](TICKETS/APP-035.md#sprint-5--verify-contact-choice) uses SCR-BN-010 on loopback. The server checks the Cedar owner or admin context on the page and on each API call. One simulated household uses a sample phone ending in 0142. The [diagnostic terms](#booknow-test-visit) apply to March 9, 2027. This separate day and store never authorize an earlier demo, live messaging, a real appointment or an office request.
+
+**Transport.** POST `/api/contact-demo/cedar-air` with exactly an `action`, a lowercase UUIDv4 `intent` and any required fields below. The tab keeps only the random sample intent in session storage. Reject caller-supplied contact details, identity, verification status, time, price and extra fields. Do not return intents, job IDs or event IDs.
+
+| Action | Extra fields | Server result |
+| --- | --- | --- |
+| `status` | None | Read without creating a contact. READY for a new example. A different intent after booking sees OCCUPIED without the receipt or reminder choice. |
+| `start` | None | READY becomes CODE with three tries. Repeating start cannot restore attempts. No text is sent. |
+| `verify` | `code` as six ASCII digits | Only from CODE. The displayed sample 246810 gives VERIFIED. An incorrect sample uses one try and the third failure gives LOCKED. Malformed input consumes no try. |
+| `help` | None | ASSISTED ends this unbooked check. Display a sample phone conversation. No office submission or time hold. Starting over creates a new example with a different intent. |
+| `confirm` | `accepted: true`, positive integer `revision` and explicit boolean `reminders` | Require VERIFIED, approved terms and current availability. Commit one matching booking, job, calendar entry and the visit-specific choice together. Return the same receipt on an identical replay. Refuse a changed choice or terms. |
+
+**Results.** HTTP 200 returns `visit`, `state`, `remaining`, `reference` and `reminders`. READY has three attempts, CODE has one to three, all others zero. Only CONFIRMED exposes a reference and boolean reminder choice. Both fields are null otherwise. A verified phone alone grants neither a booking nor permission to send a reminder. Use a status read after a missing response.
+
+Malformed input returns 400 INVALID_CONTACT. Forbidden or unknown scope returns 403 or 404. An unsupported method returns 405. Conflicts return 409 NOT_VERIFIED, STALE, REVIEW_CHANGED or OCCUPIED. Inconsistent saved records return a generic 503. Keep the ignored `tmp/booknow-s05/contact.sqlite` separate from setup and Sprint 4. The contact table stores the intent, state, remaining attempts and, on confirmation, the reference and reminder choice. No actual number or code is stored. The public sample code and per-example limit are for local UX checks only. They provide no real phone verification or abuse control.
+
 ## BookNow cancellation
 
 [T12](TICKETS/APP-035.md#sprint-4--cancel-and-restore-time) uses SCR-BN-009 on the local setup server only. The server checks the active sample Cedar owner or admin on each page and API request. One reviewer can inspect the homeowner decision and the resulting office schedule together. The reference identifies a sample record. It grants no production access.
