@@ -8,6 +8,8 @@ The owner chose [a separate booking rule per service](TICKETS/APP-035.md#per-ser
 
 **[Sprint 3 · Eligibility](DATA_CONTRACTS.md#booknow-service-eligibility)** After approval, open **Check eligibility for approved services** in the editor. Compare a supported and unsupported sample address. Review the difference between a service that qualifies for an availability check and one requiring office review. Newly saved drafts stay out of the homeowner check until approved. Review [Cedar & Air](http://127.0.0.1:4189/eligibility-demo/cedar-air), [Oak Valley Tree Care](http://127.0.0.1:4189/eligibility-demo/oak-valley) and [Clover Pest Care](http://127.0.0.1:4189/eligibility-demo/clover-pest) separately. These are fictional companies. Each example has its own service list and address choices. A private office can still set up multiple trades. Its approved list is independent of the demos.
 
+**[Sprint 3 · Check openings](DATA_CONTRACTS.md#booknow-sample-openings)** In Cedar’s diagnostic example use ZIP 44113, 101 Sample Lane, Residential, Heating and Standard visit. After **Check eligibility**, choose **Check openings**. The customer sees the [Tuesday visit](#a-tuesday-the-contractor-can-check) from 9:30 to 10:30 a.m. Eastern. **Check again** refreshes the sample day without holding it.
+
 **[Sprint 2.1 · Intake and estimates](DATA_CONTRACTS.md#booknow-intake-and-estimate-visits)** Choose **Service visit** for the listed service or **Estimate visit** for a quote first. Check the name, description, exclusions, fee and duration. Choose only the questions that will help the team prepare. An estimate requires office review. Pick **Office team**, save and approve the terms. Try sample answers in **Preview** and compare what the office would see. These answers clear when you switch services. [Research and test plan](BOOKNOW_RESEARCH.md#intake-and-estimate-requests).
 
 **[Sprint 2.1 · Multiple services](DATA_CONTRACTS.md#booknow-multiple-services)** Choose **Add service** for another offer. It can reuse a template with its own name, description, fee, duration, exclusions and rule. The sample office can compare saved offers and approve each version independently. Each new service copies the selected business details once. Later branding edits apply only to the selected offer. Setup is local and private. There is no live customer menu or service-specific questionnaire.
@@ -76,15 +78,15 @@ Keep requests off instant booking links. A missing capability, unclear fee or in
 
 ## A Tuesday the contractor can check
 
-Cedar & Air has one qualified technician working 8 a.m. to noon Eastern. Each instant visit needs 60 minutes on site and 30 minutes for travel and wrap-up. The office keeps the last hour for urgent calls. Assume the notice period is met and the online limit is two.
+The [T08 preview](DATA_CONTRACTS.md#booknow-sample-openings) uses Cedar & Air’s approved $99 diagnostic. The earlier example used a tune-up. The current tune-up is office-only. On Tuesday, January 5, 2027 the sample crew works 8 a.m. to noon Eastern. Each diagnostic needs 60 minutes on site and 30 minutes for travel and wrap-up. The simulated clock reads 7 a.m. The sample schedule requires two hours’ notice, checks starts every 30 minutes and allows at most two online visits. Dispatch protects the last hour.
 
 | Local time | Status | Effect |
 | --- | --- | --- |
-| 8–9:30 a.m. | Existing phone booking including travel | Unavailable online |
-| 9:30–11 a.m. | Available for a pay-at-visit tune-up | Only one customer can take this opening |
+| 8–9:30 a.m. | Existing phone booking including travel. Calendar busy from 8–9 overlaps that job. | Unavailable online |
+| 9:30–11 a.m. | Diagnostic on site through 10:30. Travel and wrap-up through 11. | One sample start at 9:30 a.m. |
 | 11 a.m.–noon | Protected for dispatch | Unavailable online |
 
-**One opening remains.** The online limit is a ceiling. A replacement request leaves the opening available. A confirmed tune-up at 9:30 closes it for both online and office bookings. If dispatch books it first, offer the customer a new time without losing their details. If a cancellation is verified, recalculate against all remaining limits before reopening. A reminder that goes unanswered can flag a visit for follow-up. It cannot cancel the visit.
+**One opening remains.** The online limit is a ceiling. A replacement request leaves the opening available. The remaining scenarios are future booking checks. A confirmed diagnostic at 9:30 should close it for both online and office bookings. If dispatch books it first, offer the customer a new time without losing their details. If a cancellation is verified, recalculate against all remaining limits before reopening. A reminder that goes unanswered can flag a visit for follow-up. It cannot cancel the visit.
 
 Test the daily limit separately on a day with two free windows. With a limit of one, the first online booking must close online availability for that day. Never count a pending estimate against the limit.
 

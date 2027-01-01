@@ -6,6 +6,14 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Showing a sample opening
+
+January 1, 2027 · [T08](TICKETS/APP-035.md#sprint-3--calculate-openings) · Local design and test criteria
+
+[W3C form feedback](https://www.w3.org/WAI/tutorials/forms/notifications/) calls for understandable outcomes and a clear recovery action. [W3C guidance on status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) distinguishes the status of a search from the detailed results it returns. Use **Check openings** only after qualification. Keep the date, service time zone, visit duration and sample status visible together. Separate an empty day from a failed check. On a new check retire the old result immediately.
+
+**Customer promise.** The homeowner can see when a sample visit fits. The office can still use the time. Avoid booking confirmations, a countdown or a claim that an actual company has availability. The proposed pilot should ask homeowners which time zone applies, whether the displayed end includes travel and whether they think an appointment exists. If they expect a reservation or mistake an unavailable calendar for a full day, revise the result before making a public offer. No interviews, conversions or real appointments are claimed.
+
 ## Eligibility before time selection
 
 January 1, 2027 · [T07](TICKETS/APP-035.md#sprint-3--service-eligibility) · Desk research and local checks
@@ -16,7 +24,7 @@ January 1, 2027 · [T07](TICKETS/APP-035.md#sprint-3--service-eligibility) · De
 
 **Comprehension test to add.** Give a participant one link without naming the contractor. Ask which company would visit, what the fee covers and whether a time has been set. Then show a second company and repeat. Record any trade confusion or mistaken confirmation separately from ZIP-entry mistakes. No participant study has run.
 
-**Promise to test.** “Check your area and service before you look for a time.” The page stops at qualification. A request-only service needs office review. A matching ZIP, a price and a service name alone cannot promise a time. No referral, paid campaign or public booking link was created.
+**Promise to test.** “Check your area and service before you look for a time.” The original T07 page stopped at qualification. T08 adds a separate sample opening check. A request-only service needs office review. A matching ZIP, a price and a service name alone cannot promise a time. No referral, paid campaign or public booking link was created.
 
 **What could change the design.** In the [proposed study](#proposed-field-test), alternate a supported home diagnostic and an office-reviewed estimate. Ask the participant to correct an out-of-area ZIP and say what happens next. Record whether they can recover unaided and whether they believe a time or visit is confirmed. Revise any wording that produces a false confirmation. Review failures by step and compare unsupported starts separately from abandoned eligible visits. No live analytics, participant research, conversion improvement or demand is claimed.
 

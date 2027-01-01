@@ -1,8 +1,12 @@
 # Signmons Execution Board
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S03-T07` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S03-T08` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
+
+**January 1, 2027 · T08 ready for review.** The owner said “great proceed” after T07. Cedar’s eligible diagnostic now shows one calculated Tuesday opening at 9:30 a.m. Eastern. An office request leaves that opening free. This is a local sample without bookings or an external calendar. Sprint 3 is 2/3 and the original plan is 8/30 verified locally. The separate extension is 3/3. APP-035 remains the sole Now ticket. CallDesk is parked at 4/8 accepted walkthrough milestones. No scope deviation. [Backend `e5b56ad`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/e5b56adf62a76a78f1dfd1115689f3bd1cc4da12/evidence/APP-035/t08.md) · [APP-035](TICKETS/APP-035.md#sprint-3--calculate-openings)
+
+**Earlier T07 demo revision**
 
 **January 1, 2027 · T07 demo revision ready for review.** Cedar & Air now lists only HVAC services. Oak Valley Tree Care and Clover Pest Care have separate fictional identities, offers and sample addresses. The saved office is unchanged. APP-035 stays at 1/3 in Sprint 3 and 7/30 in the original plan. No new acceptance or connected result. T08 remains pending. CallDesk stays parked at 4/8 accepted walkthrough milestones. No scope deviation. [Backend `cf5779d`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/cf5779dd99eaf4c01d9efeb35760f1314306feb4/evidence/APP-035/t07-demos.md) · [APP-035](TICKETS/APP-035.md#sprint-3--service-eligibility)
 
