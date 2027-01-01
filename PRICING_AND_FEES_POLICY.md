@@ -41,6 +41,14 @@ Rules:
 - Before general availability, telephony, transcription, model, messaging, and support costs must be measured by plan so subscription margins remain viable.
 - Feature differences belong in the governed tier package. The MVP does not use separately priced add-ons to recreate a complex fee model.
 
+## BookNow professional setup
+
+**January 1, 2027 · Post-pilot decision, inactive.** [APP-035](TICKETS/APP-035.md#professional-setup-decision) sets a one-time **$149** price for optional work that Signmons performs for a business. Pilot setup is complimentary. Ordinary activation and self-service setup remain free. A business declining help keeps the same features, access and subscription price. The service buys staff time for configuration, testing and a walkthrough. It cannot guarantee Google placement or provider approval.
+
+Before offering the service, check the 60% gross margin including labor and any direct registration costs. Show the scope and total separately and obtain the business’s explicit agreement before work starts. Never preselect, renew, or add it to a subscription, homeowner payment or booking. A pilot participant owes nothing retroactively.
+
+The [current billing rules](DATA_CONTRACTS.md#commercial-verification-rules) still prohibit setup charges. Paid service requires a separately approved post-pilot implementation with a distinct service agreement, billing contract and verification checks. No automatic activation follows pilot launch. All existing subscription and CallDesk pricing rules stay in effect.
+
 ## Professional Invoice and Payment Fee Policy
 
 - A basic Stripe payment-before-booking gate is included in every paid public plan after the Signmons Money release gate. When a contractor policy requires a booking fee or deposit, booking/dispatch readiness remains fail-closed until verified payment succeeds.

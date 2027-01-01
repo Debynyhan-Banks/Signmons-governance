@@ -53,3 +53,11 @@ Simulate the [messaging limits](BOOKNOW_MESSAGING_LIMITS.md) with fictional comp
 The owner set a **60% minimum gross margin** for BookNow. Test each proposed paid plan at full allowance. Direct costs must stay within 40% of subscription revenue after discounts, credits and refunds. As a conservative check, compare each upgrade’s added direct costs with 40% of its added revenue. If costs are unknown or revenue is zero or negative, mark the result inconclusive.
 
 If separately authorized, compare each company’s estimated spend with provider invoices for verification attempts, SMS in both directions, email and fixed fees. A free pilot can establish usage and cost only. Report paid margins as estimates. These checks change no pilot criteria and authorize no pricing, sends or charges.
+
+### Owner-led setup costs
+
+Use the [owner checklist](BOOKNOW_CONTRACTOR_SETUP.md#owner-led-professional-setup) for the first 25 businesses Debynyhan Banks personally onboards. Track minutes including rework against the 60-minute goal. This count leaves the pilot size unchanged. Pilot setup and self-service each have a $0 setup fee. Only a future business that opts into professional setup after the pilot would pay $149 once.
+
+`Anonymous code | Setup type | Minutes including rework | Net setup revenue | Processing | Registration | Other direct costs | Outcome`
+
+Subtract direct cash costs from net setup revenue to find cash remaining before owner labor. Deduct owner time at an assumed $30 per hour to estimate gross profit. Divide by net setup revenue and check each paid setup against the 60% minimum. Report costs only for free setup. Mark missing costs or nonpositive paid revenue inconclusive. Count each expense once across setup and the monthly subscription.

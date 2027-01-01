@@ -23,6 +23,22 @@ Start with **Set up one service**. Offer **Save and exit** and return to the fir
 
 **Ready for review** means the test worked. Saving, testing or leaving setup never publishes a page. Separate demo records from real jobs and exclude them from reports. A failed test should open the relevant setting with the error in context.
 
+## Owner-led professional setup
+
+Debynyhan Banks plans to personally onboard the first 25 businesses that choose assistance. Aim for **60 minutes of total work per business**, including preparation and corrections. Pilot setup is complimentary. Self-service stays free. The optional $149 one-time service is planned for after the pilot under the [setup terms](PRICING_AND_FEES_POLICY.md#booknow-professional-setup). No charge is active.
+
+| Target time | Private setup checklist |
+| --- | --- |
+| 0–10 min | Confirm the business name, branding, time zone and service area. Preview the mobile page. |
+| 10–25 min | Review services, fees and durations. Have the contractor choose the booking rule for each. Keep deposit services unavailable during the pilot. |
+| 25–40 min | Check Google Calendar readiness, crew hours, travel and protected slots for instant visits. Agree on a callback owner and deadline for requests. |
+| 40–50 min | Run the private test above with a sample household. Match the office result and verify that only a confirmed visit takes a slot. |
+| 50–60 min | Have the contractor find the test record and demonstrate pausing new bookings. Record unresolved steps and who will handle them. Keep the draft private. |
+
+Where applicable, flag Google Business Profile link eligibility and SMS registration needs before quoting. Include assistance time in the estimate. The business controls its own accounts. Never request passwords or promise approval. This private checklist makes no live changes.
+
+Use the [cost record](BOOKNOW_PILOT_SCORECARD.md#owner-led-setup-costs) to track a case number, actual minutes by step, any rework and its cause, and whether the test and walkthrough passed. Count follow-up work once in total labor, even after the session. Review recurring issues and actual costs against the [60% margin floor](TICKETS/APP-035.md#messaging-cost-protection) before expanding the service.
+
 ## What each homeowner sees
 
 Every path requires phone verification before submission. For the proposed test, use a simulated result. Never collect a number, send a code or take a payment in the demo. Keep permission for reminders separate from verification and marketing. Provide an assisted alternative for someone who cannot receive a text.
