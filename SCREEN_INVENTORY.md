@@ -9,6 +9,7 @@
 - `SCR-BN-005` Private homeowner eligibility and read-only sample openings
 - `SCR-BN-006` Private Cedar & Air crew schedule, competing sample visits and office controls
 - `SCR-BN-007` Cedar & Air test visit review, receipt and matching office records
+- `SCR-BN-008` Cedar & Air pending visits, calendar checks and homeowner status preview
 
 ## Public / Marketing
 

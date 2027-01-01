@@ -6,6 +6,14 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Explaining an uncertain visit
+
+January 1, 2027 · [T11](TICKETS/APP-035.md#sprint-4--recover-missing-replies) · Dispatcher and homeowner status
+
+[GOV.UK guidance on service problems](https://design-system.service.gov.uk/patterns/problem-with-the-service-pages/) informs the explanation of what was saved. [W3C form feedback guidance](https://www.w3.org/WAI/tutorials/forms/notifications/) informs the visible result and action. Use a distinct pending state while the time is held. Offer a calendar check to the office and explain to the homeowner why they should wait before making another request. Separate the calendar check from a read-only refresh. Only a verified match earns confirmation.
+
+**Proposed test.** Give a dispatcher the lost reply and unavailable time examples without instructions. Ask which visit is held and what will happen if they check twice. Ask a homeowner if a technician is expected while verification is pending. If anyone expects a confirmed visit, another charge or a second booking, revise the pending message and repeat the test. The interface previews the message. No user interviews or notification delivery occurred.
+
 ## Reviewing a test visit
 
 January 1, 2027 · [T10](TICKETS/APP-035.md#sprint-4--confirm-a-test-visit) · Homeowner receipt and office comparison

@@ -99,6 +99,12 @@ Open the [office demo](http://127.0.0.1:4189/capacity-demo/cedar-air). These fic
 
 Try **Pause online** before either visit. A phone visit can still use free time. Pausing after a visit preserves it. On a fresh day **Block time** protects 10–10:30 a.m. and **Unblock time** releases that block. **Reset sample** clears only changes to that demo day. No actual appointment is created.
 
+## Check a pending visit
+
+Open the [Cedar & Air recovery demo](http://127.0.0.1:4189/recovery-demo/cedar-air). Select a case, agree to the example fee and choose **Start test visit**. On **Lost reply** and **Save failed**, note the pending reference and choose **Check calendar**. The same reference should become confirmed with one calendar create attempt. **Time taken** has no booking and no create attempt. In **No match yet**, checking again leaves the visit pending and the time held. A pending reference alone does not mean a technician is scheduled.
+
+**Refresh** reads the saved state. These examples persist. To avoid duplicates, do not start a second booking when the first result is uncertain. No customer message is sent and no external calendar is used.
+
 ## Compare the test visit
 
 The [Cedar & Air test visit](http://127.0.0.1:4189/visit-demo/cedar-air) uses a separate day. After the diagnostic fee is accepted and the test visit confirmed, compare the receipt with the [office records](http://127.0.0.1:4189/visit-demo/cedar-air/office). The sample booking, job and calendar entry should all show the same reference, Tuesday, January 12, 2027, 9:30–10:30 a.m. Eastern and a $99 fee payable at the visit. The fee covers one diagnostic. Parts and repairs cost extra. Expand **View record IDs** to compare the two job IDs. A different event ID identifies the calendar entry. A new tab cannot claim the occupied time. The original tab can read its receipt on reload. The preview sends no text and schedules no actual service.

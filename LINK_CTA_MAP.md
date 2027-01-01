@@ -2,6 +2,8 @@
 
 ## BookNow pilot · local only
 
+Open the [Cedar & Air recovery demo](http://127.0.0.1:4189/recovery-demo/cedar-air) or follow **Check a pending Cedar & Air visit** in setup. Select **Lost reply**, **Time taken**, **Save failed** or **No match yet**, agree to the fictional fee and select **Start test visit**. **Check calendar** reads the original event and can complete a matching visit. **Refresh** only reads status. **View record IDs** appears on confirmation. The homeowner message is a preview only.
+
 Open the [Cedar & Air test visit](http://127.0.0.1:4189/visit-demo/cedar-air) directly or select **Confirm a Cedar & Air test visit** in setup. Review the terms, check the fee agreement and select **Confirm test visit**. **Check status** reads the receipt. **View office records** opens the three records in the same tab. **View record IDs** reveals the job and event links. **Homeowner view** returns to the tab’s receipt. On another tab, open the [office records](http://127.0.0.1:4189/visit-demo/cedar-air/office) to inspect the sample after the slot is taken.
 
 Open [Cedar & Air crew schedule](http://127.0.0.1:4189/capacity-demo/cedar-air) directly or through **Try the Cedar & Air capacity demo** in setup. **Overlapping visits** and **Daily limit** switch sample days. Choose one visit or **Run both**. **Refresh** reads the day again. **Pause online** and **Resume online** affect future online availability. **Block time** and **Unblock time** change the 10–10:30 a.m. interval if it is free. **Reset sample** restores the chosen day only. **View homeowner demo** opens Tuesday's eligibility check in a separate tab. Use **Check again** to see the effect on the opening.
