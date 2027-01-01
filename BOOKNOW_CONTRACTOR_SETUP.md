@@ -99,6 +99,14 @@ Open the [office demo](http://127.0.0.1:4189/capacity-demo/cedar-air). These fic
 
 Try **Pause online** before either visit. A phone visit can still use free time. Pausing after a visit preserves it. On a fresh day **Block time** protects 10–10:30 a.m. and **Unblock time** releases that block. **Reset sample** clears only changes to that demo day. No actual appointment is created.
 
+## Try both booking paths
+
+Use the separate [Cedar & Air setup](http://127.0.0.1:4190/setup/cedar-air). Two fictional services are already approved for this example. Check their prices and rules. **Follow a test visit from start to finish** opens the homeowner view. This local review uses one sample household in ZIP 44113. No phone or account is needed.
+
+**Review.** In [Diagnostic](http://127.0.0.1:4190/journey-demo/cedar-air/a/homeowner), enter the displayed sample code **246810** and choose **Verify code**. Review the $99 fee and time, check the agreement and select **Confirm test visit**. Compare the three references in **Office view**. In **Homeowner view**, choose **Cancel visit** and **Confirm cancellation**. Verify the same three rows now say Canceled. In [Tune-up](http://127.0.0.1:4190/journey-demo/cedar-air/c/homeowner), verify the sample code, choose **Request a visit**, then **Office view** and **Approve request**. No time is held. Return to **Homeowner view**, agree to the $129 visit and repeat the confirmation, comparison and cancellation.
+
+The diagnostic is Tuesday, January 12, 2027, 9:30–10:30 a.m. Eastern. The tune-up is Thursday, January 21, 9:30–10:45 a.m. Eastern. Each includes a separate travel allowance. The request number starts with RQ. Only a confirmed visit has a BN reference. If a reply is unclear, choose **Refresh** to read the saved outcome before continuing. A canceled example stays canceled. Review its original reference in both views. Do not enter customer details.
+
 ## Try the office day
 
 From Cedar & Air setup choose **Open the Cedar & Air office day**. This is one fictional Basic workday on Thursday, January 28, 2027. The clock is fixed at 7 a.m. Eastern. Jordan’s $99 visit ends at 9 a.m. Allow 30 minutes for travel. Maya Chen owes Sam a reply by 5 p.m. about a $129 tune-up. That request takes no crew time.

@@ -15,6 +15,7 @@
 - `SCR-BN-011` Cedar & Air sample request inbox with assignment, response deadline, approval, customer agreement and booking receipt
 - `SCR-BN-012` Cedar & Air sample Basic and Plus reminder preferences, visit change, reminder history and office follow-up
 - `SCR-BN-013` Cedar & Air sample workday with confirmed visits, a waiting request, pause and resume controls, homeowner review and matching receipt
+- `SCR-BN-014` One Cedar household follows an approved diagnostic or office-reviewed tune-up through simulated phone verification, booking, comparison and cancellation
 
 ## Public / Marketing
 

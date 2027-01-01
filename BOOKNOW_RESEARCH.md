@@ -6,6 +6,16 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Complete booking path
+
+January 1, 2027 · [T17](TICKETS/APP-035.md#sprint-6--verify-the-complete-path) · Both sides of one visit
+
+**Design decision.** Carry the approved brand, service, exclusions, fee and time through the same visit. Reuse the [review and confirmation guidance](#reviewing-a-test-visit), [accessible code entry](#phone-check-and-reminder-choice) and [cancellation guidance](#canceling-a-visit) already recorded here. Separate the request number from the booking reference. Keep the proposed time off the tune-up screen until office approval. Then require explicit homeowner agreement. Preserve the receipt and show all three canceled rows after cancellation. An unclear reply offers **Refresh** to check the saved status.
+
+**Observed in software.** A custom $111.50 fee initially lost its trailing zero on screen. The corrected display passed the keyboard and touch suites. No participant preference, completion time or conversion rate can be inferred.
+
+**Proposed test.** During the [consented usability round](BOOKNOW_PILOT_SCORECARD.md#proposed-usability-round), ask a homeowner to explain when the technician is due, what the price covers and whether a request holds time. Ask a dispatcher to match the service, source, original fee and status after a retry and cancellation. Record help, time and mistakes. If someone treats an approved request as a booking, revise the approval and agreement wording. If users try to resubmit after an unclear reply, retest the visibility and explanation of the saved-status check.
+
 ## Office day
 
 January 1, 2027 · [T16](TICKETS/APP-035.md#sprint-6--rehearse-the-office-day) · Office and homeowner

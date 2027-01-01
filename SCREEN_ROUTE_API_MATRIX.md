@@ -15,6 +15,7 @@
 - `SCR-BN-011` uses `/inbox-demo/cedar-air` on port 4189. GET `/api/inbox-demo/cedar-air` reads two assigned requests. POST to the same path approves a request or confirms one agreed offer under the [request inbox contract](DATA_CONTRACTS.md#booknow-request-inbox).
 - `SCR-BN-012` uses `/reminder-demo/cedar-air` on port 4189. GET `/api/reminder-demo/cedar-air/{basic|plus}` reads the sample. POST to the same path saves choices, simulates a change or outcome, or starts a fresh example under the [reminder contract](DATA_CONTRACTS.md#booknow-visit-reminders).
 - `SCR-BN-013` uses `/day-demo/cedar-air/{office|homeowner}` on port 4189. GET `/api/day-demo/cedar-air/{office|homeowner}` reads the selected view. POST to office pauses or resumes. POST to homeowner confirms the reviewed visit under the [office day contract](DATA_CONTRACTS.md#booknow-office-day).
+- `SCR-BN-014` uses `/journey-demo/cedar-air/{a|c}/{homeowner|office}` on port 4190. GET the same path with `/api` prepended to read the selected view. POST to verify, request, approve, confirm or cancel under the [complete path contract](DATA_CONTRACTS.md#booknow-complete-path).
 
 Purpose: canonical alignment between screen IDs, frontend routes, and backend APIs.
 

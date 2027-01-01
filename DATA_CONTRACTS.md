@@ -1,5 +1,29 @@
 # Data Contracts
 
+## BookNow complete path
+
+[APP-035 T17](TICKETS/APP-035.md#sprint-6--verify-the-complete-path) · SCR-BN-014 · January 1, 2027 · Local review only
+
+**Scope and source.** Port 4190 has a separate private setup and one test household. Both views run under the same trusted local Cedar owner or admin. These perspectives do not provide production authentication. The new server shows the journey link via `journey: true` in the Cedar catalog. A brand-new example seeds the two sample approvals using the editor’s save and approve methods. The browser suite starts with a blank office and performs those actions in the editor. Neither path reads the earlier setup on 4189.
+
+**Service selection.** Require exactly one matching approved service per rule. Both are HVAC service visits in ZIP 44113, Eastern time, without extra intake questions. A uses a 60-minute diagnostic, Crew 1 and January 12, 2027. C uses a 75-minute seasonal tune-up, office contact and January 21. Only the sample office can offer Crew 1 on that request. Both start at 9:30 a.m. and use the existing eligibility, calendar conflict and travel checks for a fixed residential heating example. Read the approved business name, color, fee, service name, exclusions and revision from setup. On first access pin that revision and service ID. Ignore unsaved or unapproved changes. Take the setup writer lock before opening or updating the journey. A superseded or ambiguous approval prevents new steps. Keep earlier receipts readable and cancelable.
+
+**API.** GET `/api/journey-demo/cedar-air/{a|c}/{homeowner|office}` returns `version` (opaque UUID), `rule`, `visit` ([visit fields](#booknow-test-visit)), `color`, `exclusions`, `state`, `reference` (BN or null), `requestId` (RQ or null), `available` and `current`. The fixed time in the C fixture is hidden from the screen until approval. Office adds `records`, null until booked. It then contains `booking`, `job` and `event` with matching terms, time, reference and state. Job and event share the job ID. Event adds its event ID. Neither view returns the booking intent. Website is a sample source.
+
+POST exactly `action`, the displayed `version` and the action fields below to the same path. Each successful transition rotates the version. Return the updated caller view.
+
+| Action | Who and condition | Additional fields | Result |
+| --- | --- | --- | --- |
+| verify | Homeowner, READY | code as six digits matching the displayed sample | VERIFIED, no booking or consent to reminders |
+| request | Homeowner, C VERIFIED | revision | REQUESTED with one request ID and no reservation |
+| approve | Office, C REQUESTED | requestId | APPROVED with no reservation |
+| confirm | Homeowner, A VERIFIED or C APPROVED | revision and accepted true | Recheck terms and capacity, then commit BOOKED with one booking, job and local calendar event |
+| cancel | Homeowner, BOOKED | reference | Retain original identifiers and terms. Mark all three records CANCELLED in one transaction. Recheck availability. No replacement in this example |
+
+**Recovery.** Exact retries of request, approval, confirmation or cancellation return the latest saved result. A late confirmation cannot reverse cancellation. Use GET after a missing or invalid reply. Reject invalid actions or input with 400, access and route violations with 403 or 404 and unsupported API methods with 405. Conflicts return 409 SETUP_REQUIRED, INVALID_CODE, STALE, REVIEW_CHANGED or UNAVAILABLE. Unreadable or inconsistent records fail closed with 503 SETUP_UNAVAILABLE. The displayed code is a synthetic check only. T13 separately tests attempts, help and reminder choice.
+
+**Retention.** Keep `setup.sqlite`, `visit.sqlite.a` and `visit.sqlite.c` under ignored `tmp/booknow-s06/journey/` until explicitly removed. No reset, production authorization, address lookup, provider message, external calendar, real job, payment or deployment.
+
 ## BookNow office day
 
 [APP-035 T16](TICKETS/APP-035.md#sprint-6--rehearse-the-office-day) · SCR-BN-013 · January 1, 2027 · Loopback only

@@ -2,6 +2,8 @@
 
 ## BookNow pilot · local only
 
+In the [separate sample setup](http://127.0.0.1:4190/setup/cedar-air), choose **Follow a test visit from start to finish**. Switch between **Diagnostic** and **Tune-up**. Select **Verify code** using the displayed sample. For a tune-up choose **Request a visit**, **Office view** and **Approve request** before returning to **Homeowner view**. Accept the visit and select **Confirm test visit**. Compare the reference in **Office view**. In **Homeowner view**, **Cancel visit** opens a separate choice between **Keep visit** and **Confirm cancellation**. **Refresh** checks the saved result.
+
 Open [Cedar & Air office day](http://127.0.0.1:4189/day-demo/cedar-air/office) from setup. **Pause online booking** and **Resume online booking** control new visits. **Homeowner view** shows the current review or saved outcome. Agree to the fee before **Confirm test visit**. **Refresh** checks the saved state. **Office view** returns to visits, openings and waiting requests.
 
 Open [Cedar & Air visit reminders](http://127.0.0.1:4189/reminder-demo/cedar-air) or choose **Test Cedar & Air visit reminders** in setup. **Basic** and **Plus** show separate samples. **Save preferences** applies reminder choices. **Simulate reschedule** stops old reminders. **Delivery failed** and **No reply** flag the office. **Refresh** reads the saved result. **New example** replaces only the selected sample.
