@@ -1,0 +1,47 @@
+# BookNow pilot scorecard
+
+## Recorded decisions
+
+The approved design requires [phone verification for each service rule](TICKETS/APP-035.md#per-service-booking-rules). [BookNow will store bookings](TICKETS/APP-035.md#calendar-decision-and-implementation-estimate) and use Google Calendar for instant scheduling. The [local preview](GLOBAL_EXECUTION_POINTER.md#global-execution-pointer) awaits owner review. External work is on hold. Release is disabled. No live pilot or study results are recorded.
+
+## Acquisition strategy to test
+
+Start with a small HVAC office that wants to capture one type of after-hours visit without replacing dispatch. Test whether a clearly priced, branded service earns a kept visit while protecting crew time. Keep a phone option visible. A link source identifies where a visitor arrived. It cannot show that the visit would otherwise have been lost.
+
+| Proposed parallel work | Question | Evidence to bring to the sprint review |
+| --- | --- | --- |
+| S01–S02 · Product and design | Can the homeowner tell who is coming, what is included and when payment is due? | Mobile preview, fee and timing wording, unsupported ZIP and call fallback. Test comprehension separately after consent. |
+| S03–S04 · Scheduling and QA | Does an online visit compete fairly with a dispatcher taking the same opening? | Race both paths for the last opening. Show one winner and one recoverable alternative. A request must still leave the opening free. |
+| S05–S06 · Research and operations | Could the office follow up on a request and distinguish it from a confirmed booking? | Rehearse the callback owner, promised window and reminder choices. Compare simulated website, Google and direct referrals through cancellation. |
+| S07–S08 · Integrations | Could a second contractor keep a distinct brand and calendar? | Show different service rules and destinations. Disconnect one test company and check the other still works. |
+| S09–S10 · Product and partnerships | What still blocks a first customer or a Google application? | Review private setup, [channel requirements](BOOKNOW_RESEARCH.md#google-readiness) and missing evidence. Keep merchant permission, public page, attribution, support and partner review separate. |
+
+These are proposed review questions for the same work. The first distribution test would use one consenting contractor’s own link after authorization. Evaluate an eligible profile link and a Google partnership independently. Confirm current requirements before any application. No publication, recruiting or provider contact is scheduled.
+
+## Proposed usability round
+
+After recruitment approval and consent, test fictional scenarios with five recent HVAC customers and one dispatcher or owner from each of five businesses. Include mobile and assistive technology users. Give tasks before pitching. Record first action, time, help, errors and explanations without identifiers.
+
+| [Field test](BOOKNOW_RESEARCH.md#proposed-field-test) | Proposed threshold |
+| --- | --- |
+| Book after hours, correct an unsupported ZIP and recover from a taken time | At least 4/5 homeowners book unaided and explain fee, payment timing and arrival window |
+| Retry confirmation, find the visit and cancel | 5/5 offices match one reference, status and source and verify restored capacity |
+| [Private setup](BOOKNOW_RESEARCH.md#proposed-moderated-test-of-contractor-setup-and-settings) once available | At least 4/5 contractors preview branding and terms, book and find the matching record unaided within ten minutes from blank setup |
+
+Test settings separately. One unscheduled request leaves both openings free. With a daily limit of one, booking either closes the other online. A simulated $25 credit against $99 leaves $74. Revise and retest missed tasks.
+
+## Proposed live pilot
+
+After [separate authorization](TICKETS/APP-035.md#later-commercial-gates), start with one assisted business and expand to five consenting businesses once isolation and recovery pass. Include requests. Require explicit merchant approval for pay-at-visit terms. Exclude deposits. Obtain separate approvals for customer data, contact and live scheduling. Public release and [Google partner submission](BOOKNOW_RESEARCH.md#google-readiness) require independent decisions. A profile link alone cannot establish partnership.
+
+**Eligible start** Count each distinct intent selecting a service with a supported ZIP once. Exclude tests and retries. Report unsupported ZIPs, unavailable times, calls, requests, cancellations and completed jobs separately.
+
+**Serious appointment** Require phone verification, agreed terms, a confirmed time and independently matching BookNow, job and calendar records for the same business and time. [Recheck capacity](BOOKNOW_CONTRACTOR_SETUP.md#a-tuesday-the-contractor-can-check) against crew qualifications, hours, conflicts, travel, notice, protected time and limits. Pause instant booking on uncertainty. Requests reserve nothing. Convert requests only after office approval, customer agreement and a fresh capacity check.
+
+**Outcomes** The office verifies a kept visit when customer and crew meet. A no-show requires documented crew attendance and customer absence through the agreed window without cancellation. Count rescheduled visits once at their final outcome. At follow-up close, count abandonment for exits before submission with an available path, no recorded call and no system failure. Keep pending and unknown outcomes separate.
+
+Before enrollment, agree on observation and follow-up windows, minimum volume and success thresholds. Group by business, service, rule, source and office hours at start. Report counts and rates per 100 eligible starts for serious appointments, kept visits, no-shows and abandonment. Blank inputs or zero denominators leave rates undefined.
+
+**Primary measure** Count kept visits per 100 eligible starts. Also report how many starts reach a valid booking, how many never submit, and how often the crew arrives to an absent customer. Review low confirmations alongside unavailable times and failed verification. Investigate frequent no-shows before changing payment terms. A request counts toward the booking measure only after it becomes a verified appointment. For open requests, track whether the promised callback happened on time.
+
+Stop either study on duplicates, false confirmations, wrong amounts, lost capacity or cross-business exposure. Correct and retest. Advance only with zero critical failures. Recommend expansion beyond five only if all five meet agreed thresholds. Treat insufficient evidence as inconclusive. No sales lift inferred.
