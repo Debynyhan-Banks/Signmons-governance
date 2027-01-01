@@ -2,7 +2,7 @@
 
 ## Recorded decisions
 
-The approved design requires [phone verification for each service rule](TICKETS/APP-035.md#per-service-booking-rules). [BookNow will store bookings](TICKETS/APP-035.md#calendar-decision-and-implementation-estimate) and use Google Calendar for instant scheduling. The [local preview](GLOBAL_EXECUTION_POINTER.md#global-execution-pointer) was accepted on January 1. [Sprint 1](TICKETS/APP-035.md#sprint-1-review) has three locally verified tasks and awaits owner review. External work is on hold. Release is disabled. No live pilot or study results are recorded.
+The approved design requires [phone verification for each service rule](TICKETS/APP-035.md#per-service-booking-rules). [BookNow will store bookings](TICKETS/APP-035.md#calendar-decision-and-implementation-estimate) and use Google Calendar for instant scheduling. On January 1, 2027, the owner accepted the [local preview](GLOBAL_EXECUTION_POINTER.md#global-execution-pointer) and [Sprint 1](TICKETS/APP-035.md#sprint-1-review). All three Sprint 1 tasks were verified locally, bringing the total to 3 of 30 planned checks. The sample request reserved no time. Sprint 2 and external work remain on hold. Release is disabled. No live pilot or study results are recorded.
 
 ## Acquisition strategy to test
 
@@ -20,7 +20,7 @@ These are proposed review questions for the same work. The first distribution te
 
 ## Google qualification progress
 
-**January 1, 2027 · G12 remains on hold.** Start preparation alongside Sprint 1 review. Check for new evidence at each weekly review. Keep the [planner](outputs/01a15885-a473-75f0-8d48-1f5b6bd94994/BookNow-Sprint-Planner.xlsx) baseline, 30 tasks and later release decisions unchanged.
+**January 1, 2027 · G12 remains on hold.** Preparation began alongside Sprint 1 review. Check for new evidence at each weekly review. Keep the [planner](outputs/01a15885-a473-75f0-8d48-1f5b6bd94994/BookNow-Sprint-Planner.xlsx) baseline, 30 tasks and later release decisions unchanged.
 
 | Measure | Evidence now | Advance when |
 | --- | --- | --- |
