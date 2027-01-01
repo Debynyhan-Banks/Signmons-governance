@@ -6,6 +6,14 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Canceling a visit
+
+January 1, 2027 · [T12](TICKETS/APP-035.md#sprint-4--cancel-and-restore-time) · Homeowner decision and office availability
+
+Once a visit is canceled the crew may be reassigned. The [GOV.UK button guidance](https://design-system.service.gov.uk/components/button/#warning-buttons) informs the separate confirmation, a visible way to keep the booking and a warning style reserved for the final choice. The [W3C form feedback guidance](https://www.w3.org/WAI/tutorials/forms/notifications/) informs the status announcement and the next action after a missing reply. Distinguish the original cancellation from availability. Only offer the same time again after verifying the cancellation and checking for other work. A new booking gets a new reference and its own fee agreement.
+
+**Proposed test.** Ask homeowners to change their minds at the last step and explain whether a technician is coming after a lost reply. Ask a dispatcher why a canceled time can still be unavailable and which reference to use after a replacement. If anyone assumes cancellation is irreversible before the final button, equates cancellation with availability or mistakes the old reference for the new visit, change the prompt and retest. No interviews or pilot observations.
+
 ## Explaining an uncertain visit
 
 January 1, 2027 · [T11](TICKETS/APP-035.md#sprint-4--recover-missing-replies) · Dispatcher and homeowner status

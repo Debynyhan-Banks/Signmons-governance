@@ -2,6 +2,8 @@
 
 ## BookNow pilot · local only
 
+Open the [Cedar & Air cancellation demo](http://127.0.0.1:4189/cancel-demo/cedar-air) or select **Cancel a Cedar & Air test visit** from setup. **Cancel visit** opens a decision. **Keep visit** returns without a change. **Yes, cancel visit** targets the original reference. **Check calendar** verifies a pending result. **Refresh** reads status. **Book replacement** needs an available time and a new fee agreement.
+
 Open the [Cedar & Air recovery demo](http://127.0.0.1:4189/recovery-demo/cedar-air) or follow **Check a pending Cedar & Air visit** in setup. Select **Lost reply**, **Time taken**, **Save failed** or **No match yet**, agree to the fictional fee and select **Start test visit**. **Check calendar** reads the original event and can complete a matching visit. **Refresh** only reads status. **View record IDs** appears on confirmation. The homeowner message is a preview only.
 
 Open the [Cedar & Air test visit](http://127.0.0.1:4189/visit-demo/cedar-air) directly or select **Confirm a Cedar & Air test visit** in setup. Review the terms, check the fee agreement and select **Confirm test visit**. **Check status** reads the receipt. **View office records** opens the three records in the same tab. **View record IDs** reveals the job and event links. **Homeowner view** returns to the tab’s receipt. On another tab, open the [office records](http://127.0.0.1:4189/visit-demo/cedar-air/office) to inspect the sample after the slot is taken.

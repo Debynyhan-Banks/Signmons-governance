@@ -99,6 +99,12 @@ Open the [office demo](http://127.0.0.1:4189/capacity-demo/cedar-air). These fic
 
 Try **Pause online** before either visit. A phone visit can still use free time. Pausing after a visit preserves it. On a fresh day **Block time** protects 10–10:30 a.m. and **Unblock time** releases that block. **Reset sample** clears only changes to that demo day. No actual appointment is created.
 
+## Cancel a test visit
+
+**Review.** Open the [Cedar & Air cancellation demo](http://127.0.0.1:4189/cancel-demo/cedar-air). On **Time restored**, note the original reference. Choose **Cancel visit** and **Keep visit**. The booking stays confirmed. Choose **Cancel visit** again and **Yes, cancel visit**. When the time reopens, accept the example $99 fee and choose **Book replacement**. Reload and compare the new reference with the original. Repeat the cancellation steps for **Lost reply**. **Refresh** keeps the time held until **Check calendar** verifies cancellation. In **New conflict**, cancellation succeeds but travel prevents rebooking. The examples retain their results.
+
+The homeowner decision and office schedule appear together for local review. Only the original test visit can be canceled. A pending result keeps the time off the market. The office must verify that the correct calendar entry was canceled. No message or payment is sent.
+
 ## Check a pending visit
 
 Open the [Cedar & Air recovery demo](http://127.0.0.1:4189/recovery-demo/cedar-air). Select a case, agree to the example fee and choose **Start test visit**. On **Lost reply** and **Save failed**, note the pending reference and choose **Check calendar**. The same reference should become confirmed with one calendar create attempt. **Time taken** has no booking and no create attempt. In **No match yet**, checking again leaves the visit pending and the time held. A pending reference alone does not mean a technician is scheduled.

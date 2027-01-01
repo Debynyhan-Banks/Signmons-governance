@@ -1,5 +1,16 @@
 # Data Contracts
 
+## BookNow cancellation
+
+[T12](TICKETS/APP-035.md#sprint-4--cancel-and-restore-time) uses SCR-BN-009 on the local setup server only. The server checks the active sample Cedar owner or admin on each page and API request. One reviewer can inspect the homeowner decision and the resulting office schedule together. The reference identifies a sample record. It grants no production access.
+
+- GET `/api/cancel-demo/cedar-air/{scenario}` reads the current state. The independent cases are `open` on February 16, `lost` on February 23 and `busy` on March 2, 2027. Initialize three confirmed examples once in an empty fixture with matching jobs and calendar entries. Each uses the [test diagnostic](#booknow-test-visit) and crew rules on its own Tuesday. Never reseed a missing record. No GET cancels or rebooks.
+- POST to the same path with exactly `action: "cancel"` and the original `reference` after confirmation. Reserve one attempt and mark the original pending before the calendar update. Target only its original event. Verify a canceled entry with matching company, crew, service, time, terms and identifiers before closing the job and releasing the hold together. Missing evidence keeps the time off the market. A second request for the original reads current status without canceling the replacement.
+- POST with exactly `action: "check"` and the original `reference` to reconcile a pending visit. A lost reply requires this explicit check. No second cancellation attempt. Recalculate capacity only after verification, including travel, calendar and office work. In the conflict case another commitment overlaps the last minute of travel.
+- POST with exactly `action: "replace"`, original `reference`, `accepted: true`, positive integer `revision` and fresh lowercase UUIDv4 `intent`. Require a new agreement. Recheck capacity inside the transaction. Create one new matching booking, job and local event at the same time. Return the saved result on a matching replay. Never accept a client price, date, identity or replacement reference as the cancellation target.
+- HTTP 200 returns `scenario`, `visit`, `state`, `reference`, `available`, `attempts` and `replacement`. The original reference is constant. Only REPLACED includes a distinct non-null replacement reference. CONFIRMED starts at zero attempts. PENDING, CANCELLED and REPLACED report one reserved attempt. Only CANCELLED can offer the time, and only when `available` is true. A lost or invalid response clears old status until refresh.
+- Malformed inputs return 400. Forbidden and unknown requests return 403 or 404. Incorrect API methods return 405. Conflicts return 409 with STALE, REVIEW_CHANGED or OCCUPIED. Unreadable records return a generic 503. Keep `tmp/booknow-s04/cancel.sqlite` and `cancel.sqlite.calendar` together. No reset or general rescheduling, live calendar, payment, notification or customer data.
+
 ## BookNow calendar recovery
 
 [T11](TICKETS/APP-035.md#sprint-4--recover-missing-replies) uses SCR-BN-008 on the private loopback server. The server verifies the active sample Cedar owner or admin on every page and API call. This is an office exercise with a preview of homeowner wording. No message, address input, actual verification, external account or real booking. Earlier visits and approvals are independent.

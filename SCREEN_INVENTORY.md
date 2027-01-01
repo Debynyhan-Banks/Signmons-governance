@@ -10,6 +10,7 @@
 - `SCR-BN-006` Private Cedar & Air crew schedule, competing sample visits and office controls
 - `SCR-BN-007` Cedar & Air test visit review, receipt and matching office records
 - `SCR-BN-008` Cedar & Air pending visits, calendar checks and homeowner status preview
+- `SCR-BN-009` Cedar & Air test cancellation, office availability and a separate replacement booking
 
 ## Public / Marketing
 

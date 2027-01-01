@@ -1,8 +1,14 @@
 # Global Execution Pointer
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S04-T11` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S04-T12` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
+
+**January 1, 2027 · T12 ready for review.** Debynyhan Banks said “i reviewed and accept proceed” after T11. T11 accepted. T12 verified cancellation and restored availability locally. Repeating the original cancellation preserved a new visit. A missing reply held the time until verification. Work during travel prevented reopening. All three Sprint 4 sections now have local evidence. The original plan is at 12/30 and the separate multi-trade extension is 3/3. APP-035 remains the sole Now ticket. CallDesk stays parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN. No scope deviation.
+
+[Backend `c10b65a`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/c10b65a917ec5f4fa4d87338b93627536a31fdb2/evidence/APP-035/t12.md) · [APP-035](TICKETS/APP-035.md#sprint-4--cancel-and-restore-time) · [Planner](outputs/01a15885-a473-75f0-8d48-1f5b6bd94994/BookNow-Sprint-Planner.xlsx). Stop for Sprint 4 review. Sprint 5 remains planned.
+
+**Earlier T11 checkpoint**
 
 **January 1, 2027 · T11 ready for review.** Debynyhan Banks said “I reviewed it proceed with sprint 4 section 2”. The Cedar & Air office recovered a lost calendar reply and a failed final save without adding a second event. A newly busy time stayed unavailable. An unresolved lookup kept the visit pending and its time held. Sprint 4 has 2/3 sections verified locally. The original plan is at 11/30 and the separate multi-trade extension is 3/3. APP-035 is the sole Now ticket. CallDesk remains parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN. No scope deviation.
 
