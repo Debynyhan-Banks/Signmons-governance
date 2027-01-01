@@ -48,3 +48,11 @@ Before sending anything, verify the business contact and public domain, actual m
 5. In a separately authorized live pilot, compare distinct confirmed appointments per eligible booking start by source and office hours. Exclude tests and retries. Count out-of-area visits, unavailable times, calls, cancellations and completed jobs separately. Require merchant approval of pay-at-visit terms and matching job and calendar evidence before calling a booking real.
 
 **Future study of option D.** The 1A preview has fixed terms. In a mockup, ask a contractor to choose a rule for each fictional service and explain when a time is confirmed. All three rules require phone verification. A collects payment at the visit, B credits a deposit toward the bill and C requires office approval before scheduling. Ask a homeowner what is due now, what remains due and whether a time is booked. In a separately approved pilot, compare kept appointments, no-shows and abandoned bookings per 100 eligible starts by service and rule. No prices, defaults or live work are approved.
+
+### Proposed moderated test of contractor setup and settings
+
+After approval, give five contractors a blank demo with fictional data. Skip logos, financial details, SMS and live integrations. Ask without coaching, “You run Cedar & Air. Privately preview a $129 tune-up in your company colors. Customers pay at the visit. Try booking one and find it in the office.”
+
+Pass if at least four of five reach a matching office record within ten minutes of starting setup and preview the name, colors and terms before booking.
+
+Then test Option D in settings. Keep tune-ups unchanged. Require deposits for diagnostics and office approval for estimates. Use a fresh day with two free windows and a daily online limit of one. Submit an estimate request. Require one unscheduled entry in Requests. Both windows must remain available. Book one tune-up. The second window must close for online bookings. On another open day, ask what remains due on a $99 diagnostic after a $25 credit. Expect $74. Stop on any false confirmation, wrong amount or lost capacity from a request.
