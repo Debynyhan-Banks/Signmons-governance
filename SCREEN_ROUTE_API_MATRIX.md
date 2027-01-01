@@ -5,7 +5,7 @@
 - `SCR-BN-001` at `/book/cedar-air` uses `GET /api/cedar-air/availability`, `POST /api/cedar-air/bookings`, read-only `POST /api/cedar-air/status` by intent and `POST /api/cedar-air/cancel`.
 - `SCR-BN-002` at `/office/cedar-air` uses `GET /api/cedar-air/office`. This is a synthetic demonstration with no authenticated office access. Never expose it to a public network.
 - `SCR-BN-003` at `/requests` on a separate loopback server uses `GET /api/requests`, `POST /api/requests/rule`, `POST /api/requests` and read-only `POST /api/requests/status`. Company selection is server-side. No scheduling route is exposed.
-- `SCR-BN-004` at `/setup/cedar-air` on port 4189 uses GET and PUT at `/api/setup/cedar-air`, POST at its `/approve` suffix and GET at `/approvals/{revision}` under the same resource. GET `/catalog` under that resource supplies [trade templates](DATA_CONTRACTS.md#booknow-trade-templates). All require the server’s sample office context. See the [setup contract](DATA_CONTRACTS.md#booknow-sprint-2).
+- `SCR-BN-004` at `/setup/cedar-air` on port 4189 uses GET and PUT at `/api/setup/cedar-air`, POST at its `/approve` suffix and GET at `/approvals/{revision}` under the same resource. GET `/catalog` under that resource supplies [trade templates](DATA_CONTRACTS.md#booknow-trade-templates). GET `/services` lists all office offers. Under `/services/{id}`, GET, PUT, approval and history use the same [service contract](DATA_CONTRACTS.md#booknow-multiple-services). All require the server’s sample office context. See the [setup contract](DATA_CONTRACTS.md#booknow-sprint-2).
 
 Purpose: canonical alignment between screen IDs, frontend routes, and backend APIs.
 

@@ -2,7 +2,7 @@
 
 ## BookNow pilot · local only
 
-At `/setup/cedar-air` choose a **Trade** → **Service template** → enter the visit fee and review the suggested terms → choose a rule and responsible party → **Save draft** → review the terms → acknowledge → **Approve version**. Use **Preview** on mobile. A stale tab must **Reload saved version** before saving again. The homeowner action is disabled in this private preview.
+At `/setup/cedar-air` select an existing service or **Add service** → choose a **Trade** and **Service template** → name the service, describe it, enter its fee and review the suggested terms → choose a rule and responsible party → **Save draft** → review the terms → acknowledge → **Approve version**. Use **Keep editing** or **Discard changes** if switching with unsaved changes. Use **Preview** on mobile. A stale tab must **Reload saved version** before saving again. The homeowner action is disabled in this private preview.
 
 At `/requests` choose **Save rule** → **Send request** → **Replay same request**. Match one reference in the office. **Refresh** checks the receipt without submitting again. No slot, charge or external action.
 

@@ -1,5 +1,15 @@
 # Data Contracts
 
+## BookNow multiple services
+
+[T06.2](TICKETS/APP-035.md#sprint-21-trade-templates) extends the same private, loopback-only SCR-BN-004. The earlier one-offer contract describes T06.1. Its company access, template requirements and approval rules continue to apply per service. No external data or account.
+
+- GET `/api/setup/{company}/services` returns the authorized office’s `services` array, first the original `primary` offer and then other services in creation order. Each state includes company, service ID, revision, draft and latest approval. The office controls and company assignment do not appear in the homeowner preview.
+- The original resource remains `/api/setup/{company}`. For an additional service append `/services/{id}`, where the ID is a lowercase UUIDv4 generated once for that new service. GET reads the selected service. PUT requires exactly `serviceId`, `expectedRevision` and `draft`. The ID must match the resource. Revision zero creates a new service once. A repeated creation cannot insert another version. After losing a response, reload the selected ID before considering any new entry.
+- A draft extends the template fields with required customer-facing `serviceName` (1–80 characters) and `serviceDescription` (1–240). Each name must be distinct from other current drafts and latest approvals in that company after Unicode normalization, case and whitespace handling. HTTP 409 `DUPLICATE_NAME` preserves the edit for correction. The selected service supplies the starting business name, color, ZIP, time zone and trade for a new offer. Later edits apply only to that offer.
+- POST `/approve` on either resource requires service ID, expected revision, trade ID, template ID and explicit acknowledgement. GET `/approvals/{revision}` is scoped by company and service. A prior visit reference must retain all three keys. A stale revision cannot overwrite or approve another version. Approval remains private.
+- Keep original SQLite rows unchanged. Resolve older exact shapes as the primary offer and derive missing display text from the versioned template. Store new revisions for additional services in `setup_service_revisions`. The local fixture persists until removed. No production migration or public service selection is involved.
+
 ## BookNow trade templates
 
 [APP-035 T06.1](TICKETS/APP-035.md#sprint-21-trade-templates) extends SCR-BN-004. The current resource remains one private draft per company. The earlier Sprint 2 contract below governs identity, revision checks, approval, storage and retention except for the following extensions.
