@@ -4,7 +4,7 @@
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical.
 
-[APP-035](TICKETS/APP-035.md) is the sole Now ticket. The owner accepted 1A and the [local Sprint 1 results](TICKETS/APP-035.md#sprint-1-review) under the [data contract](DATA_CONTRACTS.md#booknow-sprint-1). The original sequencing decision supersedes prior CallDesk-first and marketing-first sequencing. The frozen walkthrough and all previously approved CallDesk ticket dependencies stay intact. No simultaneous release work.
+[APP-035](TICKETS/APP-035.md) is the sole Now ticket. The owner accepted 1A and the [local Sprint 1 results](TICKETS/APP-035.md#sprint-1-review) under the [data contract](DATA_CONTRACTS.md#booknow-sprint-1). The owner authorized [local Sprint 2 business setup](TICKETS/APP-035.md#sprint-2--business-setup). The original sequencing decision supersedes prior CallDesk-first and marketing-first sequencing. The frozen walkthrough and all previously approved CallDesk ticket dependencies stay intact. No simultaneous release work.
 
 ## Core commercial release amendment — October 20, 2026
 

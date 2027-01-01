@@ -1,5 +1,15 @@
 # Data Contracts
 
+## BookNow Sprint 2
+
+The [S02 setup](TICKETS/APP-035.md#sprint-2--business-setup) covers one private heating and cooling diagnostic per sample business. Use fictional data only. The local server supplies one trusted fixture context for its lifetime. A request may name a resource but cannot choose the caller, role or tenant. This models the existing organization profile checks. Real login, membership verification and production storage remain unproved.
+
+- Read `/api/setup/{company}` as an owner or admin of the active organization, with a user ID, valid tenant UUID and no impersonation. The page `/setup/{company}`, edits, approvals and history share that scope. Reject missing access with 403 and other companies or missing versions with 404. The CLI binds to Cedar. Tests use Maple too. No identity switch is exposed in the browser.
+- PUT the expected revision and the whole draft. Start at revision zero. Save the business name, six-digit hex brand color, five-digit ZIP, one of four supported US time zones, whole fee cents, minutes in quarter-hour increments, exclusions and explicit service choices. No logo, personal contacts, arbitrary service IDs, addresses, payment data or credentials. A missing rule or responsible party can be saved for later review.
+- POST to `/approve` under the same resource with the current revision and explicit acknowledgement. Only complete saved terms qualify. A means pay at the visit with a designated crew calendar. C routes to the office for review with no time held. Neither is preselected. Unrelated assignments are invalid. B and deposits are deferred. No caller verification or calendar access occurs.
+- Advance the revision once per successful save or approval. Refuse stale versions with 409. Never implicitly retry. An edit leaves prior approved terms intact. GET `/approvals/{revision}` under that company for the exact earlier snapshot. Future visit references must retain both company and approval revision. The test uses an in-memory example. This fixture creates no visits.
+- Serve same-origin requests on IPv4 loopback. Keep the private drafts and approval history in ignored local SQLite storage until the reviewer removes that fixture. Tests use disposable databases. Approving cannot publish, reserve time, send messages, start billing or change either previous demo.
+
 ## BookNow Sprint 1
 
 The [S01 preview](TICKETS/APP-035.md#sprint-1-review) uses a separate loopback process and an ignored, local SQLite fixture. Each server binds its own fictional company. The interactive preview uses `cedar-air`. Tests also use `maple-air` against the same file. No body, path or query chooses a company. A local reviewer can operate both sides of the demo. This design provides no authenticated office access.

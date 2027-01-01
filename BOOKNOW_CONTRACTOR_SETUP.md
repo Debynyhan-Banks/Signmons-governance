@@ -6,6 +6,8 @@
 
 The owner chose [a separate booking rule per service](TICKETS/APP-035.md#per-service-booking-rules). The screen designs, example fees, time limits and rollout below are proposals. The original booking demo has one fictional company, fixed hours and prices, no phone or payment data and no durable storage. The [separate Sprint 1 fixture](TICKETS/APP-035.md#sprint-1-review) persists synthetic requests without reserving a time. Neither is a public booking page.
 
+**[Sprint 2 setup](TICKETS/APP-035.md#sprint-2--business-setup)** The local office screen covers one diagnostic, a wordmark without a logo, one ZIP, four US time zones and one example assignee per rule. An owner or admin fixture can save a draft, preview the homeowner terms on a phone and approve a version privately. Crew 1 and Office team are fictional assignments. Calendar connections, real identities, public booking, follow-up deadlines and the timed study remain outstanding.
+
 **Calendar decision** Each company can connect its crew’s Google Calendar for instant booking or explicitly offer request-only services without a calendar. Signmons will store each company’s bookings and requests independently of Google Calendar. The office will manage services, pause bookings and change or cancel visits in BookNow. Google Calendar remains the crew’s calendar. In the first version, edits there won’t automatically change BookNow records. If the calendar disconnects, pause instant booking, preserve each service’s rule and keep existing request-only services available.
 
 ## First visit

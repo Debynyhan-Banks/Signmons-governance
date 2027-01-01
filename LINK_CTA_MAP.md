@@ -2,6 +2,8 @@
 
 ## BookNow pilot · local only
 
+At `/setup/cedar-air` edit the sample service → choose a rule and responsible party → **Save draft** → review the terms → acknowledge → **Approve version**. Use **Preview** on mobile. A stale tab must **Reload saved version** before saving again. The homeowner action is disabled in this private preview.
+
 At `/requests` choose **Save rule** → **Send request** → **Replay same request**. Match one reference in the office. **Refresh** checks the receipt without submitting again. No slot, charge or external action.
 
 Choose service, ZIP and arrival time → review → confirm or change selection → cancel or start over at `/book/cedar-air`. Open the office view at `/office/cedar-air` to inspect the synthetic record and source. No externally published CTA.

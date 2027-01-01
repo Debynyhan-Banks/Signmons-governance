@@ -1,8 +1,18 @@
 # Session Handoff
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S01` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S02` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
-**January 1, 2027 · Sprint 1 accepted.** Debynyhan Banks accepted the local T01–T03 results at `905ceb1` after the 1A prototype. One rule and request survive retry and restart, stay separate by company and reserve no time. Scheduling compatibility was assessed. Three of 30 planned checks have local evidence. The next proposed task is company-scoped office access, pending Sprint 2 authorization. BookNow v1 subscription prices are approved for planning. The pilot stays free. No usage limits, billing activation, live access or release approved. Keep APP-035 Now and CallDesk parked at 4/8. No scope deviation.
+**January 1, 2027 · Sprint 2 ready for owner review.** Debynyhan Banks opened business setup after accepting T01–T03 at `905ceb1`. T04–T06 now have local evidence for company access, a branded diagnostic preview and private version approval. Six of 30 planned tasks are verified locally. Only Sprint 1 has owner acceptance. No live sign-in, publication, billing or calendar connection. APP-035 stays Now. Sprint 3 has not started. CallDesk stays parked at 4/8. No scope deviation.
+
+**Review the [Sprint 2 result](TICKETS/APP-035.md#sprint-2--business-setup).** Run `node booknow/setup-preview.mjs` from the focused backend. Open [Business setup](http://127.0.0.1:4189/setup/cedar-air). With synthetic data, set a $119.50 fee, choose Pay at visit and Crew 1, save and open a second tab. Approve the saved version in the first. A competing edit in the second must require reload. Switch to Office review, save without a contact and confirm approval stays unavailable. Select Office team, save and review again. No publication.
+
+**Evidence and files.** From governance `1a878d5` and backend `29e8eda`, [backend `0f122a8`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/0f122a8e13fca00ce69b4355b69b21686b4a6a20/evidence/APP-035/sprint-02.md) contains the local setup UI, API, store, tests, three images, README, board and handoff. The paired governance commit updates the pointer, Now card, boards and handoff, contracts and screen maps, setup notes, pilot scorecard and scope references. In the [planner](outputs/01a15885-a473-75f0-8d48-1f5b6bd94994/BookNow-Sprint-Planner.xlsx) see Work 10–12, Evidence 13, Weekly 8 and Focus. January 1 actuals leave the January 11–15 baseline intact. Verified the exported results, formulas and formatting across 11 sheets. No change to commercial terms.
+
+**Verification.** The lead integrated the server, evidence and planner. Separate agents implemented storage and UI. Independent QA covered desktop and touch browsers, including the fractional-cent fix and one lost save reply. The lead repeated all three browser suites at 1440, 390 and 320 px. All 23 BookNow tests, lint, format, build, Prisma validation, 2,746 Jest tests, 33 governance tests, paired checks, baseline, architecture and whitespace checks passed. Three optional database tests stayed skipped. Temporary SQLite storage uses Node 24’s experimental API. The local fixture assumes a trusted owner. Stop it and move its isolated folder aside to reset.
+
+**Remaining decision.** Debynyhan Banks can accept or return Sprint 2. The prior booking and request previews at `70a2b98` and `905ceb1` proved no office controls. This adds only local office evidence. No connected progress or change to the parked CallDesk blocker. G12 stays at 0/5. The next unproven step is checking service eligibility before offering times. A future check must reject an unsupported job. Await direction for Sprint 3. No live access.
+
+**Earlier January 1 decisions and results**
 
 **January 1, 2027 · [BookNow v1 pricing](TICKETS/APP-035.md#booknow-subscription-terms).** The owner approved three terms per plan. Basic is $50 monthly, $240 for six months or $420 for a year. The [policy](PRICING_AND_FEES_POLICY.md#booknow-subscription-terms) shows all nine prices. The [inactive contract](DATA_CONTRACTS.md#booknow-subscription-terms) leaves billing and live activity on hold. Prices do not set booking or messaging limits. The optional $149 setup is separate after the pilot.
 
@@ -16,7 +26,7 @@
 
 **Acceptance checks.** Independent QA confirmed the paired records and the five planner edits against governance `ce82dd9`. Recalculation, the review and missing-proof cases, rendered views, unchanged forecasts and validations across 11 tabs, 33 governance tests, paired consistency, frozen baseline, architecture and whitespace passed. No native Excel check. No application code changed. Build, browser and runtime results below are from Sprint 1.
 
-**Next decision.** The owner can authorize local Sprint 2 separately. First show that only a permitted office user can read and edit their company’s draft. Check denied roles, company isolation and stale edits. The Google preparation and shortlist at `adf339f` and `ce82dd9` produced no merchant permissions or booking proof. G12 stays at 0/5. No new connected result.
+**Prior qualification status.** The Google preparation and shortlist at `adf339f` and `ce82dd9` produced no merchant permissions or booking proof. G12 stays at 0/5. No new connected result.
 
 **Earlier January 1 research and implementation records**
 

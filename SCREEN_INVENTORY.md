@@ -5,6 +5,7 @@
 - `SCR-BN-001` Homeowner booking and confirmation
 - `SCR-BN-002` Office booking list and source
 - `SCR-BN-003` Private service rule, household request and office review
+- `SCR-BN-004` Private company setup, service preview and version approval
 
 ## Public / Marketing
 
