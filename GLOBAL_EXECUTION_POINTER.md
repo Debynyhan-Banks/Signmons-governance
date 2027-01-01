@@ -1,8 +1,14 @@
 # Global Execution Pointer
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S06-T17` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S06-T18` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
+
+**January 1, 2027 · T18 ready for review. Live pilot on hold.** Debynyhan Banks said “i reviewed and appprove proceed to the next section” after T17. T17 accepted. Tests row 24 required a documented proceed or hold decision. The assessment is complete. Sprint 6 has local evidence for 3/3 sections and awaits owner review. BookNow has evidence for 18/30 original tasks and 3/3 separate multi-trade checks. APP-035 remains the sole Now ticket. CallDesk remains parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN. No scope deviation.
+
+[Backend `1e16331`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/1e163313eafdc29859d48702fe4cf213c679006f/evidence/APP-035/t18.md) · [APP-035](TICKETS/APP-035.md#sprint-6--review-pilot-readiness) · [Pilot assessment](BOOKNOW_PILOT_SCORECARD.md#first-assisted-pilot-decision) · [Planner](outputs/01a15885-a473-75f0-8d48-1f5b6bd94994/BookNow-Sprint-Planner.xlsx). Stop for T18 and Sprint 6 owner review before Sprint 7.
+
+**Earlier T17 checkpoint**
 
 **January 1, 2027 · T17 ready for review.** Debynyhan Banks said “i revieweed and approve proceed with the next section” after T16. T16 accepted. Both Cedar services now use their approved setup terms through confirmation and cancellation. Each test visit matched one job and one local calendar event after retries and restart. Sprint 6 is 2/3 locally verified. The original BookNow plan has evidence for 17/30 tasks. The separate multi-trade extension is 3/3. APP-035 remains the sole Now ticket. CallDesk stays parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN. No scope deviation.
 
