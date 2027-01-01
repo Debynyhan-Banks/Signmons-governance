@@ -1,5 +1,19 @@
 # Data Contracts
 
+## BookNow office day
+
+[APP-035 T16](TICKETS/APP-035.md#sprint-6--rehearse-the-office-day) · SCR-BN-013 · January 1, 2027 · Loopback only
+
+One local Cedar owner or admin can switch between the office and a single preverified fictional homeowner. The two screens are review perspectives. They provide no production authentication or customer isolation. The server picks the company, crew, household, source, time and approved service. The day starts at 7 a.m. Eastern on Thursday, January 28, 2027. It uses an existing phone dispatch block including travel and one website request awaiting review. The sample Google source makes no claim of Google access.
+
+- GET `/api/day-demo/cedar-air/{office|homeowner}` returns `version` (opaque UUID), `state`, `visit` and `reference` (null until confirmed). Visit fields are `company`, `businessName`, `serviceName`, `revision`, `feeCents`, UTC `start` and `end`, and IANA `timeZone`. These describe the test offer even when it cannot be selected. Only OPEN allows review. BOOKED takes priority over PAUSED, then UNAVAILABLE, then OPEN.
+- Office also returns `paused`, `visits` (visit fields plus `customer`, `source` and `reference`) and `requests` (`customer`, `source`, `reference`, `serviceName`, `feeCents`, `contact` and UTC `due`). A request holds no time. The homeowner sees no office lists or other customers.
+- POST JSON to the office path with exactly `action` (pause or resume) and current `version`. A change rotates the version, invalidating all earlier reviews. A repeat of the current setting with the current version leaves it unchanged. Neither action alters existing visits or requests.
+- POST JSON to the homeowner path with exactly `action` (confirm), `version`, approved positive integer `revision` and `accepted` (true). The sample diagnostic is $99 due at the visit. Check consent, terms, pause, version and crew capacity before a new booking. A missing capacity signal blocks booking. A repeat of the winning review returns its saved reference even after a pause. Success returns the caller's updated view.
+- Rejected action data returns 400 INVALID_DAY. Conflict codes are 409 STALE, REVIEW_CHANGED, PAUSED or UNAVAILABLE. Refresh and review current terms. An unreadable or inconsistent day fails closed with 503 SETUP_UNAVAILABLE. After a lost or unclear reply, read the saved state before considering another submission.
+
+The isolated SQLite file `tmp/booknow-s06/day.sqlite` persists until removed locally. One writer transaction coordinates version and pause with the booking, job and sample calendar event. A read verifies the fixed fixtures, saved decision and linked records. The demo has no reset button. Disposable tests use separate stores. No live identity, dispatch, calendar sync, message, payment or provider action.
+
 ## BookNow visit reminders
 
 [T15](TICKETS/APP-035.md#sprint-5--test-reminder-changes) uses SCR-BN-012 on loopback. Recheck the local Cedar owner or admin on each page and API call. This single reviewer can try both plans. These are isolated test examples, with no production subscription or role checks implied. Each has one fictional, already verified and booked 9:30–10:30 a.m. Eastern diagnostic. The customer has already allowed email. Phone verification never enables reminder texts.

@@ -2,6 +2,8 @@
 
 ## BookNow pilot · local only
 
+Open [Cedar & Air office day](http://127.0.0.1:4189/day-demo/cedar-air/office) from setup. **Pause online booking** and **Resume online booking** control new visits. **Homeowner view** shows the current review or saved outcome. Agree to the fee before **Confirm test visit**. **Refresh** checks the saved state. **Office view** returns to visits, openings and waiting requests.
+
 Open [Cedar & Air visit reminders](http://127.0.0.1:4189/reminder-demo/cedar-air) or choose **Test Cedar & Air visit reminders** in setup. **Basic** and **Plus** show separate samples. **Save preferences** applies reminder choices. **Simulate reschedule** stops old reminders. **Delivery failed** and **No reply** flag the office. **Refresh** reads the saved result. **New example** replaces only the selected sample.
 
 Open the [Cedar & Air request inbox](http://127.0.0.1:4189/inbox-demo/cedar-air) or choose **Open the Cedar & Air request inbox** in setup. **Approve request** leaves the calendar open. **Review offer** shows the sample customer the time, fee and exclusions. **Confirm test visit** requires agreement and rechecks the crew. **Refresh inbox** reads the saved outcome.

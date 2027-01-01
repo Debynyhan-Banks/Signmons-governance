@@ -1,8 +1,14 @@
 # Global Execution Pointer
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S05-T15` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S06-T16` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
+
+**January 1, 2027 · T16 ready for review.** Debynyhan Banks said “i reviewed and approve proceed with sprint 6” after T15. Sprint 5 accepted. Cedar & Air can pause new online bookings, preserve existing work and match a confirmed visit to the homeowner’s receipt. Sprint 6 is 1/3 locally verified. The original BookNow plan has evidence for 16/30 tasks. The separate multi-trade extension is 3/3. APP-035 remains the sole Now ticket. CallDesk stays parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN. No scope deviation.
+
+[Backend `4c6e5ae`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/4c6e5aec393e1ffb114e38e41adb0c8b679e76e2/evidence/APP-035/t16.md) · [APP-035](TICKETS/APP-035.md#sprint-6--rehearse-the-office-day) · [Planner](outputs/01a15885-a473-75f0-8d48-1f5b6bd94994/BookNow-Sprint-Planner.xlsx) · [Contract](DATA_CONTRACTS.md#booknow-office-day). Stop for T16 review before T17.
+
+**Earlier T15 checkpoint**
 
 **January 1, 2027 · T15 ready for review.** Debynyhan Banks said “I reviewed and approve list the remaining section that are left” after T14, then “i agree and approve” after the Basic-first recommendation. T14 accepted. Basic leads with email updates and separate phone verification. Prepare optional Plus texting in parallel. T15 verified reminder changes with fictional visits. Sprint 5 is 3/3 locally verified, awaiting owner review. The original BookNow plan has evidence for 15/30 tasks. The separate multi-trade extension is 3/3. APP-035 remains the sole Now ticket. CallDesk stays parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN. No scope deviation.
 

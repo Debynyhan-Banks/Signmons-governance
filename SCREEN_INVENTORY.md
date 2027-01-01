@@ -14,6 +14,7 @@
 - `SCR-BN-010` Cedar & Air sample phone verification, help, visit confirmation and separate reminder choice
 - `SCR-BN-011` Cedar & Air sample request inbox with assignment, response deadline, approval, customer agreement and booking receipt
 - `SCR-BN-012` Cedar & Air sample Basic and Plus reminder preferences, visit change, reminder history and office follow-up
+- `SCR-BN-013` Cedar & Air sample workday with confirmed visits, a waiting request, pause and resume controls, homeowner review and matching receipt
 
 ## Public / Marketing
 

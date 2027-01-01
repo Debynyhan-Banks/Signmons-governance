@@ -99,6 +99,14 @@ Open the [office demo](http://127.0.0.1:4189/capacity-demo/cedar-air). These fic
 
 Try **Pause online** before either visit. A phone visit can still use free time. Pausing after a visit preserves it. On a fresh day **Block time** protects 10–10:30 a.m. and **Unblock time** releases that block. **Reset sample** clears only changes to that demo day. No actual appointment is created.
 
+## Try the office day
+
+From Cedar & Air setup choose **Open the Cedar & Air office day**. This is one fictional Basic workday on Thursday, January 28, 2027. The clock is fixed at 7 a.m. Eastern. Jordan’s $99 visit ends at 9 a.m. Allow 30 minutes for travel. Maya Chen owes Sam a reply by 5 p.m. about a $129 tune-up. That request takes no crew time.
+
+**Review.** Open the [Cedar & Air office day](http://127.0.0.1:4189/day-demo/cedar-air/office). Find Jordan’s 8 a.m. phone visit and Sam’s unscheduled website request. Select **Pause online booking** and **Homeowner view**. The opening should be hidden. Return via **Office view**, choose **Resume online booking**, then **Homeowner view**. Agree to the $99 diagnostic fee and select **Confirm test visit**. Compare the reference with Alex’s 9:30 a.m. visit in **Office view**. Expect two visits, one waiting request and zero openings. All times are Eastern.
+
+**Two tabs.** Leave the homeowner review open, pause from the office and try confirming from the earlier page. No visit should be added. Resume, then select **Refresh** and check the fee again. If already booked, compare the existing reference. The sample persists across restarts. **Google (sample)** is a fictional source. There is no live connection, dispatch or payment.
+
 ## Try visit reminders
 
 [Basic comes first](BOOKNOW_MESSAGING_LIMITS.md#basic-first-and-managed-messaging). Signmons plans to manage verification and email. Each contractor connects a Google Calendar for instant bookings. A business can select request-only service without one. For Plus, gather the business registration information and confirm provider approval before enabling optional US appointment texts. No contractor Twilio account is required by this design.

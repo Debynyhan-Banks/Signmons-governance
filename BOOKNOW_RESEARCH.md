@@ -6,6 +6,14 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Office day
+
+January 1, 2027 · [T16](TICKETS/APP-035.md#sprint-6--rehearse-the-office-day) · Office and homeowner
+
+**Design decision.** The [GOV.UK tag guidance](https://design-system.service.gov.uk/components/tag/) distinguishes status from action. [W3C's use of color guidance](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) supports a second cue for any meaning conveyed by color. Show booked visits and waiting requests under separate headings, with counts, source, price and text labels. Put the pause action beside its effect on existing work. A customer sees a reviewable price and a time only when appropriate. Following [W3C form notifications guidance](https://www.w3.org/WAI/tutorials/forms/notifications/), describe what happened and give a way to check a lost reply. Keep the promise narrow. The office can see the same confirmed visit once. No automatic Google referral, live availability or delivery claim.
+
+**Proposed test.** Without coaching, ask a dispatcher which job comes first, which customer needs a reply, when to respond and how to stop new appointments. Have a second person try the old homeowner page. Ask both to compare the fee, time and reference after a fresh review. Record any request mistaken for booked work, mistaken cancellation, second submission or assumption that the website holds the time. If any occur, revise the affected heading, action explanation or recovery cue and repeat before relying on it. Browser checks used fictional records. No dispatcher or homeowner interviews took place.
+
 ## Visit reminder choices
 
 January 1, 2027 · [T15](TICKETS/APP-035.md#sprint-5--test-reminder-changes) · Customer and office experience
