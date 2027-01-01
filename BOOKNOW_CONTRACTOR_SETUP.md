@@ -4,7 +4,7 @@
 
 **First result to test** An owner can preview one branded service, make a private test booking and find it in the office within ten minutes. Time starts at a blank setup for an existing authorized business. Signup, identity checks and public launch are separate. The ten minutes are a usability target. No study has run.
 
-The owner chose [a separate booking rule per service](TICKETS/APP-035.md#per-service-booking-rules). The screen designs, example fees, time limits and rollout below are proposals. The current local demo has one fictional company, fixed hours and prices, no phone or payment data and no durable storage. This plan leaves the current demo and its acceptance criteria intact.
+The owner chose [a separate booking rule per service](TICKETS/APP-035.md#per-service-booking-rules). The screen designs, example fees, time limits and rollout below are proposals. The original booking demo has one fictional company, fixed hours and prices, no phone or payment data and no durable storage. The [separate Sprint 1 fixture](TICKETS/APP-035.md#sprint-1-review) persists synthetic requests without reserving a time. Neither is a public booking page.
 
 **Calendar decision** Each company can connect its crew’s Google Calendar for instant booking or explicitly offer request-only services without a calendar. Signmons will store each company’s bookings and requests independently of Google Calendar. The office will manage services, pause bookings and change or cancel visits in BookNow. Google Calendar remains the crew’s calendar. In the first version, edits there won’t automatically change BookNow records. If the calendar disconnects, pause instant booking, preserve each service’s rule and keep existing request-only services available.
 
@@ -38,6 +38,19 @@ Debynyhan Banks plans to personally onboard the first 25 businesses that choose 
 Where applicable, flag Google Business Profile link eligibility and SMS registration needs before quoting. Include assistance time in the estimate. The business controls its own accounts. Never request passwords or promise approval. This private checklist makes no live changes.
 
 Use the [cost record](BOOKNOW_PILOT_SCORECARD.md#owner-led-setup-costs) to track a case number, actual minutes by step, any rework and its cause, and whether the test and walkthrough passed. Count follow-up work once in total labor, even after the session. Review recurring issues and actual costs against the [60% margin floor](TICKETS/APP-035.md#messaging-cost-protection) before expanding the service.
+
+## Google Business Profile screening
+
+Screen one contractor’s own booking link before quoting setup. [Actions Center](https://developers.google.com/actions-center/verticals/appointments/redirect/overview) has a separate partner process. Use the [qualification plan](BOOKNOW_GOOGLE_QUALIFICATION.md) to track both paths. This checklist authorizes no account access or publication.
+
+- [ ] **Business type.** Record whether customers can visit a staffed location with permanent signage. If the crew only visits customers, record [service area only](https://support.google.com/business/answer/9157481?hl=en). Keep private addresses hidden. Neither business type guarantees Booking.
+- [ ] **Profile.** Record category, region and verification status. For a future authorized review, have the contractor confirm their verified profile offers [Booking → Add link or Add another link](https://support.google.com/business/answer/6218037?hl=en). Check for an existing link on the same domain and confirm there are fewer than 20 existing Booking links.
+- [ ] **Destination.** Check the [business link rules](https://support.google.com/business/answer/13769188?hl=en). Record the direct public URL of a booking page dedicated to that business and location. Google must be able to crawl the page and load its assets before any phone verification. A homeowner must be able to finish booking there. Keep callback requests off this link.
+- [ ] **Existing booking path.** Record the current provider and destination. A [profile link can take precedence](https://developers.google.com/actions-center/verticals/appointments/redirect/integration-steps/launch-and-monitoring) and prevent a partner button from appearing. Preserve the working link. Review any switch, rollback and subsequent visibility with the contractor before seeking approval for changes.
+
+Record the case number, date, evidence for each answer and who owns any gap. Mark **Hold** for a domain conflict or any failed or unknown check. If all pass, mark **Ready for owner review**. Google still reviews the link.
+
+**Offline example · Cedar & Air · Hold.** The fictional preview has no verified profile or public URL. A simulated confirmation cannot establish eligibility.
 
 ## What each homeowner sees
 

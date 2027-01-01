@@ -14,9 +14,19 @@ Start with a small HVAC office that wants to capture one type of after-hours vis
 | S03–S04 · Scheduling and QA | Does an online visit compete fairly with a dispatcher taking the same opening? | Race both paths for the last opening. Show one winner and one recoverable alternative. A request must still leave the opening free. |
 | S05–S06 · Research and operations | Could the office follow up on a request and distinguish it from a confirmed booking? | Rehearse the callback owner, promised window and reminder choices. Compare simulated website, Google and direct referrals through cancellation. |
 | S07–S08 · Integrations | Could a second contractor keep a distinct brand and calendar? | Show different service rules and destinations. Disconnect one test company and check the other still works. |
-| S09–S10 · Product and partnerships | What still blocks a first customer or a Google application? | Review private setup, [channel requirements](BOOKNOW_RESEARCH.md#google-readiness) and missing evidence. Keep merchant permission, public page, attribution, support and partner review separate. |
+| S09–S10 · Product and partnerships | Can the setup work for a second business? | Recheck the evidence below and any changed [channel requirements](BOOKNOW_RESEARCH.md#google-readiness) before an application or release decision. |
 
 These are proposed review questions for the same work. The first distribution test would use one consenting contractor’s own link after authorization. Evaluate an eligible profile link and a Google partnership independently. Confirm current requirements before any application. No publication, recruiting or provider contact is scheduled.
+
+## Google qualification progress
+
+**January 1, 2027 · G12 remains on hold.** Start preparation alongside Sprint 1 review. Check for new evidence at each weekly review. Keep the [planner](outputs/01a15885-a473-75f0-8d48-1f5b6bd94994/BookNow-Sprint-Planner.xlsx) baseline, 30 tasks and later release decisions unchanged.
+
+| Measure | Evidence now | Advance when |
+| --- | --- | --- |
+| Contractor link | [Screening checklist](BOOKNOW_CONTRACTOR_SETUP.md#google-business-profile-screening) ready. No eligible live destination verified. | A consenting business passes the profile and public booking checks. Track publication separately. |
+| Partner interest | [Worksheet and register](BOOKNOW_GOOGLE_QUALIFICATION.md#merchant-evidence-register) ready. 0/5 merchant examples verified here. Actual count unknown. | Five distinct examples and the remaining form answers are substantiated for owner review. Track submission and Google’s response separately. |
+| Partner integration | [Engineering checks](BOOKNOW_GOOGLE_FEED_CHECKS.md) drafted. No connected results. | Google enables onboarding and each authorized check produces evidence. Record sandbox, production and launch decisions individually. |
 
 ## Proposed usability round
 
