@@ -18,6 +18,16 @@ This is desk research and a proposed test. No Signmons interviews, conversion re
 
 Follow [W3C guidance on multi-page forms](https://www.w3.org/WAI/tutorials/forms/multi-page/) for step names, progress and revisiting selections. Follow [accessible feedback guidance](https://www.w3.org/WAI/tutorials/forms/notifications/) for plain-language errors and corrective actions. Verify comprehension with people before claiming accessibility or higher conversion.
 
+### First contractor conversation
+
+The [January 1 shortlist](outputs/01a15885-a473-75f0-8d48-1f5b6bd94994/BookNow-Pilot-Shortlist.xlsx) compares seven public brands across 16 company pages. Greater Cleveland matches the fictional test market. We looked for residential AC repair and evidence of a follow-up step. This selection favors callback workflows and cannot establish how common they are. Research priority is a suggestion for interviews. Ownership across businesses, other booking tools, interest, merchant status and eligibility remain unverified.
+
+**First choice after outreach approval.** [PDR Comfort Systems](https://pdrcomfortsystems.com/ac-repair/) describes an owner-operated AC repair business in Twinsburg. Its [callback form](https://pdrcomfortsystems.com/contact/) gives us a concrete starting point. With consent, ask “Think of the last routine AC call that came in after closing. What happened before the customer had a firm time?” Ask which decisions needed a person and what would make them keep that process. Use a fictional example if the answer would identify a customer.
+
+**Test a hard case.** [Air Rite Service](https://www.airrite-service.com/index.php/service-rates/) describes a conditional daytime rate with a fuel surcharge excluded. Its [nonemergency form](https://www.airrite-service.com/index.php/schedule-an-appointment/) promises a follow-up. In a future interview, ask what a customer should pay if the crew crosses a rate cutoff. Only consider an instant visit when the office can explicitly approve the total visit terms and protect the window. Otherwise keep the request unscheduled. Never infer a merchant’s terms from this research.
+
+**Check the assumption.** [Buckeye](https://buckeyecomfortsolutions.com/air-conditioning-repair/) and [All Engineered](https://allengineeredhvac.com/air-conditioning-services-south-euclid-oh/) advertise online scheduling. The [Buckeye contact form](https://buckeyecomfortsolutions.com/contact/) describes a reply. The [All Engineered contact form](https://allengineeredhvac.com/contact-us/) describes a call. Verify whether an online path already reserves a real time. If it works well, ask what still fails before proposing a change. No live forms were tested.
+
 ### Marketing hypothesis for the pilot
 
 Lead with a concrete benefit to the contractor. Try “Let homeowners book after you close. Start with one service and see which link brought in the visit.” The homeowner page names the local business, presents three services and prices and lets people decide before sharing details. The contractor message is a proposed interview prompt only. Show the task first so the pitch cannot influence task success. Ask how the last after-hours call was handled and what happened to the job. Compare that story with the demo. Do not publish performance or savings claims.

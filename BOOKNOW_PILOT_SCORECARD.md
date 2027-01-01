@@ -24,6 +24,7 @@ These are proposed review questions for the same work. The first distribution te
 
 | Measure | Evidence now | Advance when |
 | --- | --- | --- |
+| Contractor research | [Pilot shortlist](outputs/01a15885-a473-75f0-8d48-1f5b6bd94994/BookNow-Pilot-Shortlist.xlsx) covers seven public brands in Greater Cleveland. Four show contact or follow-up steps. Three need clarification about other booking paths or terms. No interviews or outreach. | After authorization, identify one willing office with a predictable diagnostic fee and a time it can honor. Record an interview separately from consent to participate. |
 | Contractor link | [Screening checklist](BOOKNOW_CONTRACTOR_SETUP.md#google-business-profile-screening) ready. No eligible live destination verified. | A consenting business passes the profile and public booking checks. Track publication separately. |
 | Partner interest | [Worksheet and register](BOOKNOW_GOOGLE_QUALIFICATION.md#merchant-evidence-register) ready. 0/5 merchant examples verified here. Actual count unknown. | Five distinct examples and the remaining form answers are substantiated for owner review. Track submission and Google’s response separately. |
 | Partner integration | [Engineering checks](BOOKNOW_GOOGLE_FEED_CHECKS.md) drafted. No connected results. | Google enables onboarding and each authorized check produces evidence. Record sandbox, production and launch decisions individually. |
