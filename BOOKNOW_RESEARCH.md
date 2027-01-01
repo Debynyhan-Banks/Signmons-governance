@@ -6,6 +6,16 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Eligibility before time selection
+
+January 1, 2027 · [T07](TICKETS/APP-035.md#sprint-3--service-eligibility) · Desk research and local checks
+
+[GOV.UK’s suitability pattern](https://design-system.service.gov.uk/patterns/check-a-service-is-suitable/) recommends helping users establish eligibility early when several requirements apply. [W3C’s form notification guidance](https://www.w3.org/WAI/tutorials/forms/notifications/) recommends clear feedback and a way to correct errors. We applied the existing [form research](#intake-and-estimate-requests) by showing terms before the ZIP, asking for property details only in a covered area, and showing the system question only for heating and cooling. The service, fee and visit details remain available for review. The address choices are fictional test data.
+
+**Promise to test.** “Check your area and service before you look for a time.” The page stops at qualification. A request-only service needs office review. A matching ZIP, a price and a service name alone cannot promise a time. No referral, paid campaign or public booking link was created.
+
+**What could change the design.** In the [proposed study](#proposed-field-test), alternate a supported home diagnostic and an office-reviewed estimate. Ask the participant to correct an out-of-area ZIP and say what happens next. Record whether they can recover unaided and whether they believe a time or visit is confirmed. Revise any wording that produces a false confirmation. Review failures by step and compare unsupported starts separately from abandoned eligible visits. No live analytics, participant research, conversion improvement or demand is claimed.
+
 ## Intake and estimate requests
 
 January 1, 2027 · [T06.3](TICKETS/APP-035.md#sprint-21-trade-templates) · Desk research and a proposed test

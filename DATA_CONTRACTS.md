@@ -1,5 +1,15 @@
 # Data Contracts
 
+## BookNow service eligibility
+
+[T07](TICKETS/APP-035.md#sprint-3--service-eligibility) uses SCR-BN-005 on the private Node 24 setup server. Both page and API require the same server-supplied sample owner or admin and active company as SCR-BN-004. No external address validation or real data. Test inputs only.
+
+- GET `/api/eligibility/{company}` returns `offers` with service ID, latest approval revision, public-facing service and brand fields, duration, fee, visit type, trade, template and rule. Never include unapproved drafts, tenant IDs, owner IDs, assignment, allowed ZIP or answers. Empty means no approved offer. The separate `/api/eligibility-demo/cedar-air` uses four fixed fictional approvals made in memory and cannot alter private service history.
+- POST `/zip` under the selected route accepts only `serviceId`, positive integer `revision` and five-digit string `zip`. Match the approved ZIP and the server’s sample area. Return `ADDRESS_REQUIRED` with the available synthetic address IDs and labels, `OUT_OF_AREA` for a mismatch or `ADDRESS_UNVERIFIED` for missing coverage. The ZIP alone cannot qualify a visit.
+- POST `/check` repeats those three inputs plus `addressId`, `propertyType` (RESIDENTIAL, COMMERCIAL, MANAGED), `urgency` (STANDARD, URGENT) and `system` (HEATING, COOLING, OTHER). Use OTHER for non-HVAC. Recheck the current approval and ZIP. Require a known, confirmed fixture address for that company and ZIP. Its property type must agree. Only standard residential visits proceed. Reject unresolved or inconsistent data. Never accept free-text addresses, contacts, client prices or caller-selected crews.
+- `ELIGIBLE` is limited to Cedar’s Crew 1 in Eastern time, the approved diagnostic template, service visit, A, heating or cooling and ZIP 44113. Eligibility allows a later capacity check only. It cannot establish availability. `OFFICE_REVIEW` requires explicit C and an office contact for a compatible visit. Include estimates here. Unsupported A services, including tune-ups, never become requests by inference. All other outcomes stop before time selection.
+- Both POSTs are read-only and stand alone. Return 400 for malformed input, 409 for a superseded or missing approval, 403 or 404 for unavailable access and 503 for a storage error. A draft alone keeps the previous approval intact. All responses use no-store. Never persist the submitted choices or issue an eligibility token. Revalidate before any future scheduling action.
+
 ## BookNow intake and estimate visits
 
 [T06.3](TICKETS/APP-035.md#sprint-21-trade-templates) extends [the multiple service contract](#booknow-multiple-services) for private setup only. The server supplies the same sample office on the loopback route. Approval versions the settings. It never creates an appointment.

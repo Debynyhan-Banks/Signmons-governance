@@ -2,6 +2,8 @@
 
 ## BookNow pilot · local only
 
+Use **Check eligibility for approved services** in setup to open the private check in another tab, or start with [four disposable examples](http://127.0.0.1:4189/eligibility-demo/cedar-air). Review a service and its terms → **Check ZIP code** → choose the sample address, property, system where relevant and urgency → **Check eligibility**. **Edit visit details** returns to the same choices. **Change service or ZIP** clears the result. A new approval requires reloading the terms. Only an eligible result shows the next availability step. No time or request is offered here.
+
 At `/setup/cedar-air` select an existing service or **Add service** → choose a **Trade** and **Service template** → choose **Service visit** or **Estimate visit** → review the name, description, fee and duration → select optional **Homeowner questions** → choose a rule and responsible party → **Save draft** → review the terms → acknowledge → **Approve version**. Use **Keep editing** or **Discard changes** if switching with unsaved changes. Use **Preview** on mobile. A stale tab must **Reload saved version** before saving again. For estimates, **Office review** is fixed and **Request an estimate visit** is disabled. Selecting sample answers changes the local summary only. All homeowner actions that would request a visit or select a time stay disabled.
 
 At `/requests` choose **Save rule** → **Send request** → **Replay same request**. Match one reference in the office. **Refresh** checks the receipt without submitting again. No slot, charge or external action.
