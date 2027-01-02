@@ -2,6 +2,8 @@
 
 [APP-035](TICKETS/APP-035.md) · January 1, 2027 · Design proposal for review
 
+**[Sprint 9 · Try guided setup](TICKETS/APP-035.md#sprint-9--guide-the-first-private-booking)** Open [one private sample](http://127.0.0.1:4199/guided-demo/cedar-air). Choose a fictional business name and optional color. Save an unfinished fee with **Save and exit**, return and finish the diagnostic. Choose pay at visit and Crew 1. Compare **Preview** with the test terms before locking them. After confirmation choose **Check office records**. This local example uses fixed hours and one ZIP. It stops at a private match. Other rules and trades remain in their earlier examples. [What was tested](BOOKNOW_RESEARCH.md#finishing-a-private-setup).
+
 **First result to test** An owner can preview one branded service, make a private test booking and find it in the office within ten minutes. Time starts at a blank setup for an existing authorized business. Signup, identity checks and public launch are separate. The ten minutes are a usability target. No study has run.
 
 The owner chose [a separate booking rule per service](TICKETS/APP-035.md#per-service-booking-rules). The screen designs, example fees, time limits and rollout below are proposals. The original booking demo has one fictional company, fixed hours and prices, no phone or payment data and no durable storage. The [separate Sprint 1 fixture](TICKETS/APP-035.md#sprint-1-review) persists synthetic requests without reserving a time. Neither is a public booking page.

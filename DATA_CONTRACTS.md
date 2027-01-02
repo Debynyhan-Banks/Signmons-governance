@@ -1,5 +1,25 @@
 # Data Contracts
 
+## BookNow guided setup
+
+[APP-035 T25](TICKETS/APP-035.md#sprint-9--guide-the-first-private-booking) · SCR-BN-020 · January 1, 2027 · Local review on 4199
+
+**Identity and boundaries.** The process supplies the fictional Cedar owner or admin. Check role, active tenant and slug on every request, including assets and cached visits. The user-facing name and color never select a company. The page `/guided-demo/cedar-air` and the JSON endpoints below share one sample. Limit writes to the loopback origin and JSON bodies up to 4096 bytes. No other setup, cancellation, publication, provider or customer route on this listener. No real identity verification.
+
+**Saved setup.** Use `/api/guided-demo/cedar-air` as the base. Return `{revision, draft, approved, step}` from each setup operation. Start with revision 0, eight empty strings and no approval. Every draft field must be present. Business name, service name, description and exclusions use the editor limits of 60, 80, 240 and 160 characters. Color can be blank or a six-digit hex color starting with #. Fee is text up to 16 characters so a partial entry can survive. Rule is blank or A. Calendar owner is blank or crew-1.
+
+| Operation | Exact input | Effect |
+| --- | --- | --- |
+| GET base | None | Resume the first incomplete step. Check business name, then service name, description, exclusions, price and payment rule, then crew. Step 4 allows review. |
+| PUT base | `{expectedRevision, draft}` with `businessName, color, serviceName, serviceDescription, exclusions, fee, rule, calendarOwner` | Append to the private draft history and advance its current revision in one transaction. No service approval. |
+| POST `/approve` | `{expectedRevision, acknowledged:true}` | Require saved step 4. Lock the private offer, save service revision 1 and approve revision 2 in the same transaction. Compare the draft and both service snapshots on every subsequent read. |
+| GET or POST `/homeowner` | Read or use the [existing journey](#booknow-complete-path) verify and confirm actions with the current version | Only after approval. Keep job and event IDs out of this response. Recheck eligibility, capacity and the [office pause](#booknow-shared-pause) on confirmation. Exact confirmation retries return one receipt. |
+| GET `/office` | None | Require a current BOOKED result with a verified booking, job and local event. Return the journey office result plus `matched:true` and the fixed sample source `Website (sample)`. Compare the identifiers, terms, time, state and fee with the homeowner result before showing a match. |
+
+**One test visit.** Approval accepts a numeric fee with one to four whole digits and optionally one or two decimal digits. Use integer cents. Trim text and default a blank color value to #176650. The fixed diagnostic uses rule A, 60 minutes, Crew 1, a sample home in 44113, America/New_York and January 12, 2027 at 9:30 a.m. The displayed code 246810 simulates verification. Confirmation also requires revision 2 and explicit homeowner agreement. No payment, message or live calendar write.
+
+**Failure and recovery.** Reject bad input with 400, unauthorized context with 403, unavailable tenant or route with 404, wrong method with 405, stale edits or invalid transitions with 409 and incomplete approval with 422. Older drafts cannot replace a newer revision. An uncertain reply calls for a read. Preserve the entire stopped `tmp/booknow-s09/guided/` directory. In setup.sqlite the guided head must point to the latest revision. A read initializes visit.sqlite.a only after approval. Bind its local file identity before accepting any action. Unverified storage returns 503 or prevents startup. A partial initialization or replaced ledger requires inspection. No cross-machine restore or hosted transaction guarantee.
+
 ## BookNow concurrent changes
 
 [APP-035 T24](TICKETS/APP-035.md#sprint-8--test-concurrent-changes) · SCR-BN-019 · January 1, 2027 · Cedar on 4198

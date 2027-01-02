@@ -6,6 +6,16 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Finishing a private setup
+
+January 1, 2027 · [T25](TICKETS/APP-035.md#sprint-9--guide-the-first-private-booking) · Business owner
+
+**Decision.** Show the homeowner’s price and scope while the owner edits. Keep the sample name and terms opt-in. A partly entered price may be saved without displaying a charge. Use a separate acknowledgment to lock the test version and a second agreement in the homeowner role. Give the owner a reference to compare with the office. This applies the [contractor setup proposal](BOOKNOW_CONTRACTOR_SETUP.md#first-visit), [review and confirmation patterns](#reviewing-a-test-visit) and [form feedback guidance](#explaining-an-uncertain-visit). On a narrow screen, Setup and Preview use the same draft.
+
+**Evidence and limits.** Desktop and phone automation resumed the unfinished price after a restart. The screen withheld the office match when a test response changed one price by one cent. These checks establish consistency for the example. They cannot tell us whether someone working alone can complete setup in ten minutes or understands what stays private.
+
+**Question for review.** Can an owner resume an interrupted setup, explain what the fee covers and identify which action creates the private visit? If someone expects a listing to go live, a customer to receive a message or a payment to be taken, revise the labels and review prompt. No participant contact, conversion result or time measurement.
+
 ## Competing changes to a visit
 
 January 1, 2027 · [T24](TICKETS/APP-035.md#sprint-8--test-concurrent-changes) · Homeowner and dispatcher
