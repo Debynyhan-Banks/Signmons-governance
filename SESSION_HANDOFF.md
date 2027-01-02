@@ -1,6 +1,24 @@
 # Session Handoff
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S07-T20` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S07-T21` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+
+**January 1, 2027 · T21 ready for review.** Debynyhan Banks said “i reviewed and approve proceed with sprint 7.3” after T20. T20 accepted. Cedar and Maple now offer the same named diagnostic under different rules. Each retained its own approved settings, branding, notices and calendar destination through restart. T21 and Sprint 7 await owner review. No scope deviation.
+
+**Progress.** Sprint 7 has 3/3 tasks verified locally. BookNow has 21/30 planned tasks verified locally (70% by count) and 3/3 separate multi-trade checks. Stop for review. Sprint 8 and T22 remain planned. No pilot or external action. APP-013 remains parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN.
+
+[Backend `32bd7b9`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/32bd7b90544020ef0cf85ac169b41aa788240015/evidence/APP-035/t21.md) · [Walkthrough](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/32bd7b90544020ef0cf85ac169b41aa788240015/booknow/README.md#sprint-7--compare-two-businesses) · [Cedar](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/32bd7b90544020ef0cf85ac169b41aa788240015/evidence/APP-035/pair-cedar-office.png) · [Maple](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/32bd7b90544020ef0cf85ac169b41aa788240015/evidence/APP-035/pair-maple-office.png) · [T21](TICKETS/APP-035.md#sprint-7--compare-two-businesses)
+
+**Result.** T19 verified a company calendar and T20 recovered a simulated disconnect. T21 took the same diagnostic through two offices with different approval rules. At 1440, 768, 390 and 320 px, both offices kept their own references, notices and destinations across two restarts. All 18 cross-office attempts per width returned 404. Either office could book while the other was offline. QA exposed two failures. An inconsistent approval could allow a disconnect and a missing ledger could reopen a time after restart. The corrected reviewer checks approval inside the write transaction and stops an office missing its ledger. The neighboring office still works.
+
+**Review.** Run `node booknow/comparison-preview.mjs` in the focused backend if needed. In [Cedar & Air](http://127.0.0.1:4194/company-demo/cedar-air/homeowner) and [Maple Air](http://127.0.0.1:4195/company-demo/maple-air/homeowner), verify the sample phones with 246810. Review Cedar’s $99, 60-minute Eastern visit, agree and confirm. Request Maple’s $125, 90-minute Central visit. Check that no time is reserved. Choose Office view, Approve request, Homeowner view, agree and confirm. In each Office view compare the notice, booking, job and event. Look for Cedar service visits and Maple overflow respectively. Pause either in Calendar settings and refresh the other. Its receipt should stay unchanged.
+
+**Checks.** Passed 204 BookNow tests, 21 Chrome suites, 2,746 backend tests in 134 suites and 33 governance tests. Three optional database tests skipped. Prisma validation, lint, formatting, build, architecture, baselines, paired documents, links and whitespace passed. The compiled comparison covered 5,940 cases, 132 versions 16 time checks and six conflicts. The planner retains 569 formulas across 11 sheets. Focus and Roadmap show 3/3 in Sprint 7. Forecasts and pilot decisions are unchanged.
+
+**Files and recovery.** Began at backend `2480ebc` and governance `832bb31`. Backend `32bd7b9` covers the comparison launcher, setup routing, calendar settings, journeys, sample availability, tests, README and evidence. Governance updates the planner, pilot scorecard, research, screen inventory, route matrix, contract, ticket, pointer, board and handoff. To withdraw, stop both local listeners. Preserve the complete stopped `tmp/booknow-s07/comparison/` directory with sidecars and restore only a consistent copy with matching code. Fixed sample identities and unsent notices only. No production, account, billing, customer or deployment changes.
+
+**Handoff.** Stop for T21 and Sprint 7 owner review. No local blocker. Sprint 8 would start with T22, rescheduling one visit despite a lost reply with one final time and one reminder. That work has not started. G06 remains open. The connected scheduler still uses one configured calendar. Hosted access controls, independent provider receipts, busy-time recovery and actual delivery remain unverified and need separate authorization. No merchant or Google qualification evidence added.
+
+**Earlier T20 checkpoint**
 
 **January 1, 2027 · T20 ready for review.** Debynyhan Banks said “i reviewed and approve sprint 7 and section 3” after T19. T19 is accepted. The owner authorized Section 3. Work I27 requires T20 first. This checkpoint delivers that prerequisite only. T20 awaits review. T21 is authorized and remains unstarted. No scope deviation.
 

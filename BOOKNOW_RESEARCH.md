@@ -6,6 +6,14 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Comparing two businesses
+
+January 1, 2027 · [T21](TICKETS/APP-035.md#sprint-7--compare-two-businesses) · Office and homeowner
+
+**Decision.** A service name like “Heating & cooling diagnostic” cannot tell a homeowner which company they chose or whether they have an appointment. Apply the [office day guidance](#office-day) on text labels and status and the [review and confirmation patterns](#reviewing-a-test-visit). Keep the business name visible alongside its fee, time zone and next action. Show a request number before a time is reserved. Use the booking number after confirmation. Label each sample notice as unsent. Use brand color as a second cue.
+
+**Proposed test.** Give a homeowner both examples in separate tabs. Ask which company will visit, what they will owe and what Maple approval means before they confirm. Ask a dispatcher to match the notice to a job and original calendar, then pause only Maple. If people mistake a request for a reservation, revise the status and next action first. If they mix up companies, revisit where the name appears on small screens. [Browser checks](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/32bd7b90544020ef0cf85ac169b41aa788240015/evidence/APP-035/t21.md) verify the examples only. No user interviews or conversion measurements.
+
 ## Recovering a crew calendar
 
 January 1, 2027 · [T20](TICKETS/APP-035.md#sprint-7--recover-a-disconnect) · Office and homeowner

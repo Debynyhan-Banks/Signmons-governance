@@ -1,5 +1,19 @@
 # Data Contracts
 
+## BookNow two businesses
+
+[APP-035 T21](TICKETS/APP-035.md#sprint-7--compare-two-businesses) · SCR-BN-016 · January 1, 2027 · Local comparison only
+
+**Office selection.** The 4194 listener supplies the fixed Cedar owner and `cedar-air`. The 4195 listener supplies the Maple owner and `maple-air`. Match the path to the listener before serving a view. Check the trusted tenant, company and role even for a cached visit. These are local sample identities. Anyone with local access can open either example. Never expose this reviewer as hosted access control.
+
+**Records.** The initial launch creates both approved services, calendars and visit ledgers in a fresh comparison directory. Both approvals use `primary`, revision 2 and “Heating & cooling diagnostic”. Only the selected office supplies the terms, schedule and Crew 1 destination. Cedar uses A, 44113, $99, 60 minutes Eastern and Cedar service visits. Maple uses C, 60601, $125, 90 minutes Central and Maple overflow. Each has one test household. The shared setup holds one `comparison_offices` row per tenant with unique company, UUID version, pause flag and saved approval. Verify that approval and an active calendar record under the setup lock. The visit files are `cedar-air.sqlite.a` and `maple-air.sqlite.c`. A missing visit file prevents that office from restarting. Do not create fresh setup over remaining visits or substitute a different ledger.
+
+**Visit.** GET and POST `/api/company-demo/{company}/{homeowner|office}` use the [complete path actions](#booknow-complete-path) and [recovery checks](#booknow-calendar-recovery) for that office. Add `notice` to both views. Return null for READY and VERIFIED. REQUESTED and APPROVED show the request number and explain that no time is reserved. BOOKED uses the booking reference, local time and fee. CANCELLED uses the original booking reference and states that no payment is due. Generate text from the checked record on each read. No queue, delivery or consent inferred. Original event destinations survive a change of settings.
+
+**Settings.** GET, PUT and POST `/api/calendar-demo/{company}` retain the recovery operations. Return `paused` and `officeVersion` alongside the calendar version. An additional POST accepts exactly `{action: "pause" | "resume", version, officeVersion}`. Require both current versions and a change of state. Rotate the office version and verify the stored change. Check approval, update and read back settings in the same transaction. Neither reconnect nor resume clears the other stop. Read current state after a missing reply.
+
+**Failures.** Reject another office or missing route with 404, unauthorized roles with 403, unsupported methods with 405, malformed changes with 400 and stale decisions or blocked confirmations with 409. Inconsistent persisted decisions or failed verification return 503. Never offer a new time on uncertain state.
+
 ## BookNow calendar recovery
 
 [APP-035 T20](TICKETS/APP-035.md#sprint-7--recover-a-disconnect) · SCR-BN-013 to SCR-BN-015 · January 1, 2027 · Isolated local reviewer on 4193
