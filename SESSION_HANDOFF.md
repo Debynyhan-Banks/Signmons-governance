@@ -2,13 +2,20 @@
 
 **Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-G03-PREP` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
-**January 2, 2027 · Test calendar found by name.** Debynyhan Banks selected Eternity as the pilot and accepted G03 local preparation at `aa71268`. After the owner reported creating a test calendar, the confirmed account listed **Eternity-BookNow Test** and **Eternity Dispatch** separately. Keep Dispatch out of testing. BookNow access remains unverified. G03 is open. Pilot activation and release remain on hold. No scope deviation.
+**January 2, 2027 · Test calendar details checked.** The approved read found one **Eternity-BookNow Test** entry. Its identifier fits the G03 format, it is secondary, the connected account has the `owner` role and the zone is `America/New_York`. Keep Eternity Dispatch out of testing. BookNow access and isolation remain unverified. G03 stays open. Pilot activation and release remain on hold. No scope deviation.
 
 **Progress.** APP-035 remains the sole Now ticket. All 30 baseline tasks have local evidence. The separate 3/3 multi-trade checks stay outside that count. G03 remains open. Pilot and release remain on hold. APP-013 stays parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN.
 
 [Backend `aa71268`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/aa712686add78fafd22f79da3062ff63dceef544/evidence/APP-035/g03.md) · [Steps](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/aa712686add78fafd22f79da3062ff63dceef544/booknow/README.md#g03--verify-the-test-calendar-selection) · [Independent comparison](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/aa712686add78fafd22f79da3062ff63dceef544/booknow/calendar-binding-compatibility.mjs) · [G03](TICKETS/APP-035.md#g03--verify-the-test-calendar-selection)
 
-**Calendar list evidence.** The earlier list showed Eternity Dispatch with no apparent test entry. The owner then said “i created the eternity-booknow test”. The lead confirmed the same connected account and read one complete page of calendar names. Exactly one entry matched Eternity-BookNow Test and one matched Eternity Dispatch. The names establish a candidate for testing. They cannot prove ownership, exclusive use or BookNow access. No event or availability lookup, calendar change or BookNow connection. No account address, calendar ID or unrelated name recorded.
+**Read-only result.** After the owner reported “i created the eternity-booknow test”, the name check distinguished the test entry from Dispatch. Debynyhan Banks then replied “yes i approve” to checking the test calendar’s identifier, secondary status, access role and time zone. The lead confirmed the same account and used the Google Calendar connector. One complete list page contained exactly one matching name. Only the test entry was evaluated. No event or availability lookup. No changes to calendars, sharing or BookNow. The account address, identifier and unrelated calendar names are omitted.
+
+| Check | Observed on Eternity-BookNow Test |
+| --- | --- |
+| Identifier | Present, different from the account address and compatible with the [G03 reader](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/aa712686add78fafd22f79da3062ff63dceef544/src/scheduling/google-calendar-list-reader.ts). No independent ID was on file for comparison. |
+| Calendar type | `primary` was `false`. |
+| Connected account | Effective access role was `owner`. [Google distinguishes this role from the data owner](https://developers.google.com/workspace/calendar/api/v3/reference/calendarList). The connector did not expose the separate data owner field. |
+| Time zone | `America/New_York` (Eastern), supported by the local checker. |
 
 **Earlier local result.** The checker reads the approved office selection before and after one injected calendar lookup. It verifies the intended account mapping, exact calendar, data owner, effective role and service zone. A changed or disconnected selection cannot qualify. No new screen or endpoint. No live connector, Google request, event, credential or persistent result.
 
@@ -18,9 +25,9 @@
 
 **Files and recovery.** From backend `545df8b` and governance `494a570`. Backend `aa71268` updates the office store and tests, adds the calendar reader, matching rules, checker, focused specs, independent comparison, README steps and `g03.md`. The boards, handoffs, pointer, APP-035, research, contract, pilot scorecard and planner record the checkpoint. The comparison closes its in-memory offices. No persistent state or migration to undo.
 
-**Handoff.** The name inspection is complete. Leave Eternity Dispatch untouched. The smallest next decision is whether to authorize a read-only check of the test entry’s identifier, secondary status, account role and time zone. Keep identifiers out of the repository. The connected account’s role alone cannot establish the data owner, exclusive test use or BookNow’s access. These remain separate checks before any event test. No further provider access, calendar changes, customer contact, website work or pilot activation authorized.
+**Handoff.** This completes the approved read. No BookNow connection was made. The existing checker takes a supplied transport and the office examples are fictional. Repeating this list check cannot prove BookNow access. The next useful result is an independent read through the intended BookNow office connection that matches the exact secondary ID, data owner, service zone and role. Verify isolation before any event test. Keep identifiers out of source control and never fall back to Dispatch. Further provider access, credential setup, calendar changes, customer contact, website work and pilot activation remain on hold.
 
-**Decision record.** The lead updated the paired boards and handoffs, pointer, APP-035 and pilot scorecard from backend `ed2c47c` and governance `4972629`. Independent reviewers checked scope and the combined update. Both repositories passed the frozen baseline, paired consistency, architecture and whitespace checks. All 33 governance tests passed. No runtime, route, schema, pilot measurement or completion count changed.
+**Decision record.** The lead updated the paired boards and handoffs, pointer, APP-035 and pilot scorecard from backend `fd654fa` and governance `9cafbf4`. Independent reviewers checked scope and the combined update. Both repositories passed the frozen baseline, paired consistency, architecture and whitespace checks. All 33 governance tests passed. No runtime, route, schema, pilot measurement or completion count changed.
 
 **Earlier G02 confirmation checkpoint**
 
