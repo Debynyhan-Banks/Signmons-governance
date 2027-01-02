@@ -6,6 +6,16 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Recovering an office calendar
+
+[APP-035 T29](TICKETS/APP-035.md#sprint-10--rehearse-operational-failures) · January 1, 2027 · Design decision and local verification
+
+**Evidence used.** The [shared pause](#shared-booking-pause) and [two-office walkthrough](#following-two-offices-in-one-walkthrough) give the operator two separate facts to check. A new default can change while a confirmed job keeps its original destination. An approved request may still have no reserved time. Show these facts together. Name Cedar on the pause and resume buttons. Show each support handoff in order, without copying contact details into the alert. Keep the simulation label visible and make no promise about staffing or response time.
+
+**Recovery.** Apply the published [keyboard and status guidance](#keyboard-access-and-recovery) and the earlier [uncertain visit finding](#explaining-an-uncertain-visit). Move focus to the new step. When a result is missing, hide the claims, offer a read and explain why it is safe. [Local tests](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/8bad40382c53a1b3e7967a3ab76849337f845dc7/evidence/APP-035/t29.md) exercised this with a lost reply.
+
+**What would change the design.** In an authorized operator study, ask which office can accept new bookings, where the confirmed visit is, who owns the alert and what Refresh will do. If people think the existing visit moved, both offices paused or Maple booked, separate the default and saved outcomes more clearly. If they expect a real page to a responder or a repeated write, revise the simulation and recovery copy. No participant evidence or service guarantee.
+
 ## Following two offices in one walkthrough
 
 [APP-035 T28](TICKETS/APP-035.md#sprint-10--repeat-the-full-journey) · January 1, 2027 · Design decision and local verification

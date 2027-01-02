@@ -2,6 +2,8 @@
 
 [APP-035](TICKETS/APP-035.md) · January 1, 2027 · Design proposal for review
 
+**[Sprint 10 · Practice recovery](TICKETS/APP-035.md#sprint-10--rehearse-operational-failures)** In the [local drill](http://127.0.0.1:4202/operations.html), switch Cedar to overflow. Pause new Cedar bookings, escalate the missed reply and acknowledge as backup. Restore Cedar service visits while paused. Verify that the original visit still matches and Maple’s approved request has no time reserved. Resume Cedar and check the seven entries. If uncertain, use Refresh. Stop if the result stays unverified. This exercise sends no messages and establishes no live support coverage.
+
 **[Sprint 10 · Review both offices](TICKETS/APP-035.md#sprint-10--repeat-the-full-journey)** Open the [two-office guide](http://127.0.0.1:4201/full-journey.html) and use code 246810. Approve a Maple request with the sample calendar disconnected. In Cedar, book January 12, move the same visit to January 19 and cancel it. Reconnect Maple overflow and refresh both Maple views. Match the original request and stop before confirming. The homeowner must still agree to a time. Use fictional details only.
 
 **[Sprint 9 · Check a slow confirmation](TICKETS/APP-035.md#sprint-9--check-accessibility-and-recovery)** Wait for the pending message to clear. In the same tab, choose **Refresh** in guided setup or **Check status** on the original booking page. Compare the fee, date and reference with the matching office example. If you still cannot verify them, stop before booking again. Keep the local preview running. Only use fictional data.

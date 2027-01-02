@@ -1,5 +1,28 @@
 # Data Contracts
 
+## BookNow operations rehearsal
+
+[APP-035 T29](TICKETS/APP-035.md#sprint-10--rehearse-operational-failures) · SCR-BN-023 · January 1, 2027 · Local QA
+
+**Boundary.** `node booknow/operations-preview.mjs` on IPv4 loopback 4202 starts a fresh [pair of offices](#booknow-full-journey). The exercise creates one confirmed Cedar visit and one approved Maple request with no time reserved. Its origin serves GET `/operations.html`, `/operations.css`, `/operations.js` and GET or POST `/api/operations` only. No operator login, user input fields, real notifications or provider calls. Only use fictional records on a private device. Closing the launcher normally removes this exercise’s temporary directory. Keep interrupted runs separate. Never offer a public link.
+
+**Command and result.** A same-origin JSON POST up to 512 bytes takes only `action` and the last reviewed `version`. Serialize reads and writes. Each completed action rotates the version. Return only `version`, `stage`, `calendar`, `paused`, `visit` (matched), `request` (preserved) and the ordered `trail` of event names. Never return office records, contact data, booking identifiers, dates, fees or raw exceptions. Keep responses uncached. The support trail lasts one process and records simulated assignments through the current stage.
+
+| Action | Verified stage and effect |
+| --- | --- |
+| Initial GET | ready, Cedar service visits, open, empty trail |
+| misroute | alert after a saved switch to Cedar overflow. First trail entry is detected. |
+| pause | paused, Cedar only. Maple stays open. |
+| escalate | escalated, simulate no reply and assign backup |
+| acknowledge | acknowledged, backup accepts responsibility |
+| rollback | restored, Cedar service visits selected under pause |
+| verify | verified, original Cedar visit and Maple request checked under pause |
+| resume | resolved, Cedar open, one visit and one separate request |
+
+**Checks.** After detection each further event uses its stage name. Check the two local office summaries and calendar settings on each status read and before acting. Allow only the expected Cedar calendar or pause field and corresponding version to change. Read back each settings change. Keep the original job and event on Cedar service visits with one scheduled sample reminder. Maple’s approved request must still have no job or event. These separate reads cannot guarantee a single snapshot across two offices.
+
+**Recovery.** Reject bad input (400), disallowed origin (403), stale, skipped or pending actions (409) and unverified records (503). During uncertainty hide prior claims and offer Refresh only. GET reconciles a pending change from the observed settings. Never repeat a write on refresh. If the settings are unchanged, keep the prior stage. A mismatch prevents a success claim. Check again before reopening, even after verification. No unattended monitoring, real routing, backup restore or authority for hosted operations. [Local results](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/8bad40382c53a1b3e7967a3ab76849337f845dc7/evidence/APP-035/t29.md).
+
 ## BookNow full journey
 
 [APP-035 T28](TICKETS/APP-035.md#sprint-10--repeat-the-full-journey) · SCR-BN-022 · January 1, 2027 · Local QA

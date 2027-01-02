@@ -24,6 +24,7 @@
 - `SCR-BN-020` Set up one private service from a blank draft. Resume at the first unfinished step, preview the brand and terms, approve a test, confirm as the sample homeowner and compare the office records. See [T25](TICKETS/APP-035.md#sprint-9--guide-the-first-private-booking). Check visible errors, preview switching and pending actions at 200% and 400% zoom.
 - `SCR-BN-021` Review three fictional role cards, a moderator guide and a blank observation sheet. Select one card or print the full set. No participant input or publication. See [T26](TICKETS/APP-035.md#sprint-9--prepare-the-usability-review).
 - `SCR-BN-022` Follow one request and one booking across Maple Air and Cedar & Air. The reviewer can open each calendar, office and homeowner separately and compare the outcome after a move, cancellation and reconnection. See [T28](TICKETS/APP-035.md#sprint-10--repeat-the-full-journey).
+- `SCR-BN-023` Practice a wrong calendar selection, a Cedar-only pause, a missed support reply, backup acknowledgment and recovery. Compare Cedar’s confirmed visit with Maple’s unscheduled request before reopening. See [T29](TICKETS/APP-035.md#sprint-10--rehearse-operational-failures).
 
 ## Public / Marketing
 
