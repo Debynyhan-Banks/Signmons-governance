@@ -1,8 +1,16 @@
 # Signmons Execution Board
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-G02` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-G02-CONFIRM` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
+
+**January 1, 2027 · G02 confirmation ready for review.** Debynyhan Banks said “i reviewed and approve proceed” after the G02 availability review and proposed local confirmation change. The G02 read comparison is accepted. Cedar’s Jan 5 opening now leads to one test booking, matching crew job and sample calendar entry. The confirmation change awaits owner review. No scope deviation.
+
+**Progress.** APP-035 remains the sole Now ticket. All 30 baseline tasks have local evidence. The 3/3 multi-trade checks remain separate. No new baseline task, pilot, deployment or live action. APP-013 remains parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN.
+
+[Backend `545df8b`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/545df8bf3a2d684ea235fb3bad874451a4032f48/evidence/APP-035/g02-confirm.md) · [Steps](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/545df8bf3a2d684ea235fb3bad874451a4032f48/booknow/README.md#g02--confirm-the-offered-time) · [Receipt](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/545df8bf3a2d684ea235fb3bad874451a4032f48/evidence/APP-035/g02-receipt-390.png) · [Office records](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/545df8bf3a2d684ea235fb3bad874451a4032f48/evidence/APP-035/g02-records-390.png) · [Homeowner](http://127.0.0.1:4204/eligibility-demo/cedar-air) · [Crew schedule](http://127.0.0.1:4204/capacity-demo/cedar-air) · [G02 confirmation](TICKETS/APP-035.md#g02--confirm-the-offered-time)
+
+**Earlier G02 availability checkpoint**
 
 **January 1, 2027 · G02 ready for review.** Debynyhan Banks said “ok great i reviewed and approve” after the Sprint 10 assessment and recommendation to align the schedules locally. T30 and Sprint 10 accepted. The BookNow preview and compiled scheduler now agree on Cedar’s 9:30–10:30 a.m. diagnostic and protect travel until 11. G02 awaits owner review. No scope deviation.
 
@@ -7413,7 +7421,7 @@ Purpose: single active queue for execution.
 ## Now
 
 - [ ] APP-035 Signmons BookNow standalone booking (`SCR-BN-001`, `SCR-BN-002`, `SCR-BN-003`, `SCR-BN-004`, `SCR-BN-005`, `SCR-BN-006`, `SCR-BN-007`, `SCR-BN-008`, `SCR-BN-009`, `SCR-BN-010`, `SCR-BN-011`, `SCR-BN-012`, `SCR-BN-013`, `SCR-BN-014`, `SCR-BN-015`, `SCR-BN-016`, `SCR-BN-017`, `SCR-BN-018`, `SCR-BN-019`, `SCR-BN-020`, `SCR-BN-021`, `SCR-BN-022`, `SCR-BN-023`)
-  - Sprint 10 accepted. G02 local scheduling comparison passed. Stop for owner review. Pilot, external actions and release on hold.
+  - G02 availability accepted. Local booking confirmation verified. Stop for owner review. Connected scheduling, pilot and release on hold.
 
 ## Next
 

@@ -1,5 +1,19 @@
 # Data Contracts
 
+## BookNow opening confirmation
+
+[APP-035 G02 confirmation](TICKETS/APP-035.md#g02--confirm-the-offered-time) · SCR-BN-005 through SCR-BN-007 · January 1, 2027 · Local fictional data
+
+**Scope.** Reuse the [read-only check](#booknow-sample-openings), [overlap day](#booknow-shared-capacity) and [visit ledger](#booknow-test-visit). The shared example is Cedar’s Jan 5, 2027 9:30–10:30 a.m. Eastern heating diagnostic. Revision 2 costs $99 due at the visit. Use the standard residential household at 101 Sample Lane, 44113. Verify the current office context on every request. Reject private offers, other offices and alternate schedule, journey, comparison, guided or calendar modes for this review. The saved Jan 12 test visit remains independent.
+
+**Read.** The setup server adds `BookNow-Opening-Review: 1` to a matching demo openings reply and the shared crew day GET. This identifies the available interface only. No field, URL or lookup reserves time. Under `/api/eligibility-demo/cedar-air/visit`, GET returns the visit, boolean availability, the day’s `epoch` UUID and nonnegative `dayRevision`. The server fixes the household and approved service. Only use the current review for agreement.
+
+**Write.** Same-origin JSON POST `/confirm` takes exactly `intent` (new lowercase UUIDv4), `accepted: true`, service `revision`, `epoch` and `dayRevision`. Never accept client terms, time, crew or contact fields. In one SQLite write transaction recheck the current offer, eligibility, schedule version and whole trip using the [shared calculation](#booknow-scheduling-compatibility). Verify the booking, crew job, local event and matching capacity claim with the original intent and reference before committing. Protect travel until 11. A phone claim can consume the time without generating an online receipt. The office’s two capacity buttons and Run both remain simulations.
+
+**Recovery.** A successful confirmation returns only `receipt`. Exact replay returns the verified original without a new write, even after pause. A paused, stale, occupied or changed review returns 409. Reject malformed input with 400. Unknown or inconsistent records prevent confirmation and reopening. After an uncertain result, read only. POST `/status` takes just the original intent and returns its receipt or null. GET `/office` returns matching booking, job and event records or null. Keep the intent out of replies and URLs. The tab saves only the intent and sample epoch for this submission, separately from the Jan 12 example.
+
+**Lifetime.** The browser example lives in memory until the local server stops or the operator resets the overlap day. The existing revision-checked reset removes only that sample’s verified links and records together, rotates the epoch and restores the original phone work. Require a new review for the new sample. Wednesday is independent. A sample reset is never a real cancellation. No Google data, provider verification, notification, payment or external write.
+
 ## BookNow scheduling compatibility
 
 [APP-035 G02](TICKETS/APP-035.md#g02--align-booknow-and-dispatch-openings) · January 1, 2027 · Local scheduling read

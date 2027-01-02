@@ -6,6 +6,14 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Reviewing an offered time
+
+January 1, 2027 · [G02 confirmation](TICKETS/APP-035.md#g02--confirm-the-offered-time) · Synthetic checks
+
+**Decision.** Follow the existing [opening feedback](#showing-a-sample-opening), [final review and receipt](#reviewing-a-test-visit) and [missing reply guidance](#explaining-an-uncertain-visit). Keep “No time is reserved” next to the opening. Use “Review this time” before agreement. Repeat the exact service, address, service-local time, amount, payment timing and exclusions. Require an unchecked fee agreement. Show a reference only after matching the saved visit. After a lost reply, give the homeowner a read-only status check. Name the sample reset’s effect next to the office control.
+
+**What would change it.** The browser and simultaneous writers verified the sample behavior. If a homeowner expects a hold before confirmation, repeats a submission after a lost reply or mistakes the sample for a real visit, revise the sequence and wording. If dispatchers mistake a capacity test for a customer booking, distinguish the controls more clearly. No new interviews, conversion evidence or live service claims.
+
 ## Visit time and crew travel
 
 January 1, 2027 · [G02](TICKETS/APP-035.md#g02--align-booknow-and-dispatch-openings) · Local comparison
