@@ -1,5 +1,19 @@
 # Data Contracts
 
+## BookNow calendar selection
+
+[APP-035 T19](TICKETS/APP-035.md#sprint-7--bind-each-calendar) · SCR-BN-015 · January 1, 2027 · Synthetic local office
+
+**Boundary.** Only the opt-in calendar reviewer on 4192 exposes these settings. The trusted local context supplies tenant, user and role. Recheck owner or admin and the company on every operation including a cached journey. Each company has one fictional connection and owner, Crew 1 and two permitted calendars. The running reviewer uses Cedar. Maple settings require a separate matching fixture. This server provides both sample views to the local reviewer without production authentication.
+
+**Settings.** GET `/api/calendar-demo/{company}` returns `{company, businessName, crew, owner, connection, calendars, calendarId, version}`. The connection and owner are display labels. Each choice has an id and name. The first authorized read creates an unselected version, with null calendarId and no default write destination. PUT accepts exactly `{version, calendarId}` and returns the complete saved view. An unchanged current selection preserves the version. A change atomically retires the old selection and appends a fresh version, including a return to a previous calendar. No request can supply identity, role, owner, crew or connection. Unknown choice or wrong company returns 404, unauthorized role 403, invalid fields 400, obsolete version 409 and inconsistent stored facts 503. A stale, incomplete or missing save response requires an explicit refresh before another edit.
+
+**At confirmation.** The [full journeys](#booknow-complete-path) retain the [shared booking pause](#booknow-shared-pause). Inside the same setup writer lock check the active tenant, business, crew, connection, owner, calendar and saved version against the synthetic catalog. Bind the final review to the current selection version or an unselected null. Changing the selection invalidates an outstanding agreement. Refresh and agree again. No calendar means no selectable time or booking. A request and office approval can still exist without a reservation. Preserve the service, eligibility, availability and pause checks.
+
+**Receipt.** In the same visit transaction create exactly one `calendar_destination` for the event with eventId, company, crew, connectionId, ownerId, calendarId, version and name. On read, replay and cancellation match that event and version against the original company’s saved selection history. A mismatch blocks readback. A later choice applies only to new confirmations. Only the office journey response adds `calendarName`, null before selection or the original name once booked. The homeowner receives no calendar metadata. Keep setup and visit files together for the lifetime of this local example.
+
+**Navigation and limits.** The setup catalog adds `calendar: true` and office day adds `calendarSetup: true`. The office day controls the pause. Route confirmation only through the two joined paths. Other standalone booking examples and the independent homeowner day are unavailable here. Earlier ports retain their own data and response formats. No Google access, external calendar event, provider availability check, disconnect flow or hosted tenant isolation is claimed.
+
 ## BookNow shared pause
 
 [APP-035 shared pause](TICKETS/APP-035.md#sprint-6--shared-booking-pause) · SCR-BN-013 and SCR-BN-014 · January 1, 2027 · Local only

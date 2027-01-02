@@ -6,6 +6,14 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Choosing the crew calendar
+
+January 1, 2027 · [T19](TICKETS/APP-035.md#sprint-7--bind-each-calendar) · Office setup
+
+**Design decision.** Reuse the [office day sources](#office-day) on status, color and form notifications and the [review guidance](#reviewing-a-test-visit). A dispatcher needs to distinguish the saved calendar from a new radio choice. Show the business, crew, connection and owner above the choices. Label the saved value in text. Explain that existing visits keep their original calendar before the dispatcher saves. Keep a separate Save calendar action and report which calendar was saved. If the reply is missing, offer Refresh. In office review, label the original calendar beside the confirmed work. Keep these details out of the homeowner response.
+
+**Promise and test.** The [sample](DATA_CONTRACTS.md#booknow-calendar-selection) demonstrates where a new test booking goes. It offers no claim about Google connection, synchronization or availability. In a future authorized study, have a dispatcher change the destination with a confirmed visit on screen. Ask where that visit and the next booking will appear, then hide a save reply. If they expect a move, mistake the unsaved choice for a saved one or repeat the save without checking, revise the consequence text and recovery step before wider use. Browser checks cover the interaction. No interviews or conversion results.
+
 ## Shared booking pause
 
 **Decision.** Reuse the [office day guidance](#office-day) on visible status and recovery, the [final review pattern](#reviewing-a-test-visit) and the [separation of approval from agreement](#office-approval-and-customer-agreement). T18 found that the original office label could lead a dispatcher to expect a wider stop than the software enforced. Link both affected office views from the control and name the two booking paths. When paused, remove selectable times, keep the request number and explain that no time was held. Keep a confirmed visit and its cancellation action visible. Require an unchecked agreement after reopening.
