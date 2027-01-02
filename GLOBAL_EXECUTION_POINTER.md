@@ -4,7 +4,7 @@
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
 
-**January 2, 2027 · G03 test project created.** Google Cloud returned ACTIVE for Signmons BookNow Test (`signmons-booknow-test`). The Signmons creator holds Owner. Billing is disabled with no billing account linked. The default project remains `signmons`. The approval covered this one creation and its verification. No OAuth, calendar or pilot activation. No scope deviation.
+**January 2, 2027 · G03 Google Calendar API enabled.** Google Cloud confirmed `calendar-json.googleapis.com` enabled in `signmons-booknow-test` only. Billing remained disabled and unlinked. The CLI default remains `signmons`. No OAuth setup, BookNow calendar access, event, pilot activation or release. No scope deviation.
 
 **Progress.** APP-035 remains the sole Now ticket. All 30 baseline tasks have local evidence. The 3/3 multi-trade checks stay separate. Nine decisions including G03 remain open. Pilot activation and release stay on hold. APP-013 remains parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN.
 
