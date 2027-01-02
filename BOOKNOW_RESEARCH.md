@@ -6,6 +6,16 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Explaining one-time calendar access
+
+January 2, 2027 · [G03 office check](TICKETS/APP-035.md#g03--check-the-office-connection) · Published guidance and synthetic checks
+
+- [Google’s web authorization guide](https://developers.google.com/identity/protocols/oauth2/web-server) describes the registered redirect, state and online access. Use a single operator session with a matching callback. Explain the purpose before offering **Continue to Google** and **Cancel**. The office may stop without granting access. BookNow keeps no credential after the check. Avoid promising that closing the tab revokes Google's grant.
+- [Google OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect) distinguishes a verified email from a stable account identifier. For this one test require the reviewed email and a subject from UserInfo. Do not persist the email as an account key. A recurring connection would need a separate identity and consent decision.
+- [CalendarList.get](https://developers.google.com/workspace/calendar/api/v3/reference/calendarList/get) supports a read of one specified entry under a calendar-list permission. [CalendarList fields](https://developers.google.com/workspace/calendar/api/v3/reference/calendarList) distinguish the effective role from the data owner. The page names the list permission and limits the operation to the selected test calendar. Say **Test calendar matched** and keep booking disabled. Avoid implying exclusivity or an appointment.
+
+The [local browser review](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/29cff6fcda67b0268e9cd3caaf243b84c5afa373/evidence/APP-035/g03-connect.md) tested controls, layout and outcomes with simulated replies. No participant or live consent screen was observed. If operators mistake a match for activation, expect event access or cannot identify the reviewed account, revise the explanation and retest before use. If a future approved Google response differs from the contract, retain the stop and review the discrepancy.
+
 ## Checking a test calendar
 
 January 2, 2027 · [G03 preparation](TICKETS/APP-035.md#g03--verify-the-test-calendar-selection) · Published documentation and local tests only

@@ -1,5 +1,17 @@
 # Data Contracts
 
+## BookNow office calendar connection
+
+[APP-035 G03](TICKETS/APP-035.md#g03--check-the-office-connection) · January 2, 2027 · Local operator only · No persistent data change
+
+**Boundary.** A trusted caller supplies a web client ID and secret in memory, a loopback port, an office with `selectionForCheck(company)` and an independently reviewed [dedicated test target](#booknow-test-calendar-selection). The [entry point](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/29cff6fcda67b0268e9cd3caaf243b84c5afa373/src/scheduling/booknow-calendar-connect.ts) refuses to listen if the current selection and target differ. Require the reviewed data owner to be the expected signed-in account for this first test. No public controller, default client, account hint, environment lookup, automatic launch, scheduler integration or route from the unauthenticated examples.
+
+**Browser.** Open only the generated IPv4 loopback link. A same-origin empty form POST starts sign-in or cancels. The callback requires the one-use random state and one code. Wrong or repeated state values cannot exchange a code. A matching callback consumes the state even on rejection. The result redirect removes query parameters. Pages use no-store. The listener closes after five minutes without completion or one minute after an outcome, or earlier when the caller closes it. The caller receives only an outcome and must keep the temporary URL and all OAuth inputs private.
+
+**Google.** The [consent flow](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/29cff6fcda67b0268e9cd3caaf243b84c5afa373/src/scheduling/booknow-google-oauth.ts) requests online access with S256 PKCE, `openid`, `email` and `calendar.calendarlist.readonly`. Do not combine prior scopes. Require exactly these grants, accepting Google's userinfo.email spelling. Refuse a refresh token. Exchange once. Check the returned bearer against UserInfo for a verified email matching the reviewed address and a nonempty subject. Only then allow the same bearer to read one exact CalendarList entry. The existing checks for secondary ID, data owner, role, zone and deletion still apply. No event, free/busy, list enumeration or write request.
+
+**Limits and outcomes.** The [reader](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/29cff6fcda67b0268e9cd3caaf243b84c5afa373/src/scheduling/booknow-google-http.ts) bounds decoded JSON to 16 KiB per response. Server calls reject redirects and do not retry. The provider sequence has a 20-second deadline including the eight-second calendar cap. The office reader runs outside provider calls. Recheck the selection at start, before exchange, before calendar access and after the read. A change or disconnect gives STALE. Calendar differences give MISMATCH. Failed account verification, an unreadable response or an office read failure during the attempt gives UNAVAILABLE. Cancellation or consent denial gives CANCELLED. MATCHED establishes metadata agreement at that point only. No reusable authorization, database row or booking results. A Google permission could survive a future sign-in. No provider revocation runs here.
+
 ## BookNow test calendar selection
 
 [APP-035 G03 preparation](TICKETS/APP-035.md#g03--verify-the-test-calendar-selection) · January 2, 2027 · Local only · No route or schema change

@@ -1,8 +1,16 @@
 # Global Execution Pointer
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-G03-PREP` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-G03-CONNECT` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
+
+**January 2, 2027 · G03 connection ready for review.** Debynyhan Banks said “i approve proceed” after the test calendar metadata review. The team implemented the one-time office sign-in and read-only metadata check locally. All Google replies in this section were simulated. The earlier connected account check identified Eternity-BookNow Test. BookNow access and isolation remain unverified. Keep Dispatch out of testing. No scope deviation.
+
+**Progress.** APP-035 remains the sole Now ticket. All 30 baseline tasks have local evidence. The 3/3 multi-trade checks stay separate. Nine decisions remain open including G03. Pilot activation and release stay on hold. APP-013 remains parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN.
+
+[Backend `29cff6f`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/29cff6fcda67b0268e9cd3caaf243b84c5afa373/evidence/APP-035/g03-connect.md) · [Steps](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/29cff6fcda67b0268e9cd3caaf243b84c5afa373/booknow/README.md#g03--check-the-office-connection) · [Independent comparison](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/29cff6fcda67b0268e9cd3caaf243b84c5afa373/booknow/calendar-connection-compatibility.mjs) · [Browser QA](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/29cff6fcda67b0268e9cd3caaf243b84c5afa373/booknow/calendar-connection-browser-qa.mjs) · [G03](TICKETS/APP-035.md#g03--check-the-office-connection)
+
+**Earlier G03 metadata checkpoint**
 
 **January 2, 2027 · Test calendar details checked.** The approved read found one **Eternity-BookNow Test** entry. Its identifier fits the G03 format, it is secondary, the connected account has the `owner` role and the zone is `America/New_York`. Keep Eternity Dispatch out of testing. BookNow access and isolation remain unverified. G03 stays open. Pilot activation and release remain on hold. No scope deviation.
 
