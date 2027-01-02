@@ -20,6 +20,7 @@
 - `SCR-BN-016` Compare two businesses. In separate sample offices, follow the same diagnostic from the phone check through direct booking or office approval. Check the business name, terms, unsent notice, job, booking and original event destination. Use Calendar settings to change one office and check the other. See [comparison steps](TICKETS/APP-035.md#sprint-7--compare-two-businesses).
 - `SCR-BN-017` Reschedule a confirmed Cedar diagnostic. Compare current and proposed dates, keep the original time or recheck the sample phone and agree. Refresh after a lost reply. Compare the homeowner receipt, email reminder date and office records. See [T22](TICKETS/APP-035.md#sprint-8--reschedule-safely).
 - `SCR-BN-018` Compare a confirmed Cedar job with a simulated time edit or deletion. Office sees the original job, changed calendar, stopped reminder and next check. Homeowner sees the reference and instructions to contact the office. See [T23](TICKETS/APP-035.md#sprint-8--check-external-calendar-changes).
+- `SCR-BN-019` Review competing changes to one Cedar visit across tabs. A move closes the old cancellation prompt. A new cancellation names its date. The office and homeowner can check the same reference, final state and reminder. See [T24](TICKETS/APP-035.md#sprint-8--test-concurrent-changes).
 
 ## Public / Marketing
 

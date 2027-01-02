@@ -20,6 +20,7 @@
 - `SCR-BN-016` on 4194 for Cedar and 4195 for Maple. GET `/company-demo/{company}/{homeowner|office}` and `/calendar-demo/{company}`. Prefix each path with `/api` for GET and POST. Settings also support PUT. Each listener accepts only its own company. No setup editor, office day or standalone visit routes. See [two businesses](DATA_CONTRACTS.md#booknow-two-businesses).
 - `SCR-BN-017` on 4196 uses the Cedar routes in SCR-BN-016. Only POST `/api/company-demo/cedar-air/homeowner` accepts `move`. Refresh reads the saved state with GET. The office receives the matching job and event. See [rescheduling](DATA_CONTRACTS.md#booknow-rescheduling).
 - `SCR-BN-018` on 4197 uses `/company-demo/cedar-air/{homeowner,office}` and the corresponding `/api` routes. Only the office POST accepts `editEvent` and `deleteEvent`. Both views recheck by GET. See [external calendar changes](DATA_CONTRACTS.md#booknow-external-calendar-changes).
+- `SCR-BN-019` on 4198 reuses SCR-BN-018 in a separate directory. Homeowner POSTs move or cancel. Office POST simulates an edit or deletion. Tabs recheck via GET on a local signal or Refresh. See [concurrent changes](DATA_CONTRACTS.md#booknow-concurrent-changes).
 
 Purpose: canonical alignment between screen IDs, frontend routes, and backend APIs.
 

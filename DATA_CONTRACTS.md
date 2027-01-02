@@ -1,5 +1,23 @@
 # Data Contracts
 
+## BookNow concurrent changes
+
+[APP-035 T24](TICKETS/APP-035.md#sprint-8--test-concurrent-changes) · SCR-BN-019 · January 1, 2027 · Cedar on 4198
+
+**Scope.** An isolated copy of the [external calendar preview](#booknow-external-calendar-changes) uses the same routes, server controls, SQLite format and [rescheduling](#booknow-rescheduling) rules. One household, one occupied January 12 visit and one January 19 alternative. Both moves use the same valid offer, version and terms. The office edit or deletion and the cancellation use the same original reference and version. No new public route, schema, provider or notification.
+
+**Commit order.** The office writer lock precedes the visit transaction. The first valid change determines what can still be applied. Read back the saved result after restart. A replay is never a fresh agreement on a different date.
+
+| First committed change | Remaining requests on the original version | Saved result |
+| --- | --- | --- |
+| Move | An identical move returns the same receipt. The old cancellation and office change return 409 STALE. | Same reference and IDs on January 19. The January 11 sample email stops. One January 18 reminder remains scheduled. |
+| Office edit or deletion | Customer actions return 409 CALENDAR_REVIEW. Repeated office action returns 409 STALE. | Original time held and no reminder. The office sees the mismatch. The homeowner sees a reference without either time. |
+| Cancellation | Both moves and the office change return 409 STALE. Exact cancellation replay returns the canceled receipt. | Existing local records are canceled. No active reminder. Availability still depends on office rules. |
+
+A pause blocks a new move. Resuming invalidates the old move offer. An existing visit may still be canceled using its current version during a pause. Its time stays closed while paused. A later replay of a previously committed move reads the cancellation without reviving it.
+
+**Browser.** In this example a move, cancellation or simulated office change signals other listening tabs on the same origin to read their own saved state. Only the refresh instruction crosses tabs. Discard a response when another change was signaled during the request. Clear pending choices. Only the cancellation prompt for the currently displayed receipt can submit. A missing response hides the previous receipt and offers a GET through Refresh. Separate profiles and devices need Refresh. No cross-device push or automatic resubmission.
+
 ## BookNow external calendar changes
 
 [APP-035 T23](TICKETS/APP-035.md#sprint-8--check-external-calendar-changes) · SCR-BN-018 · January 1, 2027 · Cedar only on 4197

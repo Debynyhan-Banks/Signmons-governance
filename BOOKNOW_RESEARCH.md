@@ -6,6 +6,14 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Competing changes to a visit
+
+January 1, 2027 · [T24](TICKETS/APP-035.md#sprint-8--test-concurrent-changes) · Homeowner and dispatcher
+
+**Observation and decision.** In the original local example two tabs still displayed the old time and sample reminder after another moved and canceled the visit. Apply the [GOV.UK and W3C cancellation guidance](#canceling-a-visit) and [feedback on uncertainty](#explaining-an-uncertain-visit). Close an old cancellation prompt when the visit changes. Name the date and time on a fresh decision. Show an explicit warning and Refresh when a result is uncertain. Distinguish the stopped reminder from whether the time can be booked again. The promise we checked is one consistent result after reading the saved visit in the local example.
+
+**Proposed test.** Open the cancellation decision and move the visit elsewhere. Ask the homeowner which visit is still scheduled and which one the button would cancel. After a lost reply, ask the dispatcher to identify the reference, crew time and reminder state. If either participant would repeat the action, send a crew or assume the wrong date, revisit the wording and placement. [Synthetic browser results](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/3a709b1d5c979338a15c6bbcaa52106ef1c3ce3c/evidence/APP-035/t24.md) do not measure user comprehension or live notification delivery.
+
 ## Changes outside BookNow
 
 January 1, 2027 · [T23](TICKETS/APP-035.md#sprint-8--check-external-calendar-changes) · Office and homeowner
