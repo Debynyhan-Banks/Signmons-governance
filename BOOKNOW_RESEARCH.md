@@ -6,6 +6,14 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Recovering a crew calendar
+
+January 1, 2027 · [T20](TICKETS/APP-035.md#sprint-7--recover-a-disconnect) · Office and homeowner
+
+**Decision.** Reuse the [office day guidance](#office-day) on status labels, color and form feedback, the [saved choice pattern](#choosing-the-crew-calendar) and the [shared pause decision](#shared-booking-pause). Show “Disconnected” and “Previous calendar” with no preselection. Keep “Check and reconnect” disabled until the office chooses a calendar. Distinguish the manual pause from the connection stop. A customer needs to know whether a time was reserved and which request can still be made. Preserve the request number, remove unavailable times and keep the diagnostic’s service rule. No promise of automatic recovery or live Google availability.
+
+**Evidence and next observation.** A two-tab browser check showed that clearing a pause on an old disconnected screen could reopen bookings after another editor restored access. Rejecting the old action and requiring a refresh fixed that case. In a future authorized usability test, ask a dispatcher to reconnect while keeping bookings paused and ask a homeowner which service can still take a request. Revise the status or controls if either expects immediate reopening, a reserved time or a change to existing visits. No interview or conversion result is claimed.
+
 ## Choosing the crew calendar
 
 January 1, 2027 · [T19](TICKETS/APP-035.md#sprint-7--bind-each-calendar) · Office setup

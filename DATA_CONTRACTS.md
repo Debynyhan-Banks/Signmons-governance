@@ -1,5 +1,19 @@
 # Data Contracts
 
+## BookNow calendar recovery
+
+[APP-035 T20](TICKETS/APP-035.md#sprint-7--recover-a-disconnect) · SCR-BN-013 to SCR-BN-015 · January 1, 2027 · Isolated local reviewer on 4193
+
+**Settings.** Extend [calendar selection](#booknow-calendar-selection) with a `connected` boolean. The initial test connection exists with no calendar selected. GET and PUT retain their previous meanings. POST to `/api/calendar-demo/{company}` accepts exactly `{version, action: "disconnect"}` for an active choice or `{version, action: "reconnect", calendarId}` during an outage. Recheck current owner or admin, tenant, company, connection, calendar owner, crew and the allowed choice under the setup writer lock. Return the full saved settings on success. Retain the previous ID only as a label while offline. Ordinary saves cannot reconnect. Reject a stale version or inapplicable action with 409 STALE, unexpected fields with 400, unauthorized role with 403, unknown company or choice with 404 and inconsistent data with 503. Read back after a missing response. Never retry automatically.
+
+**Ordering.** Every change retires one selection and appends a fresh version including connection state in the verified snapshot. A disconnected version supplies no destination. The same writer lock protects confirmation. A visit committed before the outage keeps its original destination, reference, replay and local cancellation. A later confirmation receives 409 PAUSED. Returning to the same calendar still invalidates earlier agreements with 409 STALE. Recovery does not change the approved service rule, office decision or previous event.
+
+**Screens.** The joined visit adds `bookingSuspended` for the connection stop independently of `paused` for the manual office switch. Either prevents new confirmations and sets availability false. The customer sees a generic pause. Only the office sees the calendar details. A request-only service still accepts requests and approval without holding a time. The diagnostic never becomes a request. No selection means no available time even if the connection is healthy.
+
+**Office control.** Office day adds `calendarState` (ready, unselected or disconnected) and `calendarVersion`. A pause keeps the existing payload. Resume requires the displayed calendarVersion alongside action and the office version. Under the office lock reject a missing version with 400 and an outdated one with 409 before clearing the pause. Clearing a manual pause while still disconnected cannot restore calendar access. Reconnecting cannot override a manual pause.
+
+Keep the simulated recovery data separate from other previews. The local catalog is fixed. No provider revocation, busy-time reconciliation, hosted role enforcement or real cancellation was exercised.
+
 ## BookNow calendar selection
 
 [APP-035 T19](TICKETS/APP-035.md#sprint-7--bind-each-calendar) · SCR-BN-015 · January 1, 2027 · Synthetic local office

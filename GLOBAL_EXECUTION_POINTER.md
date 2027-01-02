@@ -1,8 +1,16 @@
 # Global Execution Pointer
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S07-T19` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S07-T20` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
+
+**January 1, 2027 · T20 ready for review.** Debynyhan Banks said “i reviewed and approve sprint 7 and section 3” after T19. T19 is accepted. The owner authorized Section 3. Work I27 requires T20 first. This checkpoint delivers that prerequisite only. T20 awaits review. T21 is authorized and remains unstarted. No scope deviation.
+
+**Progress.** Sprint 7 has 2/3 tasks verified locally. BookNow has 20/30 planned tasks verified locally (67% by count) and 3/3 separate multi-trade checks. Stop for review of the recovery result. The next bounded section within APP-035 is T21, the two-business comparison. Keep the pilot and all external actions on hold. APP-013 stays parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN.
+
+[Backend `2480ebc`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/2480ebc840efb5528df660ac8ebb6c3c9a82b18a/evidence/APP-035/t20.md) · [Walkthrough](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/2480ebc840efb5528df660ac8ebb6c3c9a82b18a/booknow/README.md#sprint-7--recover-a-disconnect) · [Phone](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/2480ebc840efb5528df660ac8ebb6c3c9a82b18a/evidence/APP-035/disconnect-mobile.png) · [Request](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/2480ebc840efb5528df660ac8ebb6c3c9a82b18a/evidence/APP-035/disconnect-approved.png) · [Booking](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/2480ebc840efb5528df660ac8ebb6c3c9a82b18a/evidence/APP-035/disconnect-office.png) · [T20](TICKETS/APP-035.md#sprint-7--recover-a-disconnect)
+
+**Earlier T19 checkpoint**
 
 **January 1, 2027 · T19 ready for review.** Debynyhan Banks said “i reviewed and approve proceed” after the shared pause review. The repair is accepted. Sprint 7 began with one local section. The office can choose its own test calendar. Both Cedar booking paths check the saved choice. Changing it requires fresh agreement for an open review and preserves the original destination of a booked visit. T19 awaits owner review. No scope deviation.
 
