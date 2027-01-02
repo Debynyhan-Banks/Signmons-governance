@@ -1,8 +1,14 @@
 # Global Execution Pointer
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S06-T18` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S06-PAUSE` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
+
+**January 1, 2027 · Shared booking pause ready for review.** Debynyhan Banks said “we need to addressing the shared booking pause before pilot. i reviewed and approve proceed” after T18. Sprint 6 accepted. The owner approved this local repair within APP-035 before the pilot. The new office control blocks both booking paths. The repair awaits owner review. BookNow stays at 18/30 planned tasks and 3/3 separate multi-trade checks. T19 remains planned. Real use stays on hold. No scope deviation.
+
+[Backend `659c20f`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/659c20f9fafb795940b90572f2026f4b7447bf49/evidence/APP-035/shared-pause.md) · [Walkthrough](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/659c20f9fafb795940b90572f2026f4b7447bf49/booknow/README.md#sprint-6--shared-booking-pause) · [Desktop](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/659c20f9fafb795940b90572f2026f4b7447bf49/evidence/APP-035/pause-office-1440.png) · [Mobile](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/659c20f9fafb795940b90572f2026f4b7447bf49/evidence/APP-035/pause-tune-up-390.png) · [APP-035](TICKETS/APP-035.md#sprint-6--shared-booking-pause) · [Contract](DATA_CONTRACTS.md#booknow-shared-pause) · [Design](BOOKNOW_RESEARCH.md#shared-booking-pause) · [Pilot hold](BOOKNOW_PILOT_SCORECARD.md#first-assisted-pilot-decision)
+
+**Earlier T18 checkpoint**
 
 **January 1, 2027 · T18 ready for review. Live pilot on hold.** Debynyhan Banks said “i reviewed and appprove proceed to the next section” after T17. T17 accepted. Tests row 24 required a documented proceed or hold decision. The assessment is complete. Sprint 6 has local evidence for 3/3 sections and awaits owner review. BookNow has evidence for 18/30 original tasks and 3/3 separate multi-trade checks. APP-035 remains the sole Now ticket. CallDesk remains parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN. No scope deviation.
 

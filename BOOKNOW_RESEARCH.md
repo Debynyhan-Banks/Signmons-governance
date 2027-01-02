@@ -6,6 +6,12 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Shared booking pause
+
+**Decision.** Reuse the [office day guidance](#office-day) on visible status and recovery, the [final review pattern](#reviewing-a-test-visit) and the [separation of approval from agreement](#office-approval-and-customer-agreement). T18 found that the original office label could lead a dispatcher to expect a wider stop than the software enforced. Link both affected office views from the control and name the two booking paths. When paused, remove selectable times, keep the request number and explain that no time was held. Keep a confirmed visit and its cancellation action visible. Require an unchecked agreement after reopening.
+
+**What would change this.** Ask a dispatcher which appointments can still arrive and a homeowner what was saved before and after reopening. If either person treats a request as a reservation, thinks the pause canceled an existing visit or expects an automatic retry, revise that status and next action. Browser tests cover the mechanics. No participants, conversion data or public marketing claim.
+
 ## Complete booking path
 
 January 1, 2027 · [T17](TICKETS/APP-035.md#sprint-6--verify-the-complete-path) · Both sides of one visit
