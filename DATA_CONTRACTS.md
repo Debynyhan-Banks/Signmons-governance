@@ -1,5 +1,16 @@
 # Data Contracts
 
+## BookNow scheduling compatibility
+
+[APP-035 G02](TICKETS/APP-035.md#g02--align-booknow-and-dispatch-openings) · January 1, 2027 · Local scheduling read
+
+The [homeowner check](#booknow-sample-openings) and `SchedulingService.getBookNowOpenings` share a [server-side function](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/82109178c70f78a62da417591696596388da9f59/src/scheduling/crew-openings.ts). Keep the existing HTTP shapes, [crew controls](#booknow-shared-capacity) and CallDesk slot path. No new endpoint or write authority.
+
+- **Resolve before reading.** The caller verifies the office, current approved service ID and revision, coverage, matching property and crew qualification. Only server-resolved terms and a verified office address may supply `ApprovedBookNowVisit`. The function checks field validity and agreement within the inputs. It cannot establish freshness or office access. Do not bind these objects directly from a request.
+- **Eligible visit.** Use the approved standard residential heating or cooling diagnostic, rule A, fee in cents and duration in 15-minute increments. The address and service must share a ZIP. Keep the seasonal tune-up on office review. Requests consume no time.
+- **Fresh crew day.** `CrewSchedule` must match company, calendar owner and service zone. Use the current clock, local date and hours, start interval, notice, travel, busy intervals, protected time, buffered jobs and effective online limit. The sample uses a zero limit during pause. The service returns no times when scheduling is disabled.
+- **Read result.** Return date, zone and on-site UTC intervals only. Protect the full trip internally. Preserve the difference between a full day and a failed check. Neither a previous read nor the local capacity claim creates an appointment, job, payment or calendar event. Confirmation needs a separate fresh check.
+
 ## BookNow operations rehearsal
 
 [APP-035 T29](TICKETS/APP-035.md#sprint-10--rehearse-operational-failures) · SCR-BN-023 · January 1, 2027 · Local QA

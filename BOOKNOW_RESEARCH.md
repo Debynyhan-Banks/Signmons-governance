@@ -6,6 +6,14 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Visit time and crew travel
+
+January 1, 2027 · [G02](TICKETS/APP-035.md#g02--align-booknow-and-dispatch-openings) · Local comparison
+
+**Decision.** Apply the existing [eligibility findings](#eligibility-before-time-selection), [opening feedback guidance](#showing-a-sample-opening) and [pause behavior](#shared-booking-pause). Keep the customer’s 60-minute visit visible as 9:30–10:30 a.m. Eastern. The crew also needs 30 minutes for travel. A conflicting 10:45 job must remove the opening even though it starts after the customer’s visit ends. Keep “Check openings” and “Check again” because a lookup does not hold time.
+
+**Evidence and limit.** The [sample comparison](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/82109178c70f78a62da417591696596388da9f59/evidence/APP-035/g02.md) matched the time and suppressed it on a conflict or pause. No participant observation or connected booking. Revisit the wording if homeowners read a search as a reservation or expect the crew until 11. Revisit the scheduling assumptions if the office requires a different travel allowance or if confirmed work and offered times diverge.
+
 ## Recovering an office calendar
 
 [APP-035 T29](TICKETS/APP-035.md#sprint-10--rehearse-operational-failures) · January 1, 2027 · Design decision and local verification
