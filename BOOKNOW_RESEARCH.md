@@ -6,6 +6,16 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Rehearsing the usability review
+
+January 1, 2027 · [T26](TICKETS/APP-035.md#sprint-9--prepare-the-usability-review) · D11 · [Review kit](http://127.0.0.1:4200/usability-review.html) · [Moderator guide](http://127.0.0.1:4200/usability-guide.html)
+
+**Design decision.** Apply the [GOV.UK moderated testing guidance](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing) by giving one realistic task before any pitch, without showing the expected steps. Keep ZIP correction, cancellation instructions and the scoring key with the moderator until needed. Show the business’s desired terms on the contractor card. Use [informed consent guidance](https://www.gov.uk/service-manual/user-research/getting-users-consent-for-research) for the voluntary introduction, explanation of note use and withdrawal. This is a proposed research protocol. Before inviting anyone, separately approve recruitment, the session and the accessible information and retention process.
+
+**Rehearsal.** Reuse the [field test](#proposed-field-test) and [setup proposal](#proposed-moderated-test-of-contractor-setup-and-settings) with the current [private diagnostic](#finishing-a-private-setup). Task C uses $129 for a diagnostic because the guided example supports that service and tune-ups require office review. A and B use the original $99 diagnostic. Their independent schedules prevent a competitor’s visit from inflating the office count. The moderator checks the duplicate request before starting B. An owner doing both tasks starts with C to avoid prior exposure to the office example.
+
+**Decision rule.** Preserve the [three proposed thresholds](BOOKNOW_PILOT_SCORECARD.md#proposed-usability-round). Start timing at page reveal after the brief. C starts blank and ends at a matching office record, including review of branding and terms before booking. Report help, errors, first action, recovery, delays, comprehension and exclusions separately. A script that gives away an answer or an exercise that cannot reproduce the intended starting state requires revision and another dry run. A person who misses the goal remains a miss. With fewer than five eligible observations for a role, leave that result inconclusive. The synthetic exercise cannot establish ease of use, setup speed, conversion or readiness to sell.
+
 ## Finishing a private setup
 
 January 1, 2027 · [T25](TICKETS/APP-035.md#sprint-9--guide-the-first-private-booking) · Business owner

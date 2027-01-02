@@ -1,5 +1,21 @@
 # Data Contracts
 
+## BookNow usability rehearsal
+
+[APP-035 T26](TICKETS/APP-035.md#sprint-9--prepare-the-usability-review) · SCR-BN-021 · January 1, 2027 · Fictional examples only
+
+**Read-only review materials.** `node booknow/usability-preview.mjs --review` binds IPv4 loopback on 4200. GET only for `/usability-review.html`, `/usability-guide.html` and `/usability-review.css`. The fragments `#homeowner`, `#office`, `#owner` and `#notes` select local views of the same document. No form submission, response endpoint, storage or automatic timing. Only a printed, blank template is provided. The moderator controls what is shown. The card links do not prove identity or restrict access to the guide.
+
+**Temporary examples.** Without the flag the kit and three independent examples bind separate ephemeral loopback ports. A and B each use the original in-memory sample at 8 p.m. Eastern on January 11, 2027. Use the original Website query when opening a fresh tab. C uses a new instance of [guided setup](#booknow-guided-setup). The launcher does not reuse the owner’s saved directory or modify booking APIs.
+
+| Example | Inputs and expected outcome |
+| --- | --- |
+| A homeowner | ZIP 00000 then 44113. A competing household uses its own intent. A rejected first time stays unavailable. An alternate confirmation keeps the first household’s intent and has a distinct reference. |
+| B office | B receipt and B office share one origin. Duplicate the review before confirmation and submit the same request twice. Require the same reference, one Website appointment, then one cancelled record and restored capacity after cancellation from the original receipt. |
+| C owner | Blank setup for Cedar & Air. Use a blue brand and $129 pay-at-visit diagnostic. Require matching preview terms, private approval, homeowner agreement and matching reference on the booking, job and local event. |
+
+**Notes and retention.** Normal shutdown closes all listeners, discards A and B and removes only the launcher’s own temporary directory for C. Close the browser tabs to release their session state. A forced exit may leave a `tmp/usability-test-*` directory for inspection. No study records in the examples or repositories. After separate recruitment and session approval, define note access, use, deletion and withdrawal. Require informed consent before observation. Keep [participant results](BOOKNOW_PILOT_SCORECARD.md#proposed-usability-round) blank for rehearsals. Stop for wrong amounts, duplicates, false confirmations, lost capacity, cross-business exposure or real data.
+
 ## BookNow guided setup
 
 [APP-035 T25](TICKETS/APP-035.md#sprint-9--guide-the-first-private-booking) · SCR-BN-020 · January 1, 2027 · Local review on 4199

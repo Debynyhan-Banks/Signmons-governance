@@ -22,6 +22,7 @@
 - `SCR-BN-018` on 4197 uses `/company-demo/cedar-air/{homeowner,office}` and the corresponding `/api` routes. Only the office POST accepts `editEvent` and `deleteEvent`. Both views recheck by GET. See [external calendar changes](DATA_CONTRACTS.md#booknow-external-calendar-changes).
 - `SCR-BN-019` on 4198 reuses SCR-BN-018 in a separate directory. Homeowner POSTs move or cancel. Office POST simulates an edit or deletion. Tabs recheck via GET on a local signal or Refresh. See [concurrent changes](DATA_CONTRACTS.md#booknow-concurrent-changes).
 - `SCR-BN-020` on 4199 uses `/guided-demo/cedar-air`. Under `/api/guided-demo/cedar-air` use GET and PUT for setup, POST `/approve`, GET and POST `/homeowner` and GET `/office`. No publish operation. See [guided setup](DATA_CONTRACTS.md#booknow-guided-setup).
+- `SCR-BN-021` on 4200 serves GET `/usability-review.html`, `/usability-guide.html` and `/usability-review.css`. The disposable rehearsal uses separate loopback ports. No results endpoint. See [usability rehearsal](DATA_CONTRACTS.md#booknow-usability-rehearsal).
 
 Purpose: canonical alignment between screen IDs, frontend routes, and backend APIs.
 
