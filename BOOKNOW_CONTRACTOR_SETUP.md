@@ -2,6 +2,8 @@
 
 [APP-035](TICKETS/APP-035.md) · January 1, 2027 · Design proposal for review
 
+**[Sprint 9 · Check a slow confirmation](TICKETS/APP-035.md#sprint-9--check-accessibility-and-recovery)** Wait for the pending message to clear. In the same tab, choose **Refresh** in guided setup or **Check status** on the original booking page. Compare the fee, date and reference with the matching office example. If you still cannot verify them, stop before booking again. Keep the local preview running. Only use fictional data.
+
 **[Sprint 9 · Rehearse private setup](TICKETS/APP-035.md#sprint-9--prepare-the-usability-review)** Open the [contractor card](http://127.0.0.1:4200/usability-review.html#owner) and compare it with the [moderator instructions](http://127.0.0.1:4200/usability-guide.html#c). The rehearsal uses an isolated blank example and a $129 diagnostic. It leaves the existing saved trial on 4199 alone. Use the [blank observation sheet](http://127.0.0.1:4200/usability-review.html#notes) for review only. No time or participant outcome has been observed.
 
 **[Sprint 9 · Try guided setup](TICKETS/APP-035.md#sprint-9--guide-the-first-private-booking)** Open [one private sample](http://127.0.0.1:4199/guided-demo/cedar-air). Choose a fictional business name and optional color. Save an unfinished fee with **Save and exit**, return and finish the diagnostic. Choose pay at visit and Crew 1. Compare **Preview** with the test terms before locking them. After confirmation choose **Check office records**. This local example uses fixed hours and one ZIP. It stops at a private match. Other rules and trades remain in their earlier examples. [What was tested](BOOKNOW_RESEARCH.md#finishing-a-private-setup).

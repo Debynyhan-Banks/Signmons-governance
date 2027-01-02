@@ -6,6 +6,16 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Keyboard access and recovery
+
+[APP-035 T27](TICKETS/APP-035.md#sprint-9--check-accessibility-and-recovery) · January 1, 2027 · Published guidance and local QA
+
+- [W3C Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) and [Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) informed the short-window check. Test the complete guided path at 200% and 400% page zoom from 1280 × 1024. Check for sideways scrolling, lost details and blocked actions at 320 CSS pixels wide. This does not test every text-only enlargement setting.
+- [W3C Focus Not Obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) informed a stricter local goal. Show the full keyboard target and its correction where they fit, including under the sticky Setup and Preview buttons. Move focus to a new step or the field that needs correction. Return to Cancel visit after Keep visit.
+- [W3C Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) informed the visible status region during slow requests. Suppress duplicate actions while waiting. A missing or inconsistent result is a reason to check the saved record. Reserve “confirmed” for a matching receipt. The original rolling choices start tomorrow, so resolve a receipt by its saved Eastern date and time even when the date is no longer offered.
+
+**What would change this.** Rework placement if a keyboard or magnification user misses a step, correction or status. Test with assistive technology and consented participants before making usability claims. Stop the affected path for a wrong fee or date, a false confirmation, a duplicate or an inaccessible required action. No study results, conversion lift, compliance finding or live reliability claim.
+
 ## Rehearsing the usability review
 
 January 1, 2027 · [T26](TICKETS/APP-035.md#sprint-9--prepare-the-usability-review) · D11 · [Review kit](http://127.0.0.1:4200/usability-review.html) · [Moderator guide](http://127.0.0.1:4200/usability-guide.html)

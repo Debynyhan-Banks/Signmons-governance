@@ -1,5 +1,15 @@
 # Data Contracts
 
+## BookNow access and recovery
+
+[APP-035 T27](TICKETS/APP-035.md#sprint-9--check-accessibility-and-recovery) · SCR-BN-001, SCR-BN-002 and SCR-BN-020 · January 1, 2027 · Existing local interfaces only
+
+**Homeowner and office.** The original Cedar & Air preview renders whole-hour Eastern slots. Availability starts tomorrow and skips Sundays. After confirmation, compare the returned date and time to the saved slot in the same tab, even after Eastern midnight. Match service, ZIP, listed price, simulated source, a valid preview reference and any previously known reference. Accept only confirmed or cancelled states. A cancellation reply must show cancelled. A fresh status read can still show a confirmed visit. Show the original reference and explain that cancellation was unsuccessful in that case.
+
+**Unknown outcome.** Apply a ten-second request timeout. Disable repeated actions while the write is pending. On timeout, unreadable reply or inconsistent booking, withhold success. **Check status** sends only the existing read-only `POST /api/cedar-air/status` with the same intent. A mismatched read leaves another check available. A null result directs the reviewer to the office list before starting over. This cannot recover the in-memory office across a server restart. The browser draft and reference belong to the original tab.
+
+**Guided setup.** Retain the existing ten-second timeout and saved revision rules. Keep the pending status outside the busy main region, disable the switcher and repeated submission while waiting and focus the affected step or error. **Refresh** reads saved setup, the approved visit when present and the office when rechecking a match. Never automatically repeat approval or confirmation. Temporary test profiles, clock substitutions and delayed replies exist only in browser QA. No new route, field, permission, storage format, provider call or contact.
+
 ## BookNow usability rehearsal
 
 [APP-035 T26](TICKETS/APP-035.md#sprint-9--prepare-the-usability-review) · SCR-BN-021 · January 1, 2027 · Fictional examples only
