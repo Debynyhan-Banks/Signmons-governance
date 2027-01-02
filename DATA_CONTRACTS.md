@@ -1,5 +1,17 @@
 # Data Contracts
 
+## BookNow test calendar selection
+
+[APP-035 G03 preparation](TICKETS/APP-035.md#g03--verify-the-test-calendar-selection) · January 2, 2027 · Local only · No route or schema change
+
+**Office.** In recovery mode only, [selectionForCheck](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/aa712686add78fafd22f79da3062ff63dceef544/booknow/calendar-store.mjs) reads the approved primary service under the office lock. Require the current office’s owner or admin, HVAC diagnostic, standard service visit, rule A and Crew 1. Ignore draft terms. Require the latest active, connected and verified selection. Never seed calendar settings on a check. Return only tenant ID, company slug, crew, owner ID, connection ID, logical calendar ID, selection version and approved service zone. An absent choice, a disconnect or ineligible terms yield null. An access or integrity error stops the check.
+
+**Inputs.** The [checker](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/aa712686add78fafd22f79da3062ff63dceef544/src/scheduling/booknow-calendar-check.ts) takes an independently reviewed target, a current office read and a tenant, owner and connection bound transport. The target repeats all eight selection fields, adds purpose `dedicated-test`, an explicit secondary Google calendar ID and expected data owner email. These inputs are server responsibilities. No user form, stored target, live transport or default credentials. No registration in the scheduler. The [reader](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/aa712686add78fafd22f79da3062ff63dceef544/src/scheduling/google-calendar-list-reader.ts) accepts only a narrow lowercase group calendar ID format. It encodes the ID and asks for kind, ID, data owner, access role, time zone, primary and deleted on that single entry. No event data. Release the office lock before calling the transport. One GET attempt, no redirect or retry, eight seconds for the request and body. Separate local lock waits apply.
+
+**Outcome.** Return a single `outcome` field. Before sending, reject missing or changed selections, invalid targets and mismatched connections as INELIGIBLE. After sending, check the live local selection, target and connection again. A change gives STALE, including a switch back to the original choice under a new version. A failed office read, timeout, non-200 response or unreadable payload gives UNAVAILABLE. An object failing the [metadata rules](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/aa712686add78fafd22f79da3062ff63dceef544/src/scheduling/booknow-calendar-binding.ts) gives MISMATCH. MATCHED requires the exact CalendarList entry, data owner and service zone, writer or owner role, and absent or false primary and deleted flags. Never return raw metadata or error details. Store no verdict.
+
+**Boundary.** Synthetic transports and offices only. A future live connector needs an independently verified account, explicit read authority and a bounded response size. A match proves neither test isolation nor permission to book. Recheck actual access before any later operation. Existing [confirmation](#booknow-opening-confirmation) still creates only a local sample event.
+
 ## BookNow opening confirmation
 
 [APP-035 G02 confirmation](TICKETS/APP-035.md#g02--confirm-the-offered-time) · SCR-BN-005 through SCR-BN-007 · January 1, 2027 · Local fictional data

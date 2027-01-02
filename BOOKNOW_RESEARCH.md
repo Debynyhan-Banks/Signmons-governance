@@ -6,6 +6,16 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Checking a test calendar
+
+January 2, 2027 · [G03 preparation](TICKETS/APP-035.md#g03--verify-the-test-calendar-selection) · Published documentation and local tests only
+
+**Evidence.** Google’s [CalendarList.get](https://developers.google.com/workspace/calendar/api/v3/reference/calendarList/get) supports fetching a single entry. The [entry fields](https://developers.google.com/workspace/calendar/api/v3/reference/calendarList) distinguish the effective role from the data owner of a secondary calendar. A role alone cannot identify that owner. A writer without private access has limited event visibility. The [scope list](https://developers.google.com/workspace/calendar/api/auth) separates read-only access to the calendar list from event access. No scope was requested or granted here.
+
+**Decision.** Require an explicit test calendar ID, known owner and matching service zone. Accept only the writer or owner role for this comparison. Continue to label the local example as a sample. A name, a matching list entry or a simulated booking does not justify a “Connected” label or a promise that an appointment reached Google. Keep [the pilot on hold](BOOKNOW_PILOT_SCORECARD.md#first-assisted-pilot-decision).
+
+**What would change this.** Verify the authorized office and calendar independently, then reconcile the actual test event with the booking and crew job after a lost reply and cancellation. Test any proposed connected wording with dispatchers before relying on it. No new interface, user observation, Google partner status or launch claim.
+
 ## Reviewing an offered time
 
 January 1, 2027 · [G02 confirmation](TICKETS/APP-035.md#g02--confirm-the-offered-time) · Synthetic checks

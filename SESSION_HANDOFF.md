@@ -1,6 +1,24 @@
 # Session Handoff
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-G02-CONFIRM` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-G03-PREP` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+
+**January 2, 2027 · G03 preparation ready for review.** Debynyhan Banks said “i reviewed and approve proceed” after G02 confirmation and the proposal for one business and a dedicated Google test calendar. G02 is accepted locally. The office selection and calendar metadata check passed with injected replies. No Google access, event or connected result. Stop for review. No scope deviation.
+
+**Progress.** APP-035 remains the sole Now ticket. All 30 baseline tasks have local evidence. The separate 3/3 multi-trade checks stay outside that count. G03 remains open. Pilot and release remain on hold. APP-013 stays parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN.
+
+[Backend `aa71268`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/aa712686add78fafd22f79da3062ff63dceef544/evidence/APP-035/g03.md) · [Steps](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/aa712686add78fafd22f79da3062ff63dceef544/booknow/README.md#g03--verify-the-test-calendar-selection) · [Independent comparison](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/aa712686add78fafd22f79da3062ff63dceef544/booknow/calendar-binding-compatibility.mjs) · [G03](TICKETS/APP-035.md#g03--verify-the-test-calendar-selection)
+
+**Result.** The checker reads the approved office selection before and after one injected calendar lookup. It verifies the intended account mapping, exact calendar, data owner, effective role and service zone. A changed or disconnected selection cannot qualify. No new screen or endpoint. No live connector, Google request, event, credential or persistent result.
+
+**Review.** Open the evidence and compare the 16 outcomes in the compiled comparison. To reproduce in a disposable Node 24 checkout with dependencies installed, run `npm run build` and then `node booknow/calendar-binding-compatibility.mjs`. Look for “Calendar binding checks passed using in-memory offices and synthetic responses.” Cedar matches, Maple cannot substitute and switching away and back retires the first choice. See Decisions rows 8 and 9 in the planner.
+
+**Checks.** Independent QA verified 16 outcomes with seven synthetic sends and nine early stops. The lead verified the integrated comparison, 13 office cases and 12 backend calendar tests. Passed 274 BookNow tests twice, 2,762 backend tests across 137 suites, 31 Chrome suites, 33 governance tests, all three compiled comparisons, Prisma validation, lint, formatting, clean build, architecture, frozen baseline, paired documentation, links and whitespace checks. Three optional database tests skipped. Existing SQLite and module detection warnings remain. The planner keeps 11 sheets and 569 formulas. Only G02 changed calculated status. Nine decisions remain open, with Stripe deferred and pilot measures unmeasured.
+
+**Files and recovery.** From backend `545df8b` and governance `494a570`. Backend `aa71268` updates the office store and tests, adds the calendar reader, matching rules, checker, focused specs, independent comparison, README steps and `g03.md`. The boards, handoffs, pointer, APP-035, research, contract, pilot scorecard and planner record the checkpoint. The comparison closes its in-memory offices. No persistent state or migration to undo.
+
+**Handoff.** Stop for Debynyhan Banks to review G03 preparation. G02 and G03 have no connected result. More synthetic work cannot establish one. The smallest decision is to identify an isolated business, authorized test account and existing dedicated secondary calendar for a separate read-only review, or keep instant booking on hold. Recommend the isolated test. No credentials in chat. Integration must verify identity, bound reply size and confirm isolation before any event test. Integration and QA still need to reconcile one booking, job and independently read Google event, resolve timeouts without duplicates and verify cancellation before reopening. Any live read or write needs separate approval. No further work started.
+
+**Earlier G02 confirmation checkpoint**
 
 **January 1, 2027 · G02 confirmation ready for review.** Debynyhan Banks said “i reviewed and approve proceed” after the G02 availability review and proposed local confirmation change. The G02 read comparison is accepted. Cedar’s Jan 5 opening now leads to one test booking, matching crew job and sample calendar entry. The confirmation change awaits owner review. No scope deviation.
 

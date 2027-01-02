@@ -1,8 +1,16 @@
 # Global Execution Pointer
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-G02-CONFIRM` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-G03-PREP` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
+
+**January 2, 2027 · G03 preparation ready for review.** Debynyhan Banks said “i reviewed and approve proceed” after G02 confirmation and the proposal for one business and a dedicated Google test calendar. G02 is accepted locally. The office selection and calendar metadata check passed with injected replies. No Google access, event or connected result. Stop for review. No scope deviation.
+
+**Progress.** APP-035 remains the sole Now ticket. All 30 baseline tasks have local evidence. The separate 3/3 multi-trade checks stay outside that count. G03 remains open. Pilot and release remain on hold. APP-013 stays parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN.
+
+[Backend `aa71268`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/aa712686add78fafd22f79da3062ff63dceef544/evidence/APP-035/g03.md) · [Steps](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/aa712686add78fafd22f79da3062ff63dceef544/booknow/README.md#g03--verify-the-test-calendar-selection) · [Independent comparison](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/aa712686add78fafd22f79da3062ff63dceef544/booknow/calendar-binding-compatibility.mjs) · [G03](TICKETS/APP-035.md#g03--verify-the-test-calendar-selection)
+
+**Earlier G02 confirmation checkpoint**
 
 **January 1, 2027 · G02 confirmation ready for review.** Debynyhan Banks said “i reviewed and approve proceed” after the G02 availability review and proposed local confirmation change. The G02 read comparison is accepted. Cedar’s Jan 5 opening now leads to one test booking, matching crew job and sample calendar entry. The confirmation change awaits owner review. No scope deviation.
 
