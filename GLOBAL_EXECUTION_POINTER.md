@@ -4,7 +4,7 @@
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
 
-**January 2, 2027 · Calendar name confirmed.** Debynyhan Banks accepted G03 local preparation at `aa71268` and selected Eternity as the BookNow pilot. The confirmed Google account lists **Eternity Dispatch**. No separate BookNow test calendar was apparent by name. The authorized name check is complete. G03, pilot activation and release remain on hold. No scope deviation.
+**January 2, 2027 · Test calendar found by name.** Debynyhan Banks selected Eternity as the pilot and accepted G03 local preparation at `aa71268`. After the owner reported creating a test calendar, the confirmed account listed **Eternity-BookNow Test** and **Eternity Dispatch** separately. Keep Dispatch out of testing. BookNow access remains unverified. G03 is open. Pilot activation and release remain on hold. No scope deviation.
 
 **Progress.** APP-035 remains the sole Now ticket. All 30 baseline tasks have local evidence. The separate 3/3 multi-trade checks stay outside that count. G03 remains open. Pilot and release remain on hold. APP-013 stays parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN.
 
