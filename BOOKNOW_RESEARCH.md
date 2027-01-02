@@ -6,6 +6,16 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Recognizing the test calendar
+
+January 2, 2027 · [G03 office preparation](TICKETS/APP-035.md#g03--prepare-the-eternity-test-office) · Prior published guidance and local checks
+
+The owner identified separate test and dispatch calendars. Show the test name, crew and time zone before the operator continues and again with the result. A name helps the operator recognize the selection. The [CalendarList fields](https://developers.google.com/workspace/calendar/api/v3/reference/calendarList) require separate consideration of the calendar ID, data owner and effective role. Keep account details and the provider ID off the screen.
+
+[Google’s web authorization guide](https://developers.google.com/identity/protocols/oauth2/web-server) calls for an exact redirect. The previous test used temporary ports. Use one fixed local callback on 4219 for the operator and stop if it is occupied. Preserve the existing Firebase handler. Confirm a separate test project before any registration under [Google’s OAuth policy](https://developers.google.com/identity/protocols/oauth2/policies).
+
+The [local browser cases](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/b7c01d2a8abe4ff02ec259b17a62f7364f04ebd9/evidence/APP-035/g03-office.md) used simulated replies. No participant or live consent observation. If operators confuse the local name with proof of ownership or think a match enables booking, revise the wording and retest with consent before pilot use.
+
 ## Explaining one-time calendar access
 
 January 2, 2027 · [G03 office check](TICKETS/APP-035.md#g03--check-the-office-connection) · Published guidance and synthetic checks

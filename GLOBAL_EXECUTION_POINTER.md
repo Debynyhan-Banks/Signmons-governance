@@ -1,8 +1,16 @@
 # Global Execution Pointer
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-G03-CONNECT` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-G03-OFFICE` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
+
+**January 2, 2027 · Eternity test office ready for review.** Debynyhan Banks said “great proceed” after the recommendation to prepare Eternity’s local configuration and fixed callback. The local office selects Eternity-BookNow Test for Crew 1 in Eastern time. The operator uses `http://127.0.0.1:4219/oauth2/callback`. The redirect remains unregistered by this work. All Google replies were simulated. No scope deviation.
+
+**Progress.** APP-035 remains the sole Now ticket. All 30 baseline tasks have local evidence. The 3/3 multi-trade checks stay separate. Nine decisions including G03 remain open. Pilot activation and release stay on hold. APP-013 remains parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN.
+
+[Backend `b7c01d2`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/b7c01d2a8abe4ff02ec259b17a62f7364f04ebd9/evidence/APP-035/g03-office.md) · [Steps](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/b7c01d2a8abe4ff02ec259b17a62f7364f04ebd9/booknow/README.md#g03--prepare-the-eternity-test-office) · [Independent comparison](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/b7c01d2a8abe4ff02ec259b17a62f7364f04ebd9/booknow/eternity-calendar-compatibility.mjs) · [Browser QA](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/b7c01d2a8abe4ff02ec259b17a62f7364f04ebd9/booknow/calendar-connection-browser-qa.mjs) · [G03](TICKETS/APP-035.md#g03--prepare-the-eternity-test-office)
+
+**Earlier G03 client review**
 
 **January 2, 2027 · G03 client review.** The owner’s screenshots show a Google web client with a Signmons Firebase redirect. No matching BookNow callback is visible. The current office reader has no Eternity entry. Leave Firebase unchanged. BookNow access and calendar isolation remain unverified. Keep Dispatch excluded. Pilot and release remain on hold.
 
