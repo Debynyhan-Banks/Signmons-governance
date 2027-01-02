@@ -6,6 +6,14 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Changes outside BookNow
+
+January 1, 2027 · [T23](TICKETS/APP-035.md#sprint-8--check-external-calendar-changes) · Office and homeowner
+
+**Decision.** Apply the [GOV.UK status and W3C color guidance](#office-day) to show a text heading for each discrepancy. Put the saved job and the calendar side by side on desktop and stack them on phones. Ask the dispatcher to check with the crew and homeowner before dispatch. A deleted event alone cannot tell us whether the customer canceled. Follow the [uncertain result guidance](#explaining-an-uncertain-visit) and [reminder decision](#visit-reminder-choices). Stop the sample reminder and give the homeowner a reference and a clear request to contact the office. Limit the promise to identifying a conflict in this local example.
+
+**Proposed test.** Show a dispatcher the edit and deletion without coaching. Ask which time is safe to dispatch, who should be contacted and whether a reminder will go out. Ask a homeowner what they expect to happen and what they would do next. If someone assumes the new time is confirmed, the job was canceled or they should rebook, revise the heading and next action and repeat. [Automated checks and visual review](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/9c6cd12bd09730f3b27aa75ca8298c4cbfe4d729/evidence/APP-035/t23.md) used fictional data. No interviews or live calendar observations.
+
 ## Rescheduling a confirmed visit
 
 January 1, 2027 · [T22](TICKETS/APP-035.md#sprint-8--reschedule-safely) · Homeowner and office

@@ -19,6 +19,7 @@
 - `SCR-BN-015` Private Crew calendar settings. Inspect the sample office, connection and owner. Choose and save a permitted calendar for Crew 1. Check the saved destination and compare it with the original calendar of a confirmed visit. Refresh after an uncertain save. The separate recovery reviewer simulates a disconnect and requires a new choice and access check. Office day distinguishes manual pause from lost access. The homeowner can still request a tune-up.
 - `SCR-BN-016` Compare two businesses. In separate sample offices, follow the same diagnostic from the phone check through direct booking or office approval. Check the business name, terms, unsent notice, job, booking and original event destination. Use Calendar settings to change one office and check the other. See [comparison steps](TICKETS/APP-035.md#sprint-7--compare-two-businesses).
 - `SCR-BN-017` Reschedule a confirmed Cedar diagnostic. Compare current and proposed dates, keep the original time or recheck the sample phone and agree. Refresh after a lost reply. Compare the homeowner receipt, email reminder date and office records. See [T22](TICKETS/APP-035.md#sprint-8--reschedule-safely).
+- `SCR-BN-018` Compare a confirmed Cedar job with a simulated time edit or deletion. Office sees the original job, changed calendar, stopped reminder and next check. Homeowner sees the reference and instructions to contact the office. See [T23](TICKETS/APP-035.md#sprint-8--check-external-calendar-changes).
 
 ## Public / Marketing
 

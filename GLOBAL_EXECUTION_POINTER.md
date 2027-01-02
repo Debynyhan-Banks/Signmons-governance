@@ -1,8 +1,16 @@
 # Global Execution Pointer
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S08-T22` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S08-T23` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
+
+**January 1, 2027 · T23 ready for review.** Debynyhan Banks said “i reviewed and approve proceed” after the T22 walkthrough and proposal for external calendar changes. T22 accepted. A simulated calendar edit or deletion now holds the original job for office review and stops its sample reminder. The homeowner sees a reference and no disputed time. T23 awaits owner review. No scope deviation.
+
+**Progress.** Sprint 8 has 2/3 tasks verified locally. BookNow has 23/30 planned tasks verified locally (77% by count) and 3/3 separate multi-trade checks. Stop before T24. Pilot and external actions remain on hold. APP-013 stays parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN.
+
+[Backend `9c6cd12`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/9c6cd12bd09730f3b27aa75ca8298c4cbfe4d729/evidence/APP-035/t23.md) · [Walkthrough](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/9c6cd12bd09730f3b27aa75ca8298c4cbfe4d729/booknow/README.md#sprint-8--check-external-calendar-changes) · [Edit](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/9c6cd12bd09730f3b27aa75ca8298c4cbfe4d729/evidence/APP-035/external-edited-390.png) · [Homeowner](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/9c6cd12bd09730f3b27aa75ca8298c4cbfe4d729/evidence/APP-035/external-homeowner-390.png) · [Deletion](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/9c6cd12bd09730f3b27aa75ca8298c4cbfe4d729/evidence/APP-035/external-deleted-390.png) · [T23](TICKETS/APP-035.md#sprint-8--check-external-calendar-changes)
+
+**Earlier T22 checkpoint**
 
 **January 1, 2027 · T22 ready for review.** Debynyhan Banks said “i reviewed and approve proceed” after the T21 result and proposed Sprint 8 rescheduling step. Sprint 7 accepted. A Cedar homeowner can keep the current time or move one confirmed diagnostic. After a lost browser reply, Refresh recovered the same reference, one new time and one scheduled sample email reminder. T22 awaits owner review. No scope deviation.
 

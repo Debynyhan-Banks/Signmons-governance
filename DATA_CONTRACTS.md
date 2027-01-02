@@ -1,5 +1,19 @@
 # Data Contracts
 
+## BookNow external calendar changes
+
+[APP-035 T23](TICKETS/APP-035.md#sprint-8--check-external-calendar-changes) · SCR-BN-018 · January 1, 2027 · Cedar only on 4197
+
+**Boundary.** Reuse [rescheduling](#booknow-rescheduling) in its own local directory. The server selects this example and sends `BookNow-Calendar-Demo: 1` on Cedar journey pages and successful journey API responses. Setup has SQLite application ID 23. The separate simulated event lives in `external_events` in the visit database. Never upgrade a previous sample in place. No real Google calls, identities, reminders or appointments.
+
+**Comparison.** A confirmation creates a matching event. Moving updates it. A normal cancellation records its removal. Check the original company, crew, calendar, connection, owner, destination version, job ID, event ID, reference and visit version on read under the office lock. A subsequent calendar choice cannot retarget this event. In the ordinary view only the office receives `external`, either null or an object with `status` MATCHED and ISO UTC `start` and `end` matching the job.
+
+**Simulation.** Only POST `/api/company-demo/cedar-air/office` accepts exactly `action` (editEvent or deleteEvent), current `version` and booked `reference`. The server moves the simulated event one hour later or marks it deleted and clears both times. Deletion may also follow an edit. In the same transaction, stop the scheduled sample email, rotate the version and compare the saved result. Roll back on any mismatch. Keep the original booking, job, local event copy and slot BOOKED. This prevents a second assignment. Never infer cancellation from external deletion or write the local time back.
+
+**Review.** For either discrepancy, homeowner GET returns only `state` REVIEW, `version`, `reference` and `notice` null. Office GET and simulation results add the original `calendarName`, local `records` (booking, job, event) and `external` (status EDITED with later times or DELETED with null times). Hide receipts, notices and customer actions. Same-origin tabs can request a new read via BroadcastChannel. No visit details travel on that channel. On uncertain replies use Refresh for a GET. Other browser contexts need a fresh read.
+
+**Failure.** Malformed or wrong-view simulations return 400, forbidden role 403, unknown office 404 and stale simulation 409 STALE. Valid homeowner actions during review, including retries, return 409 CALENDAR_REVIEW. Missing, damaged or inconsistent records cannot establish deletion or availability. A missing or replaced setup or visit file during service blocks reads and writes with 503. Preserve the consistent stopped directory for recovery. This local exercise ends with office review. No automatic resolution or provider recovery is implied.
+
 ## BookNow rescheduling
 
 [APP-035 T22](TICKETS/APP-035.md#sprint-8--reschedule-safely) · SCR-BN-017 · January 1, 2027 · One local Cedar example on 4196
