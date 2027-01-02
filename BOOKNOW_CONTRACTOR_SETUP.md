@@ -2,6 +2,8 @@
 
 [APP-035](TICKETS/APP-035.md) · January 1, 2027 · Design proposal for review
 
+**[Sprint 10 · Review both offices](TICKETS/APP-035.md#sprint-10--repeat-the-full-journey)** Open the [two-office guide](http://127.0.0.1:4201/full-journey.html) and use code 246810. Approve a Maple request with the sample calendar disconnected. In Cedar, book January 12, move the same visit to January 19 and cancel it. Reconnect Maple overflow and refresh both Maple views. Match the original request and stop before confirming. The homeowner must still agree to a time. Use fictional details only.
+
 **[Sprint 9 · Check a slow confirmation](TICKETS/APP-035.md#sprint-9--check-accessibility-and-recovery)** Wait for the pending message to clear. In the same tab, choose **Refresh** in guided setup or **Check status** on the original booking page. Compare the fee, date and reference with the matching office example. If you still cannot verify them, stop before booking again. Keep the local preview running. Only use fictional data.
 
 **[Sprint 9 · Rehearse private setup](TICKETS/APP-035.md#sprint-9--prepare-the-usability-review)** Open the [contractor card](http://127.0.0.1:4200/usability-review.html#owner) and compare it with the [moderator instructions](http://127.0.0.1:4200/usability-guide.html#c). The rehearsal uses an isolated blank example and a $129 diagnostic. It leaves the existing saved trial on 4199 alone. Use the [blank observation sheet](http://127.0.0.1:4200/usability-review.html#notes) for review only. No time or participant outcome has been observed.

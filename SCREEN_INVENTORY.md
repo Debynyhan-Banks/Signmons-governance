@@ -23,6 +23,7 @@
 - `SCR-BN-019` Review competing changes to one Cedar visit across tabs. A move closes the old cancellation prompt. A new cancellation names its date. The office and homeowner can check the same reference, final state and reminder. See [T24](TICKETS/APP-035.md#sprint-8--test-concurrent-changes).
 - `SCR-BN-020` Set up one private service from a blank draft. Resume at the first unfinished step, preview the brand and terms, approve a test, confirm as the sample homeowner and compare the office records. See [T25](TICKETS/APP-035.md#sprint-9--guide-the-first-private-booking). Check visible errors, preview switching and pending actions at 200% and 400% zoom.
 - `SCR-BN-021` Review three fictional role cards, a moderator guide and a blank observation sheet. Select one card or print the full set. No participant input or publication. See [T26](TICKETS/APP-035.md#sprint-9--prepare-the-usability-review).
+- `SCR-BN-022` Follow one request and one booking across Maple Air and Cedar & Air. The reviewer can open each calendar, office and homeowner separately and compare the outcome after a move, cancellation and reconnection. See [T28](TICKETS/APP-035.md#sprint-10--repeat-the-full-journey).
 
 ## Public / Marketing
 

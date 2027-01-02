@@ -6,6 +6,14 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Following two offices in one walkthrough
+
+[APP-035 T28](TICKETS/APP-035.md#sprint-10--repeat-the-full-journey) · January 1, 2027 · Design decision and local verification
+
+**Decision.** Reuse the [two-business comparison](#comparing-two-businesses), [office approval and customer agreement](#office-approval-and-customer-agreement) and [keyboard guidance](#keyboard-access-and-recovery). The same diagnostic has different rules. Label each route with the company, fee, time zone and action. The first link opens Maple’s calendar to simulate a disconnect. The second company starts on Cedar’s homeowner page. Give each role its own named link. Put the final Maple check after the Cedar cancellation so a reviewer can spot an unintended change.
+
+**What to observe next.** In an authorized study, ask which company has reserved a time after Maple approves and whether restoring the connection schedules a visit. Ask the dispatcher to follow the reference after Cedar changes the time. If people treat approval as a reservation, revise the approval headline and action before claiming instant booking. If people lose the company or role when switching tabs, revisit navigation. These are proposed observations. Local walkthroughs supply no participant or conversion results.
+
 ## Keyboard access and recovery
 
 [APP-035 T27](TICKETS/APP-035.md#sprint-9--check-accessibility-and-recovery) · January 1, 2027 · Published guidance and local QA

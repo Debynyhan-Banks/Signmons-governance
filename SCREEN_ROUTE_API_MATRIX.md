@@ -23,6 +23,7 @@
 - `SCR-BN-019` on 4198 reuses SCR-BN-018 in a separate directory. Homeowner POSTs move or cancel. Office POST simulates an edit or deletion. Tabs recheck via GET on a local signal or Refresh. See [concurrent changes](DATA_CONTRACTS.md#booknow-concurrent-changes).
 - `SCR-BN-020` on 4199 uses `/guided-demo/cedar-air`. Under `/api/guided-demo/cedar-air` use GET and PUT for setup, POST `/approve`, GET and POST `/homeowner` and GET `/office`. No publish operation. See [guided setup](DATA_CONTRACTS.md#booknow-guided-setup). A timeout offers [read-only recovery](DATA_CONTRACTS.md#booknow-access-and-recovery).
 - `SCR-BN-021` on 4200 serves GET `/usability-review.html`, `/usability-guide.html` and `/usability-review.css`. The disposable rehearsal uses separate loopback ports. No results endpoint. See [usability rehearsal](DATA_CONTRACTS.md#booknow-usability-rehearsal).
+- `SCR-BN-022` on 4201 serves GET `/full-journey.html` and `/full-journey.css`. The six links use two temporary loopback ports and existing SCR-BN-016 routes. Only Cedar uses SCR-BN-017 to SCR-BN-019 appointment changes. No records on the guide origin. See [full journey](DATA_CONTRACTS.md#booknow-full-journey).
 
 Purpose: canonical alignment between screen IDs, frontend routes, and backend APIs.
 

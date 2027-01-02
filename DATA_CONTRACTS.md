@@ -1,5 +1,17 @@
 # Data Contracts
 
+## BookNow full journey
+
+[APP-035 T28](TICKETS/APP-035.md#sprint-10--repeat-the-full-journey) · SCR-BN-022 · January 1, 2027 · Local QA
+
+**Entry point.** `node booknow/full-journey-preview.mjs` serves GET `/full-journey.html` and `/full-journey.css` on IPv4 loopback port 4201. The guide contains six links and no data entry or collection API. Each company has a separate temporary loopback port and fixed local owner. Preserve [existing routes and office checks](#booknow-two-businesses). A path for the other company returns 404. A role or company in a URL cannot change the owner selected by the listener. Local users can open either example. Hosted authentication and company authorization remain unverified.
+
+**Storage.** A fresh `tmp/full-journey-*` directory holds one setup database with SQLite application ID 28 and the existing office decisions. The `full_journey_ledgers` table pairs each company with a distinct device and inode identity for its sample visit file. Bind both in one transaction after successful initialization. Check the saved mode before setup initialization and under its lock. The initial read waits up to three seconds for a writer. Reject mixed modes, missing files or changed identities. A running office retains its file checks. Normal shutdown closes all three servers and removes the disposable directory. A forced stop can leave the directory for inspection. No copying between runs or migration of existing examples.
+
+**Cedar & Air.** `cedar-air.sqlite.a` uses the [direct move](#booknow-rescheduling) and [outside change checks](#booknow-external-calendar-changes). Keep the Cedar response marker and conflict behavior. The $99 visit moves from January 12 to January 19 with a new code entry and agreement. Verify one booking, job, event and active sample reminder after the move. Cancellation keeps the reference and original record identities, closes the event and stops the reminder.
+
+**Maple Air.** `maple-air.sqlite.c` uses request rule C. Disconnect, accept and approve one request without holding a time. Reconnect Maple overflow through [calendar recovery](#booknow-calendar-recovery). A new review can offer January 21 at $125. Reconnection never supplies customer agreement. No reservation, job, event or destination record for the pending customer decision. Keep Cedar move and outside edit controls unavailable. No extra fields or operations on the office APIs.
+
 ## BookNow access and recovery
 
 [APP-035 T27](TICKETS/APP-035.md#sprint-9--check-accessibility-and-recovery) · SCR-BN-001, SCR-BN-002 and SCR-BN-020 · January 1, 2027 · Existing local interfaces only

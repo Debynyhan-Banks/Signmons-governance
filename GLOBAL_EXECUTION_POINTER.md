@@ -1,8 +1,16 @@
 # Global Execution Pointer
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S09-T27` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S10-T28` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
+
+**January 1, 2027 · T28 ready for review.** Debynyhan Banks said “i reviewed and approve proceed” after T27 and the proposal for Sprint 10. T27 and Sprint 9 accepted. In one local walkthrough, Maple kept an approved request without a reservation while Cedar booked, moved and canceled one visit. Each office saw its own records. T28 awaits owner review. No scope deviation.
+
+**Progress.** Sprint 10 has 1/3 tasks verified locally. BookNow has 28/30 planned tasks verified locally (93% by count) and 3/3 separate multi-trade checks. Stop before T29. The pilot and external actions stay on hold. APP-013 remains parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN.
+
+[Backend `d928d73`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/d928d73bd58a4147596b1b8bea8b276f985ec866/evidence/APP-035/t28.md) · [Steps](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/d928d73bd58a4147596b1b8bea8b276f985ec866/booknow/README.md#sprint-10--repeat-the-full-journey) · [Open the walkthrough](http://127.0.0.1:4201/full-journey.html) · [Cedar move](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/d928d73bd58a4147596b1b8bea8b276f985ec866/evidence/APP-035/t28-moved-office-390.png) · [Maple request](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/d928d73bd58a4147596b1b8bea8b276f985ec866/evidence/APP-035/t28-reconnected-390.png) · [T28](TICKETS/APP-035.md#sprint-10--repeat-the-full-journey)
+
+**Earlier T27 checkpoint**
 
 **January 1, 2027 · T27 ready for review.** Debynyhan Banks said “proceed” after T26 and the proposal for Sprint 9 accessibility and recovery. T26 accepted. A keyboard user can correct a fee or ZIP on a short screen and recover a delayed confirmation without submitting it twice. The office still shows the same visit after Eastern midnight. T27 and Sprint 9 await owner review. No scope deviation.
 
