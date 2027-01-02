@@ -2,13 +2,15 @@
 
 **Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-G03-PREP` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
-**January 2, 2027 · Pilot selected, calendar inspection pending.** Debynyhan Banks accepted G03 local preparation at `aa71268` and chose Eternity as the BookNow pilot. The only authorized inspection covers calendar names for that pilot. No list was available. G03 stays open. The pilot has not launched. No scope deviation.
+**January 2, 2027 · Calendar name confirmed.** Debynyhan Banks accepted G03 local preparation at `aa71268` and selected Eternity as the BookNow pilot. The confirmed Google account lists **Eternity Dispatch**. No separate BookNow test calendar was apparent by name. The authorized name check is complete. G03, pilot activation and release remain on hold. No scope deviation.
 
 **Progress.** APP-035 remains the sole Now ticket. All 30 baseline tasks have local evidence. The separate 3/3 multi-trade checks stay outside that count. G03 remains open. Pilot and release remain on hold. APP-013 stays parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN.
 
 [Backend `aa71268`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/aa712686add78fafd22f79da3062ff63dceef544/evidence/APP-035/g03.md) · [Steps](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/aa712686add78fafd22f79da3062ff63dceef544/booknow/README.md#g03--verify-the-test-calendar-selection) · [Independent comparison](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/aa712686add78fafd22f79da3062ff63dceef544/booknow/calendar-binding-compatibility.mjs) · [G03](TICKETS/APP-035.md#g03--verify-the-test-calendar-selection)
 
-**Result.** The checker reads the approved office selection before and after one injected calendar lookup. It verifies the intended account mapping, exact calendar, data owner, effective role and service zone. A changed or disconnected selection cannot qualify. No new screen or endpoint. No live connector, Google request, event, credential or persistent result.
+**Calendar list evidence.** The owner identified the dispatch calendar and confirmed the connected account after a spelling discrepancy. The lead checked the account, requested the calendar list once and compared display names only. One page returned with no continuation. One name matched Eternity Dispatch. No separate name indicated BookNow, Signmons or testing. This does not rule out a differently named or inaccessible test calendar. No event or availability lookup, calendar change or BookNow connection. Account addresses, calendar IDs and unrelated names are omitted.
+
+**Earlier local result.** The checker reads the approved office selection before and after one injected calendar lookup. It verifies the intended account mapping, exact calendar, data owner, effective role and service zone. A changed or disconnected selection cannot qualify. No new screen or endpoint. No live connector, Google request, event, credential or persistent result.
 
 **Review.** Open the evidence and compare the 16 outcomes in the compiled comparison. To reproduce in a disposable Node 24 checkout with dependencies installed, run `npm run build` and then `node booknow/calendar-binding-compatibility.mjs`. Look for “Calendar binding checks passed using in-memory offices and synthetic responses.” Cedar matches, Maple cannot substitute and switching away and back retires the first choice. See Decisions rows 8 and 9 in the planner.
 
@@ -16,9 +18,9 @@
 
 **Files and recovery.** From backend `545df8b` and governance `494a570`. Backend `aa71268` updates the office store and tests, adds the calendar reader, matching rules, checker, focused specs, independent comparison, README steps and `g03.md`. The boards, handoffs, pointer, APP-035, research, contract, pilot scorecard and planner record the checkpoint. The comparison closes its in-memory offices. No persistent state or migration to undo.
 
-**Handoff.** No Google Calendar connector was connected. Browser access and Safari failed before any calendar list appeared. No names or events were read. Whether a dedicated test calendar exists is unknown. Resume only the already authorized name check once the pilot’s calendar list is accessible through the intended account or a cropped image. Report a possible match or no apparent match. A name cannot prove ownership or isolation. Do not infer permission to inspect events, change calendars, access credentials, work on the pilot’s website, contact customers or start the pilot. No further simulation. The connected test remains open.
+**Handoff.** Treat Dispatch as operational until its purpose is confirmed. Identify an isolated test destination before any event test. The name check established neither ownership nor access for BookNow. No authority for further provider access, calendar setup, event operations, customer contact, website work or pilot activation. No repeat simulation.
 
-**Decision record.** The lead updated the paired boards and handoffs, pointer, APP-035 and pilot scorecard from backend `aa71268` and governance `8160b5c`. One reviewer checked scope and a second checked the decision record. Both repositories passed the frozen baseline, paired consistency, architecture and whitespace checks. All 33 governance tests passed. No runtime, route, schema, pilot measurement or completion count changed.
+**Decision record.** The lead updated the paired boards and handoffs, pointer, APP-035 and pilot scorecard from backend `19a7b1e` and governance `42c761d`. Independent reviewers checked scope and the combined update. Both repositories passed the frozen baseline, paired consistency, architecture and whitespace checks. All 33 governance tests passed. No runtime, route, schema, pilot measurement or completion count changed.
 
 **Earlier G02 confirmation checkpoint**
 
