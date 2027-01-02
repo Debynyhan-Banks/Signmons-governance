@@ -1,5 +1,19 @@
 # Data Contracts
 
+## BookNow rescheduling
+
+[APP-035 T22](TICKETS/APP-035.md#sprint-8--reschedule-safely) · SCR-BN-017 · January 1, 2027 · One local Cedar example on 4196
+
+**Scope.** Reuse the Cedar endpoints and ownership checks in [two businesses](#booknow-two-businesses) in a separate directory. Only the Cedar direct path is served. A new sample seeds the approved diagnostic and Cedar service visits. The setup database uses SQLite application ID 22. Never open an earlier comparison directory in this mode. The synthetic household starts with separate prior permission for one Basic email reminder. No contact address, text delivery, authentication provider, fee collection or external appointment.
+
+**View.** Add `move` to both homeowner and office GET and POST results. Its fields are `moved` (boolean), `officeVersion` (UUID), `calendarVersion` (destination UUID or null), `alternative` (null or ISO UTC `start` and `end`) and `reminder` (null or email `channel`, ISO UTC `due` and SCHEDULED `state`). Offer January 19 only for a current, unmoved January 12 booking while the office accepts changes, access to the original calendar is verified and the crew is available including travel. Both visits run 9:30–10:30 a.m. Eastern, one week apart in this fixed example. Only the actual saved time appears in the receipt, sample notice and office records. No reminder before booking or after cancellation.
+
+**Change.** POST to `/api/company-demo/cedar-air/homeowner` with exactly `action: "move"`, the visit `version`, `reference`, approved `revision`, displayed `officeVersion` and `calendarVersion`, offered `start`, `accepted: true` and the fresh six-digit sample `code` as a string. Check the trusted role, company, approval, sample household, prior booking and versions. Recheck service eligibility, hours, crew, travel, conflicting work, pause and destination under the writer lock. Retain the original event destination. Returning to that same calendar requires a fresh review. A different calendar cannot acquire the event. Keeping the current time sends no request.
+
+**Atomic result.** In the existing visit transaction, stop the old reminder, update the same booking, job and event, insert the new reminder, rotate the visit version and record the consumed move and office and calendar versions. Do not store the code. Read back all records before commit. The appointment stays BOOKED. The booking reference, job and event IDs, fee, intent and original destination stay constant. Only the date changes. The `visit_reminders` table allows one SCHEDULED email per reference due 24 hours before that visit. Keep STOPPED rows for old dates. A subsequent cancellation stops the active reminder.
+
+**Recovery.** A lost response means the result is unknown in the browser. Hide the old receipt and offer a read-only Refresh. An exact replay returns the verified current result, even after cancellation. No automatic retry, fallback time or second move. Refuse malformed or office moves with 400, forbidden context with 403, unknown company with 404 and stale, unverified, paused or unavailable changes with 409. Inconsistent data or failed write verification returns 503. Roll back the whole change on write or readback failure. This transaction covers only the local calendar substitute.
+
 ## BookNow two businesses
 
 [APP-035 T21](TICKETS/APP-035.md#sprint-7--compare-two-businesses) · SCR-BN-016 · January 1, 2027 · Local comparison only

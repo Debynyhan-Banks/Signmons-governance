@@ -6,6 +6,16 @@
 
 This is desk research and a proposed test. No Signmons interviews, conversion results, Google acceptance or real appointments are claimed.
 
+## Rescheduling a confirmed visit
+
+January 1, 2027 · [T22](TICKETS/APP-035.md#sprint-8--reschedule-safely) · Homeowner and office
+
+**Decision.** Give the homeowner a way to change the time without first canceling a confirmed visit. Reuse the [GOV.UK review and confirmation patterns](#reviewing-a-test-visit). Show both dates in the business’s time zone, unchanged fee and a way to keep the original appointment. Use the [phone check](#phone-check-and-reminder-choice) and label the [email reminder](#visit-reminder-choices) as a simulation. A verification code does not establish permission to send reminders.
+
+**Uncertain result.** Follow the [service problem and W3C feedback guidance](#explaining-an-uncertain-visit) and the [office setup decision](BOOKNOW_CONTRACTOR_SETUP.md#first-visit). Keep the original time through review. If the browser misses the result, hide the stale receipt and offer Refresh. Only confirm the new time after checking the saved booking. The office sees dated records, the original calendar and the same booking reference.
+
+**Proposed test.** Ask a homeowner to compare dates, keep the current visit, then move it. Interrupt the response and ask which date they expect and how they will check it. Ask the office to identify the reference, scheduled reminder and final crew time. If anyone assumes both visits are booked, resubmits or thinks a real notice went out, revise the status and action labels and repeat. Only automated tests and internal visual review so far.
+
 ## Comparing two businesses
 
 January 1, 2027 · [T21](TICKETS/APP-035.md#sprint-7--compare-two-businesses) · Office and homeowner

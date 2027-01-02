@@ -18,6 +18,7 @@
 - `SCR-BN-014` One Cedar household follows an approved diagnostic or office-reviewed tune-up through simulated phone verification, booking, comparison and cancellation. The office links to the shared pause. Customers can refresh to check availability after a pause
 - `SCR-BN-015` Private Crew calendar settings. Inspect the sample office, connection and owner. Choose and save a permitted calendar for Crew 1. Check the saved destination and compare it with the original calendar of a confirmed visit. Refresh after an uncertain save. The separate recovery reviewer simulates a disconnect and requires a new choice and access check. Office day distinguishes manual pause from lost access. The homeowner can still request a tune-up.
 - `SCR-BN-016` Compare two businesses. In separate sample offices, follow the same diagnostic from the phone check through direct booking or office approval. Check the business name, terms, unsent notice, job, booking and original event destination. Use Calendar settings to change one office and check the other. See [comparison steps](TICKETS/APP-035.md#sprint-7--compare-two-businesses).
+- `SCR-BN-017` Reschedule a confirmed Cedar diagnostic. Compare current and proposed dates, keep the original time or recheck the sample phone and agree. Refresh after a lost reply. Compare the homeowner receipt, email reminder date and office records. See [T22](TICKETS/APP-035.md#sprint-8--reschedule-safely).
 
 ## Public / Marketing
 

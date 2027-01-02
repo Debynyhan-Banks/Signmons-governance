@@ -1,6 +1,24 @@
 # Session Handoff
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S07-T21` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S08-T22` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+
+**January 1, 2027 · T22 ready for review.** Debynyhan Banks said “i reviewed and approve proceed” after the T21 result and proposed Sprint 8 rescheduling step. Sprint 7 accepted. A Cedar homeowner can keep the current time or move one confirmed diagnostic. After a lost browser reply, Refresh recovered the same reference, one new time and one scheduled sample email reminder. T22 awaits owner review. No scope deviation.
+
+**Progress.** Sprint 8 has 1/3 tasks verified locally. BookNow has 22/30 planned tasks verified locally (73% by count) and 3/3 separate multi-trade checks. Stop before T23. Pilot and external actions remain on hold. APP-013 stays parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN.
+
+[Backend `c20b97b`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/c20b97bf96f13d250f8ff3e5b6615ca34b022bf1/evidence/APP-035/t22.md) · [Walkthrough](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/c20b97bf96f13d250f8ff3e5b6615ca34b022bf1/booknow/README.md#sprint-8--reschedule-safely) · [Review](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/c20b97bf96f13d250f8ff3e5b6615ca34b022bf1/evidence/APP-035/move-review-390.png) · [Lost reply](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/c20b97bf96f13d250f8ff3e5b6615ca34b022bf1/evidence/APP-035/move-missing-390.png) · [Office](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/c20b97bf96f13d250f8ff3e5b6615ca34b022bf1/evidence/APP-035/move-office-390.png) · [T22](TICKETS/APP-035.md#sprint-8--reschedule-safely)
+
+**Result.** T20 kept appointments safe during a simulated disconnect and T21 separated two local offices. T22 changed the same booking, job, event and reminder inside one local transaction. Independent QA dropped the browser response after commit at 1440, 768, 390 and 320 px. A single GET recovered one changed visit. The original reminder stopped. Only the new reminder remained scheduled through restart. A failed change kept the original time, including when the last minute of travel conflicted or a write was interrupted.
+
+**Review.** Run `node booknow/reschedule-preview.mjs` in the focused backend if needed. In the [Cedar homeowner view](http://127.0.0.1:4196/company-demo/cedar-air/homeowner) verify with 246810, agree and confirm the January 12 diagnostic. Note the reference. Try Change time and Keep current time. Choose Change time again, verify with 246810, agree and select Confirm new time. Compare the same reference with the [office](http://127.0.0.1:4196/company-demo/cedar-air/office). Expect January 19, 9:30–10:30 a.m. Eastern, $99 and the January 18 sample reminder. Check the job and event and original Cedar service visits calendar.
+
+**Checks.** Passed 212 BookNow tests, 22 Chrome suites, 2,746 backend tests in 134 suites and 33 governance tests. Three optional database tests skipped. Prisma validation, lint, formatting, build, architecture, baselines, paired documents, links and whitespace passed. The compiled comparison covered 5,940 cases, 132 versions, 16 time checks and six conflicts. The updated planner retains 569 formulas across 11 sheets. Focus starts at T22 and Roadmap shows 1/3 in Sprint 8. Forecasts and pilot decisions are unchanged.
+
+**Files and recovery.** Began at backend `32bd7b9` and governance `321461a`. Backend `c20b97b` covers the rescheduling preview, journey view and store, reminder transition, office routing, availability, tests, README and screenshots. Governance updates the planner, scorecard, research, screen inventory, route matrix, contract, ticket, pointer, board and handoff. To withdraw, stop 4196. Preserve the complete stopped `tmp/booknow-s08/reschedule/` directory including SQLite sidecars and restore only a consistent copy with matching code. Fixed sample household, one alternate time and simulated prior email permission. No production, provider, customer, billing or deployment changes.
+
+**Handoff.** Stop for T22 owner review. No local blocker. T23 would simulate a changed or deleted external calendar event and identify any mismatch for the office without overwriting it or confirming an uncertain time. T23 has not started. The connected scheduler still needs separate provider evidence. Live calendar recovery, identity checks, actual delivery and the G06 pilot remain on hold. No Google qualification or merchant result added.
+
+**Earlier T21 checkpoint**
 
 **January 1, 2027 · T21 ready for review.** Debynyhan Banks said “i reviewed and approve proceed with sprint 7.3” after T20. T20 accepted. Cedar and Maple now offer the same named diagnostic under different rules. Each retained its own approved settings, branding, notices and calendar destination through restart. T21 and Sprint 7 await owner review. No scope deviation.
 

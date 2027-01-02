@@ -1,8 +1,16 @@
 # Global Execution Pointer
 
-**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S07-T21` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
+**Active checkpoint** `APP-035 / 1A / P01 / BOOKNOW-S08-T22` · **Work** `LOCAL_ONLY` · **External actions** `HOLD` · **Release** `DISABLED`
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
+
+**January 1, 2027 · T22 ready for review.** Debynyhan Banks said “i reviewed and approve proceed” after the T21 result and proposed Sprint 8 rescheduling step. Sprint 7 accepted. A Cedar homeowner can keep the current time or move one confirmed diagnostic. After a lost browser reply, Refresh recovered the same reference, one new time and one scheduled sample email reminder. T22 awaits owner review. No scope deviation.
+
+**Progress.** Sprint 8 has 1/3 tasks verified locally. BookNow has 22/30 planned tasks verified locally (73% by count) and 3/3 separate multi-trade checks. Stop before T23. Pilot and external actions remain on hold. APP-013 stays parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN.
+
+[Backend `c20b97b`](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/c20b97bf96f13d250f8ff3e5b6615ca34b022bf1/evidence/APP-035/t22.md) · [Walkthrough](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/c20b97bf96f13d250f8ff3e5b6615ca34b022bf1/booknow/README.md#sprint-8--reschedule-safely) · [Review](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/c20b97bf96f13d250f8ff3e5b6615ca34b022bf1/evidence/APP-035/move-review-390.png) · [Lost reply](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/c20b97bf96f13d250f8ff3e5b6615ca34b022bf1/evidence/APP-035/move-missing-390.png) · [Office](https://github.com/Debynyhan-Banks/signmons-calldesk-backend/blob/c20b97bf96f13d250f8ff3e5b6615ca34b022bf1/evidence/APP-035/move-office-390.png) · [T22](TICKETS/APP-035.md#sprint-8--reschedule-safely)
+
+**Earlier T21 checkpoint**
 
 **January 1, 2027 · T21 ready for review.** Debynyhan Banks said “i reviewed and approve proceed with sprint 7.3” after T20. T20 accepted. Cedar and Maple now offer the same named diagnostic under different rules. Each retained its own approved settings, branding, notices and calendar destination through restart. T21 and Sprint 7 await owner review. No scope deviation.
 
