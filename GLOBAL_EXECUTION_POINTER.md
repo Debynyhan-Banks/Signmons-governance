@@ -4,7 +4,7 @@
 
 **January 1, 2027 · BookNow first.** Debynyhan Banks accepted the standalone product recommendation and requested user research, design best practices and marketing-informed implementation. APP-035 takes priority ahead of the unchanged CallDesk sequence. Begin with one local homeowner booking through the office view and Google partner preparation. Preserve APP-013 at 3A / P08 / SA1, 4/8 walkthrough milestones accepted, AUTH_OUTCOME_UNKNOWN. Its separate cloud decision stays parked. No live providers, sales, outreach, submissions, customer data, deployment, fees or appointments. Earlier sequencing below is historical. See [APP-035](TICKETS/APP-035.md).
 
-**January 2, 2027 · Eternity test office ready for review.** Debynyhan Banks said “great proceed” after the recommendation to prepare Eternity’s local configuration and fixed callback. The local office selects Eternity-BookNow Test for Crew 1 in Eastern time. The operator uses `http://127.0.0.1:4219/oauth2/callback`. The redirect remains unregistered by this work. All Google replies were simulated. No scope deviation.
+**January 2, 2027 · G03 project check complete.** The Signmons account’s Google Cloud project list returned one active project, `signmons`. No separate test project was visible. The environment of the existing project and the availability of a dedicated OAuth client remain unverified. Preserve Firebase and Dispatch. No project, client or calendar change. No scope deviation.
 
 **Progress.** APP-035 remains the sole Now ticket. All 30 baseline tasks have local evidence. The 3/3 multi-trade checks stay separate. Nine decisions including G03 remain open. Pilot activation and release stay on hold. APP-013 remains parked at 4/8 accepted walkthrough milestones with AUTH_OUTCOME_UNKNOWN.
 
